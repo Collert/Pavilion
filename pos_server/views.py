@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate, get_user_model, login, logout
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect
 from django.http import HttpResponseRedirect, JsonResponse, HttpResponse, HttpResponseForbidden, HttpResponseBadRequest, HttpResponseNotAllowed
@@ -217,7 +217,7 @@ def device_elig(request):
             if user is None:  # sign in now, as someone who may add devices
                 identifier = request.POST.get("username", "").strip()
                 context["identifier"] = identifier
-                username = User.objects.filter(email__iexact=identifier).values_list("username", flat=True).first() if "@" in identifier else identifier
+                username = get_user_model().objects.filter(email__iexact=identifier).values_list("username", flat=True).first() if "@" in identifier else identifier
                 signed = authenticate(request, username=username or identifier, password=request.POST.get("password", ""))
                 user = signed if can_add_devices(signed) else None
                 if signed is None:
