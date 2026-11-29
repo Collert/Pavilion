@@ -344,6 +344,17 @@ class DeviceTests(TestCase):
         self.assertEqual(str(EligibleDevice.objects.get(name="Patio").token), done.cookies[DEVICE_COOKIE].value.split(":")[0])
         del staff
 
+    def test_someone_signs_in_with_their_email_to_add_a_device(self):
+        self.owner.email = "Owner@Example.com"
+        self.owner.save()
+        url = reverse("device_elig")
+        refused = self.client.post(url, {"op": "add", "name": "Patio", "username": "owner@example.com", "password": "wrong"})
+        self.assertContains(refused, "don’t match")
+        unknown = self.client.post(url, {"op": "add", "name": "Patio", "username": "nobody@example.com", "password": "pw"})
+        self.assertContains(unknown, "don’t match")
+        done = self.client.post(url, {"op": "add", "name": "Patio", "username": "owner@example.com", "password": "pw"})
+        self.assertContains(done, "This is Patio")
+
     def test_join_an_existing_device_or_paste_its_code(self):
         url = reverse("device_elig")
         self.client.force_login(self.owner)
