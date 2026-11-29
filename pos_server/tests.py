@@ -21,7 +21,7 @@ from payments.models import PaymentAuthorization, Transaction
 from users.models import Staff
 from .menu_schedule import Schedule
 from .models import (CashDrawerSession, RegisterSignIn, Combo, Condiment, Disposable, Ingredient, PartChoice, order_type, ComboSlot, ComboSlotOption, Component, Discount, Dish, DishComponent,
-                     Extra, Menu, MenuRule, Option, OptionGroup, Order, OrderPayment, OrderStation, Station)
+                     EligibleDevice, Extra, Menu, MenuRule, Option, OptionGroup, Order, OrderPayment, OrderStation, Station)
 from .orders import OrderError, create_order
 from .pricing import DishKit, dish_queryset, price_cart
 from users.testing import crew
@@ -1209,6 +1209,32 @@ class AccessTests(MenuFixture, TestCase):
         for name in ("register_quote", "register_card", "pos"):
             response = self.client.post(reverse(name), "{}", content_type="application/json", HTTP_ACCEPT="application/json")
             self.assertEqual(response.status_code, 401, name)
+
+
+class DeviceSetupTests(TestCase):
+    """The device setup page (/restaurant/check-device): adding a device while signing in on the spot."""
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.owner = User.objects.create_superuser("owner", "owner@example.com", "pw")
+
+    def add(self, identifier, password="pw"):
+        return self.client.post(reverse("device_elig"), {"op": "add", "name": "Front register",
+                                                         "username": identifier, "password": password})
+
+    def test_sign_in_with_email_adds_a_device(self):
+        response = self.add("OWNER@example.com")
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(EligibleDevice.objects.filter(name="Front register").exists())
+
+    def test_sign_in_with_username_adds_a_device(self):
+        self.add("owner")
+        self.assertTrue(EligibleDevice.objects.filter(name="Front register").exists())
+
+    def test_wrong_password_adds_nothing(self):
+        response = self.add("owner@example.com", "nope")
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(EligibleDevice.objects.exists())
 
 
 class SeedDemoTests(TestCase):
