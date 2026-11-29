@@ -6,7 +6,11 @@ it plays that song from the media storage at the same moment (audio/music.py), a
 ("audio"). Staff control it in the Audio app (audio/views.py).
 A **voice** channel is push-to-talk: audio is relayed live over a WebSocket (audio/voice.py), and order calls are
 spoken on it.
+A **text** channel carries typed messages (audio/text.py: from the register's Talk sheet and the Audio app). Screens'
+announcement pop-ups show the messages of the text channels they tick, and a text channel can read each message out
+loud on a voice channel (`speak`, `speak_on`), saying who sent it first (`say_name`).
 """
+from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -65,9 +69,10 @@ class PlaylistTrack(models.Model):
 
 
 class AudioChannel(models.Model):
-    """A music or voice channel, shared by any screens that play it (each screen's Audio tab picks channels)."""
-    MUSIC, VOICE = "music", "voice"
-    KINDS = [(MUSIC, _("Music")), (VOICE, _("Voice"))]
+    """A music, voice or text channel. Screens play music and voice ones (each screen's Audio tab picks them) and show
+    text ones in their announcement pop-ups."""
+    MUSIC, VOICE, TEXT = "music", "voice", "text"
+    KINDS = [(MUSIC, _("Music")), (VOICE, _("Voice")), (TEXT, _("Text"))]
 
     name = models.CharField(max_length=60, unique=True)
     kind = models.CharField(max_length=5, choices=KINDS, default=MUSIC)
@@ -84,9 +89,29 @@ class AudioChannel(models.Model):
     volume = models.PositiveSmallIntegerField(default=70, help_text="0-100, on every screen that plays it")
     started_at = models.DateTimeField(null=True, blank=True, help_text="When the current song started (moved back by any pause)")
     paused_at = models.DateTimeField(null=True, blank=True, help_text="Set while paused (or stopped at the end of the queue)")
+    # text: reading messages out loud (audio/text.py)
+    speak = models.BooleanField(default=False, help_text="Text: read each message out loud on speak_on")
+    speak_on = models.ForeignKey("self", null=True, blank=True, on_delete=models.SET_NULL, related_name="+",
+                                 limit_choices_to={"kind": "voice"}, help_text="Text: the voice channel messages are read out on")
+    say_name = models.BooleanField(default=True, help_text="Text: say who sent it first (“Andrew says: …”)")
 
     class Meta:
         ordering = ["name"]
 
     def __str__(self):
         return self.name
+
+
+class ChannelMessage(models.Model):
+    """A message typed into a text channel. Kept for a week (audio/text.py: KEEP)."""
+    channel = models.ForeignKey(AudioChannel, on_delete=models.CASCADE, related_name="messages")
+    text = models.CharField(max_length=500)
+    by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    by_name = models.CharField(max_length=150, blank=True, help_text="Who sent it, kept if their account goes")
+    at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ["-at", "-id"]
+
+    def __str__(self):
+        return f"{self.by_name}: {self.text}"

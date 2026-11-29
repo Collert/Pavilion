@@ -35,20 +35,20 @@ msgstr "Ця сторінка не входить до ваших груп."
 msgid "Your groups don’t let you do that."
 msgstr "Ваші групи не дозволяють цього робити."
 
-#: admin_portal/audio.py:16 admin_portal/audio.py:19 admin_portal/audio.py:200
+#: admin_portal/audio.py:20 admin_portal/audio.py:23 admin_portal/audio.py:253
 #: admin_portal/templates/admin_portal/screen.html:89
-#: admin_portal/templates/admin_portal/screen.html:104 audio/models.py:70
-#: audio/pages.py:96 audio/pages.py:118 audio/pages.py:129
+#: admin_portal/templates/admin_portal/screen.html:104 audio/models.py:75
+#: audio/pages.py:114 audio/pages.py:140 audio/pages.py:159
 #: audio/templates/audio/base.html:43
 #: screens/templates/screens/widgets/now_playing.html:16
 msgid "Music"
 msgstr "Музика"
 
-#: admin_portal/audio.py:18
+#: admin_portal/audio.py:22
 msgid "Songs from your Library. Plays in the background on screens."
 msgstr "Пісні з вашої бібліотеки. Грають у фоні на екранах."
 
-#: admin_portal/audio.py:19
+#: admin_portal/audio.py:23
 msgid ""
 "Plays its queue in step on every screen. Staff pick what plays in the Audio "
 "app."
@@ -56,59 +56,90 @@ msgstr ""
 "Грає свою чергу синхронно на всіх екранах. Що грати, персонал обирає в "
 "застосунку «Аудіо»."
 
-#: admin_portal/audio.py:20 admin_portal/audio.py:23 admin_portal/audio.py:200
+#: admin_portal/audio.py:24 admin_portal/audio.py:27 admin_portal/audio.py:253
 #: admin_portal/templates/admin_portal/screen.html:89
-#: admin_portal/templates/admin_portal/screen.html:105 audio/models.py:70
-#: audio/pages.py:97 audio/pages.py:118 audio/pages.py:129
+#: admin_portal/templates/admin_portal/screen.html:105 audio/models.py:75
+#: audio/pages.py:115 audio/pages.py:140 audio/pages.py:160
 #: audio/templates/audio/base.html:44
 msgid "Voice"
 msgstr "Голос"
 
-#: admin_portal/audio.py:22
+#: admin_portal/audio.py:26
 msgid "Spoken calls and announcements, like “Order for Maya is ready.”"
 msgstr "Голосові виклики й оголошення, наприклад «Замовлення для Маї готове»."
 
-#: admin_portal/audio.py:23
-msgid "Order calls, announcements and push-to-talk."
-msgstr "Виклики замовлень, оголошення й «натисни й говори»."
+#: admin_portal/audio.py:27
+msgid "Order calls, push-to-talk, and text channels read out loud."
+msgstr ""
+"Виклики замовлень, «натисни й говори» та текстові канали, прочитані вголос."
 
-#: admin_portal/audio.py:75 admin_portal/roles.py:93
+#: admin_portal/audio.py:28 admin_portal/audio.py:31 admin_portal/audio.py:253
+#: audio/models.py:75 audio/pages.py:116 audio/pages.py:140 audio/pages.py:160
+#: audio/templates/audio/base.html:45
+msgid "Text"
+msgstr "Текст"
+
+#: admin_portal/audio.py:30
+msgid ""
+"Typed messages from the register and the Audio app. Screens show them, and "
+"they can be read out."
+msgstr ""
+"Набрані повідомлення з каси та застосунку «Аудіо». Екрани їх показують, і їх "
+"можна прочитати вголос."
+
+#: admin_portal/audio.py:31
+msgid "Shown by announcement pop-ups that tick it."
+msgstr "Його показують спливні вікна оголошень, у яких його позначено."
+
+#: admin_portal/audio.py:93 admin_portal/roles.py:93
 #: admin_portal/stations.py:109
 #, python-format
 msgid "%(name)s archived. Save to keep it."
 msgstr "%(name)s архівовано. Збережіть, щоб залишити так."
 
-#: admin_portal/audio.py:75 admin_portal/orders.py:266
+#: admin_portal/audio.py:93 admin_portal/orders.py:266
 #: admin_portal/templates/admin_portal/screen.html:97
 msgid "Channel"
 msgstr "Канал"
 
-#: admin_portal/audio.py:82
+#: admin_portal/audio.py:105
 msgid "Each channel needs its own name"
 msgstr "Кожен канал повинен мати власну назву"
 
-#: admin_portal/audio.py:100
+#: admin_portal/audio.py:109
+#, python-format
+msgid ""
+"%(name)s reads messages out loud: pick the voice channel it reads them on."
+msgstr ""
+"%(name)s читає повідомлення вголос: виберіть голосовий канал, у якому їх "
+"читати."
+
+#: admin_portal/audio.py:109
+msgid "A text channel"
+msgstr "Текстовий канал"
+
+#: admin_portal/audio.py:127
+msgid "Announcement pop-up"
+msgstr "Спливне вікно оголошень"
+
+#: admin_portal/audio.py:134
 #, python-format
 msgid "%(what)s pop-up"
 msgstr "Спливне вікно «%(what)s»"
 
-#: admin_portal/audio.py:100
+#: admin_portal/audio.py:134
 msgid "Order ready"
 msgstr "Замовлення готове"
 
-#: admin_portal/audio.py:102
-msgid "Announcement pop-up"
-msgstr "Спливне вікно оголошень"
-
-#: admin_portal/audio.py:105
+#: admin_portal/audio.py:137
 msgid "Now playing widget"
 msgstr "Віджет «Зараз грає»"
 
-#: admin_portal/audio.py:108
+#: admin_portal/audio.py:140
 msgid "Background audio"
 msgstr "Фонове аудіо"
 
-#: admin_portal/audio.py:162 admin_portal/combos.py:422
+#: admin_portal/audio.py:208 admin_portal/combos.py:422
 #: admin_portal/components.py:547 admin_portal/condiments.py:418
 #: admin_portal/coupons.py:290 admin_portal/customers.py:273
 #: admin_portal/discounts.py:334 admin_portal/dishes.py:490
@@ -117,7 +148,7 @@ msgstr "Фонове аудіо"
 #: admin_portal/hours.py:301 admin_portal/ingredients.py:331
 #: admin_portal/menus.py:596 admin_portal/pars.py:197
 #: admin_portal/recipes.py:327 admin_portal/restocks.py:419
-#: admin_portal/roles.py:151 admin_portal/screens.py:665
+#: admin_portal/roles.py:151 admin_portal/screens.py:671
 #: admin_portal/services.py:338 admin_portal/staff.py:316
 #: admin_portal/staffcards.py:264 admin_portal/stations.py:217
 #: admin_portal/templates/admin_portal/combo.html:33
@@ -133,7 +164,7 @@ msgstr "Фонове аудіо"
 msgid "Unsaved changes"
 msgstr "Незбережені зміни"
 
-#: admin_portal/audio.py:164 admin_portal/combos.py:422
+#: admin_portal/audio.py:210 admin_portal/combos.py:422
 #: admin_portal/components.py:547 admin_portal/condiments.py:418
 #: admin_portal/coupons.py:290 admin_portal/customers.py:273
 #: admin_portal/discounts.py:334 admin_portal/dishes.py:490
@@ -142,30 +173,30 @@ msgstr "Незбережені зміни"
 #: admin_portal/hours.py:303 admin_portal/ingredients.py:331
 #: admin_portal/menus.py:596 admin_portal/pars.py:199
 #: admin_portal/recipes.py:327 admin_portal/restocks.py:419
-#: admin_portal/roles.py:153 admin_portal/screens.py:665
+#: admin_portal/roles.py:153 admin_portal/screens.py:671
 #: admin_portal/services.py:338 admin_portal/staff.py:318
 #: admin_portal/staffcards.py:266 admin_portal/stations.py:219
 msgid "All changes saved"
 msgstr "Усі зміни збережено"
 
-#: admin_portal/audio.py:173
+#: admin_portal/audio.py:219
 #, python-format
 msgid "On %(screens)s"
 msgstr "На: %(screens)s"
 
-#: admin_portal/audio.py:173 admin_portal/audio.py:189
+#: admin_portal/audio.py:219 admin_portal/audio.py:235
 msgid "Not on any screen yet"
 msgstr "Ще не додано на жоден екран"
 
-#: admin_portal/audio.py:183
+#: admin_portal/audio.py:229
 msgid "Give the channel a name."
 msgstr "Дайте каналу назву."
 
-#: admin_portal/audio.py:183
+#: admin_portal/audio.py:229
 msgid "Another channel already has this name."
 msgstr "Інший канал уже має таку назву."
 
-#: admin_portal/audio.py:184
+#: admin_portal/audio.py:230
 #, python-format
 msgid ""
 "This channel is on %(n)d screen. Switching to %(type)s takes it off, and "
@@ -186,24 +217,24 @@ msgstr[3] ""
 "Цей канал є на %(n)d екрана. Перемикання на %(type)s прибере його з них і "
 "очистить те, що було налаштовано на ньому грати."
 
-#: admin_portal/audio.py:186
+#: admin_portal/audio.py:232
 msgid "Switching type clears anything that was set to play on this channel."
 msgstr "Зміна типу очистить усе, що було налаштовано грати на цьому каналі."
 
-#: admin_portal/audio.py:187
+#: admin_portal/audio.py:233
 msgid "Top priority"
 msgstr "Найвищий пріоритет"
 
-#: admin_portal/audio.py:187
+#: admin_portal/audio.py:233
 #, python-format
 msgid "Priority %(r)d of %(n)d"
 msgstr "Пріоритет %(r)d з %(n)d"
 
-#: admin_portal/audio.py:187
+#: admin_portal/audio.py:233
 msgid "Only channel"
 msgstr "Єдиний канал"
 
-#: admin_portal/audio.py:189
+#: admin_portal/audio.py:235
 #, python-format
 msgid "Used on %(n)d screen"
 msgid_plural "Used on %(n)d screens"
@@ -212,36 +243,72 @@ msgstr[1] "Використовується на %(n)d екранах"
 msgstr[2] "Використовується на %(n)d екранах"
 msgstr[3] "Використовується на %(n)d екрана"
 
-#: admin_portal/audio.py:190
+#: admin_portal/audio.py:236
+msgid "Tick or untick it in each screen’s Staff announcement pop-up."
+msgstr ""
+"Позначайте чи знімайте його в спливному вікні оголошень для персоналу на "
+"кожному екрані."
+
+#: admin_portal/audio.py:237
 msgid "Add or remove it, and set its priority, on each screen’s Audio tab."
 msgstr ""
 "Додавайте чи прибирайте його та задавайте пріоритет на вкладці «Аудіо» "
 "кожного екрана."
 
-#: admin_portal/audio.py:190
+#: admin_portal/audio.py:238
+msgid "No screen shows its messages yet."
+msgstr "Його повідомлень ще не показує жоден екран."
+
+#: admin_portal/audio.py:238
 msgid "Nothing will play until a screen uses it."
 msgstr "Нічого не гратиме, доки його не використає якийсь екран."
 
-#: admin_portal/audio.py:191
+#: admin_portal/audio.py:239
+#, python-format
+msgid ""
+"Open a screen in Store › Screens, add the Staff announcement pop-up and tick "
+"%(name)s."
+msgstr ""
+"Відкрийте екран у «Заклад › Екрани», додайте спливне вікно оголошень для "
+"персоналу й позначте %(name)s."
+
+#: admin_portal/audio.py:239 admin_portal/audio.py:241
+msgid "this channel"
+msgstr "цей канал"
+
+#: admin_portal/audio.py:241
 #, python-format
 msgid "Open a screen in Store › Screens, go to its Audio tab and add %(name)s."
 msgstr ""
 "Відкрийте екран у «Заклад › Екрани», перейдіть на вкладку «Аудіо» й додайте "
 "%(name)s."
 
-#: admin_portal/audio.py:191
-msgid "this channel"
-msgstr "цей канал"
-
-#: admin_portal/audio.py:192
+#: admin_portal/audio.py:242
 msgid "Then point a Now playing widget at it."
 msgstr "Потім спрямуйте на нього віджет «Зараз грає»."
 
-#: admin_portal/audio.py:192
+#: admin_portal/audio.py:242
 msgid "Then pick it in a pop-up, like Order ready."
 msgstr "Потім виберіть його у спливному вікні, наприклад «Замовлення готове»."
 
-#: admin_portal/audio.py:193
+#: admin_portal/audio.py:244
+msgid "“Dana says: We’re out of oat milk.”"
+msgstr "«Dana says: We’re out of oat milk.»"
+
+#: admin_portal/audio.py:244
+msgid "“We’re out of oat milk.”"
+msgstr "«We’re out of oat milk.»"
+
+#: admin_portal/audio.py:245
+#, python-format
+msgid "%(n)d screen stops showing its messages."
+msgid_plural "%(n)d screens stop showing its messages."
+msgstr[0] "%(n)d екран перестане показувати його повідомлення."
+msgstr[1] "%(n)d екрани перестануть показувати його повідомлення."
+msgstr[2] "%(n)d екранів перестануть показувати його повідомлення."
+msgstr[3] "%(n)d екрана перестануть показувати його повідомлення."
+
+#: admin_portal/audio.py:246
 #, python-format
 msgid "It’s removed from %(n)d screen. Lower channels on it move up a place."
 msgid_plural ""
@@ -260,25 +327,25 @@ msgstr[3] ""
 "Його буде прибрано з %(n)d екрана. Нижчі канали на цих екранах піднімуться "
 "на одне місце."
 
-#: admin_portal/audio.py:195
+#: admin_portal/audio.py:248
 msgid "It isn’t on any screen, so nothing else changes."
 msgstr "Його немає на жодному екрані, тож більше нічого не зміниться."
 
-#: admin_portal/audio.py:196
+#: admin_portal/audio.py:249
 msgid "Remove from screens and archive"
 msgstr "Прибрати з екранів і архівувати"
 
-#: admin_portal/audio.py:196 admin_portal/stations.py:253
+#: admin_portal/audio.py:249 admin_portal/stations.py:253
 #: admin_portal/templates/admin_portal/roles.html:104
 #, python-format
 msgid "Archive %(name)s"
 msgstr "Архівувати %(name)s"
 
-#: admin_portal/audio.py:196
+#: admin_portal/audio.py:249
 msgid "channel"
 msgstr "канал"
 
-#: admin_portal/audio.py:200 admin_portal/combos.py:302
+#: admin_portal/audio.py:253 admin_portal/combos.py:302
 #: admin_portal/combos.py:305 admin_portal/components.py:407
 #: admin_portal/components.py:411 admin_portal/condiments.py:298
 #: admin_portal/condiments.py:303 admin_portal/dishes.py:74
@@ -288,19 +355,23 @@ msgstr "канал"
 #: admin_portal/orders.py:19 admin_portal/requests.py:23
 #: admin_portal/restocks.py:298 admin_portal/services.py:253
 #: admin_portal/staff.py:328
-#: admin_portal/templates/admin_portal/languages.html:37 audio/pages.py:129
+#: admin_portal/templates/admin_portal/languages.html:37 audio/pages.py:159
 msgid "All"
 msgstr "Усі"
 
-#: admin_portal/audio.py:201
+#: admin_portal/audio.py:254
 msgid "No music channels yet."
 msgstr "Музичних каналів ще немає."
 
-#: admin_portal/audio.py:201
+#: admin_portal/audio.py:254
 msgid "No voice channels yet."
 msgstr "Голосових каналів ще немає."
 
-#: admin_portal/audio.py:201
+#: admin_portal/audio.py:254
+msgid "No text channels yet."
+msgstr "Текстових каналів ще немає."
+
+#: admin_portal/audio.py:254
 msgid "No channels yet."
 msgstr "Каналів ще немає."
 
@@ -360,7 +431,7 @@ msgid "This is empty, so it’s hidden on the store."
 msgstr "Тут порожньо, тому в онлайн-магазині це приховано."
 
 #: admin_portal/branding.py:142 admin_portal/groups.py:230
-#: admin_portal/screens.py:525 admin_portal/shifts.py:384
+#: admin_portal/screens.py:531 admin_portal/shifts.py:384
 #: admin_portal/templates/admin_portal/branding.html:77
 #: admin_portal/templates/admin_portal/component.html:176
 #: admin_portal/templates/admin_portal/condiment.html:146
@@ -508,8 +579,9 @@ msgstr "Одноразова упаковка"
 #: admin_portal/orders.py:17 admin_portal/orders.py:46
 #: admin_portal/restocks.py:291
 #: admin_portal/templates/admin_portal/events.html:45
-#: admin_portal/templates/admin_portal/shifts.html:38 catering/views.py:206
-#: pos_server/history.py:33 team/templates/team/clock.html:95
+#: admin_portal/templates/admin_portal/shifts.html:38 audio/pages.py:297
+#: catering/views.py:206 pos_server/history.py:33
+#: team/templates/team/clock.html:95
 msgid "Today"
 msgstr "Сьогодні"
 
@@ -2337,8 +2409,8 @@ msgstr "Завершено"
 msgid "Used up"
 msgstr "Вичерпано"
 
-#: admin_portal/coupons.py:252 admin_portal/hours.py:251 audio/pages.py:62
-#: audio/pages.py:64 audio/pages.py:153
+#: admin_portal/coupons.py:252 admin_portal/hours.py:251 audio/pages.py:63
+#: audio/pages.py:65 audio/pages.py:184
 #: inventory/templates/inventory/cookery/guided.html:55
 #: screens/templates/screens/widgets/now_playing.html:16
 msgid "Paused"
@@ -2526,7 +2598,7 @@ msgstr "Не діє: у цьому кошику немає відповідни�
 #: online_store/templates/themes/neighbourhood/catering.html:135
 #: online_store/templates/themes/neighbourhood/catering_order.html:83
 #: online_store/templates/themes/neighbourhood/menu.html:80
-#: pos_server/templates/pos_server/register.html:109 screens/popups.py:121
+#: pos_server/templates/pos_server/register.html:109 screens/popups.py:124
 msgid "Subtotal"
 msgstr "Проміжний підсумок"
 
@@ -2550,7 +2622,7 @@ msgstr "безкоштовна доставка"
 #: online_store/pages.py:501 online_store/storefront.py:408
 #: online_store/templates/themes/neighbourhood/catering.html:136
 #: online_store/templates/themes/neighbourhood/catering_order.html:84
-#: pos_server/templates/pos_server/register.html:119 screens/popups.py:125
+#: pos_server/templates/pos_server/register.html:119 screens/popups.py:128
 msgid "Tax"
 msgstr "Податок"
 
@@ -2566,7 +2638,7 @@ msgstr "Податок"
 #: online_store/templates/themes/neighbourhood/cart.html:207
 #: online_store/templates/themes/neighbourhood/catering_order.html:85
 #: online_store/templates/themes/neighbourhood/order.html:109
-#: pos_server/templates/pos_server/history.html:37 screens/popups.py:126
+#: pos_server/templates/pos_server/history.html:37 screens/popups.py:129
 msgid "Total"
 msgstr "Разом"
 
@@ -3100,8 +3172,8 @@ msgstr "Сер. час чека"
 #: admin_portal/templates/admin_portal/discounts.html:40
 #: admin_portal/templates/admin_portal/giftdesigns.html:141
 #: admin_portal/templates/admin_portal/orders.html:47 app_switcher/views.py:14
-#: pos_server/register.py:189 pos_server/register.py:640
-#: pos_server/register.py:646 pos_server/templates/pos_server/pair_pos.html:22
+#: pos_server/register.py:189 pos_server/register.py:659
+#: pos_server/register.py:665 pos_server/templates/pos_server/pair_pos.html:22
 #: pos_server/templates/pos_server/register.html:4
 #: pos_server/templates/pos_server/register.html:11
 #: pos_server/templates/pos_server/register.html:540
@@ -3228,7 +3300,7 @@ msgid "Live · %(res)s"
 msgstr "Онлайн · %(res)s"
 
 #: admin_portal/devices.py:121 admin_portal/payment_settings.py:43
-#: admin_portal/templates/admin_portal/branding.html:39 audio/pages.py:83
+#: admin_portal/templates/admin_portal/branding.html:39 audio/pages.py:84
 msgid "Live"
 msgstr "Онлайн"
 
@@ -3252,7 +3324,7 @@ msgstr "портретна"
 msgid "Last seen"
 msgstr "Останній зв'язок"
 
-#: admin_portal/devices.py:124 audio/pages.py:38
+#: admin_portal/devices.py:124 audio/pages.py:39
 msgid "Just now"
 msgstr "Щойно"
 
@@ -3305,7 +3377,7 @@ msgstr "%(name)s видалено. Збережіть, щоб залишити �
 #: admin_portal/templates/admin_portal/discounts.html:106
 #: admin_portal/templates/admin_portal/staffcards.html:94
 #: online_store/storefront.py:405
-#: pos_server/templates/pos_server/register.html:100 screens/popups.py:123
+#: pos_server/templates/pos_server/register.html:100 screens/popups.py:126
 msgid "Discount"
 msgstr "Знижка"
 
@@ -3327,8 +3399,8 @@ msgstr "Мінімум — це сума, наприклад 40."
 
 #: admin_portal/discounts.py:252
 #: admin_portal/templates/admin_portal/_upload_music.html:14
-#: admin_portal/templates/admin_portal/audio.html:107
-#: admin_portal/templates/admin_portal/audio.html:112
+#: admin_portal/templates/admin_portal/audio.html:131
+#: admin_portal/templates/admin_portal/audio.html:136
 #: admin_portal/templates/admin_portal/catering.html:243
 #: admin_portal/templates/admin_portal/devices.html:196
 #: admin_portal/templates/admin_portal/devices.html:201
@@ -3372,7 +3444,7 @@ msgstr "Мінімум — це сума, наприклад 40."
 #: pos_server/templates/pos_server/register.html:524
 #: pos_server/templates/pos_server/register.html:543
 #: pos_server/templates/pos_server/register.html:589
-#: pos_server/templates/pos_server/register.html:619
+#: pos_server/templates/pos_server/register.html:620
 msgid "Close"
 msgstr "Закрити"
 
@@ -3416,7 +3488,7 @@ msgstr "%(day)s о %(time)s"
 #: admin_portal/templates/admin_portal/devices.html:170
 #: admin_portal/templates/admin_portal/dish.html:247
 #: admin_portal/templates/admin_portal/staffcards.html:33
-#: admin_portal/templates/admin_portal/stations.html:47 audio/models.py:78
+#: admin_portal/templates/admin_portal/stations.html:47 audio/models.py:83
 #: inventory/templates/inventory/availability_panel.html:37
 #: pos_server/templates/pos_server/order-marking.html:96
 #: pos_server/templates/pos_server/order-marking.html:104
@@ -4603,7 +4675,7 @@ msgstr "Залишок %(v)s"
 #: gift_cards/templates/gift_cards/card.html:36
 #: pos_server/templates/pos_server/register.html:153
 #: pos_server/templates/pos_server/register.html:336
-#: pos_server/templates/pos_server/register.html:616
+#: pos_server/templates/pos_server/register.html:617
 msgid "Gift card"
 msgstr "Подарункова картка"
 
@@ -5502,7 +5574,7 @@ msgstr "Назва"
 
 #: admin_portal/library.py:17
 #: admin_portal/templates/admin_portal/_upload_music.html:48
-#: admin_portal/templates/admin_portal/library.html:188 audio/pages.py:223
+#: admin_portal/templates/admin_portal/library.html:188 audio/pages.py:254
 msgid "Artist"
 msgstr "Виконавець"
 
@@ -5523,12 +5595,12 @@ msgid "%(h)d hr %(m)d min"
 msgstr "%(h)d год %(m)d хв"
 
 #: admin_portal/library.py:60 admin_portal/recipes.py:28
-#: admin_portal/recipes.py:30 audio/pages.py:32 catering/pricing.py:221
+#: admin_portal/recipes.py:30 audio/pages.py:33 catering/pricing.py:221
 #, python-format
 msgid "%(m)d min"
 msgstr "%(m)d хв"
 
-#: admin_portal/library.py:69 audio/pages.py:43
+#: admin_portal/library.py:69 audio/pages.py:44
 #, python-format
 msgid "%(n)d song"
 msgid_plural "%(n)d songs"
@@ -5551,7 +5623,7 @@ msgstr "%(n)d кбіт/с"
 msgid "added %(day)s"
 msgstr "додано %(day)s"
 
-#: admin_portal/library.py:108 admin_portal/library.py:144 audio/pages.py:222
+#: admin_portal/library.py:108 admin_portal/library.py:144 audio/pages.py:253
 #: audio/templates/audio/music.html:124
 msgid "All songs"
 msgstr "Усі пісні"
@@ -5562,7 +5634,7 @@ msgstr "Бракує даних"
 
 #: admin_portal/library.py:113 admin_portal/library.py:126
 #: admin_portal/library.py:175 admin_portal/library.py:184
-#: admin_portal/library.py:202 audio/pages.py:172 audio/views.py:108
+#: admin_portal/library.py:202 audio/pages.py:203 audio/views.py:108
 msgid "Untitled playlist"
 msgstr "Плейлист без назви"
 
@@ -5610,7 +5682,7 @@ msgstr[3] "%(n)d збігу для «%(q)s»"
 
 #: admin_portal/library.py:152 admin_portal/pars.py:218
 #: admin_portal/staffcards.py:277
-#: admin_portal/templates/admin_portal/audio.html:44
+#: admin_portal/templates/admin_portal/audio.html:46
 #: admin_portal/templates/admin_portal/discounts.html:39
 #: admin_portal/templates/admin_portal/giftdesigns.html:38
 #: admin_portal/templates/admin_portal/stations.html:44
@@ -5708,8 +5780,8 @@ msgid "this playlist"
 msgstr "цього плейлиста"
 
 #: admin_portal/library.py:194
-#: admin_portal/templates/admin_portal/library.html:142 audio/pages.py:176
-#: audio/pages.py:200 audio/templates/audio/music.html:81
+#: admin_portal/templates/admin_portal/library.html:142 audio/pages.py:207
+#: audio/pages.py:231 audio/templates/audio/music.html:81
 msgid "Unknown artist"
 msgstr "Невідомий виконавець"
 
@@ -6691,12 +6763,12 @@ msgid "Not linked to a customer"
 msgstr "Не пов'язано з клієнтом"
 
 #: admin_portal/orders.py:266 pos_server/history.py:71
-#: pos_server/templates/pos_server/register.html:79 screens/popups.py:128
+#: pos_server/templates/pos_server/register.html:79 screens/popups.py:131
 msgid "To go"
 msgstr "З собою"
 
 #: admin_portal/orders.py:266 pos_server/history.py:71
-#: pos_server/templates/pos_server/register.html:78 screens/popups.py:128
+#: pos_server/templates/pos_server/register.html:78 screens/popups.py:131
 msgid "For here"
 msgstr "Тут"
 
@@ -7875,66 +7947,66 @@ msgstr "Порожній слот"
 msgid "Use a PNG, JPEG, WebP, GIF or SVG image under 8 MB."
 msgstr "Використайте зображення PNG, JPEG, WebP, GIF або SVG до 8 МБ."
 
-#: admin_portal/screens.py:288
+#: admin_portal/screens.py:291
 msgid "No empty slot. Remove a widget or add rows or columns first."
 msgstr ""
 "Немає порожнього слота. Спершу приберіть віджет або додайте рядки чи стовпці."
 
-#: admin_portal/screens.py:296
+#: admin_portal/screens.py:299
 #: admin_portal/templates/admin_portal/screen.html:180
 msgid "Rows"
 msgstr "Рядки"
 
-#: admin_portal/screens.py:296
+#: admin_portal/screens.py:299
 #: admin_portal/templates/admin_portal/screen.html:180
 msgid "Columns"
 msgstr "Стовпці"
 
-#: admin_portal/screens.py:297 admin_portal/screens.py:365
+#: admin_portal/screens.py:300 admin_portal/screens.py:368
 #, python-format
 msgid "%(what)s removed. Undo brings it back."
 msgstr "Видалено: %(what)s. «Скасувати» поверне."
 
-#: admin_portal/screens.py:311
+#: admin_portal/screens.py:314
 msgid "Removed the last row and its widget. Undo brings it back."
 msgstr "Видалено останній рядок і його віджет. «Скасувати» поверне."
 
-#: admin_portal/screens.py:312
+#: admin_portal/screens.py:315
 msgid "Removed the last column and its widget. Undo brings it back."
 msgstr "Видалено останній стовпець і його віджет. «Скасувати» поверне."
 
-#: admin_portal/screens.py:328
+#: admin_portal/screens.py:331
 msgid "Switched to landscape. Check that everything still fits."
 msgstr "Перемкнено на альбомну орієнтацію. Перевірте, чи все вміщається."
 
-#: admin_portal/screens.py:328
+#: admin_portal/screens.py:331
 msgid "Switched to portrait. Check that everything still fits."
 msgstr "Перемкнено на портретну орієнтацію. Перевірте, чи все вміщається."
 
-#: admin_portal/screens.py:342
+#: admin_portal/screens.py:345
 #, python-format
 msgid "%(name)s removed. Undo brings it back."
 msgstr "Видалено: %(name)s. «Скасувати» поверне."
 
-#: admin_portal/screens.py:414
+#: admin_portal/screens.py:417
 msgid "Give the screen a name."
 msgstr "Дайте екрану назву."
 
-#: admin_portal/screens.py:478 admin_portal/screens.py:577
-#: admin_portal/screens.py:589
+#: admin_portal/screens.py:481 admin_portal/screens.py:583
+#: admin_portal/screens.py:595
 #: admin_portal/templates/admin_portal/screens.html:52 devices/models.py:20
 #: screens/templates/screens/index.html:26
 msgid "Landscape"
 msgstr "Альбомна"
 
-#: admin_portal/screens.py:478 admin_portal/screens.py:577
-#: admin_portal/screens.py:589
+#: admin_portal/screens.py:481 admin_portal/screens.py:583
+#: admin_portal/screens.py:595
 #: admin_portal/templates/admin_portal/screens.html:54 devices/models.py:20
 #: screens/templates/screens/index.html:26
 msgid "Portrait"
 msgstr "Портретна"
 
-#: admin_portal/screens.py:479
+#: admin_portal/screens.py:482
 #, python-format
 msgid "%(n)d widget"
 msgid_plural "%(n)d widgets"
@@ -7943,7 +8015,7 @@ msgstr[1] "%(n)d віджети"
 msgstr[2] "%(n)d віджетів"
 msgstr[3] "%(n)d віджета"
 
-#: admin_portal/screens.py:480
+#: admin_portal/screens.py:483
 #, python-format
 msgid "%(n)d pop-up"
 msgid_plural "%(n)d pop-ups"
@@ -7952,7 +8024,7 @@ msgstr[1] "%(n)d спливні вікна"
 msgstr[2] "%(n)d спливних вікон"
 msgstr[3] "%(n)d спливного вікна"
 
-#: admin_portal/screens.py:481
+#: admin_portal/screens.py:484
 #, python-format
 msgid "%(n)d audio"
 msgid_plural "%(n)d audio"
@@ -7961,50 +8033,50 @@ msgstr[1] "%(n)d аудіо"
 msgstr[2] "%(n)d аудіо"
 msgstr[3] "%(n)d аудіо"
 
-#: admin_portal/screens.py:481
+#: admin_portal/screens.py:484
 msgid "Silent"
 msgstr "Без звуку"
 
-#: admin_portal/screens.py:482
+#: admin_portal/screens.py:485
 #: admin_portal/templates/admin_portal/screen.html:145
 #: screens/templates/screens/index.html:26
 msgid "Anyone with the link"
 msgstr "Будь-хто з посиланням"
 
-#: admin_portal/screens.py:482
+#: admin_portal/screens.py:485
 #: admin_portal/templates/admin_portal/screen.html:41
 msgid "Staff only"
 msgstr "Лише персонал"
 
-#: admin_portal/screens.py:518
+#: admin_portal/screens.py:523
 msgid "Pick a menu"
 msgstr "Виберіть меню"
 
-#: admin_portal/screens.py:519
+#: admin_portal/screens.py:524
 msgid "Pick a dish"
 msgstr "Виберіть страву"
 
-#: admin_portal/screens.py:523
+#: admin_portal/screens.py:529
 msgid "Pick a channel"
 msgstr "Виберіть канал"
 
-#: admin_portal/screens.py:523
+#: admin_portal/screens.py:529
 msgid "No channels yet: add one in Store › Audio channels"
 msgstr "Каналів ще немає: додайте в «Заклад › Аудіоканали»"
 
-#: admin_portal/screens.py:525
+#: admin_portal/screens.py:531
 msgid "No music channels on this screen yet"
 msgstr "На цьому екрані ще немає музичних каналів"
 
-#: admin_portal/screens.py:525
+#: admin_portal/screens.py:531
 msgid "No voice channels on this screen yet"
 msgstr "На цьому екрані ще немає голосових каналів"
 
-#: admin_portal/screens.py:534
+#: admin_portal/screens.py:540
 msgid "No channel picked"
 msgstr "Канал не вибрано"
 
-#: admin_portal/screens.py:570 admin_portal/screens.py:576
+#: admin_portal/screens.py:576 admin_portal/screens.py:582
 #: admin_portal/templates/admin_portal/devices.html:92
 #: admin_portal/templates/admin_portal/devices.html:207
 #: admin_portal/templates/admin_portal/screen.html:138
@@ -8012,7 +8084,7 @@ msgstr "Канал не вибрано"
 msgid "Screen"
 msgstr "Екран"
 
-#: admin_portal/screens.py:582
+#: admin_portal/screens.py:588
 #, python-format
 msgid "%(n)d slot"
 msgid_plural "%(n)d slots"
@@ -8021,27 +8093,27 @@ msgstr[1] "%(n)d слоти"
 msgstr[2] "%(n)d слотів"
 msgstr[3] "%(n)d слота"
 
-#: admin_portal/screens.py:593 admin_portal/screens.py:675
+#: admin_portal/screens.py:599 admin_portal/screens.py:681
 #: admin_portal/templates/admin_portal/screen.html:126
 #: admin_portal/templates/admin_portal/screen.html:127 screens/admin.py:19
 msgid "Layout"
 msgstr "Макет"
 
-#: admin_portal/screens.py:593 screens/admin.py:29
+#: admin_portal/screens.py:599 screens/admin.py:29
 msgid "Widgets"
 msgstr "Віджети"
 
-#: admin_portal/screens.py:607
+#: admin_portal/screens.py:613
 #, python-format
 msgid "Row %(n)d"
 msgstr "Рядок %(n)d"
 
-#: admin_portal/screens.py:607
+#: admin_portal/screens.py:613
 #, python-format
 msgid "Column %(n)d"
 msgstr "Стовпець %(n)d"
 
-#: admin_portal/screens.py:615
+#: admin_portal/screens.py:621
 #, python-format
 msgid "%(n)d empty slot shows as blank space on the screen."
 msgid_plural "%(n)d empty slots show as blank space on the screen."
@@ -8050,7 +8122,7 @@ msgstr[1] "%(n)d порожні слоти показуються на екра�
 msgstr[2] "%(n)d порожніх слотів показуються на екрані як пусте місце."
 msgstr[3] "%(n)d порожнього слота показується на екрані як пусте місце."
 
-#: admin_portal/screens.py:651
+#: admin_portal/screens.py:657
 #, python-format
 msgid ""
 "%(name)s at %(n)d%% means it’s still there, just softer, while an order is "
@@ -8059,34 +8131,34 @@ msgstr ""
 "%(name)s на %(n)d%% — музика ще грає, просто тихіше, поки оголошують "
 "замовлення."
 
-#: admin_portal/screens.py:653
+#: admin_portal/screens.py:659
 #, no-python-format
 msgid "At 100% it keeps playing at full volume."
 msgstr "На 100% грає далі на повній гучності."
 
-#: admin_portal/screens.py:654
+#: admin_portal/screens.py:660
 #, python-format
 msgid "Used by %(what)s"
 msgstr "Використовують: %(what)s"
 
-#: admin_portal/screens.py:654
+#: admin_portal/screens.py:660
 msgid "Not used by any widget or pop-up yet."
 msgstr "Ще не використовується жодним віджетом чи спливним вікном."
 
-#: admin_portal/screens.py:673
+#: admin_portal/screens.py:679
 msgid "Landscape 16:9"
 msgstr "Альбомна 16:9"
 
-#: admin_portal/screens.py:673
+#: admin_portal/screens.py:679
 msgid "Portrait 9:16"
 msgstr "Портретна 9:16"
 
-#: admin_portal/screens.py:675
+#: admin_portal/screens.py:681
 #: admin_portal/templates/admin_portal/screen.html:50
 msgid "Pop-ups"
 msgstr "Спливні вікна"
 
-#: admin_portal/screens.py:675 app_switcher/views.py:29
+#: admin_portal/screens.py:681 app_switcher/views.py:29
 #: audio/templates/audio/base.html:9 audio/templates/audio/base.html:17
 #: audio/templates/audio/base.html:39 audio/templates/audio/base.html:40
 #: users/access.py:24
@@ -9626,29 +9698,33 @@ msgstr "Менше: %(l)s"
 msgid "More: %(l)s"
 msgstr "Більше: %(l)s"
 
-#: admin_portal/templates/admin_portal/_screen_field.html:11
+#: admin_portal/templates/admin_portal/_screen_field.html:8
+msgid "No text channels yet: add one in Store › Audio channels"
+msgstr "Текстових каналів ще немає: додайте в «Заклад › Аудіоканали»"
+
+#: admin_portal/templates/admin_portal/_screen_field.html:13
 #, python-format
 msgid "Less %(l)s"
 msgstr "Менше %(l)s"
 
-#: admin_portal/templates/admin_portal/_screen_field.html:11
+#: admin_portal/templates/admin_portal/_screen_field.html:13
 #, python-format
 msgid "More %(l)s"
 msgstr "Більше %(l)s"
 
-#: admin_portal/templates/admin_portal/_screen_field.html:18
+#: admin_portal/templates/admin_portal/_screen_field.html:20
 #: admin_portal/templates/admin_portal/branding.html:78
 #: admin_portal/templates/admin_portal/pars.html:49
 #: admin_portal/templates/admin_portal/restock.html:135 team/models.py:56
 msgid "Replace"
 msgstr "Замінити"
 
-#: admin_portal/templates/admin_portal/_screen_field.html:18
+#: admin_portal/templates/admin_portal/_screen_field.html:20
 #: admin_portal/templates/admin_portal/branding.html:78
 msgid "Upload"
 msgstr "Завантажити"
 
-#: admin_portal/templates/admin_portal/_screen_field.html:19
+#: admin_portal/templates/admin_portal/_screen_field.html:21
 #: admin_portal/templates/admin_portal/_upload_music.html:41
 #: admin_portal/templates/admin_portal/branding.html:79
 #: admin_portal/templates/admin_portal/customers.html:114
@@ -9742,7 +9818,7 @@ msgstr ""
 "Ми володіємо цими піснями або маємо ліцензію на їх публічне відтворення"
 
 #: admin_portal/templates/admin_portal/_upload_music.html:72
-#: admin_portal/templates/admin_portal/audio.html:125
+#: admin_portal/templates/admin_portal/audio.html:149
 #: admin_portal/templates/admin_portal/catering.html:216
 #: admin_portal/templates/admin_portal/giftcards.html:141
 #: admin_portal/templates/admin_portal/library.html:208
@@ -9807,54 +9883,54 @@ msgstr "Новий канал"
 msgid "Save"
 msgstr "Зберегти"
 
-#: admin_portal/templates/admin_portal/audio.html:35
+#: admin_portal/templates/admin_portal/audio.html:37
 msgid "Channels"
 msgstr "Канали"
 
-#: admin_portal/templates/admin_portal/audio.html:36
+#: admin_portal/templates/admin_portal/audio.html:38
 msgid "Filter channels"
 msgstr "Фільтр каналів"
 
-#: admin_portal/templates/admin_portal/audio.html:55
+#: admin_portal/templates/admin_portal/audio.html:57
 msgid "Channel settings"
 msgstr "Налаштування каналу"
 
-#: admin_portal/templates/admin_portal/audio.html:60
-#: admin_portal/templates/admin_portal/audio.html:113
+#: admin_portal/templates/admin_portal/audio.html:64
+#: admin_portal/templates/admin_portal/audio.html:137
 msgid "Channel name"
 msgstr "Назва каналу"
 
-#: admin_portal/templates/admin_portal/audio.html:60
+#: admin_portal/templates/admin_portal/audio.html:64
 msgid "e.g. Lobby music"
 msgstr "напр. Музика у фоє"
 
-#: admin_portal/templates/admin_portal/audio.html:63
-#: admin_portal/templates/admin_portal/audio.html:114
+#: admin_portal/templates/admin_portal/audio.html:67
+#: admin_portal/templates/admin_portal/audio.html:138
 #: admin_portal/templates/admin_portal/recipe.html:64
 #: audio/templates/audio/channels.html:13
 msgid "Type"
 msgstr "Тип"
 
-#: admin_portal/templates/admin_portal/audio.html:64
-#: admin_portal/templates/admin_portal/audio.html:115
+#: admin_portal/templates/admin_portal/audio.html:68
+#: admin_portal/templates/admin_portal/audio.html:139
 #: admin_portal/templates/admin_portal/screen.html:103
 msgid "Channel type"
 msgstr "Тип каналу"
 
-#: admin_portal/templates/admin_portal/audio.html:74
+#: admin_portal/templates/admin_portal/audio.html:78
 msgid "Push to talk"
 msgstr "Натисни й говори"
 
-#: admin_portal/templates/admin_portal/audio.html:74
+#: admin_portal/templates/admin_portal/audio.html:78
 msgid "Open in Audio"
 msgstr "Відкрити в Аудіо"
 
-#: admin_portal/templates/admin_portal/audio.html:76
+#: admin_portal/templates/admin_portal/audio.html:80
 #: admin_portal/templates/admin_portal/restock.html:110
 msgid "Notes"
 msgstr "Нотатки"
 
-#: admin_portal/templates/admin_portal/audio.html:76
+#: admin_portal/templates/admin_portal/audio.html:80
 #: admin_portal/templates/admin_portal/coupons.html:75
 #: admin_portal/templates/admin_portal/discounts.html:114
 #: admin_portal/templates/admin_portal/email.html:47
@@ -9872,38 +9948,74 @@ msgstr "Нотатки"
 msgid "optional"
 msgstr "необов'язково"
 
-#: admin_portal/templates/admin_portal/audio.html:77
+#: admin_portal/templates/admin_portal/audio.html:81
 msgid ""
 "Where it plays or what it’s for, e.g. Ceiling speakers in the dining room"
 msgstr "Де він грає чи для чого, напр. Стельові динаміки в залі"
 
-#: admin_portal/templates/admin_portal/audio.html:83
+#: admin_portal/templates/admin_portal/audio.html:86
+msgid "Read out loud"
+msgstr "Читати вголос"
+
+#: admin_portal/templates/admin_portal/audio.html:87
+msgid ""
+"Say each message on a voice channel, for people listening there: screens, or "
+"someone with the Audio app on their phone."
+msgstr ""
+"Промовляти кожне повідомлення в голосовому каналі для тих, хто його слухає: "
+"екранів або когось із застосунком «Аудіо» на телефоні."
+
+#: admin_portal/templates/admin_portal/audio.html:89
+msgid "Read messages out loud"
+msgstr "Читати повідомлення вголос"
+
+#: admin_portal/templates/admin_portal/audio.html:89
+msgid "Text to speech, after a chime"
+msgstr "Синтез мовлення після сигналу"
+
+#: admin_portal/templates/admin_portal/audio.html:92
+msgid "On the voice channel"
+msgstr "У голосовому каналі"
+
+#: admin_portal/templates/admin_portal/audio.html:94
+msgid "Pick a voice channel"
+msgstr "Виберіть голосовий канал"
+
+#: admin_portal/templates/admin_portal/audio.html:94
+msgid "No voice channels yet: add one first"
+msgstr "Голосових каналів ще немає: спершу додайте канал"
+
+#: admin_portal/templates/admin_portal/audio.html:98
+msgid "Say who sent it"
+msgstr "Казати, хто надіслав"
+
+#: admin_portal/templates/admin_portal/audio.html:107
 msgid "Open Screens"
 msgstr "Відкрити Екрани"
 
-#: admin_portal/templates/admin_portal/audio.html:95
+#: admin_portal/templates/admin_portal/audio.html:119
 #: admin_portal/templates/admin_portal/roles.html:102
 #: admin_portal/templates/admin_portal/stations.html:128
 msgid "Archive"
 msgstr "Архівувати"
 
-#: admin_portal/templates/admin_portal/audio.html:102
+#: admin_portal/templates/admin_portal/audio.html:126
 msgid "No channels yet. Add one with New channel."
 msgstr "Каналів поки немає. Додайте канал кнопкою «Новий канал»."
 
-#: admin_portal/templates/admin_portal/audio.html:110
+#: admin_portal/templates/admin_portal/audio.html:134
 msgid "New audio channel"
 msgstr "Новий аудіоканал"
 
-#: admin_portal/templates/admin_portal/audio.html:111
+#: admin_portal/templates/admin_portal/audio.html:135
 msgid "Name it and pick a type. You choose what plays on it later."
 msgstr "Дайте назву й виберіть тип. Що на ньому гратиме, виберете пізніше."
 
-#: admin_portal/templates/admin_portal/audio.html:113
+#: admin_portal/templates/admin_portal/audio.html:137
 msgid "e.g. Bar playlist"
 msgstr "напр. Плейлист бару"
 
-#: admin_portal/templates/admin_portal/audio.html:126
+#: admin_portal/templates/admin_portal/audio.html:150
 msgid "Create channel"
 msgstr "Створити канал"
 
@@ -10147,8 +10259,10 @@ msgid "Message to %(name)s"
 msgstr "Повідомлення для %(name)s"
 
 #: admin_portal/templates/admin_portal/catering.html:196
+#: audio/templates/audio/text.html:37
 #: online_store/templates/themes/neighbourhood/catering_order.html:109
 #: pos_server/templates/pos_server/history.html:97
+#: pos_server/templates/pos_server/register.html:608
 msgid "Send"
 msgstr "Надіслати"
 
@@ -13282,9 +13396,10 @@ msgid "Recipient email"
 msgstr "Ел. пошта отримувача"
 
 #: admin_portal/templates/admin_portal/giftcards.html:129
-#: catering/models.py:183
+#: audio/templates/audio/text.html:36 catering/models.py:183
 #: online_store/templates/themes/neighbourhood/gift_cards.html:65
 #: pos_server/templates/pos_server/register.html:351
+#: pos_server/templates/pos_server/register.html:604
 msgid "Message"
 msgstr "Повідомлення"
 
@@ -14722,7 +14837,7 @@ msgstr "Як виглядає"
 #: online_store/templates/themes/neighbourhood/order.html:5
 #: online_store/templates/themes/neighbourhood/order.html:10
 #: online_store/templates/themes/neighbourhood/order.html:18
-#: pos_server/templates/pos_server/history.html:66 screens/popups.py:127
+#: pos_server/templates/pos_server/history.html:66 screens/popups.py:130
 #: screens/templates/screens/popups/order_ready.html:1
 #, python-format
 msgid "Order #%(n)s"
@@ -17944,20 +18059,20 @@ msgstr "Залишити відгук"
 msgid "Report a bug or request a feature"
 msgstr "Повідомити про помилку або запропонувати функцію"
 
-#: audio/models.py:78
+#: audio/models.py:83
 msgid "Repeat the queue"
 msgstr "Повторювати чергу"
 
-#: audio/models.py:78
+#: audio/models.py:83
 msgid "Repeat the song"
 msgstr "Повторювати пісню"
 
-#: audio/pages.py:32 catering/pricing.py:218
+#: audio/pages.py:33 catering/pricing.py:218
 #, python-format
 msgid "%(h)d h %(m)d min"
 msgstr "%(h)d год %(m)d хв"
 
-#: audio/pages.py:39
+#: audio/pages.py:40
 #, python-format
 msgid "%(n)d min ago"
 msgid_plural "%(n)d min ago"
@@ -17966,72 +18081,93 @@ msgstr[1] "%(n)d хв тому"
 msgstr[2] "%(n)d хв тому"
 msgstr[3] "%(n)d хв тому"
 
-#: audio/pages.py:62
+#: audio/pages.py:63
 msgid "Idle"
 msgstr "Простоює"
 
-#: audio/pages.py:62 audio/templates/audio/base.html:27
+#: audio/pages.py:63 audio/templates/audio/base.html:27
 msgid "Playing"
 msgstr "Грає"
 
-#: audio/pages.py:64 audio/pages.py:65
+#: audio/pages.py:65 audio/pages.py:66
 msgid "Nothing queued"
 msgstr "Черга порожня"
 
-#: audio/pages.py:66
+#: audio/pages.py:67
 #, python-format
 msgid "from %(source)s"
 msgstr "з %(source)s"
 
-#: audio/pages.py:67
+#: audio/pages.py:68
 msgid "Open it to pick a playlist"
 msgstr "Відкрийте, щоб вибрати плейлист"
 
-#: audio/pages.py:77
+#: audio/pages.py:78
 #, python-format
 msgid "%(who)s · %(ago)s"
 msgstr "%(who)s · %(ago)s"
 
-#: audio/pages.py:79
+#: audio/pages.py:80
 #, python-format
 msgid "Order call · %(ago)s"
 msgstr "Виклик замовлення · %(ago)s"
 
-#: audio/pages.py:83
+#: audio/pages.py:84
 msgid "Quiet"
 msgstr "Тиша"
 
-#: audio/pages.py:83 audio/pages.py:84
+#: audio/pages.py:84 audio/pages.py:85
 #, python-format
 msgid "%(who)s is talking"
 msgstr "%(who)s говорить"
 
-#: audio/pages.py:84
+#: audio/pages.py:85
 msgid "Channel is clear"
 msgstr "Канал вільний"
 
-#: audio/pages.py:85
+#: audio/pages.py:86
 msgid "Open to listen or reply"
 msgstr "Відкрийте, щоб слухати або відповісти"
 
-#: audio/pages.py:85
+#: audio/pages.py:86
 #, python-format
 msgid "Last: %(what)s"
 msgstr "Останнє: %(what)s"
 
-#: audio/pages.py:85
+#: audio/pages.py:86
 msgid "No messages in the last hour"
 msgstr "За останню годину повідомлень немає"
 
+#: audio/pages.py:95 audio/pages.py:96
+msgid "No messages yet"
+msgstr "Повідомлень ще немає"
+
 #: audio/pages.py:96
+#, python-format
+msgid "%(who)s · %(when)s"
+msgstr "%(who)s · %(when)s"
+
+#: audio/pages.py:96 audio/pages.py:298 inventory/cookery_views.py:62
+msgid "Someone"
+msgstr "Хтось"
+
+#: audio/pages.py:97
+msgid "Open it to send the first one"
+msgstr "Відкрийте, щоб надіслати перше"
+
+#: audio/pages.py:114
 msgid "See all music"
 msgstr "Уся музика"
 
-#: audio/pages.py:97
+#: audio/pages.py:115
 msgid "See all voice"
 msgstr "Усі голосові"
 
-#: audio/pages.py:124
+#: audio/pages.py:116
+msgid "See all text"
+msgstr "Усі текстові"
+
+#: audio/pages.py:148
 #, python-format
 msgid "%(n)d playing"
 msgid_plural "%(n)d playing"
@@ -18040,7 +18176,7 @@ msgstr[1] "%(n)d грають"
 msgstr[2] "%(n)d грають"
 msgstr[3] "%(n)d грає"
 
-#: audio/pages.py:125
+#: audio/pages.py:151
 #, python-format
 msgid "%(n)d live"
 msgid_plural "%(n)d live"
@@ -18049,152 +18185,180 @@ msgstr[1] "%(n)d в ефірі"
 msgstr[2] "%(n)d в ефірі"
 msgstr[3] "%(n)d в ефірі"
 
-#: audio/pages.py:128
+#: audio/pages.py:154
+#, python-format
+msgid "%(n)d with messages today"
+msgid_plural "%(n)d with messages today"
+msgstr[0] "%(n)d з повідомленнями сьогодні"
+msgstr[1] "%(n)d з повідомленнями сьогодні"
+msgstr[2] "%(n)d з повідомленнями сьогодні"
+msgstr[3] "%(n)d з повідомленнями сьогодні"
+
+#: audio/pages.py:157
+#, python-format
+msgid "%(m)d music · %(v)d voice · %(t)d text"
+msgstr "%(m)d муз. · %(v)d голос. · %(t)d текст."
+
+#: audio/pages.py:158
 #, python-format
 msgid "%(m)d music · %(v)d voice"
 msgstr "%(m)d муз. · %(v)d голос."
 
-#: audio/pages.py:153 audio/templates/audio/music.html:25
+#: audio/pages.py:184 audio/templates/audio/music.html:25
 #: audio/templates/audio/music.html:32 audio/templates/audio/music.html:76
 #: screens/templates/screens/widgets/now_playing.html:5
 #: screens/templates/screens/widgets/now_playing.html:16
 msgid "Now playing"
 msgstr "Зараз грає"
 
-#: audio/pages.py:153 audio/templates/audio/music.html:53
+#: audio/pages.py:184 audio/templates/audio/music.html:53
 #: audio/templates/audio/music.html:173 users/templates/users/setup.html:75
 msgid "Next"
 msgstr "Далі"
 
-#: audio/pages.py:155
+#: audio/pages.py:186
 #, python-format
 msgid "End of queue. Then it starts again from %(title)s."
 msgstr "Кінець черги. Потім усе почнеться знову з %(title)s."
 
-#: audio/pages.py:155 audio/pages.py:159
+#: audio/pages.py:186 audio/pages.py:190
 msgid "End of queue."
 msgstr "Кінець черги."
 
-#: audio/pages.py:157
+#: audio/pages.py:188
 #, python-format
 msgid "Repeating %(title)s until you change it."
 msgstr "%(title)s повторюється, доки ви це не зміните."
 
-#: audio/pages.py:157
+#: audio/pages.py:188
 msgid "this song"
 msgstr "ця пісня"
 
-#: audio/pages.py:159
+#: audio/pages.py:190
 #, python-format
 msgid "End of queue. Music stops after %(title)s."
 msgstr "Кінець черги. Музика зупиниться після %(title)s."
 
-#: audio/pages.py:176
+#: audio/pages.py:207
 msgid "Single"
 msgstr "Сингл"
 
-#: audio/pages.py:196
+#: audio/pages.py:227
 #, python-format
 msgid "Playlist · %(meta)s"
 msgstr "Плейлист · %(meta)s"
 
-#: audio/pages.py:200
+#: audio/pages.py:231
 #, python-format
 msgid "Song · %(artist)s · %(len)s"
 msgstr "Пісня · %(artist)s · %(len)s"
 
-#: audio/pages.py:204
+#: audio/pages.py:235
 msgid "Play now"
 msgstr "Грати зараз"
 
-#: audio/pages.py:204
+#: audio/pages.py:235
 msgid "Replaces the queue with this playlist"
 msgstr "Замінює чергу цим плейлистом"
 
-#: audio/pages.py:204
+#: audio/pages.py:235
 msgid "Replaces the queue with just this song"
 msgstr "Замінює чергу лише цією піснею"
 
-#: audio/pages.py:205 audio/templates/audio/music.html:84
+#: audio/pages.py:236 audio/templates/audio/music.html:84
 #: audio/templates/audio/music.html:151
 msgid "Play next"
 msgstr "Грати наступною"
 
-#: audio/pages.py:205
+#: audio/pages.py:236
 #, python-format
 msgid "Right after %(title)s"
 msgstr "Одразу після %(title)s"
 
-#: audio/pages.py:205
+#: audio/pages.py:236
 msgid "the current song"
 msgstr "поточної пісні"
 
-#: audio/pages.py:206
+#: audio/pages.py:237
 msgid "Add to end of queue"
 msgstr "Додати в кінець черги"
 
-#: audio/pages.py:206
+#: audio/pages.py:237
 #, python-format
 msgid "After %(title)s"
 msgstr "Після %(title)s"
 
-#: audio/pages.py:206
+#: audio/pages.py:237
 msgid "At the end of the queue"
 msgstr "У кінці черги"
 
-#: audio/pages.py:212
+#: audio/pages.py:243
 #, python-format
 msgid "Playing from %(source)s"
 msgstr "Грає з %(source)s"
 
-#: audio/pages.py:212
+#: audio/pages.py:243
 msgid "Playing a single song"
 msgstr "Грає одна пісня"
 
-#: audio/pages.py:213
+#: audio/pages.py:244
 msgid "Pick something from Browse"
 msgstr "Виберіть щось в «Огляді»"
 
-#: audio/pages.py:217
+#: audio/pages.py:248
 msgid "Repeat is off"
 msgstr "Повтор вимкнено"
 
-#: audio/pages.py:217
+#: audio/pages.py:248
 msgid "Repeating the queue"
 msgstr "Черга повторюється"
 
-#: audio/pages.py:217 audio/pages.py:218
+#: audio/pages.py:248 audio/pages.py:249
 msgid "Repeating this song"
 msgstr "Ця пісня повторюється"
 
-#: audio/pages.py:218
+#: audio/pages.py:249
 msgid "Repeating queue"
 msgstr "Повтор черги"
 
-#: audio/pages.py:220
+#: audio/pages.py:251
 #, python-format
 msgid "Song %(n)d of %(total)d · %(len)s"
 msgstr "Пісня %(n)d з %(total)d · %(len)s"
 
-#: audio/pages.py:220
+#: audio/pages.py:251
 msgid "Empty"
 msgstr "Порожньо"
 
-#: audio/pages.py:223
+#: audio/pages.py:254
 msgid "A–Z"
 msgstr "А–Я"
 
-#: audio/pages.py:223
+#: audio/pages.py:254
 msgid "Newest"
 msgstr "Найновіші"
 
-#: audio/pages.py:241
+#: audio/pages.py:272
 msgid "Talking now…"
 msgstr "Зараз говорить…"
 
-#: audio/pages.py:247
+#: audio/pages.py:278
 msgid "Order call"
 msgstr "Виклик замовлення"
+
+#: audio/pages.py:303
+#, python-format
+msgid "Read out on %(voice)s with your name"
+msgstr "Читається в %(voice)s з вашим ім’ям"
+
+#: audio/pages.py:303
+#, python-format
+msgid "Read out on %(voice)s"
+msgstr "Читається в %(voice)s"
+
+#: audio/pages.py:305
+msgid "Not read out loud"
+msgstr "Не читається вголос"
 
 #: audio/templates/audio/_song_row.html:8
 #, python-format
@@ -18233,12 +18397,12 @@ msgstr "Призупинити %(name)s"
 msgid "Play %(name)s"
 msgstr "Відтворити %(name)s"
 
-#: audio/templates/audio/channels.html:62
+#: audio/templates/audio/channels.html:67
 #, python-format
 msgid "No channels match “%(q)s”."
 msgstr "Немає каналів за запитом «%(q)s»."
 
-#: audio/templates/audio/channels.html:62
+#: audio/templates/audio/channels.html:67
 msgid "No channels yet. Add them in Admin › Store › Audio channels."
 msgstr "Каналів ще немає. Додайте їх в Адмінпанель › Заклад › Аудіоканали."
 
@@ -18340,6 +18504,20 @@ msgstr "Додати до черги"
 msgid "Open now playing"
 msgstr "Відкрити «Зараз грає»"
 
+#: audio/templates/audio/text.html:14
+msgid "Text channel"
+msgstr "Текстовий канал"
+
+#: audio/templates/audio/text.html:31
+msgid "No messages yet. Send the first one."
+msgstr "Повідомлень ще немає. Надішліть перше."
+
+#: audio/templates/audio/text.html:36
+#: online_store/templates/themes/neighbourhood/catering_order.html:108
+#, python-format
+msgid "Message %(name)s"
+msgstr "Написати %(name)s"
+
 #: audio/templates/audio/voice.html:18
 msgid "This speaker is on"
 msgstr "Цей динамік увімкнено"
@@ -18437,6 +18615,14 @@ msgstr "Чергу очищено. Залишилася лише поточна 
 #: audio/views.py:131
 msgid "Up next shuffled."
 msgstr "Наступні пісні перемішано."
+
+#: audio/views.py:164 audio/views.py:182
+msgid "Type a message first."
+msgstr "Спершу наберіть повідомлення."
+
+#: audio/views.py:174
+msgid "Your groups don’t let you send messages."
+msgstr "Ваші групи не дозволяють надсилати повідомлення."
 
 #: catering/flow.py:25
 msgid "Fully booked that day"
@@ -20358,10 +20544,6 @@ msgstr "Розморожування"
 #: inventory/cookery_views.py:29
 msgid "Working"
 msgstr "Робота"
-
-#: inventory/cookery_views.py:62
-msgid "Someone"
-msgstr "Хтось"
 
 #: inventory/cookery_views.py:68
 msgid "just now"
@@ -24003,11 +24185,6 @@ msgstr "З %(name)s · відповіді також ел. поштою"
 msgid "Ask a question or reply…"
 msgstr "Поставте запитання або відповідайте…"
 
-#: online_store/templates/themes/neighbourhood/catering_order.html:108
-#, python-format
-msgid "Message %(name)s"
-msgstr "Написати %(name)s"
-
 #: online_store/templates/themes/neighbourhood/gift_cards.html:14
 msgid "Give them something good to eat."
 msgstr "Подаруйте їм щось смачне."
@@ -25330,12 +25507,12 @@ msgstr "Платіж не пройшов. Спробуйте ще раз."
 msgid "Type the discount first."
 msgstr "Спершу введіть знижку."
 
-#: pos_server/approvals.py:51 pos_server/register.py:579
+#: pos_server/approvals.py:51 pos_server/register.py:598
 #: team/clock_views.py:143 team/clock_views.py:191
 msgid "Too many tries. Wait a minute, then try again."
 msgstr "Забагато спроб. Зачекайте хвилину й спробуйте ще раз."
 
-#: pos_server/approvals.py:55 pos_server/register.py:583
+#: pos_server/approvals.py:55 pos_server/register.py:602
 msgid "That PIN didn't match. Try again."
 msgstr "PIN не збігається. Спробуйте ще раз."
 
@@ -25447,7 +25624,7 @@ msgstr "%(name)s вичерпано."
 msgid "The cart is empty."
 msgstr "Кошик порожній."
 
-#: pos_server/orders.py:104 pos_server/register.py:437
+#: pos_server/orders.py:104 pos_server/register.py:456
 #, python-format
 msgid "The total changed to $%(total)s. Please check the order and try again."
 msgstr "Сума змінилася на $%(total)s. Перевірте замовлення й спробуйте ще раз."
@@ -25514,8 +25691,8 @@ msgstr "Недійсна сума: %(value)s"
 #: pos_server/pricing.py:484 pos_server/pricing.py:492
 #: pos_server/pricing.py:613 pos_server/pricing.py:622
 #: pos_server/pricing.py:643 pos_server/pricing.py:692
-#: pos_server/pricing.py:843 pos_server/register.py:304
-#: pos_server/register.py:309 pos_server/register.py:368
+#: pos_server/pricing.py:843 pos_server/register.py:323
+#: pos_server/register.py:328 pos_server/register.py:387
 msgid "The cart is malformed."
 msgstr "Кошик пошкоджено."
 
@@ -25829,92 +26006,92 @@ msgstr "Шухляду відкрито з %(amount)s"
 msgid "Drawer closed"
 msgstr "Шухляду закрито"
 
-#: pos_server/register.py:324
+#: pos_server/register.py:343
 #, python-format
 msgid "Card %(number)s isn’t a staff card, or it was revoked."
 msgstr "Картка %(number)s не є карткою працівника або її відкликано."
 
-#: pos_server/register.py:342
+#: pos_server/register.py:361
 msgid "Pick who's approving and type their PIN."
 msgstr "Виберіть, хто схвалює, і введіть його PIN."
 
-#: pos_server/register.py:370
+#: pos_server/register.py:389
 msgid "Card payments are taken on the Terminal."
 msgstr "Оплата карткою приймається на терміналі."
 
-#: pos_server/register.py:372
+#: pos_server/register.py:391
 msgid "A staff card on this order isn’t valid any more."
 msgstr "Картка працівника в цьому замовленні вже недійсна."
 
-#: pos_server/register.py:429 pos_server/register.py:439
+#: pos_server/register.py:448 pos_server/register.py:458
 msgid "The amount is invalid."
 msgstr "Недійсна сума."
 
-#: pos_server/register.py:443
+#: pos_server/register.py:462
 #, python-format
 msgid "Card x%(last4)s no longer has enough balance for $%(amount)s."
 msgstr "На картці x%(last4)s уже недостатньо коштів для $%(amount)s."
 
-#: pos_server/register.py:457 pos_server/register.py:460
+#: pos_server/register.py:476 pos_server/register.py:479
 msgid "The terminal didn't start the payment."
 msgstr "Термінал не почав платіж."
 
-#: pos_server/register.py:479
+#: pos_server/register.py:498
 msgid "That card payment wasn't started on this register."
 msgstr "Цей платіж карткою було розпочато не на цій касі."
 
-#: pos_server/register.py:487 pos_server/register.py:526
+#: pos_server/register.py:506 pos_server/register.py:545
 msgid "Square didn't answer. Try again."
 msgstr "Square не відповів. Спробуйте ще раз."
 
-#: pos_server/register.py:511
+#: pos_server/register.py:530
 msgid "Register this device first: Terminals belong to a register."
 msgstr "Спершу зареєструйте цей пристрій: термінали належать касі."
 
-#: pos_server/register.py:559
+#: pos_server/register.py:578
 msgid "The register"
 msgstr "Каса"
 
-#: pos_server/register.py:576
+#: pos_server/register.py:595
 msgid "Pick your name and type your PIN."
 msgstr "Виберіть своє ім'я і введіть PIN."
 
-#: pos_server/register.py:588
+#: pos_server/register.py:607
 msgid "Your groups don’t include the cash drawer. Ask a manager."
 msgstr ""
 "Ваші групи не мають доступу до касової шухляди. Зверніться до менеджера."
 
-#: pos_server/register.py:589
+#: pos_server/register.py:608
 msgid "Your groups don’t include the register. Ask a manager."
 msgstr "Ваші групи не мають доступу до каси. Зверніться до менеджера."
 
-#: pos_server/register.py:655
+#: pos_server/register.py:674
 msgid "Malformed request"
 msgstr "Некоректний запит"
 
-#: pos_server/register.py:661
+#: pos_server/register.py:680
 msgid "The drawer is already open."
 msgstr "Шухляда вже відкрита."
 
-#: pos_server/register.py:666
+#: pos_server/register.py:685
 msgid "The drawer isn't open."
 msgstr "Шухляда не відкрита."
 
-#: pos_server/register.py:669
+#: pos_server/register.py:688
 msgid "Paying cash in or out isn’t in your groups. Ask a manager."
 msgstr ""
 "Ваші групи не дозволяють вносити чи видавати готівку. Зверніться до "
 "менеджера."
 
-#: pos_server/register.py:673
+#: pos_server/register.py:692
 msgid "Enter an amount."
 msgstr "Введіть суму."
 
-#: pos_server/register.py:687
+#: pos_server/register.py:706
 msgid "Enter a valid amount."
 msgstr "Введіть правильну суму."
 
-#: pos_server/register.py:688
+#: pos_server/register.py:707
 msgid "Unknown action"
 msgstr "Невідома дія"
 
@@ -26853,44 +27030,22 @@ msgstr ""
 msgid "Talk to the team"
 msgstr "Говорити з командою"
 
-#: pos_server/templates/pos_server/register.html:603
-msgid ""
-"No voice channels yet: add one on the admin’s Audio channels page to talk to "
-"other stations. Typed messages can still show on screens."
-msgstr ""
-"Голосових каналів ще немає: додайте канал на сторінці «Аудіоканали» в "
-"адмінці, щоб говорити з іншими станціями. Набрані повідомлення все одно "
-"можна показати на екранах."
-
-#: pos_server/templates/pos_server/register.html:605
-msgid "Or type it, and it’s read out"
-msgstr "Або наберіть — і його прочитають уголос"
-
-#: pos_server/templates/pos_server/register.html:606
+#: pos_server/templates/pos_server/register.html:607
 msgid "e.g. Fresh cardamom buns just came out of the oven"
 msgstr "напр., Щойно з печі — свіжі булочки з кардамоном"
 
-#: pos_server/templates/pos_server/register.html:607
-msgid "Also show it on screens"
-msgstr "Також показати на екранах"
-
-#: pos_server/templates/pos_server/register.html:607
+#: pos_server/templates/pos_server/register.html:610
 msgid ""
-"Screens with the staff announcement pop-up show it, and read it out on their "
-"channel."
+"No voice or text channels yet: add them on the admin’s Audio channels page."
 msgstr ""
-"Його покажуть екрани зі спливним вікном оголошень для персоналу й прочитають "
-"уголос у своєму каналі."
+"Голосових і текстових каналів ще немає: додайте їх на сторінці «Аудіоканали» "
+"в адмінці."
 
-#: pos_server/templates/pos_server/register.html:608
-msgid "Say it"
-msgstr "Сказати"
-
-#: pos_server/templates/pos_server/register.html:617
+#: pos_server/templates/pos_server/register.html:618
 msgid "Scan the barcode"
 msgstr "Скануйте штрихкод"
 
-#: pos_server/templates/pos_server/register.html:622
+#: pos_server/templates/pos_server/register.html:623
 msgid "Camera"
 msgstr "Камера"
 
@@ -27311,18 +27466,6 @@ msgstr "Погоди ще немає"
 #: screens/views.py:110
 msgid "No screen has that code. Check the code on the screen."
 msgstr "Жоден екран не має такого коду. Перевірте код на екрані."
-
-#: screens/views.py:165
-msgid "Type what to announce."
-msgstr "Введіть текст оголошення."
-
-#: screens/views.py:170
-msgid "That voice channel is gone. Pick another."
-msgstr "Цього голосового каналу вже немає. Виберіть інший."
-
-#: screens/views.py:173
-msgid "Pick a voice channel, or show it on screens."
-msgstr "Виберіть голосовий канал або покажіть на екранах."
 
 #: services/models.py:20
 msgid "Staffing"
@@ -28280,6 +28423,42 @@ msgstr "Вкажіть, будь ласка, своє ім'я."
 #: users/views.py:205
 msgid "Choose a password."
 msgstr "Виберіть пароль."
+
+#~ msgid "Order calls, announcements and push-to-talk."
+#~ msgstr "Виклики замовлень, оголошення й «натисни й говори»."
+
+#~ msgid ""
+#~ "No voice channels yet: add one on the admin’s Audio channels page to talk "
+#~ "to other stations. Typed messages can still show on screens."
+#~ msgstr ""
+#~ "Голосових каналів ще немає: додайте канал на сторінці «Аудіоканали» в "
+#~ "адмінці, щоб говорити з іншими станціями. Набрані повідомлення все одно "
+#~ "можна показати на екранах."
+
+#~ msgid "Or type it, and it’s read out"
+#~ msgstr "Або наберіть — і його прочитають уголос"
+
+#~ msgid "Also show it on screens"
+#~ msgstr "Також показати на екранах"
+
+#~ msgid ""
+#~ "Screens with the staff announcement pop-up show it, and read it out on "
+#~ "their channel."
+#~ msgstr ""
+#~ "Його покажуть екрани зі спливним вікном оголошень для персоналу й "
+#~ "прочитають уголос у своєму каналі."
+
+#~ msgid "Say it"
+#~ msgstr "Сказати"
+
+#~ msgid "Type what to announce."
+#~ msgstr "Введіть текст оголошення."
+
+#~ msgid "That voice channel is gone. Pick another."
+#~ msgstr "Цього голосового каналу вже немає. Виберіть інший."
+
+#~ msgid "Pick a voice channel, or show it on screens."
+#~ msgstr "Виберіть голосовий канал або покажіть на екранах."
 
 #~ msgid "Gift Card"
 #~ msgstr "Подарункова картка"

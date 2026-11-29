@@ -295,6 +295,29 @@
 .au-log-play:disabled { opacity: .4; }
 
 /* ---------- smaller screens and portrait (staff screens must work on vertical TVs) ---------- */
+
+/* A text channel (text.html): the messages, newest at the bottom, and the compose box */
+.au-where { flex: none; pointer-events: none; background: var(--surface); color: var(--ink); max-width: 46%; }
+.au-where svg { flex: none; }
+.au-face-text { background: #FBEBD1; color: #8A5A10; }
+.au-chat { flex: 1; min-height: 0; display: flex; flex-direction: column; border-radius: 28px; background: var(--surface); overflow: hidden; }
+.au-chat-rows { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 20px 8px; display: flex; flex-direction: column; gap: 6px; scrollbar-width: thin; }
+.au-chat-day { align-self: center; margin: 10px 0 4px; padding: 4px 12px; border-radius: 12px; background: #EEF2EF; font-size: 12px; font-weight: 800; color: var(--muted); }
+.au-msg { display: flex; align-items: flex-start; gap: 10px; max-width: 78%; }
+.au-msg-body { padding: 10px 14px; border-radius: 4px 18px 18px 18px; background: #F1F4F2; min-width: 0; }
+.au-msg.mine { align-self: flex-end; flex-direction: row-reverse; }
+.au-msg.mine .au-msg-body { border-radius: 18px 4px 18px 18px; background: #DCEBE2; }
+.au-msg-head { display: flex; gap: 8px; align-items: baseline; font-size: 13px; }
+.au-msg-head span { font-size: 12px; font-weight: 600; color: var(--muted); }
+.au-msg-text { margin-top: 2px; font-size: 16px; font-weight: 600; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.au-compose { flex: none; display: flex; gap: 10px; align-items: flex-end; padding: 12px; border-top: 1px solid #EEF2EF; }
+.au-compose textarea { flex: 1; min-height: 52px; max-height: 160px; resize: none; padding: 14px 16px; border: none; border-radius: 22px;
+    background: #F1F4F2; color: var(--ink); font: 600 16px/1.35 inherit; font-family: inherit; }
+.au-compose textarea:focus-visible { outline: 2px solid var(--brand, #1F4A3A); }
+.au-send { width: 52px; height: 52px; flex: none; border: none; border-radius: 26px; background: #1F4A3A; color: #FFFFFF; display: flex;
+    align-items: center; justify-content: center; cursor: pointer; }
+.au-send[aria-busy=true] { opacity: .6; }
+
 @media (max-width: 1180px) {
     .au-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .au-pl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -399,4 +422,11 @@
     .au-stage-bar .au-vol.wide { flex: 1; width: auto; }
     .au-soft-pill { height: 42px; padding: 0 14px; }
     .au-recent { border-radius: 24px; }
+}
+
+/* Portrait: the text channel's messages take the page; the "read out" line drops under the title */
+@media (orientation: portrait) {
+    .au-chat { min-height: 60vh; }
+    .au-msg { max-width: 92%; }
+    .au-where { max-width: none; }
 }

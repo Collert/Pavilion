@@ -1,7 +1,7 @@
 """
-Spoken calls on voice channels: "Order for Priya S. is ready" when an order turns ready, and staff announcements.
-A screen's order-ready pop-up with "Read it out" on (or its announcement pop-up) and a voice channel picked says where,
-and the register's Talk sheet can name a channel itself:
+Spoken calls on voice channels: "Order for Priya S. is ready" when an order turns ready, and messages on text channels
+that read them out (audio/text.py). A screen's order-ready pop-up with "Read it out" on and a voice channel picked says
+where order calls go; a text channel names its own voice channel:
 the speech is made once (misc_tools/speech.py: gTTS after a chime), saved under calls/, and sent to each of those
 channels as a clip (audio/voice.py: broadcast); screens on the channel play it, ducking the channels below.
 
@@ -26,7 +26,7 @@ background = True  # tests run calls straight away
 
 
 def channels_for(popup):
-    """The store voice channels screens want `popup` ("order_ready" or "announcement") spoken on."""
+    """The store voice channels screens want `popup` ("order_ready") spoken on."""
     from screens.models import Screen
     out = set()
     for screen in Screen.objects.exclude(popups=[]):
@@ -92,8 +92,8 @@ def _speak(text, popup=None, extra=()):
 
 
 def speak(text, popup=None, channels=()):
-    """Say `text` on the voice channels screens picked for `popup`, and on `channels` (ids: the register's Talk sheet
-    picks one). Each channel hears it once."""
+    """Say `text` on the voice channels screens picked for `popup`, and on `channels` (ids: a text channel's voice
+    channel). Each channel hears it once."""
     if background:
         threading.Thread(target=_speak, args=(text, popup, tuple(channels)), daemon=True).start()
     else:

@@ -823,10 +823,11 @@ shared styles in `admin_portal/static/admin_portal/admin.css`, one CSS file per 
   The Audio tab (visual only for now) lists the screen's audio channels (`Screen.audio`, music or voice, top one
   wins): name, order, type, source, the level it drops to while a channel above plays, what uses it, and a "How they
   mix" chart; pop-ups' "Chime on"/"Play on" and Now playing pick from them. Playback comes with the audio backend.
-- **Audio channels** (`admin_audio`, `audio.py`, 2026-10-22): the store's music and voice channels filtered by type,
-  and the selected one: name, type, notes, the screens that use it (role and priority, from `Screen.audio`) and
-  archiving (saving a type change or an archive takes it off those screens). A voice channel links to its
-  page in the Audio app.
+- **Audio channels** (`admin_audio`, `audio.py`, 2026-10-22): the store's music, voice and text channels filtered by
+  type, and the selected one: name, type, notes, the screens that use it (role and priority, from `Screen.audio`; a
+  text channel: the announcement pop-ups that tick it) and archiving (saving a type change or an archive takes it off
+  those screens). A text channel also has **Read out loud**: on/off, the voice channel, and "Say who sent it"
+  (§6.13). Each channel links to its page in the Audio app.
 - **Staff** (`admin_staff`, `staff.py`, 2026-10-22): staff accounts (search by name, email or phone; filter by
   role; a warning on anyone without an emergency contact) and the picked profile: photo (saved straight away), name,
   email, phone, roles (`users.Role`), groups (Django `Group`s, `users.GroupInfo`), emergency contact, can sign in
@@ -1119,12 +1120,21 @@ staff member; designs `AudioRail`, `AudioChannels`, `AudioMusic`, `AudioVoice`; 
   listen. Outside the Audio app, push-to-talk is `audio/static/audio/talk.js` (`createTalker`: its own socket, the
   microphone opened on the first press), used by:
   - **The register's Talk sheet** (header button "Talk", next to Screen and Menu; `register-talk.js`, 2026-11-29):
-    pick a voice channel (kept in the register's localStorage; the button shows it), hold to talk, or type a
-    message that's spoken on that channel (`screens.views.announce` with `channel`; `audio.calls.speak(text, popup,
-    channels)`) and, ticked "Also show it on screens", shown by screens with the announcement pop-up and spoken on
-    their channels too (each channel hears it once). With no voice channels it only shows on screens. The socket and
-    microphone are open only while the sheet is. Announcements used to be in the Screen & terminal sheet.
+    pick a voice channel and hold to talk, or pick a text channel and send it a message (`views.send_text`); a line
+    under the text channels says where it goes (read out on which voice channel, with your name or not; how many
+    screens show it). The picks are kept in the register's localStorage; the voice socket and microphone are open
+    only while the sheet is. Announcements used to be in the Screen & terminal sheet.
   - **The order marking screen** (§6.3): one music and one voice channel from its address.
+- **Text channels** (`AudioChannel.TEXT`, `audio/text.py`, 2026-11-29): typed messages (`ChannelMessage`, kept a
+  week). `text.post()` stores one, records an "announcement" moment carrying the channel (screens' **Staff
+  announcement** pop-ups show messages from the text channels they tick: `params.channels`, a checklist in the
+  screen editor), and, when the channel has **Read messages out loud** on, speaks it on its voice channel
+  (`speak_on`; `calls.speak`), as "Andrew says: …" when **Say who sent it** is on (`say_name`; English, like the
+  speech). Set on the admin's Audio channels page; archiving a voice channel stops text channels reading out on it,
+  archiving a text channel unticks it on pop-ups. The Audio app has a Text type: `text/<id>` shows the messages
+  (newest at the bottom, live on "audio") with a box to send one; posting needs `voice.TALKERS`. Migration
+  `audio/0007` gave existing announcement pop-ups an "Announcements" text channel read out (no name) on the voice
+  channel they used.
 
 ### 6.14 Web push and the installable apps (`push/`, `online_store/app.py`)
 

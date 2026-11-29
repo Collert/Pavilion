@@ -579,7 +579,7 @@
     </div>
 </dialog>
 
-<!-- Talk: push-to-talk on a voice channel, or a typed message read out on it and/or shown on screens -->
+<!-- Talk: push-to-talk on a voice channel, or a message to a text channel (register-talk.js) -->
 <dialog class="sheet w-sm" id="talk-sheet" aria-labelledby="talk-title">
     <div class="sheet-head">
         <div>
@@ -600,13 +600,14 @@
             <span id="talk-ptt-text">{% trans "Hold to talk" %}</span>
         </button>
     </div>
-    <p class="hint" id="talk-none" hidden>{% trans "No voice channels yet: add one on the admin’s Audio channels page to talk to other stations. Typed messages can still show on screens." %}</p>
-    <form id="announce-form" data-url="{% url 'screens_announce' %}" class="screens-form">
-        <div class="overline" id="talk-type-title">{% trans "Or type it, and it’s read out" %}</div>
-        <textarea class="input" name="text" rows="3" maxlength="200" required placeholder="{% trans 'e.g. Fresh cardamom buns just came out of the oven' %}" aria-labelledby="talk-type-title"></textarea>
-        <label class="talk-check"><input type="checkbox" name="screens" id="talk-screens"> <span>{% trans "Also show it on screens" %}<span class="sub">{% trans "Screens with the staff announcement pop-up show it, and read it out on their channel." %}</span></span></label>
-        <button class="btn btn-primary" id="announce-send">{% trans "Say it" %}</button>
+    <form id="message-form" class="talk-text">
+        <div class="overline" id="talk-text-title">{% trans "Message" %}</div>
+        <div class="talk-channels" role="radiogroup" aria-labelledby="talk-text-title" id="text-channels"></div>
+        <p class="sub talk-where" id="text-where"></p>
+        <textarea class="input" name="text" rows="3" maxlength="500" required placeholder="{% trans 'e.g. Fresh cardamom buns just came out of the oven' %}" aria-labelledby="talk-text-title"></textarea>
+        <button class="btn btn-primary" id="message-send">{% trans "Send" %}</button>
     </form>
+    <p class="hint talk-none" id="talk-none" hidden>{% trans "No voice or text channels yet: add them on the admin’s Audio channels page." %}</p>
 </dialog>
 
 <!-- Scan a gift card -->

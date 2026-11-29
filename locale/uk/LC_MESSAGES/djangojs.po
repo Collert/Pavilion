@@ -368,34 +368,34 @@ msgid "The microphone isn’t allowed (it needs https)."
 msgstr "Мікрофон заборонено (потрібен https)."
 
 #: audio/static/audio/voice.js:52
-#: pos_server/static/pos_server/register-talk.js:22
+#: pos_server/static/pos_server/register-talk.js:25
 msgid "Channel is clear"
 msgstr "Канал вільний"
 
 #: audio/static/audio/voice.js:52
-#: pos_server/static/pos_server/register-talk.js:22
+#: pos_server/static/pos_server/register-talk.js:25
 msgid "Hold the button to talk."
 msgstr "Утримуйте кнопку, щоб говорити."
 
 #: audio/static/audio/voice.js:53 audio/static/audio/voice.js:90
-#: pos_server/static/pos_server/register-talk.js:23
+#: pos_server/static/pos_server/register-talk.js:26
 msgid "You’re live"
 msgstr "Ви в ефірі"
 
 #: audio/static/audio/voice.js:53
-#: pos_server/static/pos_server/register-talk.js:23
+#: pos_server/static/pos_server/register-talk.js:26
 #, javascript-format
 msgid "Everyone on %s can hear you. Let go to stop."
 msgstr "Вас чують усі на %s. Відпустіть, щоб зупинити."
 
 #: audio/static/audio/voice.js:54 pos_server/static/pos_server/kds-audio.js:27
-#: pos_server/static/pos_server/register-talk.js:24
+#: pos_server/static/pos_server/register-talk.js:27
 #, javascript-format
 msgid "%s is talking"
 msgstr "%s говорить"
 
 #: audio/static/audio/voice.js:54
-#: pos_server/static/pos_server/register-talk.js:24
+#: pos_server/static/pos_server/register-talk.js:27
 msgid "You can talk once they let go."
 msgstr "Ви зможете говорити, коли вони відпустять кнопку."
 
@@ -425,22 +425,22 @@ msgid "A quick tone so people look up before you talk."
 msgstr "Короткий сигнал, щоб люди звернули увагу, перш ніж ви заговорите."
 
 #: audio/static/audio/voice.js:58
-#: pos_server/static/pos_server/register-talk.js:21
+#: pos_server/static/pos_server/register-talk.js:24
 msgid "Not connected"
 msgstr "Немає з'єднання"
 
 #: audio/static/audio/voice.js:58
-#: pos_server/static/pos_server/register-talk.js:21
+#: pos_server/static/pos_server/register-talk.js:24
 msgid "Reconnecting…"
 msgstr "Повторне з'єднання…"
 
 #: audio/static/audio/voice.js:88
-#: pos_server/static/pos_server/register-talk.js:36
+#: pos_server/static/pos_server/register-talk.js:39
 msgid "Release to stop"
 msgstr "Відпустіть, щоб зупинити"
 
 #: audio/static/audio/voice.js:88 audio/static/audio/voice.js:92
-#: pos_server/static/pos_server/register-talk.js:36
+#: pos_server/static/pos_server/register-talk.js:39
 msgid "Channel busy"
 msgstr "Канал зайнятий"
 
@@ -449,7 +449,7 @@ msgid "Please wait"
 msgstr "Зачекайте"
 
 #: audio/static/audio/voice.js:89 audio/static/audio/voice.js:92
-#: pos_server/static/pos_server/register-talk.js:36
+#: pos_server/static/pos_server/register-talk.js:39
 msgid "Hold to talk"
 msgstr "Утримуйте, щоб говорити"
 
@@ -1289,39 +1289,49 @@ msgstr "Дякуємо, %s!"
 msgid "Thank you!"
 msgstr "Дякуємо!"
 
-#: pos_server/static/pos_server/register-talk.js:25
+#: pos_server/static/pos_server/register-talk.js:28
 msgid "You can’t talk on voice channels"
 msgstr "Ви не можете говорити в голосових каналах"
 
-#: pos_server/static/pos_server/register-talk.js:25
+#: pos_server/static/pos_server/register-talk.js:28
 msgid "A typed message still works."
 msgstr "Набране повідомлення все одно спрацює."
 
-#: pos_server/static/pos_server/register-talk.js:37
+#: pos_server/static/pos_server/register-talk.js:40
 msgid "Announce"
 msgstr "Оголосити"
 
-#: pos_server/static/pos_server/register-talk.js:63
-msgid "Show on screens"
-msgstr "Показати на екранах"
-
-#: pos_server/static/pos_server/register-talk.js:100
-msgid "The announcement wasn't sent."
-msgstr "Оголошення не надіслано."
-
-#: pos_server/static/pos_server/register-talk.js:106
+#: pos_server/static/pos_server/register-talk.js:66
 #, javascript-format
-msgid "Read out on %s and shown on screens"
-msgstr "Прочитано в %s і показано на екранах"
+msgid "Read out on %s, with your name"
+msgstr "Буде прочитано в %s з вашим ім’ям"
 
-#: pos_server/static/pos_server/register-talk.js:106
+#: pos_server/static/pos_server/register-talk.js:67
 #, javascript-format
 msgid "Read out on %s"
-msgstr "Прочитано в %s"
+msgstr "Буде прочитано в %s"
 
-#: pos_server/static/pos_server/register-talk.js:107
-msgid "Announcement sent to the screens"
-msgstr "Оголошення надіслано на екрани"
+#: pos_server/static/pos_server/register-talk.js:69
+#, javascript-format
+msgid "shown on %s screen"
+msgid_plural "shown on %s screens"
+msgstr[0] "показано на %s екрані"
+msgstr[1] "показано на %s екранах"
+msgstr[2] "показано на %s екранах"
+msgstr[3] "показано на %s екрана"
+
+#: pos_server/static/pos_server/register-talk.js:70
+msgid "Only people reading this channel in the Audio app see it."
+msgstr "Його побачать лише ті, хто читає цей канал у застосунку «Аудіо»."
+
+#: pos_server/static/pos_server/register-talk.js:129
+msgid "The message wasn't sent."
+msgstr "Повідомлення не надіслано."
+
+#: pos_server/static/pos_server/register-talk.js:134
+#, javascript-format
+msgid "Sent to %s"
+msgstr "Надіслано в %s"
 
 #: pos_server/static/pos_server/register.js:68
 msgid "Unavailable item"
@@ -2080,3 +2090,10 @@ msgstr "Час"
 #: team/static/team/clock.js:43
 msgid "Pick your name first."
 msgstr "Спершу виберіть своє ім'я."
+
+#, javascript-format
+#~ msgid "Read out on %s and shown on screens"
+#~ msgstr "Прочитано в %s і показано на екранах"
+
+#~ msgid "Announcement sent to the screens"
+#~ msgstr "Оголошення надіслано на екрани"

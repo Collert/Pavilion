@@ -72,6 +72,13 @@
 .sc-bgs { display: flex; gap: 8px; flex-wrap: wrap; }
 .sc-bgs button { width: 40px; height: 40px; border-radius: 12px; border: none; box-shadow: inset 0 0 0 1px rgba(20, 38, 31, .12); }
 .sc-bgs button[aria-pressed="true"] { box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px var(--brand); }
+/* A checklist param (_screen_field.html "checks"): the announcement pop-up's text channels */
+.sc-checks { display: flex; flex-wrap: wrap; gap: 6px; }
+.sc-check { position: relative; cursor: pointer; }
+.sc-check input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.sc-check span { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border-radius: 17px; background: var(--surface); font-size: 13px; font-weight: 700; box-shadow: inset 0 0 0 1px #DCE3DF; }
+.sc-check input:checked + span { background: var(--mint, #DCEBE2); box-shadow: inset 0 0 0 2px var(--brand, #1F4A3A); }
+.sc-check input:focus-visible + span { outline: 2px solid var(--brand, #1F4A3A); outline-offset: 2px; }
 .sc-toggle { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: none; border-radius: 12px; background: var(--softer); color: var(--ink); text-align: left; font: inherit; }
 .sc-lib { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
 .sc-lib-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: none; border-radius: 12px; background: var(--softer); color: var(--ink); text-align: left; cursor: grab; font: inherit; min-width: 0; }

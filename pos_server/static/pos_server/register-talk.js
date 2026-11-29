@@ -1,6 +1,7 @@
-// The register's Talk sheet (the header's Talk button): pick a voice channel, hold the button to talk on it
-// (audio/talk.js), or type a message that's read out on it (screens/views.py: announce) and, ticked, also shown on
-// screens with the staff announcement pop-up. The channel picked is kept in this register's localStorage. The
+// The register's Talk sheet (the header's Talk button): pick a voice channel and hold the button to talk on it
+// (audio/talk.js), or pick a text channel and send it a message (audio/views.py: send_text). Where a message goes
+// depends on the text channel (screens whose announcement pop-up ticks it show it; it may be read out on a voice
+// channel): the line under the channels says. The channels picked are kept in this register's localStorage. The voice
 // channel's socket and the microphone are only open while the sheet is.
 
 import { $, el, post, toast } from "./staff-ui.js";
@@ -8,14 +9,16 @@ import { createTalker } from "../audio/talk.js";
 
 const boot = JSON.parse(document.getElementById("register-boot").textContent);
 const channels = boot.voiceChannels || [];
-const KEY = "register-talk-channel";
+const texts = boot.textChannels || [];
+const KEY = "register-talk-channel", TEXT_KEY = "register-text-channel";
 const sheet = $("#talk-sheet");
 const ptt = $("#talk-ptt");
-const screensBox = $("#talk-screens");
 
-const stored = () => { try { return Number(localStorage.getItem(KEY)) || null; } catch { return null; } };
-let picked = channels.find((c) => c.id === stored()) || channels[0] || null;
-const remember = () => { try { localStorage.setItem(KEY, String(picked?.id || "")); } catch { /* private mode */ } };
+const stored = (key) => { try { return Number(localStorage.getItem(key)) || null; } catch { return null; } };
+const keep = (key, value) => { try { localStorage.setItem(key, String(value || "")); } catch { /* private mode */ } };
+let picked = channels.find((c) => c.id === stored(KEY)) || channels[0] || null;
+let textPicked = texts.find((c) => c.id === stored(TEXT_KEY)) || texts[0] || null;
+const remember = () => keep(KEY, picked?.id);
 
 const TEXT = {
     off: () => [gettext("Not connected"), gettext("Reconnecting…")],
@@ -34,7 +37,7 @@ function render(state = talker.state) {
     ptt.setAttribute("aria-pressed", String(state.mode === "talking"));
     ptt.classList.toggle("talking", state.mode === "talking");
     $("#talk-ptt-text").textContent = state.mode === "talking" ? gettext("Release to stop") : state.mode === "incoming" ? gettext("Channel busy") : gettext("Hold to talk");
-    $("#talk-pill-name").textContent = picked?.name || gettext("Announce");
+    $("#talk-pill-name").textContent = picked?.name || textPicked?.name || gettext("Announce");
     $("#talk-pill-dot").hidden = state.mode !== "talking";
 }
 
@@ -55,16 +58,42 @@ function renderChannels() {
     }));
 }
 
-$("#talk-voice").hidden = !channels.length;
-$("#talk-none").hidden = Boolean(channels.length);
-if (!channels.length) {  // nothing to read it out on: it goes to the screens
-    screensBox.checked = true;
-    screensBox.closest("label").hidden = true;
-    $("#talk-type-title").textContent = gettext("Show on screens");
+// Where a message to the picked text channel goes
+function where(channel) {
+    if (!channel) return "";
+    const parts = [];
+    if (channel.speaksOn) {
+        parts.push(channel.sayName ? interpolate(gettext("Read out on %s, with your name"), [channel.speaksOn])
+            : interpolate(gettext("Read out on %s"), [channel.speaksOn]));
+    }
+    if (channel.screens) parts.push(interpolate(ngettext("shown on %s screen", "shown on %s screens", channel.screens), [channel.screens]));
+    if (!parts.length) return gettext("Only people reading this channel in the Audio app see it.");
+    const line = parts.join(", ");
+    return line.charAt(0).toUpperCase() + line.slice(1) + ".";
 }
+
+function renderTexts() {
+    $("#text-channels").replaceChildren(...texts.map((channel) => {
+        const button = el("button", { className: "choice", text: channel.name,
+            attrs: { type: "button", role: "radio", "aria-checked": String(channel === textPicked) } });
+        button.addEventListener("click", () => {
+            textPicked = channel;
+            keep(TEXT_KEY, channel.id);
+            renderTexts();
+            render();
+        });
+        return button;
+    }));
+    $("#text-where").textContent = where(textPicked);
+}
+
+$("#talk-voice").hidden = !channels.length;
+$("#message-form").hidden = !texts.length;
+$("#talk-none").hidden = Boolean(channels.length || texts.length);
 
 $("#talk-open").addEventListener("click", () => {
     renderChannels();
+    renderTexts();
     if (picked) talker.connect(picked.ws);
     render();
     sheet.showModal();
@@ -88,23 +117,21 @@ ptt.addEventListener("keydown", (event) => {
 ptt.addEventListener("keyup", (event) => { if (event.key === " " || event.key === "Enter") talker.release(); });
 window.addEventListener("blur", () => talker.release());
 
-$("#announce-form").addEventListener("submit", async (event) => {
+$("#message-form").addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (!textPicked) return;
     const form = event.currentTarget;
-    const button = $("#announce-send");
+    const button = $("#message-send");
     button.disabled = true;
-    const result = await post(form.dataset.url, { text: form.elements.text.value, channel: picked?.id ?? null,
-        screens: screensBox.checked }).catch(() => ({ ok: false, data: {} }));
+    const result = await post(textPicked.send, { text: form.elements.text.value }).catch(() => ({ ok: false, data: {} }));
     button.disabled = false;
     if (!result.ok) {
-        toast(result.data.message || gettext("The announcement wasn't sent."), { error: true });
+        toast(result.data.message || gettext("The message wasn't sent."), { error: true });
         return;
     }
     form.elements.text.value = "";
     sheet.close();
-    toast(picked && result.data.channels?.length
-        ? (result.data.screens ? interpolate(gettext("Read out on %s and shown on screens"), [picked.name]) : interpolate(gettext("Read out on %s"), [picked.name]))
-        : gettext("Announcement sent to the screens"));
+    toast(interpolate(gettext("Sent to %s"), [textPicked.name]));
 });
 
 render();

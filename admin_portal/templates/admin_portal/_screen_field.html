@@ -4,6 +4,8 @@
     {% if f.control == "text" %}<input class="field" name="p-{{ f.name }}" value="{{ f.value }}">
     {% elif f.control == "area" %}<textarea class="field sc-area" name="p-{{ f.name }}" rows="2">{{ f.value }}</textarea>
     {% elif f.control == "select" %}<select class="field" name="p-{{ f.name }}">{% for v, lbl in f.options %}<option value="{{ v }}"{% if v == f.value %} selected{% endif %}>{{ lbl }}</option>{% endfor %}</select>
+    {% elif f.control == "checks" %}<input type="hidden" name="p-{{ f.name }}-checks" value="1">
+        <div class="sc-checks" role="group" aria-label="{{ f.label }}">{% for v, lbl in f.options %}<label class="sc-check"><input type="checkbox" name="p-{{ f.name }}" value="{{ v }}"{% if v in f.value %} checked{% endif %}><span>{{ lbl }}</span></label>{% empty %}<span class="small muted">{% trans "No text channels yet: add one in Store › Audio channels" %}</span>{% endfor %}</div>
     {% elif f.control == "seg" %}<input type="hidden" name="p-{{ f.name }}" value="{{ f.value }}">
         <div class="seg soft sc-seg" role="radiogroup" aria-label="{{ f.label }}">{% for v, lbl in f.options %}<button class="seg-btn" role="radio" name="op" value="pset:{{ f.name }}:{{ v }}" aria-pressed="{% if v == f.value %}true{% else %}false{% endif %}">{{ lbl }}</button>{% endfor %}</div>
     {% elif f.control == "slider" %}<input type="range" name="p-{{ f.name }}" min="{{ f.min }}" max="{{ f.max }}" step="{{ f.step }}" value="{{ f.value }}" aria-label="{{ f.label }}">

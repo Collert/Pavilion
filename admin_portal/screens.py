@@ -228,7 +228,10 @@ def from_post(state, post, files):
             else:
                 errors.append(_("Use a PNG, JPEG, WebP, GIF or SVG image under 8 MB."))
             continue
-        if field in post:
+        if param.type == "list" and param.source and f"{field}-checks" in post:  # a checklist (see _field)
+            ticked = [_int(v) for v in post.getlist(field) if _int(v)]
+            params[name] = ticked if not check_value(param, ticked) else params[name]
+        elif field in post:
             params[name] = _param_from_post(param, post[field], params[name])
     write(params)
     return errors
@@ -487,7 +490,9 @@ def _field(name, param, value, source_options):
     """How the editor shows one param."""
     f = {"name": name, "label": param.label or name.replace("_", " ").capitalize(), "help": param.help, "value": value,
          "unit": param.unit}
-    if param.source:
+    if param.source and param.type == "list":  # a checklist: the value is the ids ticked
+        f.update(control="checks", options=source_options.get(param.source, []), value=list(value or []))
+    elif param.source:
         f.update(control="select", options=source_options.get(param.source, []))
     elif param.type == "bool":
         f["control"] = "toggle"
@@ -518,6 +523,7 @@ def source_options(draft) -> dict:
     out = {"menus": [(0, _("Pick a menu"))] + [(m.id, m.title) for m in Menu.objects.all().order_by("position", "id")],
            "dishes": [(0, _("Pick a dish"))] + [(d.id, d.title) for d in Dish.objects.filter(archived=False).order_by("title")]}
     from audio.models import AudioChannel
+    out["channels:text"] = list(AudioChannel.objects.filter(kind=AudioChannel.TEXT, archived=False).values_list("id", "name"))
     for kind in ("music", "voice"):
         store = list(AudioChannel.objects.filter(kind=kind, archived=False).values_list("id", "name"))
         out[f"channels:{kind}"] = [(0, _("Pick a channel") if store else _("No channels yet: add one in Store › Audio channels"))] + store

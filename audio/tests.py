@@ -458,45 +458,23 @@ class KitchenAudioTests(TestCase):
         self.assertEqual(who(nobody), (True, None))  # listens, can't talk
         self.assertEqual(voice._who.func({"headers": []}, self.gone.id), (False, None))
 
-    def test_typed_messages_are_read_out_on_the_picked_channel(self):
-        from screens.models import Screen
-        screen_channel = AudioChannel.objects.create(name="Dining calls", kind="voice")
-        Screen.objects.create(name="Board", slug="board-talk", layout={"widget": "clock"},
-                              audio=[{"id": "c1", "widget": "voice_channel", "params": {"channel": screen_channel.id}}],
-                              popups=[{"widget": "announcement", "params": {"channel": "c1"}}])
-        cashier = crew(User.objects.create_user("cashier", password="x", is_staff=True), "app.register")
-        self.client.force_login(cashier)
-        url = reverse("screens_announce")
-
-        def say(**body):
-            return self.client.post(url, json.dumps(body), content_type="application/json")
-        with mock.patch("misc_tools.speech.speech_mp3", return_value=b"ID3mp3"), \
-                mock.patch("audio.voice.broadcast") as broadcast, mock.patch("screens.popups.record") as record, \
-                tempfile.TemporaryDirectory() as media, self.settings(MEDIA_ROOT=media):
-            self.assertEqual(say(text="Need hands at the pass", channel=self.voice.id).json()["channels"], [self.voice.id])
-            self.assertEqual([c.args[0] for c in broadcast.call_args_list], [self.voice.id])  # only that channel
-            record.assert_not_called()  # not on screens unless ticked
-            broadcast.reset_mock()
-            self.assertTrue(say(text="Buns are out", channel=self.voice.id, screens=True).json()["screens"])
-            self.assertEqual(sorted(c.args[0] for c in broadcast.call_args_list), sorted([self.voice.id, screen_channel.id]))
-            record.assert_called_once()
-            broadcast.reset_mock()
-            self.assertEqual(say(text="Old way").status_code, 200)  # no channel: the screens, as before
-            self.assertEqual([c.args[0] for c in broadcast.call_args_list], [screen_channel.id])
-        self.assertEqual(say(text="Hi", channel=self.gone.id).status_code, 400)
-        self.assertEqual(say(text="Hi", screens=False).status_code, 400)
-        self.assertEqual(say(text=" ", channel=self.voice.id).status_code, 400)
-
     def test_register_talk_sheet(self):
         cashier = crew(User.objects.create_user("cashier", password="x", is_staff=True))
         self.client.force_login(cashier)
         response = self.client.get(reverse("pos"))
         boot = response.context["boot"]
         self.assertEqual(boot["voiceChannels"], [{"id": self.voice.id, "name": "Kitchen", "ws": f"/ws/voice/{self.voice.id}"}])
+        notes = AudioChannel.objects.create(name="Kitchen notes", kind="text", speak=True, speak_on=self.voice, say_name=False)
+        from screens.models import Screen
+        Screen.objects.create(name="Board", slug="board-reg", layout={"widget": "clock"},
+                              popups=[{"widget": "announcement", "params": {"channels": [notes.id]}}])
+        boot = self.client.get(reverse("pos")).context["boot"]
+        self.assertEqual(boot["textChannels"], [{"id": notes.id, "name": "Kitchen notes", "send": reverse("audio_text_send", args=[notes.id]),
+                                                 "speaksOn": "Kitchen", "sayName": False, "screens": 1}])
         page = response.content.decode()
         self.assertIn('id="talk-sheet"', page)
         sheet = page[page.index('id="screens-sheet"'):page.index('id="talk-sheet"')]
-        self.assertNotIn("announce-form", sheet)  # announcements left the Screen & terminal sheet
+        self.assertNotIn("message-form", sheet)  # messages left the Screen & terminal sheet
 
     def test_devices_page_builds_the_kitchen_link(self):
         from urllib.parse import parse_qs, urlsplit
@@ -519,3 +497,118 @@ class KitchenAudioTests(TestCase):
         codes = list(Station.objects.filter(archived=False).values_list("code", flat=True))
         every = self.client.get(reverse("admin_devices"), {"sel": device.id, "kf": codes}).context["x"]["kds"]["url"]
         self.assertEqual(parse_qs(urlsplit(every).query), {"device-token": [str(device.token)]})  # every station: no filter
+
+
+class TextChannelTests(TestCase):
+    """audio/text.py: typed messages on text channels, shown by announcement pop-ups that tick them and read out on
+    the channel's voice channel (with the sender's name, or not)."""
+
+    def setUp(self):
+        self.intercom = AudioChannel.objects.create(name="Intercom", kind="voice")
+        self.notes = AudioChannel.objects.create(name="Kitchen notes", kind="text", speak=True, speak_on=self.intercom, say_name=True)
+        self.counter = AudioChannel.objects.create(name="Front counter", kind="text", speak=True, speak_on=self.intercom, say_name=False)
+        self.quiet = AudioChannel.objects.create(name="Notes", kind="text")
+        self.andrew = crew(User.objects.create_user("andrew", password="x", is_staff=True, first_name="Andrew", last_name="D"), "app.register")
+
+    def test_post_keeps_shows_and_reads_out(self):
+        from . import text
+        with mock.patch("audio.calls.speak") as speak, mock.patch("screens.popups.record") as record:
+            message = text.post(self.notes, "  We're out of   oat milk ", self.andrew)
+            self.assertEqual(message.text, "We're out of oat milk")
+            self.assertEqual(message.by_name, "Andrew D")
+            speak.assert_called_once_with("Andrew says: We're out of oat milk", channels=[self.intercom.id])
+            record.assert_called_once_with("announcement", {"text": "We're out of oat milk", "by": "Andrew", "channel": self.notes.id})
+            speak.reset_mock()
+            text.post(self.counter, "Buns are out", self.andrew)
+            speak.assert_called_once_with("Buns are out", channels=[self.intercom.id])  # no name on this one
+            speak.reset_mock()
+            text.post(self.quiet, "Just a note", self.andrew)
+            speak.assert_not_called()  # not read out
+            self.assertIsNone(text.post(self.quiet, "   ", self.andrew))
+            self.assertIsNone(text.post(self.intercom, "Hi", self.andrew))  # not a text channel
+        self.assertEqual(self.notes.messages.count(), 1)
+
+    def test_send_from_the_register_and_the_audio_app(self):
+        url = reverse("audio_text_send", args=[self.counter.id])
+        customer = User.objects.create_user("guest", password="x")
+        self.client.force_login(customer)
+        self.assertEqual(self.client.post(url, json.dumps({"text": "Hi"}), content_type="application/json").status_code, 403)
+        self.client.force_login(self.andrew)
+        with mock.patch("audio.calls.speak"):
+            answer = self.client.post(url, json.dumps({"text": "Buns are out"}), content_type="application/json")
+            self.assertEqual(answer.json(), {"ok": True, "spoken": True, "channel": "Front counter"})
+            self.assertEqual(self.client.post(url, json.dumps({"text": ""}), content_type="application/json").status_code, 400)
+            self.assertEqual(self.client.post(reverse("audio_text_send", args=[self.intercom.id]), json.dumps({"text": "x"}),
+                                              content_type="application/json").status_code, 404)
+            staff = crew(User.objects.create_user("lead", password="x", is_staff=True, first_name="Dana"), "app.audio")
+            self.client.force_login(staff)
+            page = reverse("audio_text", args=[self.counter.id])
+            self.assertRedirects(self.client.post(page, {"text": "Can someone grab ice?"}), page)
+        response = self.client.get(page)
+        self.assertContains(response, "Buns are out")
+        self.assertContains(response, "Can someone grab ice?")
+        self.assertContains(response, "Read out on Intercom")
+        self.assertContains(self.client.get(reverse("audio_index"), {"type": "text"}), "Kitchen notes")
+
+    def test_admin_text_channel_settings(self):
+        from admin_portal import audio as admin_audio
+        from screens.models import Screen
+        draft = admin_audio.draft_of()
+        row = next(r for r in draft["rows"] if r["id"] == self.quiet.id)
+        row.update(speak=True, speak_on="")
+        self.assertTrue(admin_audio.problems(draft))  # reads out, but on nothing
+        row["speak_on"] = self.intercom.id
+        row["say_name"] = False
+        self.assertEqual(admin_audio.problems(draft), [])
+        admin_audio.save(draft)
+        self.quiet.refresh_from_db()
+        self.assertEqual((self.quiet.speak, self.quiet.speak_on_id, self.quiet.say_name), (True, self.intercom.id, False))
+        # archiving the voice channel stops them reading out; archiving a text channel takes it off pop-ups
+        board = Screen.objects.create(name="Board", slug="board-text", layout={"widget": "clock"},
+                                      popups=[{"widget": "announcement", "params": {"channels": [self.notes.id, self.counter.id]}}])
+        draft = admin_audio.draft_of()
+        draft["sel"] = next(i for i, r in enumerate(draft["rows"]) if r["id"] == self.intercom.id)
+        admin_audio.apply_op(draft, "archive", {})
+        draft["sel"] = next(i for i, r in enumerate(draft["rows"]) if r["id"] == self.notes.id)
+        admin_audio.apply_op(draft, "archive", {})
+        admin_audio.save(draft)
+        self.assertFalse(AudioChannel.objects.filter(speak_on=self.intercom).exists())
+        board.refresh_from_db()
+        self.assertEqual(board.popups[0]["params"]["channels"], [self.counter.id])
+        self.client.force_login(User.objects.create_superuser("owner", password="x"))
+        self.assertContains(self.client.get(reverse("admin_audio")), "Front counter")
+
+    def test_screen_editor_ticks_text_channels(self):
+        from django.http import QueryDict
+
+        from admin_portal import screens as editor
+        state = {"draft": {"name": "Board", "layout": {"widget": "clock"}, "popups": [{"widget": "announcement", "params": {}}], "audio": []}}
+        post = QueryDict(mutable=True)
+        post.update({"editing": "pop:0", "p-channels-checks": "1"})
+        post.setlist("p-channels", [str(self.notes.id), str(self.counter.id)])
+        editor.from_post(state, post, {})
+        self.assertEqual(state["draft"]["popups"][0]["params"]["channels"], [self.notes.id, self.counter.id])
+        post.setlist("p-channels", [])  # untick everything
+        editor.from_post(state, post, {})
+        self.assertNotIn("channels", state["draft"]["popups"][0]["params"])  # back to the default: none
+        from screens import registry
+        field = editor._field("channels", registry.popups()["announcement"].params["channels"], [self.notes.id],
+                              editor.source_options(state["draft"]))
+        self.assertEqual(field["control"], "checks")
+        self.assertIn((self.counter.id, "Front counter"), field["options"])
+
+    def test_old_announcement_pop_ups_move_to_a_text_channel(self):
+        from importlib import import_module
+
+        from django.apps import apps
+
+        from screens.models import Screen
+        calls = AudioChannel.objects.create(name="Order calls", kind="voice")
+        board = Screen.objects.create(name="Board", slug="board-old", layout={"widget": "clock"},
+                                      audio=[{"id": "c1", "widget": "voice_channel", "params": {"channel": calls.id}}],
+                                      popups=[{"widget": "announcement", "params": {"channel": "c1", "style": "full"}}])
+        import_module("audio.migrations.0007_announcements_to_text_channel").forwards(apps, None)
+        made = AudioChannel.objects.get(name="Announcements")
+        self.assertEqual((made.kind, made.speak, made.speak_on_id, made.say_name), ("text", True, calls.id, False))
+        board.refresh_from_db()
+        self.assertEqual(board.popups[0]["params"], {"style": "full", "channels": [made.id]})

@@ -60,7 +60,7 @@ NAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 PARAM_TYPES = ("string", "text", "url", "image", "int", "number", "bool", "choice", "color", "size", "list")
 KINDS = ("visible", "popup", "audio", "menu_template")
 TRIGGERS = ("order_ready", "announcement", "menu_change", "event_reminder", "order_summary")
-SOURCES = ("menus", "dishes", "audio:music", "audio:voice", "channels:music", "channels:voice")
+SOURCES = ("menus", "dishes", "audio:music", "audio:voice", "channels:music", "channels:voice", "channels:text")
 
 
 @dataclass(frozen=True)

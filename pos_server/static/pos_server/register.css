@@ -508,7 +508,7 @@
 .reg-talk-btn .menu-switch-name { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .reg-talk-btn #talk-pill-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .talk-dot { width: 8px; height: 8px; flex: none; border-radius: 4px; background: #E2442F; }
-.talk-dot[hidden], .talk-voice[hidden], #talk-none[hidden], .talk-check[hidden] { display: none; }
+.talk-dot[hidden], .talk-voice[hidden], .talk-text[hidden], #talk-none[hidden] { display: none; }
 .talk-voice { display: grid; gap: 10px; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .talk-channels { display: flex; flex-wrap: wrap; gap: 8px; }
 .talk-channels .choice { height: 48px; padding: 0 16px; border-radius: 16px; font-size: 15px; }
@@ -523,10 +523,11 @@
     background: var(--brand); color: #fff; font: 800 19px/1 var(--heading); touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
 .talk-ptt:disabled { background: var(--disabled); color: var(--muted); cursor: not-allowed; }
 .talk-ptt.talking { background: #E2442F; box-shadow: 0 0 0 6px rgba(226, 68, 47, .2); }
-#talk-none { text-align: left; margin: 0 0 14px; }
-.talk-check { display: flex; align-items: flex-start; gap: 10px; font-weight: 700; cursor: pointer; }
-.talk-check input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--brand); flex: none; }
-.talk-check .sub { display: block; margin-top: 2px; }
+#talk-none { text-align: left; margin: 0; }
+.talk-voice:has(+ .talk-text[hidden]) { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.talk-text { display: grid; gap: 10px; }
+.talk-text textarea { resize: none; min-height: 88px; }
+.talk-where { margin: 0; }
 .card-actions { display: flex; gap: 14px; flex: none; }
 .phone-body { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
 .phone-qr { width: min(300px, 70vw); aspect-ratio: 1; border-radius: 18px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--line); }

@@ -147,32 +147,3 @@ def summary(request, code):
         cache.delete(key)
     publish("popups")
     return JsonResponse({"ok": True})
-
-
-@require_POST
-@api_app_required("app.register")
-def announce(request):
-    """A typed message from the register's Talk sheet: {"text", "channel": a voice channel's id (read out on it),
-    "screens": true (screens with the announcement pop-up show it, and the voice channels they picked for it read it
-    out)}. Without "channel", "screens" is on. Each channel hears it once."""
-    try:
-        body = json.loads(request.body)
-        body = body if isinstance(body, dict) else {}
-    except ValueError:
-        body = {}
-    text = str(body.get("text", "")).strip()[:200]
-    if not text:
-        return JsonResponse({"message": _("Type what to announce.")}, status=400)
-    from audio.calls import live_voice, speak
-    channel = body.get("channel")
-    channels = live_voice([channel]) if channel not in (None, "") else set()
-    if channel not in (None, "") and not channels:
-        return JsonResponse({"message": _("That voice channel is gone. Pick another.")}, status=400)
-    screens = bool(body.get("screens", not channels))
-    if not (screens or channels):
-        return JsonResponse({"message": _("Pick a voice channel, or show it on screens.")}, status=400)
-    if screens:
-        from .popups import record
-        record("announcement", {"text": text, "by": request.user.first_name or request.user.username})
-    speak(text, "announcement" if screens else None, channels)
-    return JsonResponse({"ok": True, "channels": sorted(channels), "screens": screens})

@@ -4,7 +4,7 @@ screen's pop-ups are on `Screen.popups` ([{"widget": name, "params": {...}}]); e
 (layout.render_popups), present only while it's showing, with a hidden data-ends so the page refetches when it should
 go away (or, for scheduled ones, appear).
 
-Moments (an order ready, a staff announcement) are recorded in the cache and nudge open screens ("popups"); scheduled
+Moments (an order ready, a message on a text channel) are recorded in the cache and nudge open screens ("popups"); scheduled
 ones (a menu starting, an event coming up) are worked out from the schedule at render time.
 
 Each pop-up's `context` is fn(request, params, now) -> {"show": bool, "until": datetime, "next": datetime or None, ...}
@@ -31,14 +31,16 @@ def record(trigger, data, session=None):
     publish("popups")
 
 
-def latest(trigger, session=None):
-    """The newest recorded moment for `trigger` (for this session, when given), or None."""
+def latest(trigger, session=None, channels=None):
+    """The newest recorded moment for `trigger` (for this session, when given; from one of these text channels, when
+    given), or None."""
     return next((e for e in reversed(cache.get(EVENTS_KEY, [])) if e["trigger"] == trigger
-                 and (session is None or e.get("session") == session)), None)
+                 and (session is None or e.get("session") == session)
+                 and (channels is None or (e.get("data") or {}).get("channel") in channels)), None)
 
 
-def _moment(trigger, params, now, session=None):
-    event = latest(trigger, session)
+def _moment(trigger, params, now, session=None, channels=None):
+    event = latest(trigger, session, channels)
     if event is None:
         return {"show": False}
     start = datetime.datetime.fromtimestamp(event["at"], tz=datetime.timezone.utc)
@@ -53,7 +55,8 @@ def order_ready(request, params, now):
 
 
 def announcement(request, params, now):
-    return _moment("announcement", params, now)
+    """The newest message on one of the text channels the pop-up ticks (audio/text.py: post)."""
+    return _moment("announcement", params, now, channels=set(params.get("channels") or []))
 
 
 def menu_change(request, params, now):

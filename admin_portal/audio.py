@@ -1,11 +1,15 @@
 """
-Audio channels (design: AdminAudio): the store's music and voice channels (audio.AudioChannel), the list filtered by
-type and the selected one: name, type, notes, the screens that use it (in what role, at what priority) and archiving.
-One form with Save; new channels, type changes and archiving are part of the draft until it's saved.
+Audio channels (design: AdminAudio): the store's music, voice and text channels (audio.AudioChannel), the list
+filtered by type and the selected one: name, type, notes, the screens that use it (in what role, at what priority) and
+archiving; a text channel also says whether its messages are read out loud, on which voice channel, and whether the
+sender's name comes first (audio/text.py). One form with Save; new channels, type changes and archiving are part of
+the draft until it's saved.
 
-Saving a type change or an archive takes the channel off the screens that had it (their lower channels move up).
+Saving a type change or an archive takes the channel off the screens that had it (their lower channels move up), and
+text channels stop reading out on a voice channel that went.
 
-    draft = {"rows": [{"id": 3 or "", "name", "kind", "notes"}], "sel": index, "filter": "all"|"music"|"voice", "gone": [ids]}
+    draft = {"rows": [{"id": 3 or "", "name", "kind", "notes", "speak", "speak_on": id or "", "say_name"}], "sel": index,
+             "filter": "all"|"music"|"voice"|"text", "gone": [ids]}
 """
 from django.db import transaction
 from django.utils.translation import gettext as _, ngettext
@@ -20,8 +24,18 @@ TYPES = {
     AudioChannel.VOICE: {"label": _("Voice"), "color": "#2BA3A0",
                          "icon": "M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z M5 11a7 7 0 0 0 14 0 M12 18v3 M8 21h8",
                          "desc": _("Spoken calls and announcements, like “Order for Maya is ready.”"),
-                         "plays": _("Order calls, announcements and push-to-talk."), "where": _("Voice")},
+                         "plays": _("Order calls, push-to-talk, and text channels read out loud."), "where": _("Voice")},
+    AudioChannel.TEXT: {"label": _("Text"), "color": "#C9821A",
+                        "icon": "M4 5h16v11H9l-5 4z M8 9h8 M8 12h5",
+                        "desc": _("Typed messages from the register and the Audio app. Screens show them, and they can be read out."),
+                        "plays": _("Shown by announcement pop-ups that tick it."), "where": _("Text")},
 }
+FILTERS = ("all", AudioChannel.MUSIC, AudioChannel.VOICE, AudioChannel.TEXT)
+
+
+def _row(c) -> dict:
+    return {"id": c.id, "name": c.name, "kind": c.kind, "notes": c.notes, "speak": c.speak, "speak_on": c.speak_on_id or "",
+            "say_name": c.say_name}
 
 
 def _int(value, default=0):
@@ -32,7 +46,7 @@ def _int(value, default=0):
 
 
 def draft_of() -> dict:
-    rows = [{"id": c.id, "name": c.name, "kind": c.kind, "notes": c.notes} for c in AudioChannel.objects.filter(archived=False)]
+    rows = [_row(c) for c in AudioChannel.objects.filter(archived=False)]
     return {"rows": rows, "sel": 0, "filter": "all", "gone": []}
 
 
@@ -41,10 +55,12 @@ def from_post(post) -> dict:
     for k in range(min(_int(post.get("count")), 200)):
         kind = post.get(f"ch-{k}-kind")
         rows.append({"id": _int(post.get(f"ch-{k}-id")) or "", "name": post.get(f"ch-{k}-name", "").strip()[:60],
-                     "kind": kind if kind in TYPES else AudioChannel.MUSIC, "notes": post.get(f"ch-{k}-notes", "").strip()[:140]})
+                     "kind": kind if kind in TYPES else AudioChannel.MUSIC, "notes": post.get(f"ch-{k}-notes", "").strip()[:140],
+                     "speak": post.get(f"ch-{k}-speak") == "1", "speak_on": _int(post.get(f"ch-{k}-speak_on")) or "",
+                     "say_name": post.get(f"ch-{k}-say_name") == "1"})
     sel = _int(post.get("sel"))
     flt = post.get("filter", "all")
-    return {"rows": rows, "sel": min(max(sel, 0), max(len(rows) - 1, 0)), "filter": flt if flt in ("all", "music", "voice") else "all",
+    return {"rows": rows, "sel": min(max(sel, 0), max(len(rows) - 1, 0)), "filter": flt if flt in FILTERS else "all",
             "gone": [_int(x) for x in post.getlist("gone") if _int(x)]}
 
 
@@ -53,18 +69,20 @@ def apply_op(draft, op, post) -> str:
     name, _sep, arg = op.partition(":")
     if name == "pick" and 0 <= _int(arg, -1) < len(rows):
         draft["sel"] = _int(arg)
-    elif name == "filter" and arg in ("all", "music", "voice"):
+    elif name == "filter" and arg in FILTERS:
         draft["filter"] = arg
         shown = [i for i, r in enumerate(rows) if arg == "all" or r["kind"] == arg]
         if shown and draft["sel"] not in shown:
             draft["sel"] = shown[0]
     elif name == "kind" and arg in TYPES and rows:
         rows[draft["sel"]]["kind"] = arg
+    elif name == "tog" and arg in ("speak", "say_name") and rows:
+        rows[draft["sel"]][arg] = not rows[draft["sel"]][arg]
     elif name == "create":
         new_name = post.get("new_name", "").strip()[:60]
         kind = post.get("new_kind") if post.get("new_kind") in TYPES else AudioChannel.MUSIC
         if new_name:
-            rows.append({"id": "", "name": new_name, "kind": kind, "notes": ""})
+            rows.append({"id": "", "name": new_name, "kind": kind, "notes": "", "speak": False, "speak_on": "", "say_name": True})
             draft["sel"] = len(rows) - 1
             draft["filter"] = "all"
     elif name == "archive" and rows:
@@ -76,10 +94,19 @@ def apply_op(draft, op, post) -> str:
     return ""
 
 
+def voice_choices(draft) -> list:
+    """The saved voice channels a text channel can read out on: [(id, name)]."""
+    return [(r["id"], r["name"]) for r in draft["rows"] if r["kind"] == AudioChannel.VOICE and r["id"]]
+
+
 def problems(draft) -> list[str]:
     names = [r["name"].lower() for r in draft["rows"]]
     if any(not n or names.count(n) > 1 for n in names):
         return [_("Each channel needs its own name")]
+    voices = {i for i, _n in voice_choices(draft)}
+    for r in draft["rows"]:
+        if r["kind"] == AudioChannel.TEXT and r["speak"] and r["speak_on"] not in voices:
+            return [_("%(name)s reads messages out loud: pick the voice channel it reads them on.") % {"name": r["name"] or _("A text channel")}]
     return []
 
 
@@ -88,9 +115,16 @@ def is_dirty(draft) -> bool:
 
 
 def uses() -> dict:
-    """{channel id: [{"screen", "orient", "as", "rank", "of"}]}: where each channel plays."""
+    """{channel id: [{"screen", "orient", "as", "rank", "of"}]}: where each channel plays (a text channel: the screens
+    whose announcement pop-up shows it)."""
     from screens.models import Screen
     out = {}
+    for screen in Screen.objects.exclude(popups=[]):
+        for p in screen.popups or []:
+            if isinstance(p, dict) and p.get("widget") == "announcement":
+                for cid in (p.get("params") or {}).get("channels") or []:
+                    out.setdefault(cid, []).append({"screen": screen.name, "orient": "land" if screen.width >= screen.height else "port",
+                                                    "as": _("Announcement pop-up"), "rank": 1, "of": 1})
     for screen in Screen.objects.exclude(audio=[]):
         entries = [e for e in screen.audio or [] if isinstance(e, dict)]
         for rank, entry in enumerate(entries, 1):
@@ -99,8 +133,6 @@ def uses() -> dict:
                 continue
             roles = [_("%(what)s pop-up") % {"what": _("Order ready")} for p in screen.popups or []
                      if isinstance(p, dict) and p.get("widget") == "order_ready" and (p.get("params") or {}).get("channel") == entry.get("id")]
-            roles += [_("Announcement pop-up") for p in screen.popups or []
-                      if isinstance(p, dict) and p.get("widget") == "announcement" and (p.get("params") or {}).get("channel") == entry.get("id")]
             if _plays_in_widget(screen.layout, entry.get("id")):
                 roles.append(_("Now playing widget"))
             out.setdefault(int(channel), []).append({
@@ -118,8 +150,20 @@ def _plays_in_widget(node, entry_id):
 
 
 def _take_off_screens(channel_ids):
-    """Remove these channels from every screen's audio (and what pointed at them there)."""
+    """Remove these channels from every screen's audio (and what pointed at them there) and from announcement pop-ups,
+    and stop text channels reading out on them."""
     from screens.models import Screen
+    AudioChannel.objects.filter(speak_on__in=channel_ids).update(speak_on=None, speak=False)
+    for screen in Screen.objects.exclude(popups=[]):
+        popups, changed = [], False
+        for p in screen.popups or []:
+            ticked = (p.get("params") or {}).get("channels") if isinstance(p, dict) and p.get("widget") == "announcement" else None
+            if ticked and set(ticked) & set(channel_ids):
+                p = {**p, "params": {**p["params"], "channels": [c for c in ticked if c not in channel_ids]}}
+                changed = True
+            popups.append(p)
+        if changed:
+            Screen.objects.filter(pk=screen.pk).update(popups=popups)
     for screen in Screen.objects.exclude(audio=[]):
         keep, dropped = [], set()
         for entry in screen.audio or []:
@@ -138,7 +182,9 @@ def _take_off_screens(channel_ids):
 def save(draft):
     retyped = []
     for r in draft["rows"]:
-        values = {"name": r["name"], "kind": r["kind"], "notes": r["notes"]}
+        text = r["kind"] == AudioChannel.TEXT
+        values = {"name": r["name"], "kind": r["kind"], "notes": r["notes"], "speak": text and r["speak"] and bool(r["speak_on"]),
+                  "speak_on_id": (r["speak_on"] or None) if text else None, "say_name": r["say_name"] if text else True}
         if r["id"]:
             before = AudioChannel.objects.filter(pk=r["id"]).values_list("kind", flat=True).first()
             if before and before != r["kind"]:
@@ -162,7 +208,7 @@ def page(draft, new=None) -> dict:
         status, kind = _("Unsaved changes"), "dirty"
     else:
         status, kind = _("All changes saved"), ""
-    counts = {"all": len(rows), "music": sum(r["kind"] == "music" for r in rows), "voice": sum(r["kind"] == "voice" for r in rows)}
+    counts = {"all": len(rows), **{key: sum(r["kind"] == key for r in rows) for key in TYPES}}
     items = []
     for i, r in enumerate(rows):
         if draft["filter"] != "all" and r["kind"] != draft["filter"]:
@@ -184,19 +230,26 @@ def page(draft, new=None) -> dict:
              "type_warn": (ngettext("This channel is on %(n)d screen. Switching to %(type)s takes it off, and clears what was set to play on it there.",
                                     "This channel is on %(n)d screens. Switching to %(type)s takes it off them, and clears what was set to play on it there.", n)
                            % {"n": n, "type": t["label"]}) if changed and n else (_("Switching type clears anything that was set to play on this channel.") if changed else ""),
-             "uses": [{**u, "rank_text": (_("Top priority") if u["rank"] == 1 else _("Priority %(r)d of %(n)d") % {"r": u["rank"], "n": u["of"]}) if u["of"] > 1 else _("Only channel")}
+             "uses": [{**u, "rank_text": "" if r["kind"] == AudioChannel.TEXT else (_("Top priority") if u["rank"] == 1 else _("Priority %(r)d of %(n)d") % {"r": u["rank"], "n": u["of"]}) if u["of"] > 1 else _("Only channel")}
                       for u in used],
              "use_head": ngettext("Used on %(n)d screen", "Used on %(n)d screens", n) % {"n": n} if n else _("Not on any screen yet"),
-             "use_sub": _("Add or remove it, and set its priority, on each screen’s Audio tab.") if n else _("Nothing will play until a screen uses it."),
-             "no_uses": _("Open a screen in Store › Screens, go to its Audio tab and add %(name)s.") % {"name": r["name"] or _("this channel")}
+             "use_sub": (_("Tick or untick it in each screen’s Staff announcement pop-up.") if r["kind"] == AudioChannel.TEXT
+                         else _("Add or remove it, and set its priority, on each screen’s Audio tab.")) if n
+                        else (_("No screen shows its messages yet.") if r["kind"] == AudioChannel.TEXT else _("Nothing will play until a screen uses it.")),
+             "no_uses": _("Open a screen in Store › Screens, add the Staff announcement pop-up and tick %(name)s.") % {"name": r["name"] or _("this channel")}
+                        if r["kind"] == AudioChannel.TEXT else
+                        _("Open a screen in Store › Screens, go to its Audio tab and add %(name)s.") % {"name": r["name"] or _("this channel")}
                         + " " + (_("Then point a Now playing widget at it.") if r["kind"] == "music" else _("Then pick it in a pop-up, like Order ready.")),
-             "archive_hint": ngettext("It’s removed from %(n)d screen. Lower channels on it move up a place.",
+             "voices": voice_choices(draft),
+             "spoken": (_("“Dana says: We’re out of oat milk.”") if r["say_name"] else _("“We’re out of oat milk.”")),
+             "archive_hint": (ngettext("%(n)d screen stops showing its messages.", "%(n)d screens stop showing its messages.", n) % {"n": n}
+                              if r["kind"] == AudioChannel.TEXT and n else "") or ngettext("It’s removed from %(n)d screen. Lower channels on it move up a place.",
                                       "It’s removed from %(n)d screens. Lower channels on those screens move up a place.", n) % {"n": n}
                              if n else _("It isn’t on any screen, so nothing else changes."),
              "archive_text": _("Remove from screens and archive") if n else _("Archive %(name)s") % {"name": r["name"] or _("channel")},
              "talk": r["id"] and r["kind"] == AudioChannel.VOICE and saved_kinds.get(r["id"]) == AudioChannel.VOICE,
              "open": r["id"] and saved_kinds.get(r["id"]) == r["kind"]}
     return {"d": draft, "items": items, "e": e, "count": len(rows), "status": status, "status_kind": kind, "can_save": dirty and not errs,
-            "filters": [(key, label, counts[key]) for key, label in (("all", _("All")), ("music", _("Music")), ("voice", _("Voice")))],
-            "empty": _("No music channels yet.") if draft["filter"] == "music" else _("No voice channels yet.") if draft["filter"] == "voice" else _("No channels yet."),
+            "filters": [(key, label, counts[key]) for key, label in (("all", _("All")), ("music", _("Music")), ("voice", _("Voice")), ("text", _("Text")))],
+            "empty": {"music": _("No music channels yet."), "voice": _("No voice channels yet."), "text": _("No text channels yet.")}.get(draft["filter"], _("No channels yet.")),
             "new": new, "types": [(key, v) for key, v in TYPES.items()]}

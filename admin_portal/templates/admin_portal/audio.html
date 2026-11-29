@@ -30,6 +30,8 @@ or archiving keeps what's changed until Save.
     {% for r in a.d.rows %}{% if forloop.counter0 != a.d.sel %}
     <input type="hidden" name="ch-{{ forloop.counter0 }}-id" value="{{ r.id }}"><input type="hidden" name="ch-{{ forloop.counter0 }}-name" value="{{ r.name }}">
     <input type="hidden" name="ch-{{ forloop.counter0 }}-kind" value="{{ r.kind }}"><input type="hidden" name="ch-{{ forloop.counter0 }}-notes" value="{{ r.notes }}">
+    <input type="hidden" name="ch-{{ forloop.counter0 }}-speak" value="{% if r.speak %}1{% endif %}"><input type="hidden" name="ch-{{ forloop.counter0 }}-speak_on" value="{{ r.speak_on }}">
+    <input type="hidden" name="ch-{{ forloop.counter0 }}-say_name" value="{% if r.say_name %}1{% endif %}">
     {% endif %}{% endfor %}
 
     <section class="st-list card" aria-label="{% trans 'Channels' %}">
@@ -54,6 +56,8 @@ or archiving keeps what's changed until Save.
     {% with e=a.e %}{% if e %}
     <section class="st-edit" aria-label="{% trans 'Channel settings' %}">
         <input type="hidden" name="ch-{{ e.k }}-id" value="{{ e.r.id }}"><input type="hidden" name="ch-{{ e.k }}-kind" value="{{ e.r.kind }}">
+        <input type="hidden" name="ch-{{ e.k }}-speak" value="{% if e.r.speak %}1{% endif %}"><input type="hidden" name="ch-{{ e.k }}-say_name" value="{% if e.r.say_name %}1{% endif %}">
+        {% if e.r.kind != "text" %}<input type="hidden" name="ch-{{ e.k }}-speak_on" value="{{ e.r.speak_on }}">{% endif %}
         <div class="card st-card">
             <div class="st-ident">
                 <span class="st-big-tile" style="background: {{ e.t.color }}; --c: {{ e.t.color }}">{% icon e.t.icon 38 1.8 %}</span>
@@ -71,11 +75,31 @@ or archiving keeps what's changed until Save.
                 {% endfor %}
             </div>
             <div class="au-plays"><span class="au-chip" style="--c: {{ e.t.color }}">{% icon e.t.icon 14 2.4 %}{{ e.t.where }}</span><span class="grow">{{ e.t.plays }}</span>
-                {% if e.open %}<a class="st-link" href="{% if e.r.kind == 'voice' %}{% url 'audio_voice' e.r.id %}{% else %}{% url 'audio_music' e.r.id %}{% endif %}" target="_blank" rel="noopener">{% if e.talk %}{% trans "Push to talk" %}{% else %}{% trans "Open in Audio" %}{% endif %} ›</a>{% endif %}</div>
+                {% if e.open %}<a class="st-link" href="{% if e.r.kind == 'voice' %}{% url 'audio_voice' e.r.id %}{% elif e.r.kind == 'text' %}{% url 'audio_text' e.r.id %}{% else %}{% url 'audio_music' e.r.id %}{% endif %}" target="_blank" rel="noopener">{% if e.talk %}{% trans "Push to talk" %}{% else %}{% trans "Open in Audio" %}{% endif %} ›</a>{% endif %}</div>
             {% if e.type_warn %}<div class="au-warn">{% icon "M12 4 2.5 20h19z M12 10v4 M12 17h.01" 18 2.2 %}<span>{{ e.type_warn }}</span></div>{% endif %}
             <label class="st-block top18"><span class="lbl">{% trans "Notes" %} <span class="muted">· {% trans "optional" %}</span></span>
                 <textarea class="field au-notes" name="ch-{{ e.k }}-notes" rows="2" maxlength="140" placeholder="{% trans 'Where it plays or what it’s for, e.g. Ceiling speakers in the dining room' %}">{{ e.r.notes }}</textarea></label>
         </div>
+
+        {% if e.r.kind == "text" %}
+        <div class="card st-card au-speak">
+            <h2 class="disp card-title">{% trans "Read out loud" %}</h2>
+            <div class="card-sub">{% trans "Say each message on a voice channel, for people listening there: screens, or someone with the Audio app on their phone." %}</div>
+            <button class="au-toggle" name="op" value="tog:speak" role="switch" aria-checked="{% if e.r.speak %}true{% else %}false{% endif %}">
+                <span class="grow two-line"><span class="strong">{% trans "Read messages out loud" %}</span><span class="small muted">{% trans "Text to speech, after a chime" %}</span></span>
+                <span class="switch{% if e.r.speak %} on{% endif %}"><span></span></span></button>
+            {% if e.r.speak %}
+            <label class="st-block top18"><span class="lbl">{% trans "On the voice channel" %}</span>
+                <select class="field" name="ch-{{ e.k }}-speak_on">
+                    <option value="">{% if e.voices %}{% trans "Pick a voice channel" %}{% else %}{% trans "No voice channels yet: add one first" %}{% endif %}</option>
+                    {% for id, name in e.voices %}<option value="{{ id }}"{% if id == e.r.speak_on %} selected{% endif %}>{{ name }}</option>{% endfor %}
+                </select></label>
+            <button class="au-toggle top18" name="op" value="tog:say_name" role="switch" aria-checked="{% if e.r.say_name %}true{% else %}false{% endif %}">
+                <span class="grow two-line"><span class="strong">{% trans "Say who sent it" %}</span><span class="small muted">{{ e.spoken }}</span></span>
+                <span class="switch{% if e.r.say_name %} on{% endif %}"><span></span></span></button>
+            {% else %}<input type="hidden" name="ch-{{ e.k }}-speak_on" value="{{ e.r.speak_on }}">{% endif %}
+        </div>
+        {% endif %}
 
         <div class="au-grid">
             <div class="card st-card">

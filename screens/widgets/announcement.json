@@ -1,6 +1,6 @@
 {
   "title": "Staff announcement",
-  "description": "When someone sends one from the register",
+  "description": "Messages sent to the text channels you tick",
   "kind": "popup",
   "trigger": "announcement",
   "icon": "M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z M16 9a4 4 0 0 1 0 6",
@@ -29,12 +29,16 @@
       "unit": "s",
       "label": "Show for"
     },
-    "channel": {
-      "type": "string",
-      "default": "",
-      "source": "audio:voice",
-      "label": "Play on",
-      "help": "A voice channel from the Audio tab"
+    "channels": {
+      "type": "list",
+      "item": {
+        "type": "int",
+        "min": 1
+      },
+      "default": [],
+      "source": "channels:text",
+      "label": "Show messages from",
+      "help": "Text channels. Whether a message is also read out is set on the channel, in Store › Audio channels."
     }
   }
 }
