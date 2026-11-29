@@ -206,6 +206,7 @@ def register(request):
     drawer = open_drawer(device)
     next_number = (Order.objects.aggregate(last=Max("id"))["last"] or 0) + 1
     from admin_portal.models import StoreSettings
+    from audio.models import AudioChannel
     return render(request, "pos_server/register.html", {
         "nav": "register",
         "store_name": StoreSettings.load().name,
@@ -236,7 +237,11 @@ def register(request):
                 "giftCard": "/gift-cards/card-api/",
                 "screenPair": reverse("screens_pair"),
                 "screenSummary": reverse("screen_summary", args=["CODE"]),
+                "announce": reverse("screens_announce"),
             },
+            # the Talk sheet's channels (audio/talk.js talks on them; typed messages are read out on them)
+            "voiceChannels": [{"id": c.id, "name": c.name, "ws": f"/ws/voice/{c.id}"} for c in AudioChannel.objects.filter(
+                kind=AudioChannel.VOICE, archived=False).order_by("name")],
             "hasTerminal": square.has_terminal(current_device(request)),  # without one, card payments go to the phone
         },
     })

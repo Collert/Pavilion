@@ -4,6 +4,9 @@
 // - Voice channels listen on a WebSocket (audio/voice.py): live push-to-talk audio (Opus, decoded with WebCodecs)
 //   and order-call clips.
 // - Ducking: while a voice channel is speaking, every channel below it drops to its own "play at" level.
+// - selfTalking(true) while this device talks on its voice channel (the order marking screen's rail, audio/talk.js):
+//   that channel goes quiet here (its own voice comes back on it) and the channels below duck as if it spoke.
+// The order marking screen uses this player too, with one voice and one music channel from its address (audio/kds.py).
 // Browsers only play sound after someone taps the page once (or Chrome runs with
 // --autoplay-policy=no-user-gesture-required), so until then a "Tap to turn on sound" button shows.
 import { onLiveUpdate } from "/static/js/live.js";
@@ -13,7 +16,7 @@ const ctx = new AudioContext();
 const lanes = config.map((c, rank) => {
     const gain = ctx.createGain();
     gain.connect(ctx.destination);
-    return { ...c, rank, gain, speaking: false, release: null };
+    return { ...c, rank, gain, speaking: false, self: false, release: null };
 });
 
 // ---------- sound on ----------
@@ -24,6 +27,7 @@ function showPrompt() {
 }
 prompt?.addEventListener("click", () => ctx.resume().then(showPrompt));
 document.addEventListener("pointerdown", () => ctx.state !== "running" && ctx.resume().then(showPrompt));
+document.addEventListener("keydown", () => ctx.state !== "running" && ctx.resume().then(showPrompt));  // keyboard-only screens
 ctx.addEventListener("statechange", showPrompt);
 ctx.resume().catch(() => {}).finally(showPrompt);
 
@@ -31,8 +35,8 @@ ctx.resume().catch(() => {}).finally(showPrompt);
 
 function applyDucking() {
     for (const lane of lanes) {
-        const above = lanes.some((other) => other.rank < lane.rank && other.kind === "voice" && other.speaking);
-        lane.gain.gain.setTargetAtTime(above ? lane.keep / 100 : 1, ctx.currentTime, 0.12);
+        const above = lanes.some((other) => other.rank < lane.rank && other.kind === "voice" && (other.speaking || other.self));
+        lane.gain.gain.setTargetAtTime(lane.self ? 0 : above ? lane.keep / 100 : 1, ctx.currentTime, lane.self ? 0.02 : 0.12);
     }
 }
 
@@ -44,6 +48,19 @@ function speaking(lane, on) {
     } else {
         lane.release = setTimeout(() => { lane.speaking = false; applyDucking(); }, 700);  // let the last words ring out
     }
+}
+
+// This device is talking on its voice channel(s): hear nothing of them, duck what's below. Let go a little after it
+// stops, so the end of its own voice (played back a moment late by the jitter buffer) isn't heard.
+let selfTimer = null;
+export function selfTalking(on) {
+    clearTimeout(selfTimer);
+    const apply = (value) => {
+        lanes.forEach((lane) => { if (lane.kind === "voice") lane.self = value; });
+        applyDucking();
+    };
+    if (on) apply(true);
+    else selfTimer = setTimeout(() => apply(false), 1200);
 }
 
 // ---------- music ----------

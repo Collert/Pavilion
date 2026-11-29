@@ -1,6 +1,7 @@
 """
 Spoken calls on voice channels: "Order for Priya S. is ready" when an order turns ready, and staff announcements.
-A screen's order-ready pop-up with "Read it out" on (or its announcement pop-up) and a voice channel picked says where:
+A screen's order-ready pop-up with "Read it out" on (or its announcement pop-up) and a voice channel picked says where,
+and the register's Talk sheet can name a channel itself:
 the speech is made once (misc_tools/speech.py: gTTS after a chime), saved under calls/, and sent to each of those
 channels as a clip (audio/voice.py: broadcast); screens on the channel play it, ducking the channels below.
 
@@ -59,14 +60,21 @@ def _clean():
             pass
 
 
-def _speak(text, popup):
+def live_voice(ids) -> set:
+    """The ids among `ids` that are live voice channels."""
+    from .models import AudioChannel
+    ids = {int(i) for i in ids if str(i).isdigit()}
+    return set(AudioChannel.objects.filter(id__in=ids, kind=AudioChannel.VOICE, archived=False).values_list("id", flat=True)) if ids else set()
+
+
+def _speak(text, popup=None, extra=()):
     from misc_tools.speech import speech_mp3
 
     from pavilion.realtime import publish
 
     from .voice import broadcast, log
     try:
-        channels = channels_for(popup)
+        channels = (channels_for(popup) if popup else set()) | live_voice(extra)
         if not channels:
             return
         audio = speech_mp3(text)
@@ -83,12 +91,13 @@ def _speak(text, popup):
         close_old_connections()
 
 
-def speak(text, popup):
-    """Say `text` on the voice channels screens picked for `popup`."""
+def speak(text, popup=None, channels=()):
+    """Say `text` on the voice channels screens picked for `popup`, and on `channels` (ids: the register's Talk sheet
+    picks one). Each channel hears it once."""
     if background:
-        threading.Thread(target=_speak, args=(text, popup), daemon=True).start()
+        threading.Thread(target=_speak, args=(text, popup, tuple(channels)), daemon=True).start()
     else:
-        _speak(text, popup)
+        _speak(text, popup, tuple(channels))
 
 
 def order_ready(name, number):

@@ -22,6 +22,13 @@
                 <span class="menu-switch-name"><span class="pair-dot" id="screen-pill-dot" hidden></span><span id="screen-pill-name">{% trans "Not paired" %}</span></span>
             </span>
         </button>
+        <button class="menu-switch reg-talk-btn" id="talk-open" aria-haspopup="dialog">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0 M12 17.5V21"></path></svg>
+            <span class="menu-switch-text">
+                <span class="overline-sm">{% trans "Talk" %}</span>
+                <span class="menu-switch-name"><span class="talk-dot" id="talk-pill-dot" hidden></span><span id="talk-pill-name">{% trans "Announce" %}</span></span>
+            </span>
+        </button>
         <button class="menu-switch" id="menu-switch" aria-label="{% trans 'Switch active menu' %}" {% if not can_switch_menu %}disabled{% endif %}>
             <span class="menu-switch-text">
                 <span class="overline-sm">{% trans "Menu" %}</span>
@@ -526,7 +533,7 @@
     </form>
 </dialog>
 
-<!-- Screens: announce, pair -->
+<!-- Screen & terminal: pair -->
 <dialog class="sheet w-sm" id="screens-sheet" aria-labelledby="screens-title">
     <div class="sheet-head">
         <div>
@@ -570,11 +577,35 @@
         </div>
         <p class="hint" id="terminal-sandbox-hint" hidden>{% trans "Square’s sandbox has no real Terminals: pick how the test one answers. Approvals go through up to $25." %}</p>
     </div>
-    <div class="overline">{% trans "Announcement" %}</div>
+</dialog>
+
+<!-- Talk: push-to-talk on a voice channel, or a typed message read out on it and/or shown on screens -->
+<dialog class="sheet w-sm" id="talk-sheet" aria-labelledby="talk-title">
+    <div class="sheet-head">
+        <div>
+            <div class="overline">{% trans "Talk" %}</div>
+            <h2 class="h2" id="talk-title">{% trans "Talk to the team" %}</h2>
+        </div>
+        <button class="icon-btn" data-close aria-label="{% trans 'Close' %}">{% include "pos_server/icons/close.svg" %}</button>
+    </div>
+    <div class="talk-voice" id="talk-voice">
+        <div class="overline">{% trans "Voice channel" %}</div>
+        <div class="talk-channels" role="radiogroup" aria-label="{% trans 'Voice channel' %}" id="talk-channels"></div>
+        <div class="talk-status" id="talk-status" role="status">
+            <span class="talk-status-dot"></span>
+            <span class="grow"><b id="talk-status-head"></b><span class="sub" id="talk-status-sub"></span></span>
+        </div>
+        <button class="talk-ptt" type="button" id="talk-ptt" aria-pressed="false" disabled>
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0 M12 17.5V21"></path></svg>
+            <span id="talk-ptt-text">{% trans "Hold to talk" %}</span>
+        </button>
+    </div>
+    <p class="hint" id="talk-none" hidden>{% trans "No voice channels yet: add one on the admin’s Audio channels page to talk to other stations. Typed messages can still show on screens." %}</p>
     <form id="announce-form" data-url="{% url 'screens_announce' %}" class="screens-form">
-        <textarea class="input" name="text" rows="3" maxlength="200" required placeholder="{% trans 'e.g. Fresh cardamom buns just came out of the oven' %}" aria-label="{% trans 'Announcement' %}"></textarea>
-        <button class="btn btn-primary">{% trans "Show on screens" %}</button>
-        <p class="hint">{% trans "Screens with the staff announcement pop-up show it." %}</p>
+        <div class="overline" id="talk-type-title">{% trans "Or type it, and it’s read out" %}</div>
+        <textarea class="input" name="text" rows="3" maxlength="200" required placeholder="{% trans 'e.g. Fresh cardamom buns just came out of the oven' %}" aria-labelledby="talk-type-title"></textarea>
+        <label class="talk-check"><input type="checkbox" name="screens" id="talk-screens"> <span>{% trans "Also show it on screens" %}<span class="sub">{% trans "Screens with the staff announcement pop-up show it, and read it out on their channel." %}</span></span></label>
+        <button class="btn btn-primary" id="announce-send">{% trans "Say it" %}</button>
     </form>
 </dialog>
 
@@ -598,4 +629,5 @@
 
 {% block scripts %}
 <script type="module" src="{% static 'pos_server/register.js' %}"></script>
+<script type="module" src="{% static 'pos_server/register-talk.js' %}"></script>
 {% endblock %}

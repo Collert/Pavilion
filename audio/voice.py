@@ -1,7 +1,9 @@
 """
 Voice channels: push-to-talk relayed over a WebSocket at /ws/voice/<channel id> (routed in pavilion/asgi.py).
 
-Anyone may listen (screens are the speakers; public ones aren't signed in). Talking needs a signed-in staff account.
+Anyone may listen (screens are the speakers; public ones aren't signed in). Talking needs a signed-in staff account
+that can open the Audio app, the register or order marking (TALKERS: the register's Talk sheet and the order marking
+screen's rail talk too).
 A talker's page sends {"type": "start"}, then Opus packets as binary messages (20 ms each, 48 kHz mono, encoded with
 WebCodecs), then {"type": "stop"}. One talker at a time per channel, like a radio: whoever holds the channel ("the
 floor", kept in the cache) talks; someone else gets {"type": "busy"} until it's free.
@@ -31,6 +33,7 @@ FLOOR_SECONDS = 15  # a talker who goes silent without saying "stop" loses the c
 MAX_FRAME = 4000  # bytes: a 20 ms Opus packet is far smaller
 LOG_SECONDS = 3600  # recent messages are kept for an hour
 LOG_SIZE = 40
+TALKERS = ("app.audio", "app.register", "app.marking")  # who may talk: any of these apps
 
 
 def topic(channel_id):
@@ -104,7 +107,7 @@ def _who(scope, channel_id):
     user_id = store.get("_auth_user_id")
     user = get_user_model().objects.filter(pk=user_id, is_active=True, is_staff=True).first() if user_id else None
     from users.access import can
-    return True, person(user) if user and can(user, "app.audio") else None
+    return True, person(user) if user and any(can(user, code) for code in TALKERS) else None
 
 
 async def voice_socket(scope, receive, send, channel_id):

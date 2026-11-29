@@ -71,6 +71,9 @@ def order_marking(request):
     The kitchen display (KDS). ?filter=<station code> (repeatable, or comma-separated) picks the stations this
     screen works for; without it the screen covers every station. ?auto-ready=<min>&auto-pickup=<min> turn on the
     screen's auto steps (run by the screen, see order-marking.js), timed from OrderStation.confirmed_at/ready_at.
+    ?audio-music=<id>&audio-voice=<id>&audio-duck=<0-100> play a music and a voice channel here, the music ducked while
+    the voice speaks, and put push-to-talk on the voice channel in the rail (audio/kds.py; the admin's Devices page
+    builds these links).
 
     GET renders the screen with every active order (the screen filters them and refetches `active_orders` on
     each SSE "orders" event). POST {orderId, action, filters} acts for the stations in `filters`:
@@ -82,7 +85,10 @@ def order_marking(request):
     if request.method == "GET":
         stations = station_list()
         codes = [station["code"] for station in stations]
+        from audio import kds
+        audio = kds.lanes(request.GET)
         return render(request, "pos_server/order-marking.html", {
+            "audio": audio,
             "orders": [collect_order(order) for order in orders_for_screens(active_orders_queryset().order_by("start_time"))],
             "filters": station_filters(request.GET.getlist("filter"), codes),
             "stations": stations,

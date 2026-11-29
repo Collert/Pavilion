@@ -390,10 +390,17 @@ nudge).
   (`ready_at`), and while another station is still on it, tries again every minute. Not for deliveries. The screen
   runs these (every 5 s, on the server's clock), so they only happen while a screen with them on is open. Cards show
   the countdown.
+- **Sound** (2026-11-29, `audio/kds.py`): `?audio-music=<channel id>&audio-voice=<channel id>&audio-duck=<0-100>` plays
+  one music and one voice channel through the Screens player (`screens/audio-player.js`, loaded by `kds-audio.js`
+  only when the address picks one): the voice always comes first, and the music drops to `audio-duck` percent
+  (default 20) while it speaks. With a voice channel the rail gets **Talk** (hold it, or hold `T`): push-to-talk on
+  that channel (`audio/talk.js`); while this screen talks, the player mutes its own voice channel here and ducks the
+  music (`selfTalking`). To talk on another channel, use the Audio app. Nobody sets this on the screen: the admin's
+  Devices page builds the link (§6.8).
 - `Enter` keeps the order open; a card only moves on when its order leaves the screen.
 - Keyboard only (hints are shown as `<kbd>` labels): `↑`/`↓` open the previous/next order (scrolled into view),
   `PgUp`/`PgDn` scroll, `Enter` = the open order's next step (confirm / mark ready / picked up), `Esc` rejects an
-  unconfirmed order, `F` filter, `A` auto, `S` the Availability popup (it takes the keyboard until closed). In the reject sheet `Ctrl`+`1…6` toggle quick reasons, typing goes into the reason box, `Enter`
+  unconfirmed order, `F` filter, `A` auto, hold `T` to talk (with a voice channel), `S` the Availability popup (it takes the keyboard until closed). In the reject sheet `Ctrl`+`1…6` toggle quick reasons, typing goes into the reason box, `Enter`
   rejects, `Esc` cancels. In the filter sheet `1…9` toggle stations, `A` selects all, `Enter`/`Esc` close.
   Browsers may keep `Ctrl`+digit for switching tabs: run the KDS in kiosk/app mode, or use `Alt`+digit.
 
@@ -565,7 +572,10 @@ someone with `admin.devices.edit` names it or picks an existing one, or a device
 its token reconnects by itself). `?device-token=<token>` works on any link (`DeviceTokenMiddleware`: sets the cookie, then
 reloads without it), for kiosks that wipe cookies. The admin's Devices page (Settings) lists devices with their code and
 kiosk links, adds, renames, gives a new code (old links stop) and removes them. `EligibleDevice.token` is unique and
-`created_at` records when it was added.
+`created_at` records when it was added. Under the kiosk links, **Kitchen display link** (`devices.kds_builder`, a GET
+form that updates as you change it) builds the device's order marking link: the stations it covers (`filter`), the
+auto steps (`auto-ready`, `auto-pickup`), a music and a voice channel and the music's level while the voice speaks
+(`audio-*`, §6.3). Copy it and open it on the kitchen computer.
 
 POS/KDS views use `device_required`: when `ENFORCE_DEVICE_CHECK` is on (default in production), the browser needs a
 signed HttpOnly `pavilion_device` cookie for a registered `EligibleDevice`. Unregistered browsers are redirected to
@@ -808,7 +818,7 @@ shared styles in `admin_portal/static/admin_portal/admin.css`, one CSS file per 
   Screen settings also turn on sessions and list the screen's sessions ("Showing on": who paired, last seen, the
   code; removing one sends its display back to the session list). Apps → Screens (`screens/views.py: index`) opens a
   screen, or for one with sessions its session picker (`sessions`: open one, or start a named one). The register's
-  Screens sheet pairs with a session by code and sends staff announcements; while paying it posts the order to its
+  Screen & terminal sheet pairs with a session by code (staff announcements are in its Talk sheet, §6.13); while paying it posts the order to its
   session (`summary`), which the `order_summary` pop-up shows on that display only.
   The Audio tab (visual only for now) lists the screen's audio channels (`Screen.audio`, music or voice, top one
   wins): name, order, type, source, the level it drops to while a channel above plays, what uses it, and a "How they
@@ -1105,6 +1115,16 @@ staff member; designs `AudioRail`, `AudioChannels`, `AudioMusic`, `AudioVoice`; 
   talking, a call playing), a waveform, a chime for everyone, and this device's speaker on/off and volume (it plays
   the channel too). Recent lists the last hour: who talked and for how long (voices aren't recorded), and order
   calls, which play again on this device only (`voice.recent()`, kept in the cache; `voice.talking()` is who's on).
+- **Who may talk** (`voice.TALKERS`): staff who can open the Audio app, the register or order marking. Anyone may
+  listen. Outside the Audio app, push-to-talk is `audio/static/audio/talk.js` (`createTalker`: its own socket, the
+  microphone opened on the first press), used by:
+  - **The register's Talk sheet** (header button "Talk", next to Screen and Menu; `register-talk.js`, 2026-11-29):
+    pick a voice channel (kept in the register's localStorage; the button shows it), hold to talk, or type a
+    message that's spoken on that channel (`screens.views.announce` with `channel`; `audio.calls.speak(text, popup,
+    channels)`) and, ticked "Also show it on screens", shown by screens with the announcement pop-up and spoken on
+    their channels too (each channel hears it once). With no voice channels it only shows on screens. The socket and
+    microphone are open only while the sheet is. Announcements used to be in the Screen & terminal sheet.
+  - **The order marking screen** (§6.3): one music and one voice channel from its address.
 
 ### 6.14 Web push and the installable apps (`push/`, `online_store/app.py`)
 

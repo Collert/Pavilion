@@ -153,6 +153,39 @@ dongle to use it ("New visual dongle"), then picks its screen.
                 {% endfor %}
             </div>
         </section>
+
+        {% with k=x.kds %}
+        <section class="card tm-card pm-card" id="dv-kds">
+            <h2 class="disp tm-h2">{% trans "Kitchen display link" %}</h2>
+            <div class="small muted strong">{% trans "Set up a kitchen screen here, then open the link on it: the stations it covers, its auto steps and what it plays are all in the link, so nobody has to set them on the screen." %}</div>
+            <form method="get" class="dv-kds" data-search>
+                <input type="hidden" name="sel" value="{{ x.d.id }}">
+                <div><span class="lbl">{% trans "Stations" %}</span>
+                    <div class="dv-chips">
+                        {% for st in k.stations %}<label class="dv-chip"><input type="checkbox" name="kf" value="{{ st.code }}"{% if st.on %} checked{% endif %}><span>{{ st.name }}</span></label>{% empty %}<span class="small muted">{% trans "No stations yet." %}</span>{% endfor %}
+                    </div>
+                    <div class="em-hint">{% trans "None ticked: every station." %}</div></div>
+                <div class="dg-two">
+                    <label><span class="lbl">{% trans "Mark ready after" %}</span><span class="dv-unit"><input class="field" type="number" name="kr" min="1" max="240" inputmode="numeric" value="{{ k.kr|default_if_none:'' }}" placeholder="{% trans 'Off' %}"><span class="small muted">{% trans "min" %}</span></span></label>
+                    <label><span class="lbl">{% trans "Mark picked up after" %}</span><span class="dv-unit"><input class="field" type="number" name="kp" min="1" max="240" inputmode="numeric" value="{{ k.kp|default_if_none:'' }}" placeholder="{% trans 'Off' %}"><span class="small muted">{% trans "min" %}</span></span></label>
+                </div>
+                <div class="dg-two">
+                    <label><span class="lbl">{% trans "Music channel" %}</span>
+                        <select class="field" name="km"><option value="">{% trans "No music" %}</option>{% for c in k.music %}<option value="{{ c.id }}"{% if c.id == k.km %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+                    <label><span class="lbl">{% trans "Voice channel" %}</span>
+                        <select class="field" name="kv"><option value="">{% trans "No voice" %}</option>{% for c in k.voice %}<option value="{{ c.id }}"{% if c.id == k.kv %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+                </div>
+                <div class="em-hint">{% trans "The screen plays both through its speaker. People there hold Talk in its rail (or the T key) to talk on the voice channel." %}</div>
+                {% if k.km and k.kv %}
+                <label><span class="lbl">{% trans "Music while someone talks" %}</span><span class="dv-unit"><input class="field" type="number" name="kd" min="0" max="100" inputmode="numeric" value="{{ k.kd }}"><span class="small muted">%</span></span>
+                    <span class="em-hint">{% trans "The music drops to this share of its volume while the voice channel speaks (0 stops it), then comes back." %}</span></label>
+                {% else %}<input type="hidden" name="kd" value="{{ k.kd }}">{% endif %}
+                <noscript><button class="em-soft">{% trans "Make the link" %}</button></noscript>
+            </form>
+            <div data-calc><span class="lbl">{% trans "Link" %}</span>
+                <div class="dv-copy"><code class="pm-code" id="dv-kds-url">{{ k.url }}</code><button type="button" class="em-soft" data-copy="dv-kds-url">{% trans "Copy" %}</button></div></div>
+        </section>
+        {% endwith %}
     </div>
     {% endif %}
 </div>

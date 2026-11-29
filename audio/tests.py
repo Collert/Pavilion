@@ -399,3 +399,123 @@ class OrderCallTests(TestCase):
         with mock.patch("misc_tools.speech.speech_mp3") as speech:
             speak("Hello", "order_ready")
         speech.assert_not_called()
+
+
+class KitchenAudioTests(TestCase):
+    """audio/kds.py: the order marking screen plays one music and one voice channel from its address and talks on the
+    voice one; the register's Talk sheet talks and reads typed messages out; the admin's Devices page builds the link."""
+
+    def setUp(self):
+        self.music = AudioChannel.objects.create(name="Dining room", kind="music")
+        self.voice = AudioChannel.objects.create(name="Kitchen", kind="voice")
+        self.gone = AudioChannel.objects.create(name="Old", kind="voice", archived=True)
+
+    def test_lanes_from_the_address(self):
+        from . import kds
+        out = kds.lanes({"audio-music": str(self.music.id), "audio-voice": str(self.voice.id), "audio-duck": "35"})
+        self.assertEqual([lane["kind"] for lane in out["lanes"]], ["voice", "music"])  # the voice always comes first
+        self.assertEqual(out["lanes"][1]["keep"], 35)
+        self.assertEqual(out["lanes"][1]["now"], reverse("audio_now", args=[self.music.id]))
+        self.assertEqual(out["voice"], {"id": self.voice.id, "name": "Kitchen", "ws": f"/ws/voice/{self.voice.id}"})
+        self.assertEqual(kds.lanes({"audio-music": str(self.music.id), "audio-voice": "x", "audio-duck": "500"})["lanes"][0]["keep"], 100)
+        self.assertEqual(kds.lanes({"audio-voice": str(self.voice.id), "audio-music": str(self.music.id), "audio-duck": "500"})["lanes"][1]["keep"], 100)
+        self.assertEqual(kds.lanes({"audio-voice": str(self.voice.id), "audio-music": str(self.music.id)})["lanes"][1]["keep"], kds.DEFAULT_DUCK)
+        # archived channels, or the wrong kind, play nothing
+        self.assertEqual(kds.lanes({"audio-voice": str(self.gone.id), "audio-music": str(self.voice.id)})["lanes"], [])
+        self.assertEqual(kds.query(self.music.id, None, 50), [("audio-music", str(self.music.id))])
+        self.assertEqual(kds.query(3, 4, -5), [("audio-music", "3"), ("audio-voice", "4"), ("audio-duck", "0")])
+
+    def test_order_marking_plays_and_talks(self):
+        cook = crew(User.objects.create_user("cook", password="x", is_staff=True), "app.marking")
+        self.client.force_login(cook)
+        plain = self.client.get(reverse("order_marking")).content.decode()
+        self.assertNotIn("screen-audio", plain)
+        self.assertNotIn("talk-ptt", plain)
+        page = self.client.get(reverse("order_marking"), {"audio-music": self.music.id, "audio-voice": self.voice.id,
+                                                          "audio-duck": 10}).content.decode()
+        self.assertIn('id="screen-audio"', page)
+        self.assertIn('id="talk-ptt"', page)
+        self.assertIn("pos_server/kds-audio.js", page)
+        music_only = self.client.get(reverse("order_marking"), {"audio-music": self.music.id}).content.decode()
+        self.assertIn('id="screen-audio"', music_only)
+        self.assertNotIn('id="talk-ptt"', music_only)  # nothing to talk on
+
+    def test_who_may_talk(self):
+        from django.conf import settings
+        from importlib import import_module
+        store = import_module(settings.SESSION_ENGINE).SessionStore()
+
+        def who(user):
+            store["_auth_user_id"] = str(user.pk)
+            store.save()
+            scope = {"headers": [(b"cookie", f"{settings.SESSION_COOKIE_NAME}={store.session_key}".encode())]}
+            return voice._who.func(scope, self.voice.id)
+        cook = crew(User.objects.create_user("cook", password="x", is_staff=True, first_name="Dana"), "app.marking")
+        self.assertEqual(who(cook)[1]["first"], "Dana")
+        cashier = crew(User.objects.create_user("cashier", password="x", is_staff=True), "app.register")
+        self.assertIsNotNone(who(cashier)[1])
+        nobody = crew(User.objects.create_user("baker", password="x", is_staff=True), "app.cookery")
+        self.assertEqual(who(nobody), (True, None))  # listens, can't talk
+        self.assertEqual(voice._who.func({"headers": []}, self.gone.id), (False, None))
+
+    def test_typed_messages_are_read_out_on_the_picked_channel(self):
+        from screens.models import Screen
+        screen_channel = AudioChannel.objects.create(name="Dining calls", kind="voice")
+        Screen.objects.create(name="Board", slug="board-talk", layout={"widget": "clock"},
+                              audio=[{"id": "c1", "widget": "voice_channel", "params": {"channel": screen_channel.id}}],
+                              popups=[{"widget": "announcement", "params": {"channel": "c1"}}])
+        cashier = crew(User.objects.create_user("cashier", password="x", is_staff=True), "app.register")
+        self.client.force_login(cashier)
+        url = reverse("screens_announce")
+
+        def say(**body):
+            return self.client.post(url, json.dumps(body), content_type="application/json")
+        with mock.patch("misc_tools.speech.speech_mp3", return_value=b"ID3mp3"), \
+                mock.patch("audio.voice.broadcast") as broadcast, mock.patch("screens.popups.record") as record, \
+                tempfile.TemporaryDirectory() as media, self.settings(MEDIA_ROOT=media):
+            self.assertEqual(say(text="Need hands at the pass", channel=self.voice.id).json()["channels"], [self.voice.id])
+            self.assertEqual([c.args[0] for c in broadcast.call_args_list], [self.voice.id])  # only that channel
+            record.assert_not_called()  # not on screens unless ticked
+            broadcast.reset_mock()
+            self.assertTrue(say(text="Buns are out", channel=self.voice.id, screens=True).json()["screens"])
+            self.assertEqual(sorted(c.args[0] for c in broadcast.call_args_list), sorted([self.voice.id, screen_channel.id]))
+            record.assert_called_once()
+            broadcast.reset_mock()
+            self.assertEqual(say(text="Old way").status_code, 200)  # no channel: the screens, as before
+            self.assertEqual([c.args[0] for c in broadcast.call_args_list], [screen_channel.id])
+        self.assertEqual(say(text="Hi", channel=self.gone.id).status_code, 400)
+        self.assertEqual(say(text="Hi", screens=False).status_code, 400)
+        self.assertEqual(say(text=" ", channel=self.voice.id).status_code, 400)
+
+    def test_register_talk_sheet(self):
+        cashier = crew(User.objects.create_user("cashier", password="x", is_staff=True))
+        self.client.force_login(cashier)
+        response = self.client.get(reverse("pos"))
+        boot = response.context["boot"]
+        self.assertEqual(boot["voiceChannels"], [{"id": self.voice.id, "name": "Kitchen", "ws": f"/ws/voice/{self.voice.id}"}])
+        page = response.content.decode()
+        self.assertIn('id="talk-sheet"', page)
+        sheet = page[page.index('id="screens-sheet"'):page.index('id="talk-sheet"')]
+        self.assertNotIn("announce-form", sheet)  # announcements left the Screen & terminal sheet
+
+    def test_devices_page_builds_the_kitchen_link(self):
+        from urllib.parse import parse_qs, urlsplit
+
+        from pos_server.models import EligibleDevice, Station
+        Station.objects.get_or_create(code="grill", defaults={"name": "Grill"})
+        Station.objects.get_or_create(code="bar", defaults={"name": "Bar"})
+        device = EligibleDevice.objects.create(name="Kitchen TV")
+        owner = User.objects.create_superuser("owner", password="x")
+        self.client.force_login(owner)
+        response = self.client.get(reverse("admin_devices"), {"sel": device.id, "kf": ["grill"], "km": self.music.id,
+                                                              "kv": self.voice.id, "kd": 30, "kr": 12, "kp": "0"})
+        url = response.context["x"]["kds"]["url"]
+        parts = urlsplit(url)
+        self.assertEqual(parts.path, reverse("order_marking"))
+        self.assertEqual(parse_qs(parts.query), {"device-token": [str(device.token)], "filter": ["grill"], "auto-ready": ["12"],
+                                                 "audio-music": [str(self.music.id)], "audio-voice": [str(self.voice.id)],
+                                                 "audio-duck": ["30"]})
+        self.assertContains(response, "Kitchen display link")
+        codes = list(Station.objects.filter(archived=False).values_list("code", flat=True))
+        every = self.client.get(reverse("admin_devices"), {"sel": device.id, "kf": codes}).context["x"]["kds"]["url"]
+        self.assertEqual(parse_qs(urlsplit(every).query), {"device-token": [str(device.token)]})  # every station: no filter
