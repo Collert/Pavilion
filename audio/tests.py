@@ -385,7 +385,7 @@ class OrderCallTests(TestCase):
                               popups=[{"widget": "order_ready", "params": {"channel": "c1", "speak": False}}])
         with tempfile.TemporaryDirectory() as media, self.settings(MEDIA_ROOT=media),                 mock.patch("misc_tools.speech.speech_mp3", return_value=b"ID3mp3") as speech,                 mock.patch("audio.voice.broadcast") as broadcast:
             order_ready.send(sender=Order, order=SimpleNamespace(channel="web", name="Priya Singh", id=142))
-            speech.assert_called_once_with("Order for Priya S. is ready.")
+            speech.assert_called_once_with("Order for Priya S. is ready.", chime=True)
             self.assertEqual([c.args[0] for c in broadcast.call_args_list], [calls.id])  # not the silent screen's
             clip = broadcast.call_args.args[1]
             self.assertEqual(clip["type"], "clip")
@@ -517,11 +517,16 @@ class TextChannelTests(TestCase):
             message = text.post(self.notes, "  We're out of   oat milk ", self.andrew)
             self.assertEqual(message.text, "We're out of oat milk")
             self.assertEqual(message.by_name, "Andrew D")
-            speak.assert_called_once_with("Andrew says: We're out of oat milk", channels=[self.intercom.id])
+            speak.assert_called_once_with("Andrew says: We're out of oat milk", channels=[self.intercom.id], chime=True)
             record.assert_called_once_with("announcement", {"text": "We're out of oat milk", "by": "Andrew", "channel": self.notes.id})
             speak.reset_mock()
             text.post(self.counter, "Buns are out", self.andrew)
-            speak.assert_called_once_with("Buns are out", channels=[self.intercom.id])  # no name on this one
+            speak.assert_called_once_with("Buns are out", channels=[self.intercom.id], chime=True)  # no name on this one
+            speak.reset_mock()
+            AudioChannel.objects.filter(pk=self.counter.pk).update(chime=False)
+            self.counter.refresh_from_db()
+            text.post(self.counter, "Buns are out", self.andrew)
+            speak.assert_called_once_with("Buns are out", channels=[self.intercom.id], chime=False)  # no chime either
             speak.reset_mock()
             text.post(self.quiet, "Just a note", self.andrew)
             speak.assert_not_called()  # not read out
@@ -613,3 +618,42 @@ class TextChannelTests(TestCase):
         self.assertEqual((made.kind, made.speak, made.speak_on_id, made.say_name), ("text", True, calls.id, False))
         board.refresh_from_db()
         self.assertEqual(board.popups[0]["params"], {"style": "full", "channels": [made.id]})
+
+
+class TextChannelTargetingTests(TestCase):
+    """A text channel's message is read out only on its own voice channel: a screen showing the message speaks it only
+    when its Audio tab plays that channel (admin_portal/screens.py: heard_here says so in the editor)."""
+
+    def test_only_the_named_voice_channel_hears_it(self):
+        from . import text
+        calls = AudioChannel.objects.create(name="Order calls", kind="voice")
+        announcements = AudioChannel.objects.create(name="Announcements", kind="voice")
+        staff = AudioChannel.objects.create(name="Staff announcements", kind="text", speak=True, speak_on=announcements, say_name=False)
+        quiet = AudioChannel.objects.create(name="Notes", kind="text")
+        heard = AudioChannel.objects.create(name="Counter", kind="text", speak=True, speak_on=calls)
+        user = crew(User.objects.create_user("andrew", password="x", is_staff=True), "app.register")
+        with tempfile.TemporaryDirectory() as media, self.settings(MEDIA_ROOT=media), \
+                mock.patch("misc_tools.speech.speech_mp3", return_value=b"ID3mp3") as speech, \
+                mock.patch("audio.voice.broadcast") as broadcast:
+            text.post(staff, "Closing in ten minutes", user)
+        self.assertEqual([c.args[0] for c in broadcast.call_args_list], [announcements.id])  # never Order calls
+        speech.assert_called_once_with("Closing in ten minutes", chime=True)
+        from admin_portal.screens import heard_here
+        draft = {"audio": [{"id": "c1", "widget": "voice_channel", "params": {"channel": calls.id}}]}
+        notes = heard_here(draft, [staff.id, quiet.id, heard.id])
+        self.assertEqual(len(notes), 3)
+        self.assertIn("Announcements, which this screen doesn’t play", notes[2])  # sorted by name: Counter, Notes, Staff…
+        self.assertIn("read out here (on Order calls)", notes[0])
+        self.assertIn("isn’t read out loud", notes[1])
+
+    def test_admin_chime_toggle(self):
+        from admin_portal import audio as admin_audio
+        voice = AudioChannel.objects.create(name="Intercom", kind="voice")
+        notes = AudioChannel.objects.create(name="Kitchen notes", kind="text", speak=True, speak_on=voice)
+        draft = admin_audio.draft_of()
+        draft["sel"] = next(i for i, r in enumerate(draft["rows"]) if r["id"] == notes.id)
+        self.assertTrue(draft["rows"][draft["sel"]]["chime"])
+        admin_audio.apply_op(draft, "tog:chime", {})
+        admin_audio.save(draft)
+        notes.refresh_from_db()
+        self.assertFalse(notes.chime)

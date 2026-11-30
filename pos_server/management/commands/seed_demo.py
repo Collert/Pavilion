@@ -1381,13 +1381,13 @@ class Command(BaseCommand):
                                   ("Intercom", "voice", "Managers' phones on the floor.")):
             AudioChannel.objects.get_or_create(name=name, defaults={"kind": kind, "notes": notes})
         # Text channels: the counter's messages show on the order board and are read out there without a name; kitchen
-        # notes go to the managers' Intercom as "Dana says: …"
+        # notes go to the managers' Intercom as "Dana says: …", without a chime
         counter, _made = AudioChannel.objects.get_or_create(name="Front counter", defaults={
             "kind": "text", "notes": "Shown on the order board.", "speak": True,
             "speak_on": AudioChannel.objects.get(name="Order calls"), "say_name": False})
         kitchen, made = AudioChannel.objects.get_or_create(name="Kitchen notes", defaults={
             "kind": "text", "notes": "Read out on the Intercom.", "speak": True,
-            "speak_on": AudioChannel.objects.get(name="Intercom"), "say_name": True})
+            "speak_on": AudioChannel.objects.get(name="Intercom"), "say_name": True, "chime": False})
         if made:
             from audio.models import ChannelMessage
             dana = User.objects.filter(username="cashier").first()

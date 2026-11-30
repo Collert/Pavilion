@@ -1303,17 +1303,17 @@ msgstr "Набране повідомлення все одно спрацює."
 msgid "Announce"
 msgstr "Оголосити"
 
-#: pos_server/static/pos_server/register-talk.js:88
+#: pos_server/static/pos_server/register-talk.js:87
 #, javascript-format
 msgid "Read out on %s, with your name"
 msgstr "Буде прочитано в %s з вашим ім’ям"
 
-#: pos_server/static/pos_server/register-talk.js:89
+#: pos_server/static/pos_server/register-talk.js:88
 #, javascript-format
 msgid "Read out on %s"
 msgstr "Буде прочитано в %s"
 
-#: pos_server/static/pos_server/register-talk.js:91
+#: pos_server/static/pos_server/register-talk.js:90
 #, javascript-format
 msgid "shown on %s screen"
 msgid_plural "shown on %s screens"
@@ -1322,15 +1322,15 @@ msgstr[1] "показано на %s екранах"
 msgstr[2] "показано на %s екранах"
 msgstr[3] "показано на %s екрана"
 
-#: pos_server/static/pos_server/register-talk.js:92
+#: pos_server/static/pos_server/register-talk.js:91
 msgid "Only people reading this channel in the Audio app see it."
 msgstr "Його побачать лише ті, хто читає цей канал у застосунку «Аудіо»."
 
-#: pos_server/static/pos_server/register-talk.js:152
+#: pos_server/static/pos_server/register-talk.js:151
 msgid "The message wasn't sent."
 msgstr "Повідомлення не надіслано."
 
-#: pos_server/static/pos_server/register-talk.js:157
+#: pos_server/static/pos_server/register-talk.js:156
 #, javascript-format
 msgid "Sent to %s"
 msgstr "Надіслано в %s"

@@ -38,7 +38,7 @@
       "default": [],
       "source": "channels:text",
       "label": "Show messages from",
-      "help": "Text channels. Whether a message is also read out is set on the channel, in Store › Audio channels."
+      "help": "Text channels. A message is also spoken here only if its channel reads it out on a voice channel this screen plays (Audio tab)."
     }
   }
 }

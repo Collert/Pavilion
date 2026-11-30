@@ -67,7 +67,7 @@ def live_voice(ids) -> set:
     return set(AudioChannel.objects.filter(id__in=ids, kind=AudioChannel.VOICE, archived=False).values_list("id", flat=True)) if ids else set()
 
 
-def _speak(text, popup=None, extra=()):
+def _speak(text, popup=None, extra=(), chime=True):
     from misc_tools.speech import speech_mp3
 
     from pavilion.realtime import publish
@@ -77,7 +77,7 @@ def _speak(text, popup=None, extra=()):
         channels = (channels_for(popup) if popup else set()) | live_voice(extra)
         if not channels:
             return
-        audio = speech_mp3(text)
+        audio = speech_mp3(text, chime=chime)
         name = default_storage.save(f"{CALLS_DIR}/{uuid.uuid4().hex[:12]}.mp3", ContentFile(audio))
         url = default_storage.url(name)
         for channel in channels:
@@ -91,13 +91,14 @@ def _speak(text, popup=None, extra=()):
         close_old_connections()
 
 
-def speak(text, popup=None, channels=()):
+def speak(text, popup=None, channels=(), chime=True):
     """Say `text` on the voice channels screens picked for `popup`, and on `channels` (ids: a text channel's voice
-    channel). Each channel hears it once."""
+    channel), after a chime unless `chime` is off. Each channel hears it once, and only those channels: a screen
+    hears it only if it plays one of them (its Audio tab)."""
     if background:
-        threading.Thread(target=_speak, args=(text, popup, tuple(channels)), daemon=True).start()
+        threading.Thread(target=_speak, args=(text, popup, tuple(channels), chime), daemon=True).start()
     else:
-        _speak(text, popup, tuple(channels))
+        _speak(text, popup, tuple(channels), chime)
 
 
 def order_ready(name, number):

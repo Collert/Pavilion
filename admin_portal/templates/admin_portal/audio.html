@@ -31,7 +31,7 @@ or archiving keeps what's changed until Save.
     <input type="hidden" name="ch-{{ forloop.counter0 }}-id" value="{{ r.id }}"><input type="hidden" name="ch-{{ forloop.counter0 }}-name" value="{{ r.name }}">
     <input type="hidden" name="ch-{{ forloop.counter0 }}-kind" value="{{ r.kind }}"><input type="hidden" name="ch-{{ forloop.counter0 }}-notes" value="{{ r.notes }}">
     <input type="hidden" name="ch-{{ forloop.counter0 }}-speak" value="{% if r.speak %}1{% endif %}"><input type="hidden" name="ch-{{ forloop.counter0 }}-speak_on" value="{{ r.speak_on }}">
-    <input type="hidden" name="ch-{{ forloop.counter0 }}-say_name" value="{% if r.say_name %}1{% endif %}">
+    <input type="hidden" name="ch-{{ forloop.counter0 }}-say_name" value="{% if r.say_name %}1{% endif %}"><input type="hidden" name="ch-{{ forloop.counter0 }}-chime" value="{% if r.chime %}1{% endif %}">
     {% endif %}{% endfor %}
 
     <section class="st-list card" aria-label="{% trans 'Channels' %}">
@@ -56,7 +56,7 @@ or archiving keeps what's changed until Save.
     {% with e=a.e %}{% if e %}
     <section class="st-edit" aria-label="{% trans 'Channel settings' %}">
         <input type="hidden" name="ch-{{ e.k }}-id" value="{{ e.r.id }}"><input type="hidden" name="ch-{{ e.k }}-kind" value="{{ e.r.kind }}">
-        <input type="hidden" name="ch-{{ e.k }}-speak" value="{% if e.r.speak %}1{% endif %}"><input type="hidden" name="ch-{{ e.k }}-say_name" value="{% if e.r.say_name %}1{% endif %}">
+        <input type="hidden" name="ch-{{ e.k }}-speak" value="{% if e.r.speak %}1{% endif %}"><input type="hidden" name="ch-{{ e.k }}-say_name" value="{% if e.r.say_name %}1{% endif %}"><input type="hidden" name="ch-{{ e.k }}-chime" value="{% if e.r.chime %}1{% endif %}">
         {% if e.r.kind != "text" %}<input type="hidden" name="ch-{{ e.k }}-speak_on" value="{{ e.r.speak_on }}">{% endif %}
         <div class="card st-card">
             <div class="st-ident">
@@ -86,7 +86,7 @@ or archiving keeps what's changed until Save.
             <h2 class="disp card-title">{% trans "Read out loud" %}</h2>
             <div class="card-sub">{% trans "Say each message on a voice channel, for people listening there: screens, or someone with the Audio app on their phone." %}</div>
             <button class="au-toggle" name="op" value="tog:speak" role="switch" aria-checked="{% if e.r.speak %}true{% else %}false{% endif %}">
-                <span class="grow two-line"><span class="strong">{% trans "Read messages out loud" %}</span><span class="small muted">{% trans "Text to speech, after a chime" %}</span></span>
+                <span class="grow two-line"><span class="strong">{% trans "Read messages out loud" %}</span><span class="small muted">{% trans "Text to speech" %}</span></span>
                 <span class="switch{% if e.r.speak %} on{% endif %}"><span></span></span></button>
             {% if e.r.speak %}
             <label class="st-block top18"><span class="lbl">{% trans "On the voice channel" %}</span>
@@ -97,6 +97,10 @@ or archiving keeps what's changed until Save.
             <button class="au-toggle top18" name="op" value="tog:say_name" role="switch" aria-checked="{% if e.r.say_name %}true{% else %}false{% endif %}">
                 <span class="grow two-line"><span class="strong">{% trans "Say who sent it" %}</span><span class="small muted">{{ e.spoken }}</span></span>
                 <span class="switch{% if e.r.say_name %} on{% endif %}"><span></span></span></button>
+            <button class="au-toggle" name="op" value="tog:chime" role="switch" aria-checked="{% if e.r.chime %}true{% else %}false{% endif %}">
+                <span class="grow two-line"><span class="strong">{% trans "Play a chime first" %}</span><span class="small muted">{% trans "A short tone so people look up before the message" %}</span></span>
+                <span class="switch{% if e.r.chime %} on{% endif %}"><span></span></span></button>
+            <div class="small muted top18">{% trans "Only that voice channel hears it. A screen that shows this channel’s messages speaks them only if its Audio tab plays that voice channel; otherwise it just shows the text." %}</div>
             {% else %}<input type="hidden" name="ch-{{ e.k }}-speak_on" value="{{ e.r.speak_on }}">{% endif %}
         </div>
         {% endif %}

@@ -94,6 +94,7 @@ class AudioChannel(models.Model):
     speak_on = models.ForeignKey("self", null=True, blank=True, on_delete=models.SET_NULL, related_name="+",
                                  limit_choices_to={"kind": "voice"}, help_text="Text: the voice channel messages are read out on")
     say_name = models.BooleanField(default=True, help_text="Text: say who sent it first (“Andrew says: …”)")
+    chime = models.BooleanField(default=True, help_text="Text: play a chime before reading it out")
 
     class Meta:
         ordering = ["name"]

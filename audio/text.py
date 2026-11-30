@@ -3,7 +3,9 @@ Text channels (AudioChannel.TEXT): typed messages, from the register's Talk shee
 
 post() keeps the message (ChannelMessage, a week), shows it on screens whose announcement pop-up ticks this channel
 (screens/popups.py: record "announcement" with the channel), and, when the channel reads messages out loud, speaks it
-on its voice channel (audio/calls.py: speak), starting with "<first name> says:" when `say_name` is on. Speech is in
+on its voice channel (audio/calls.py: speak), after a chime when `chime` is on, starting with "<first name> says:"
+when `say_name` is on. Only that voice channel hears it: a screen whose announcement pop-up shows this channel speaks
+the message only if its Audio tab plays that voice channel; otherwise it just shows the text. Speech is in
 English (misc_tools/speech.py), so that phrase isn't translated.
 
 Who may post: the same staff who may talk (voice.TALKERS).
@@ -46,7 +48,7 @@ def post(channel: AudioChannel, text: str, user) -> ChannelMessage | None:
     record("announcement", {"text": text, "by": who["first"], "channel": channel.id})
     voice_id = channel.speak_on_id if channel.speak else None
     if voice_id:
-        calls.speak(spoken(channel, text, who["first"]), channels=[voice_id])
+        calls.speak(spoken(channel, text, who["first"]), channels=[voice_id], chime=channel.chime)
     publish("audio")
     return message
 

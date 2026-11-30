@@ -533,6 +533,24 @@ def source_options(draft) -> dict:
     return out
 
 
+def heard_here(draft, text_ids) -> list[str]:
+    """For the announcement pop-up's ticked text channels: whether this screen also speaks them. A text channel is
+    read out only on its own voice channel, so the screen hears it only if its Audio tab plays that channel."""
+    from audio.models import AudioChannel
+    playing = {(c.get("params") or {}).get("channel") for c in draft.get("audio", []) if c.get("widget") == "voice_channel"}
+    notes = []
+    for c in AudioChannel.objects.filter(id__in=text_ids or [], kind=AudioChannel.TEXT, archived=False).select_related("speak_on").order_by("name"):
+        voice = c.speak_on if c.speak and c.speak_on and not c.speak_on.archived else None
+        if voice is None:
+            notes.append(_("%(text)s: shown only (it isn’t read out loud).") % {"text": c.name})
+        elif voice.id in playing:
+            notes.append(_("%(text)s: shown and read out here (on %(voice)s).") % {"text": c.name, "voice": voice.name})
+        else:
+            notes.append(_("%(text)s: shown only. It’s read out on %(voice)s, which this screen doesn’t play: add it in the Audio tab to hear it here.")
+                         % {"text": c.name, "voice": voice.name})
+    return notes
+
+
 def _channel_name(entry):
     """The store channel a screen's audio entry plays, by name."""
     from audio.models import AudioChannel
@@ -634,8 +652,11 @@ def editor_page(screen, state) -> dict:
         if w is None:
             continue
         params = clean_params(w, spec.get("params"))
-        pops.append({"i": i, "w": w, "open": state["open_pop"] == i,
-                     "fields": [_field(n, p, params[n], options) for n, p in w.params.items()] if state["open_pop"] == i else []})
+        fields = [_field(n, p, params[n], options) for n, p in w.params.items()] if state["open_pop"] == i else []
+        for f in fields:
+            if f["control"] == "checks" and f["name"] == "channels":
+                f["notes"] = heard_here(draft, f["value"])
+        pops.append({"i": i, "w": w, "open": state["open_pop"] == i, "fields": fields})
     taken = {p.get("widget") for p in draft["popups"]}
     pop_lib = [{"name": n, "w": w, "added": n in taken} for n, w in registry.popups().items()]
     # audio channels

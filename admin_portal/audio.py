@@ -1,14 +1,15 @@
 """
 Audio channels (design: AdminAudio): the store's music, voice and text channels (audio.AudioChannel), the list
 filtered by type and the selected one: name, type, notes, the screens that use it (in what role, at what priority) and
-archiving; a text channel also says whether its messages are read out loud, on which voice channel, and whether the
-sender's name comes first (audio/text.py). One form with Save; new channels, type changes and archiving are part of
+archiving; a text channel also says whether its messages are read out loud, on which voice channel, whether the
+sender's name comes first and whether a chime plays before (audio/text.py). Only that voice channel hears it, so a
+screen speaks it only if its Audio tab plays that channel. One form with Save; new channels, type changes and archiving are part of
 the draft until it's saved.
 
 Saving a type change or an archive takes the channel off the screens that had it (their lower channels move up), and
 text channels stop reading out on a voice channel that went.
 
-    draft = {"rows": [{"id": 3 or "", "name", "kind", "notes", "speak", "speak_on": id or "", "say_name"}], "sel": index,
+    draft = {"rows": [{"id": 3 or "", "name", "kind", "notes", "speak", "speak_on": id or "", "say_name", "chime"}], "sel": index,
              "filter": "all"|"music"|"voice"|"text", "gone": [ids]}
 """
 from django.db import transaction
@@ -35,7 +36,7 @@ FILTERS = ("all", AudioChannel.MUSIC, AudioChannel.VOICE, AudioChannel.TEXT)
 
 def _row(c) -> dict:
     return {"id": c.id, "name": c.name, "kind": c.kind, "notes": c.notes, "speak": c.speak, "speak_on": c.speak_on_id or "",
-            "say_name": c.say_name}
+            "say_name": c.say_name, "chime": c.chime}
 
 
 def _int(value, default=0):
@@ -57,7 +58,7 @@ def from_post(post) -> dict:
         rows.append({"id": _int(post.get(f"ch-{k}-id")) or "", "name": post.get(f"ch-{k}-name", "").strip()[:60],
                      "kind": kind if kind in TYPES else AudioChannel.MUSIC, "notes": post.get(f"ch-{k}-notes", "").strip()[:140],
                      "speak": post.get(f"ch-{k}-speak") == "1", "speak_on": _int(post.get(f"ch-{k}-speak_on")) or "",
-                     "say_name": post.get(f"ch-{k}-say_name") == "1"})
+                     "say_name": post.get(f"ch-{k}-say_name") == "1", "chime": post.get(f"ch-{k}-chime") == "1"})
     sel = _int(post.get("sel"))
     flt = post.get("filter", "all")
     return {"rows": rows, "sel": min(max(sel, 0), max(len(rows) - 1, 0)), "filter": flt if flt in FILTERS else "all",
@@ -76,13 +77,13 @@ def apply_op(draft, op, post) -> str:
             draft["sel"] = shown[0]
     elif name == "kind" and arg in TYPES and rows:
         rows[draft["sel"]]["kind"] = arg
-    elif name == "tog" and arg in ("speak", "say_name") and rows:
+    elif name == "tog" and arg in ("speak", "say_name", "chime") and rows:
         rows[draft["sel"]][arg] = not rows[draft["sel"]][arg]
     elif name == "create":
         new_name = post.get("new_name", "").strip()[:60]
         kind = post.get("new_kind") if post.get("new_kind") in TYPES else AudioChannel.MUSIC
         if new_name:
-            rows.append({"id": "", "name": new_name, "kind": kind, "notes": "", "speak": False, "speak_on": "", "say_name": True})
+            rows.append({"id": "", "name": new_name, "kind": kind, "notes": "", "speak": False, "speak_on": "", "say_name": True, "chime": True})
             draft["sel"] = len(rows) - 1
             draft["filter"] = "all"
     elif name == "archive" and rows:
@@ -184,7 +185,8 @@ def save(draft):
     for r in draft["rows"]:
         text = r["kind"] == AudioChannel.TEXT
         values = {"name": r["name"], "kind": r["kind"], "notes": r["notes"], "speak": text and r["speak"] and bool(r["speak_on"]),
-                  "speak_on_id": (r["speak_on"] or None) if text else None, "say_name": r["say_name"] if text else True}
+                  "speak_on_id": (r["speak_on"] or None) if text else None, "say_name": r["say_name"] if text else True,
+                  "chime": r["chime"] if text else True}
         if r["id"]:
             before = AudioChannel.objects.filter(pk=r["id"]).values_list("kind", flat=True).first()
             if before and before != r["kind"]:
