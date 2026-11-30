@@ -1,8 +1,10 @@
 // The register's Talk sheet (the header's Talk button): pick a voice channel and hold the button to talk on it
 // (audio/talk.js), or pick a text channel and send it a message (audio/views.py: send_text). Where a message goes
 // depends on the text channel (screens whose announcement pop-up ticks it show it; it may be read out on a voice
-// channel): the line under the channels says. The channels picked are kept in this register's localStorage. The voice
-// channel's socket and the microphone are only open while the sheet is.
+// channel): the line under the channels says. The channels picked are kept in this register's localStorage.
+// The register listens to its voice channel all the time (unless "Play on this register" is off): others' voices and
+// order calls play here, and the header's Talk button turns amber with who's talking (red while you are). The
+// microphone is only open while the sheet is.
 
 import { $, el, post, toast } from "./staff-ui.js";
 import { createTalker } from "../audio/talk.js";
@@ -19,6 +21,9 @@ const keep = (key, value) => { try { localStorage.setItem(key, String(value || "
 let picked = channels.find((c) => c.id === stored(KEY)) || channels[0] || null;
 let textPicked = texts.find((c) => c.id === stored(TEXT_KEY)) || texts[0] || null;
 const remember = () => keep(KEY, picked?.id);
+const SPEAKER_KEY = "register-talk-speaker";
+let speakerOn = (() => { try { return localStorage.getItem(SPEAKER_KEY) !== "0"; } catch { return true; } })();
+const pill = $("#talk-open");
 
 const TEXT = {
     off: () => [gettext("Not connected"), gettext("Reconnecting…")],
@@ -37,11 +42,28 @@ function render(state = talker.state) {
     ptt.setAttribute("aria-pressed", String(state.mode === "talking"));
     ptt.classList.toggle("talking", state.mode === "talking");
     $("#talk-ptt-text").textContent = state.mode === "talking" ? gettext("Release to stop") : state.mode === "incoming" ? gettext("Channel busy") : gettext("Hold to talk");
-    $("#talk-pill-name").textContent = picked?.name || textPicked?.name || gettext("Announce");
-    $("#talk-pill-dot").hidden = state.mode !== "talking";
+    // the header's Talk button is the indicator: someone talking (or a call playing), or you
+    const live = state.mode === "incoming";
+    pill.classList.toggle("live", live || (state.clip && speakerOn));
+    pill.classList.toggle("talking", state.mode === "talking");
+    $("#talk-pill-name").textContent = state.mode === "talking" ? gettext("You’re live")
+        : live ? interpolate(gettext("%s is talking"), [state.who])
+        : picked?.name || textPicked?.name || gettext("Announce");
+    $("#talk-pill-dot").hidden = !live && state.mode !== "talking" && !(state.clip && speakerOn);
+    pill.setAttribute("aria-label", $("#talk-pill-name").textContent);
+    const speaker = $("#talk-speaker");
+    speaker.setAttribute("aria-checked", String(speakerOn));
+    speaker.querySelector(".switch").classList.toggle("on", speakerOn);
 }
 
-const talker = createTalker({ onChange: render });
+const talker = createTalker({ onChange: render, listen: true });
+talker.setVolume(speakerOn ? 100 : 0);
+$("#talk-speaker").addEventListener("click", () => {
+    speakerOn = !speakerOn;
+    keep(SPEAKER_KEY, speakerOn ? "1" : "0");
+    talker.setVolume(speakerOn ? 100 : 0);
+    render();
+});
 
 function renderChannels() {
     $("#talk-channels").replaceChildren(...channels.map((channel) => {
@@ -94,15 +116,16 @@ $("#talk-none").hidden = Boolean(channels.length || texts.length);
 $("#talk-open").addEventListener("click", () => {
     renderChannels();
     renderTexts();
-    if (picked) talker.connect(picked.ws);
+    if (picked && talker.state.channel !== picked.ws) talker.connect(picked.ws);
     render();
     sheet.showModal();
 });
 sheet.addEventListener("close", () => {
-    talker.connect(null);
-    talker.closeMic();
+    talker.release();
+    talker.closeMic();  // keeps listening; only the microphone goes
     render();
 });
+if (picked) talker.connect(picked.ws);
 
 ptt.addEventListener("pointerdown", (event) => {
     if (event.button > 0) return;

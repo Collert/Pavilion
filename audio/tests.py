@@ -473,6 +473,7 @@ class KitchenAudioTests(TestCase):
                                                  "speaksOn": "Kitchen", "sayName": False, "screens": 1}])
         page = response.content.decode()
         self.assertIn('id="talk-sheet"', page)
+        self.assertIn('id="talk-speaker"', page)  # the register plays its voice channel (it can be turned off)
         sheet = page[page.index('id="screens-sheet"'):page.index('id="talk-sheet"')]
         self.assertNotIn("message-form", sheet)  # messages left the Screen & terminal sheet
 

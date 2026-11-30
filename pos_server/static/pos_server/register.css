@@ -508,6 +508,21 @@
 .reg-talk-btn .menu-switch-name { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .reg-talk-btn #talk-pill-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .talk-dot { width: 8px; height: 8px; flex: none; border-radius: 4px; background: #E2442F; }
+/* The Talk button is the indicator: amber while someone talks on this register's channel, red while you do */
+.reg-talk-btn.live { background: #FFF1D9; box-shadow: inset 0 0 0 2px var(--amber); }
+.reg-talk-btn.live .talk-dot { background: var(--amber); animation: talk-ping 1.2s ease-out infinite; }
+.reg-talk-btn.talking { background: #FDE4E0; box-shadow: inset 0 0 0 2px #E2442F; }
+.reg-talk-btn.live svg { animation: talk-wiggle 1.2s ease-in-out infinite; }
+@keyframes talk-ping { 0% { box-shadow: 0 0 0 0 rgba(244, 169, 59, .7); } 100% { box-shadow: 0 0 0 8px rgba(244, 169, 59, 0); } }
+@keyframes talk-wiggle { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .reg-talk-btn.live .talk-dot, .reg-talk-btn.live svg { animation: none; } }
+.talk-speaker { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: none; border-radius: 14px; background: var(--soft);
+    color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+.talk-speaker .grow { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.talk-speaker .switch { width: 40px; height: 24px; flex: none; border-radius: 12px; padding: 3px; display: flex; background: #C9D3CD; transition: background-color .2s ease; }
+.talk-speaker .switch > span { width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(20, 38, 31, .3); transition: transform .2s ease; }
+.talk-speaker .switch.on { background: #12875A; }
+.talk-speaker .switch.on > span { transform: translateX(16px); }
 .talk-dot[hidden], .talk-voice[hidden], .talk-text[hidden], #talk-none[hidden] { display: none; }
 .talk-voice { display: grid; gap: 10px; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .talk-channels { display: flex; flex-wrap: wrap; gap: 8px; }

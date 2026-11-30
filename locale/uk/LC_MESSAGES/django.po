@@ -3444,7 +3444,7 @@ msgstr "Мінімум — це сума, наприклад 40."
 #: pos_server/templates/pos_server/register.html:524
 #: pos_server/templates/pos_server/register.html:543
 #: pos_server/templates/pos_server/register.html:589
-#: pos_server/templates/pos_server/register.html:620
+#: pos_server/templates/pos_server/register.html:624
 msgid "Close"
 msgstr "Закрити"
 
@@ -4675,7 +4675,7 @@ msgstr "Залишок %(v)s"
 #: gift_cards/templates/gift_cards/card.html:36
 #: pos_server/templates/pos_server/register.html:153
 #: pos_server/templates/pos_server/register.html:336
-#: pos_server/templates/pos_server/register.html:617
+#: pos_server/templates/pos_server/register.html:621
 msgid "Gift card"
 msgstr "Подарункова картка"
 
@@ -10262,7 +10262,7 @@ msgstr "Повідомлення для %(name)s"
 #: audio/templates/audio/text.html:37
 #: online_store/templates/themes/neighbourhood/catering_order.html:109
 #: pos_server/templates/pos_server/history.html:97
-#: pos_server/templates/pos_server/register.html:608
+#: pos_server/templates/pos_server/register.html:612
 msgid "Send"
 msgstr "Надіслати"
 
@@ -13399,7 +13399,7 @@ msgstr "Ел. пошта отримувача"
 #: audio/templates/audio/text.html:36 catering/models.py:183
 #: online_store/templates/themes/neighbourhood/gift_cards.html:65
 #: pos_server/templates/pos_server/register.html:351
-#: pos_server/templates/pos_server/register.html:604
+#: pos_server/templates/pos_server/register.html:608
 msgid "Message"
 msgstr "Повідомлення"
 
@@ -27030,22 +27030,30 @@ msgstr ""
 msgid "Talk to the team"
 msgstr "Говорити з командою"
 
-#: pos_server/templates/pos_server/register.html:607
+#: pos_server/templates/pos_server/register.html:603
+msgid "Play on this register"
+msgstr "Відтворювати на цій касі"
+
+#: pos_server/templates/pos_server/register.html:603
+msgid "Hear people talking and order calls on this channel."
+msgstr "Чути, хто говорить, і виклики замовлень у цьому каналі."
+
+#: pos_server/templates/pos_server/register.html:611
 msgid "e.g. Fresh cardamom buns just came out of the oven"
 msgstr "напр., Щойно з печі — свіжі булочки з кардамоном"
 
-#: pos_server/templates/pos_server/register.html:610
+#: pos_server/templates/pos_server/register.html:614
 msgid ""
 "No voice or text channels yet: add them on the admin’s Audio channels page."
 msgstr ""
 "Голосових і текстових каналів ще немає: додайте їх на сторінці «Аудіоканали» "
 "в адмінці."
 
-#: pos_server/templates/pos_server/register.html:618
+#: pos_server/templates/pos_server/register.html:622
 msgid "Scan the barcode"
 msgstr "Скануйте штрихкод"
 
-#: pos_server/templates/pos_server/register.html:623
+#: pos_server/templates/pos_server/register.html:627
 msgid "Camera"
 msgstr "Камера"
 

@@ -1122,8 +1122,10 @@ staff member; designs `AudioRail`, `AudioChannels`, `AudioMusic`, `AudioVoice`; 
   - **The register's Talk sheet** (header button "Talk", next to Screen and Menu; `register-talk.js`, 2026-11-29):
     pick a voice channel and hold to talk, or pick a text channel and send it a message (`views.send_text`); a line
     under the text channels says where it goes (read out on which voice channel, with your name or not; how many
-    screens show it). The picks are kept in the register's localStorage; the voice socket and microphone are open
-    only while the sheet is. Announcements used to be in the Screen & terminal sheet.
+    screens show it). The picks are kept in the register's localStorage. The register listens to its voice channel
+    all the time (`createTalker({listen: true})`: voices and clips play here; "Play on this register" turns it off),
+    and the header's Talk button is the indicator: amber with "<name> is talking" (or while a call plays), red while
+    you talk. The microphone is open only while the sheet is. Announcements used to be in the Screen & terminal sheet.
   - **The order marking screen** (§6.3): one music and one voice channel from its address.
 - **Text channels** (`AudioChannel.TEXT`, `audio/text.py`, 2026-11-29): typed messages (`ChannelMessage`, kept a
   week). `text.post()` stores one, records an "announcement" moment carrying the channel (screens' **Staff
