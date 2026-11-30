@@ -53,7 +53,6 @@ function render(state = talker.state) {
     pill.setAttribute("aria-label", $("#talk-pill-name").textContent);
     const speaker = $("#talk-speaker");
     speaker.setAttribute("aria-checked", String(speakerOn));
-    speaker.querySelector(".switch").classList.toggle("on", speakerOn);
 }
 
 const talker = createTalker({ onChange: render, listen: true });

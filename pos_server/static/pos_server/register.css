@@ -519,10 +519,9 @@
 .talk-speaker { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: none; border-radius: 14px; background: var(--soft);
     color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
 .talk-speaker .grow { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.talk-speaker .switch { width: 40px; height: 24px; flex: none; border-radius: 12px; padding: 3px; display: flex; background: #C9D3CD; transition: background-color .2s ease; }
-.talk-speaker .switch > span { width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(20, 38, 31, .3); transition: transform .2s ease; }
-.talk-speaker .switch.on { background: #12875A; }
-.talk-speaker .switch.on > span { transform: translateX(16px); }
+/* the switch is staff.css's (like the note sheet's), driven by the row's aria-checked */
+.talk-speaker[aria-checked=true] .switch { background: var(--brand); }
+.talk-speaker[aria-checked=true] .switch span { left: 28px; }
 .talk-dot[hidden], .talk-voice[hidden], .talk-text[hidden], #talk-none[hidden] { display: none; }
 .talk-voice { display: grid; gap: 10px; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .talk-channels { display: flex; flex-wrap: wrap; gap: 8px; }
