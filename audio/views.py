@@ -15,7 +15,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from pos_server.devices import api_app_required, app_required, safe_next_url
 
-from . import music, pages, voice
+from . import music, pages, text, voice
 from .models import AudioChannel
 
 CHIME = "misc_tools/announcement_chimes/a320-tritone-chime-104562.mp3"
@@ -56,7 +56,7 @@ def _page(request, template, context):
 def index(request):
     """All channels, or one type, with a search."""
     kind = request.GET.get("type", "all")
-    kind = kind if kind in ("all", "music", "voice") else "all"
+    kind = kind if kind in ("all", "music", "voice", "text") else "all"
     data = pages.channels_page(kind, request.GET.get("q", "")[:60])
     return _page(request, "audio/channels.html", {"p": data, "rail": data["rail"], "section": kind})
 
@@ -149,3 +149,35 @@ def talk(request, id):
     """The old push-to-talk address: the voice channel's page."""
     return redirect("audio_voice", id=id)
 
+
+
+def _text_channel(id):
+    return get_object_or_404(AudioChannel, pk=id, archived=False, kind=AudioChannel.TEXT)
+
+
+@app_required("app.audio")
+def text_channel(request, id):
+    """A text channel: its messages (the last week, newest at the bottom) and a box to send one."""
+    channel = _text_channel(id)
+    if request.method == "POST":
+        if not text.post(channel, request.POST.get("text", ""), request.user):
+            messages.error(request, _("Type a message first."))
+        return redirect("audio_text", id=channel.id)
+    return _page(request, "audio/text.html", {"t": pages.text_page(channel, request.user), "rail": pages.rail(channel.id),
+                                               "section": "text"})
+
+
+@require_POST
+def send_text(request, id):
+    """{"text"}: a message from the register's Talk sheet (or anything else staff use). JSON answer."""
+    if not text.can_post(request.user):
+        return JsonResponse({"message": _("Your groups don’t let you send messages.")}, status=403)
+    channel = _text_channel(id)
+    try:
+        body = json.loads(request.body)
+    except ValueError:
+        body = {}
+    sent = text.post(channel, body.get("text", "") if isinstance(body, dict) else "", request.user)
+    if sent is None:
+        return JsonResponse({"message": _("Type a message first.")}, status=400)
+    return JsonResponse({"ok": True, "spoken": bool(channel.speak and channel.speak_on_id), "channel": channel.name})

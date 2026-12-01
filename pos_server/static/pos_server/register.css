@@ -332,7 +332,7 @@
     .reg-header .h1 { font-size: 22px; }
     .reg-header .sub { display: none; }
     .search, .menu-switch { height: 44px; }
-    .reg-screens-btn .menu-switch-text { display: none; }
+    .reg-screens-btn .menu-switch-text, .reg-talk-btn .menu-switch-text { display: none; }
     .tab { height: 40px; padding: 0 16px; font-size: 15px; }
     .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-auto-rows: 118px; gap: 10px; }
     .dish-name { font-size: 16px; }
@@ -426,7 +426,7 @@
    the rail. Tapping the bar opens the order in the menu's place; paying keeps it open (register.js: renderCartBar). */
 @media (max-width: 640px) and (orientation: portrait) {
     .reg-main { gap: 10px; }
-    .reg-header { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; height: auto; }
+    .reg-header { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 8px; height: auto; }
     .reg-header > .grow { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; min-width: 0; }
     .reg-header .h1 { font-size: 24px; flex: none; }
     .reg-header .sub { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -434,7 +434,7 @@
     .menu-switch { height: 44px; padding: 0 12px; gap: 6px; }
     .menu-switch .overline-sm { display: none; }
     .menu-switch-name { font-size: 14px; max-width: 30vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .reg-screens-btn .menu-switch-text { display: none; }
+    .reg-screens-btn .menu-switch-text, .reg-talk-btn .menu-switch-text { display: none; }
 
     .tabs { gap: 6px; margin: 0 -10px; padding: 0 10px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
@@ -499,8 +499,49 @@
     .order-panel.open .lines { flex: none; overflow: visible; }
 }
 
-/* Screens sheet: announce (and pair) */
+/* Screen & terminal sheet: pair */
 .reg-screens-btn { flex: none; max-width: 200px; }
+.screens-pair:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+/* Talk sheet (register-talk.js): a voice channel, hold to talk, or a typed message */
+.reg-talk-btn { flex: none; max-width: 200px; }
+.reg-talk-btn .menu-switch-name { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.reg-talk-btn #talk-pill-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.talk-dot { width: 8px; height: 8px; flex: none; border-radius: 4px; background: #E2442F; }
+/* The Talk button is the indicator: amber while someone talks on this register's channel, red while you do */
+.reg-talk-btn.live { background: #FFF1D9; box-shadow: inset 0 0 0 2px var(--amber); }
+.reg-talk-btn.live .talk-dot { background: var(--amber); animation: talk-ping 1.2s ease-out infinite; }
+.reg-talk-btn.talking { background: #FDE4E0; box-shadow: inset 0 0 0 2px #E2442F; }
+.reg-talk-btn.live svg { animation: talk-wiggle 1.2s ease-in-out infinite; }
+@keyframes talk-ping { 0% { box-shadow: 0 0 0 0 rgba(244, 169, 59, .7); } 100% { box-shadow: 0 0 0 8px rgba(244, 169, 59, 0); } }
+@keyframes talk-wiggle { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .reg-talk-btn.live .talk-dot, .reg-talk-btn.live svg { animation: none; } }
+.talk-speaker { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: none; border-radius: 14px; background: var(--soft);
+    color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+.talk-speaker .grow { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+/* the switch is staff.css's (like the note sheet's), driven by the row's aria-checked */
+.talk-speaker[aria-checked=true] .switch { background: var(--brand); }
+.talk-speaker[aria-checked=true] .switch span { left: 28px; }
+.talk-dot[hidden], .talk-voice[hidden], .talk-text[hidden], #talk-none[hidden] { display: none; }
+.talk-voice { display: grid; gap: 10px; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.talk-channels { display: flex; flex-wrap: wrap; gap: 8px; }
+.talk-channels .choice { height: 48px; padding: 0 16px; border-radius: 16px; font-size: 15px; }
+.talk-channels .choice[aria-checked=true] { border-color: var(--brand); background: var(--mint); }
+.talk-status { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: var(--soft); }
+.talk-status .grow { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.talk-status-dot { width: 10px; height: 10px; flex: none; border-radius: 5px; background: var(--muted); }
+.talk-status.idle .talk-status-dot { background: #12875A; }
+.talk-status.talking .talk-status-dot { background: #E2442F; animation: pulse 1.6s ease-out infinite; }
+.talk-status.incoming .talk-status-dot { background: var(--amber); }
+.talk-ptt { display: flex; align-items: center; justify-content: center; gap: 10px; height: 76px; border: none; border-radius: 24px;
+    background: var(--brand); color: #fff; font: 800 19px/1 var(--heading); touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.talk-ptt:disabled { background: var(--disabled); color: var(--muted); cursor: not-allowed; }
+.talk-ptt.talking { background: #E2442F; box-shadow: 0 0 0 6px rgba(226, 68, 47, .2); }
+#talk-none { text-align: left; margin: 0; }
+.talk-voice:has(+ .talk-text[hidden]) { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.talk-text { display: grid; gap: 10px; }
+.talk-text textarea { resize: none; min-height: 88px; }
+.talk-where { margin: 0; }
 .card-actions { display: flex; gap: 14px; flex: none; }
 .phone-body { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
 .phone-qr { width: min(300px, 70vw); aspect-ratio: 1; border-radius: 18px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--line); }

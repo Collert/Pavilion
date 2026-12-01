@@ -1499,7 +1499,7 @@ def audio_channels(request):
             else:
                 audio_data.save(draft)
                 publish("screens")
-                messages.success(request, _("Audio channels saved. Screens pick up the changes on their next refresh."))
+                messages.success(request, _("Channels saved. Screens pick up the changes on their next refresh."))
                 return redirect("admin_audio")
         elif op == "new" or op.startswith("newkind:"):
             kind = op.partition(":")[2] or request.POST.get("new_kind") or "music"

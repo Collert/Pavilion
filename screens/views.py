@@ -147,20 +147,3 @@ def summary(request, code):
         cache.delete(key)
     publish("popups")
     return JsonResponse({"ok": True})
-
-
-@require_POST
-@api_app_required("app.register")
-def announce(request):
-    """A staff announcement from the register ({"text"}): screens with the announcement pop-up show it."""
-    from .popups import record
-    try:
-        text = str(json.loads(request.body).get("text", "")).strip()[:200]
-    except (ValueError, AttributeError):
-        text = ""
-    if not text:
-        return JsonResponse({"message": _("Type what to announce.")}, status=400)
-    record("announcement", {"text": text, "by": request.user.first_name or request.user.username})
-    from audio.calls import speak
-    speak(text, "announcement")  # read out on the voice channels screens picked for it
-    return JsonResponse({"ok": True})

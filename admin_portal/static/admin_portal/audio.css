@@ -43,3 +43,9 @@
     .au-types { grid-template-columns: 1fr; }
     .au-plays { flex-wrap: wrap; }
 }
+
+/* A text channel's "Read out loud" card (admin_portal/audio.py) */
+.au-speak .switch { flex: none; }
+.au-toggle { width: 100%; display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; border: none; border-radius: 14px;
+    background: var(--softer, #F3F6F4); color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+.au-toggle.top18 { margin-top: 18px; }

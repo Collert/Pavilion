@@ -4,7 +4,9 @@ Devices (Settings; the canvas's AdminDevices artboard): two groups on the left, 
 - Computers: the computers, tablets and phones trusted to run Pavilion's staff screens (pos_server.EligibleDevice).
   Each has a name and a device code (its token). A browser becomes a device on the device setup page or by opening
   any Pavilion link with ?device-token=<code> (pos_server/devices.py), which is how kiosks that wipe their cookies
-  stay set up: their start URL is a kiosk link from here. A new code stops old links working.
+  stay set up: their start URL is a kiosk link from here. A new code stops old links working. The kitchen display
+  link builder (kds_builder) makes its kiosk link with the stations it covers, its auto steps and the music and voice
+  channel it plays (audio/kds.py), so nothing has to be set up on the kitchen screen itself.
 - Visual dongles (devices.Dongle): TVs showing a screen. "Add visual dongle" makes a pairing code and waits for a
   dongle to use it (the page refreshes on the "dongles" topic; it arrives as "New visual dongle"), then picks its screen. Each dongle's
   screen, name and orientation, its live state (online while its WebSocket is open), and commands: show its name on
@@ -31,6 +33,45 @@ def kiosk_links(request, device) -> list[dict]:
         links.append({"label": _("Screen: %(name)s") % {"name": screen.name},
                       "url": request.build_absolute_uri(reverse("screen", args=[screen.slug])) + f"?device-token={device.token}"})
     return links
+
+
+def _minutes(value):
+    try:
+        number = int(value)
+    except (TypeError, ValueError):
+        return None
+    return min(number, 240) if number > 0 else None
+
+
+def kds_builder(request, device) -> dict:
+    """The kitchen display link builder: a GET form on the device's card (k* fields), answered with its link.
+    kf: station codes (none or all = every station), km/kv: music/voice channel ids, kd: the music's percent while
+    the voice speaks, kr/kp: the auto steps' minutes (ready, picked up)."""
+    from django.utils.http import urlencode
+
+    from audio import kds
+    from audio.models import AudioChannel
+    from pos_server.models import Station
+    get = request.GET
+    stations = list(Station.objects.filter(archived=False).order_by("position", "name").values("code", "name"))
+    codes = [s["code"] for s in stations]
+    picked = [code for code in codes if code in set(get.getlist("kf"))]
+    channels = list(AudioChannel.objects.filter(archived=False).order_by("name").values("id", "name", "kind"))
+    music = kds.channel(AudioChannel.MUSIC, get.get("km"))
+    voice = kds.channel(AudioChannel.VOICE, get.get("kv"))
+    duck = kds.duck_of(get.get("kd"))
+    ready, pickup = _minutes(get.get("kr")), _minutes(get.get("kp"))
+    query = [("device-token", str(device.token))]
+    if picked and len(picked) != len(codes):
+        query.append(("filter", ",".join(picked)))
+    query += [(name, str(value)) for name, value in (("auto-ready", ready), ("auto-pickup", pickup)) if value]
+    query += kds.query(music.id if music else None, voice.id if voice else None, duck)
+    return {"stations": [{**s, "on": s["code"] in picked} for s in stations],
+            "music": [c for c in channels if c["kind"] == AudioChannel.MUSIC],
+            "voice": [c for c in channels if c["kind"] == AudioChannel.VOICE],
+            "km": music.id if music else None, "kv": voice.id if voice else None, "kd": duck,
+            "kr": ready, "kp": pickup,
+            "url": request.build_absolute_uri(reverse("order_marking")) + "?" + urlencode(query)}
 
 
 PAIR_KEY = "admin.devices.pairing"  # session: the pairing code the "Add visual dongle" sheet shows
@@ -123,6 +164,7 @@ def page(request, sel=None, dongle_sel=None) -> dict:
         dongle_rows.append({"d": d, "on": d == dongle, "text": text, "tone": tone, "online": d.online})
     unpair = request.session.get(UNPAIR_KEY)
     return {"rows": rows, "d": current, "links": kiosk_links(request, current) if current else [],
+            "kds": kds_builder(request, current) if current else None,
             "setup": request.build_absolute_uri(reverse("device_elig")),
             "terminal": terminals.get(current.pk) if current else None,
             "dongle_rows": dongle_rows, "g": dongle, "gx": dongle_detail(dongle) if dongle else None,

@@ -487,12 +487,17 @@ class PopupTests(TestCase):
         order_ready.send(sender=Order, order=SimpleNamespace(channel="web", name="Iryna Koval", id=57))
         self.assertIn("Iryna K.", self.render().html)
         self.assertIn("Order #0057", self.render().html)
+        # announcements are messages on the text channels the pop-up ticks (audio/text.py)
+        from audio import text
+        from audio.models import AudioChannel
+        counter = AudioChannel.objects.create(name="Front counter", kind="text")
+        kitchen = AudioChannel.objects.create(name="Kitchen notes", kind="text")
+        self.screen.popups[1]["params"]["channels"] = [counter.id]
         staff = crew(User.objects.create_user("staff", password="x", is_staff=True))
-        self.client.force_login(staff)
-        response = self.client.post(reverse("screens_announce"), json.dumps({"text": "Buns are out"}), content_type="application/json")
-        self.assertEqual(response.status_code, 200)
+        text.post(kitchen, "Fryer two is back up", staff)
+        self.assertNotIn("Fryer two", self.render().html)  # not a channel this pop-up shows
+        text.post(counter, "Buns are out", staff)
         self.assertIn("Buns are out", self.render().html)
-        self.assertEqual(self.client.post(reverse("screens_announce"), "{}", content_type="application/json").status_code, 400)
 
     def test_event_reminder_shows_before_the_event(self):
         from events.models import Event

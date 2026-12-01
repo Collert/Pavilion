@@ -33,6 +33,21 @@
 .rail-item:hover, .rail-item:focus-visible { background-color: rgba(255, 255, 255, .08); }
 .rail-item[aria-expanded=true] { background: rgba(255, 255, 255, .14); color: #fff; }
 
+/* Talk (only with ?audio-voice=: kds-audio.js): hold to talk; red while live, amber while someone else talks */
+.rail-talk { touch-action: none; user-select: none; -webkit-user-select: none; }
+.rail-talk-label { max-width: 52px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rail-talk:disabled { opacity: .45; }
+.rail-talk.talking { background: #E2442F; color: #fff; animation: talk-pulse 1.4s ease-out infinite; }
+.rail-talk.busy { color: var(--amber); }
+@keyframes talk-pulse { 0% { box-shadow: 0 0 0 0 rgba(226, 68, 47, .55); } 100% { box-shadow: 0 0 0 14px rgba(226, 68, 47, 0); } }
+@media (prefers-reduced-motion: reduce) { .rail-talk.talking { animation: none; } }
+
+/* "Tap to turn on sound" (screens/audio-player.js shows it until the browser lets the page play sound) */
+.sound-on { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 60; padding: 14px 26px; border: none;
+    border-radius: 999px; background: var(--ink); color: var(--amber); font: 800 18px/1 'Manrope', system-ui, sans-serif;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35); cursor: pointer; }
+.sound-on[hidden] { display: none; }
+
 /* ---------- main ---------- */
 
 .kds-main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -267,6 +282,7 @@ dialog.sheet.w-reject { width: min(640px, calc(100vw - 32px)); gap: 18px; }
 
 /* Portrait (vertical TV): the header stacks; the rail (a bottom row, see staff.css) gets a vertical divider */
 @media (orientation: portrait) {
+    .sound-on { bottom: 96px; }
     .kds-header { flex-direction: column; align-items: stretch; gap: 12px; }
     .kds-side { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
     .kds-summary { flex: 1 1 auto; min-width: 0; justify-content: flex-start; }  /* wraps instead of running off */

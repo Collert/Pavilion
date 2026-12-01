@@ -27,6 +27,13 @@
         {% trans "Stock" %}
         <kbd class="kbd on-dark rail-kbd">S</kbd>
     </button>
+    {% if audio.voice %}
+    <button class="rail-item rail-talk" id="talk-ptt" type="button" aria-pressed="false" disabled aria-label="{% blocktrans with name=audio.voice.name %}Hold to talk on {{ name }}{% endblocktrans %}">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0 M12 17.5V21"></path></svg>
+        <span class="rail-talk-label" data-talk-label>{% trans "Talk" %}</span>
+        <kbd class="kbd on-dark rail-kbd">T</kbd>
+    </button>
+    {% endif %}
     <div class="rail-spacer"></div>
     {% include "pos_server/rail_foot.html" %}
 </nav>
@@ -144,6 +151,13 @@
 {{ can_reject|json_script:"kds-can-reject" }}
 {{ server_now|json_script:"kds-now" }}
 {% url 'active_orders' as feed_url %}{{ feed_url|json_script:"kds-feed" }}
+{% if audio.lanes %}
+{# Sound from the address (audio/kds.py): played by the Screens player, talked on from the rail (kds-audio.js) #}
+{{ audio.lanes|json_script:"screen-audio" }}
+{{ audio.voice|json_script:"kds-voice" }}
+<button class="sound-on" id="sound-on" type="button" hidden>{% trans "Tap to turn on sound" %}</button>
+{% endif %}
 {% endblock %}
 
-{% block scripts %}<script type="module" src="{% static 'pos_server/order-marking.js' %}"></script>{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'pos_server/order-marking.js' %}"></script>
+{% if audio.lanes %}<script type="module" src="{% static 'pos_server/kds-audio.js' %}"></script>{% endif %}{% endblock %}

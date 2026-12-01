@@ -206,6 +206,7 @@ def register(request):
     drawer = open_drawer(device)
     next_number = (Order.objects.aggregate(last=Max("id"))["last"] or 0) + 1
     from admin_portal.models import StoreSettings
+    from audio.models import AudioChannel
     return render(request, "pos_server/register.html", {
         "nav": "register",
         "store_name": StoreSettings.load().name,
@@ -237,9 +238,32 @@ def register(request):
                 "screenPair": reverse("screens_pair"),
                 "screenSummary": reverse("screen_summary", args=["CODE"]),
             },
+            # the Talk sheet's channels: voice ones to talk on (audio/talk.js), text ones to send messages to
+            "voiceChannels": [{"id": c.id, "name": c.name, "ws": f"/ws/voice/{c.id}"} for c in AudioChannel.objects.filter(
+                kind=AudioChannel.VOICE, archived=False).order_by("name")],
+            "textChannels": text_channels_for_register(),
             "hasTerminal": square.has_terminal(current_device(request)),  # without one, card payments go to the phone
         },
     })
+
+
+def text_channels_for_register() -> list:
+    """The Talk sheet's text channels: where each message goes (read out on a voice channel, and how many screens'
+    announcement pop-ups show it)."""
+    from audio.models import AudioChannel
+    from screens.models import Screen
+    shown = {}
+    for screen in Screen.objects.exclude(popups=[]):
+        for spec in screen.popups or []:
+            if isinstance(spec, dict) and spec.get("widget") == "announcement":
+                for cid in (spec.get("params") or {}).get("channels") or []:
+                    shown[cid] = shown.get(cid, 0) + 1
+    out = []
+    for c in AudioChannel.objects.filter(kind=AudioChannel.TEXT, archived=False).select_related("speak_on").order_by("name"):
+        speaks = c.speak_on.name if c.speak and c.speak_on and not c.speak_on.archived else ""
+        out.append({"id": c.id, "name": c.name, "send": reverse("audio_text_send", args=[c.id]), "speaksOn": speaks,
+                    "sayName": c.say_name, "screens": shown.get(c.id, 0)})
+    return out
 
 
 @register_staff_required

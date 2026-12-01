@@ -1,0 +1,57 @@
+{% extends "audio/base.html" %}
+{% load i18n admin_tags %}
+{% comment %}
+A text channel (pages.text_page; no design yet, built after AudioVoice): the last week's messages, the newest at the
+bottom, and a box to send one (audio/text.py: post). Sending posts the form and comes back; "audio" nudges bring
+other people's messages in. Where a message goes (read out on a voice channel, with the sender's name or not) is the
+channel's setting in the admin's Audio channels page.
+{% endcomment %}
+{% block page_title %}{{ t.ch.name }}{% endblock %}
+
+{% block content %}
+<header class="au-head">
+    <div class="grow">
+        <div class="au-kicker">{% trans "Text channel" %}{% if t.notes %} · {{ t.notes }}{% endif %}</div>
+        <h1 class="disp au-title">{{ t.ch.name }}</h1>
+    </div>
+    <span class="au-soft-pill au-where">{% icon "M4 10v4h4l5 4V6L8 10z M16 9a4 4 0 0 1 0 6" 18 2.2 %}{{ t.where }}</span>
+</header>
+
+<div class="au-chat">
+    <div class="au-chat-rows" id="au-chat" data-region aria-live="polite">
+        {% for r in t.rows %}
+        {% if r.kind == "day" %}<div class="au-chat-day">{{ r.label }}</div>
+        {% else %}
+        <div class="au-msg{% if r.mine %} mine{% endif %}">
+            <span class="au-face" style="background: {{ r.face }}">{{ r.ini }}</span>
+            <div class="au-msg-body"><div class="au-msg-head"><b>{{ r.who }}</b><span>{{ r.time }}</span></div><div class="au-msg-text">{{ r.text }}</div></div>
+        </div>
+        {% endif %}
+        {% empty %}
+        <div class="au-none">{% trans "No messages yet. Send the first one." %}</div>
+        {% endfor %}
+    </div>
+    {% if t.can_post %}
+    <form method="post" class="au-compose" data-reset>{% csrf_token %}
+        <textarea name="text" rows="2" maxlength="500" required placeholder="{% blocktrans with name=t.ch.name %}Message {{ name }}{% endblocktrans %}" aria-label="{% trans 'Message' %}"></textarea>
+        <button class="au-send" aria-label="{% trans 'Send' %}">{% icon "M4 12l16-8-6 16-2.5-6.5z" 22 2.2 %}</button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block audio_scripts %}
+<script type="module">
+    // Keep the newest message in view, and Enter sends (Shift+Enter for a new line)
+    const scroll = () => { const box = document.getElementById("au-chat"); if (box) box.scrollTop = box.scrollHeight; };
+    scroll();
+    new MutationObserver(scroll).observe(document.getElementById("page"), { childList: true, subtree: true });
+    document.addEventListener("keydown", (event) => {
+        const box = event.target.closest?.(".au-compose textarea");
+        if (box && event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+            event.preventDefault();
+            if (box.value.trim()) box.form.requestSubmit();
+        }
+    });
+</script>
+{% endblock %}

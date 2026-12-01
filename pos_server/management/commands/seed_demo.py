@@ -1377,8 +1377,25 @@ class Command(BaseCommand):
         for name, kind, notes in (("Order calls", "voice", "Calls out names when orders are ready."),
                                   ("Lobby music", "music", "Ceiling speakers in the dining room."),
                                   ("Patio music", "music", ""),
-                                  ("Announcements", "voice", "Closing time and event messages.")):
+                                  ("Announcements", "voice", "Closing time and event messages."),
+                                  ("Intercom", "voice", "Managers' phones on the floor.")):
             AudioChannel.objects.get_or_create(name=name, defaults={"kind": kind, "notes": notes})
+        # Text channels: the counter's messages show on the order board and are read out there without a name; kitchen
+        # notes go to the managers' Intercom as "Dana says: …", without a chime
+        counter, _made = AudioChannel.objects.get_or_create(name="Front counter", defaults={
+            "kind": "text", "notes": "Shown on the order board.", "speak": True,
+            "speak_on": AudioChannel.objects.get(name="Order calls"), "say_name": False})
+        kitchen, made = AudioChannel.objects.get_or_create(name="Kitchen notes", defaults={
+            "kind": "text", "notes": "Read out on the Intercom.", "speak": True,
+            "speak_on": AudioChannel.objects.get(name="Intercom"), "say_name": True, "chime": False})
+        if made:
+            from audio.models import ChannelMessage
+            dana = User.objects.filter(username="cashier").first()
+            for channel, text in ((kitchen, "We're out of oat milk, can someone grab a case from the back?"),
+                                  (kitchen, "Fryer two is back up."),
+                                  (counter, "Fresh cardamom buns just came out of the oven.")):
+                ChannelMessage.objects.create(channel=channel, text=text, by=dana,
+                                              by_name=(dana.get_full_name() or dana.username) if dana else "Dana")
         if Track.objects.exists():
             return
 
@@ -1422,7 +1439,8 @@ class Command(BaseCommand):
         from audio.models import AudioChannel
         calls, lobby = AudioChannel.objects.get(name="Order calls"), AudioChannel.objects.get(name="Lobby music")
         Screen.objects.filter(slug="order-board").update(popups=[
-            {"widget": "order_ready", "params": {"channel": "calls"}}, {"widget": "announcement", "params": {"channel": "calls"}},
+            {"widget": "order_ready", "params": {"channel": "calls"}},
+            {"widget": "announcement", "params": {"channels": [AudioChannel.objects.get(name="Front counter").id]}},
             {"widget": "event_reminder", "params": {"before": 30}}, {"widget": "menu_change", "params": {}}], audio=[
             {"id": "calls", "widget": "voice_channel", "params": {"channel": calls.id}},
             {"id": "lobby", "widget": "music_channel", "params": {"channel": lobby.id, "keep": 20}}])

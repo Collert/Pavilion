@@ -4,7 +4,6 @@ from . import views
 
 urlpatterns = [
     path("", views.index, name="screens"),
-    path("announce", views.announce, name="screens_announce"),
     path("pair", views.pair, name="screens_pair"),
     path("s/<str:code>/summary", views.summary, name="screen_summary"),
     path("<slug:slug>", views.show, name="screen"),

@@ -1,5 +1,5 @@
 """
-What the Audio app's pages show (designs: AudioRail, AudioChannels, AudioMusic, AudioVoice; views in views.py).
+What the Channels app's pages show (designs: AudioRail, AudioChannels, AudioMusic, AudioVoice; views in views.py).
 Staff pick a channel on the rail: a music channel's page plays, pauses, skips and queues songs from the Library; a
 voice channel's page is push-to-talk (audio/static/audio/voice.js) with the last hour's messages.
 """
@@ -14,6 +14,7 @@ from .models import AudioChannel, Playlist, PlaylistTrack, Track
 
 MUSIC_ICON = "M9 18V5l11-2v13 M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3z M20 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"
 MIC_ICON = "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M5 11a7 7 0 0 0 14 0 M12 18v3"
+TEXT_ICON = "M4 5h16v11H9l-5 4z M8 9h8 M8 12h5"
 FACES = ["#C9821A", "#4E79B5", "#1F4A3A", "#7A5AC8", "#C2453B", "#2BA3A0", "#12875A"]
 
 
@@ -85,17 +86,37 @@ def voice_status(channel) -> dict:
             "text": _("Open to listen or reply") if who else (_("Last: %(what)s") % {"what": last_text} if last_text else _("No messages in the last hour"))}
 
 
+def text_status(channel) -> dict:
+    """A text channel at a glance: its last message."""
+    from django.utils import timezone
+    last = channel.messages.first()
+    first = (last.by_name.split() or [""])[0] if last else ""
+    return {"last": last, "live": False, "playing": False,
+            "sub": f"{first}: {last.text}" if last and first else last.text if last else _("No messages yet"),
+            "head": _("%(who)s · %(when)s") % {"who": first or _("Someone"), "when": ago(last.at.timestamp())} if last else _("No messages yet"),
+            "text": last.text if last else _("Open it to send the first one"),
+            "today": bool(last and timezone.localtime(last.at).date() == timezone.localdate())}
+
+
+def status_of(channel) -> dict:
+    return {AudioChannel.MUSIC: music_status, AudioChannel.VOICE: voice_status}.get(channel.kind, text_status)(channel)
+
+
 def channels():
     return list(AudioChannel.objects.filter(archived=False).order_by("name"))
 
 
 def rail(active, items=None) -> dict:
-    """The Audio rail: three music and three voice channels (always keeping the open one in view) and "See all"."""
-    items = items if items is not None else [(c, music_status(c) if c.kind == AudioChannel.MUSIC else voice_status(c)) for c in channels()]
+    """The Audio rail: three music, three voice and three text channels (always keeping the open one in view) and
+    "See all"."""
+    items = items if items is not None else [(c, status_of(c)) for c in channels()]
     groups = []
     for kind, title, all_label, view, icon in ((AudioChannel.MUSIC, _("Music"), _("See all music"), "music", MUSIC_ICON),
-                                                (AudioChannel.VOICE, _("Voice"), _("See all voice"), "voice", MIC_ICON)):
+                                                (AudioChannel.VOICE, _("Voice"), _("See all voice"), "voice", MIC_ICON),
+                                                (AudioChannel.TEXT, _("Text"), _("See all text"), "text", TEXT_ICON)):
         mine = [(c, s) for c, s in items if c.kind == kind]
+        if not mine and kind == AudioChannel.TEXT:
+            continue
         top = mine[:3]
         here = next(((c, s) for c, s in mine if c.id == active), None)
         if here and here not in top:
@@ -109,25 +130,35 @@ def rail(active, items=None) -> dict:
 
 
 def channels_page(kind, q) -> dict:
-    items = [(c, music_status(c) if c.kind == AudioChannel.MUSIC else voice_status(c)) for c in channels()]
+    items = [(c, status_of(c)) for c in channels()]
     n_music = sum(c.kind == AudioChannel.MUSIC for c, _s in items)
-    n_voice = len(items) - n_music
+    n_voice = sum(c.kind == AudioChannel.VOICE for c, _s in items)
+    n_text = sum(c.kind == AudioChannel.TEXT for c, _s in items)
     ql = q.strip().lower()
     shown = [(c, s) for c, s in items if not ql or ql in f"{c.name} {c.notes}".lower()]
     sections = []
-    for key, title in ((AudioChannel.MUSIC, _("Music")), (AudioChannel.VOICE, _("Voice"))):
+    for key, title in ((AudioChannel.MUSIC, _("Music")), (AudioChannel.VOICE, _("Voice")), (AudioChannel.TEXT, _("Text"))):
         if kind not in ("all", key):
             continue
         cards = [{"c": c, "s": s} for c, s in shown if c.kind == key]
         if not cards:
             continue
-        meta = (ngettext("%(n)d playing", "%(n)d playing", sum(x["s"]["playing"] for x in cards)) % {"n": sum(x["s"]["playing"] for x in cards)}
-                if key == AudioChannel.MUSIC else ngettext("%(n)d live", "%(n)d live", sum(x["s"]["live"] for x in cards)) % {"n": sum(x["s"]["live"] for x in cards)})
+        if key == AudioChannel.MUSIC:
+            n = sum(x["s"]["playing"] for x in cards)
+            meta = ngettext("%(n)d playing", "%(n)d playing", n) % {"n": n}
+        elif key == AudioChannel.VOICE:
+            n = sum(x["s"]["live"] for x in cards)
+            meta = ngettext("%(n)d live", "%(n)d live", n) % {"n": n}
+        else:
+            n = sum(x["s"]["today"] for x in cards)
+            meta = ngettext("%(n)d with messages today", "%(n)d with messages today", n) % {"n": n}
         sections.append({"key": key, "title": title, "meta": meta, "cards": cards})
-    return {"rail": rail(f"all-{'voice' if kind == 'voice' else 'music'}", items), "kind": kind, "q": q, "sections": sections,
-            "count": _("%(m)d music · %(v)d voice") % {"m": n_music, "v": n_voice},
-            "tabs": [(k, label, n, k == kind) for k, label, n in (("all", _("All"), len(items)), ("music", _("Music"), n_music), ("voice", _("Voice"), n_voice))],
-            "icons": {"music": MUSIC_ICON, "voice": MIC_ICON}}
+    return {"rail": rail(f"all-{kind if kind in ('voice', 'text') else 'music'}", items), "kind": kind, "q": q, "sections": sections,
+            "count": _("%(m)d music · %(v)d voice · %(t)d text") % {"m": n_music, "v": n_voice, "t": n_text} if n_text
+            else _("%(m)d music · %(v)d voice") % {"m": n_music, "v": n_voice},
+            "tabs": [(k, label, n, k == kind) for k, label, n in (("all", _("All"), len(items)), ("music", _("Music"), n_music),
+                                                                    ("voice", _("Voice"), n_voice), ("text", _("Text"), n_text)) if k != "text" or n_text],
+            "icons": {"music": MUSIC_ICON, "voice": MIC_ICON, "text": TEXT_ICON}}
 
 
 # ---------- a music channel ----------
@@ -247,3 +278,29 @@ def voice_page(channel) -> dict:
             rows.append({"kind": "call", "who": _("Order call"), "what": f"“{e['text']}” · {ago(e['at'])}", "url": e["url"], "text": e["text"]})
     last_call = next((e for e in status["log"] if e["kind"] == "call"), None)
     return {"ch": channel, "status": status, "rows": rows, "last_call": last_call, "where": channel.notes}
+
+
+# ---------- a text channel ----------
+
+def text_page(channel, user) -> dict:
+    """The messages (oldest first, the newest at the bottom), grouped by day, and where a new one goes."""
+    from django.utils import timezone
+    from django.utils.formats import date_format, time_format
+
+    from . import text
+    rows, day = [], None
+    today = timezone.localdate()
+    for m in text.recent(channel):
+        local = timezone.localtime(m.at)
+        if local.date() != day:
+            day = local.date()
+            rows.append({"kind": "day", "label": _("Today") if day == today else date_format(local, "l, F j")})
+        name = m.by_name or _("Someone")
+        rows.append({"kind": "msg", "who": name, "ini": "".join(p[0] for p in name.split()[:2]).upper() or name[:2].upper(),
+                     "face": face(name), "text": m.text, "time": time_format(local, "TIME_FORMAT"), "mine": m.by_id == user.id})
+    voice_on = channel.speak_on if channel.speak and channel.speak_on and not channel.speak_on.archived else None
+    if voice_on:
+        where = (_("Read out on %(voice)s with your name") if channel.say_name else _("Read out on %(voice)s")) % {"voice": voice_on.name}
+    else:
+        where = _("Not read out loud")
+    return {"ch": channel, "rows": rows, "where": where, "notes": channel.notes, "can_post": text.can_post(user)}

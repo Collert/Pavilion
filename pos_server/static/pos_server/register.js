@@ -2186,7 +2186,7 @@ $("#terminal-sandbox-use").addEventListener("click", async () => {
 // every nudge, not only while the sheet is open: the pairing usually finishes after it's closed
 onLiveUpdate("checkout", () => loadTerminal());
 
-// Screens: pair with a screen session, and staff announcements (screens/views.py: pair, announce)
+// Screens: pair with a screen session (screens/views.py: pair). Announcements are in the Talk sheet (register-talk.js)
 $("#screens-open").addEventListener("click", () => { renderPairing(); loadTerminal(); $("#screens-sheet").showModal(); });
 $("#screen-pair-form").addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -2212,19 +2212,6 @@ $("#screen-unpair").addEventListener("click", async () => {
     renderPairing();
     toast(t("Unpaired"));
 });
-$("#announce-form").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const result = await post(form.dataset.url, { text: form.elements.text.value });
-    if (!result.ok) {
-        toast(result.data.message || t("The announcement wasn't sent."), { error: true });
-        return;
-    }
-    form.reset();
-    $("#screens-sheet").close();
-    toast(t("Announcement sent to the screens"));
-});
-
 renderPairing();
 
 // Sold-out changes arrive live; the catalog is fetched again and the grid redrawn

@@ -11,10 +11,13 @@ from django.conf import settings
 CHIMES = os.path.join(settings.BASE_DIR, "misc_tools", "static", "misc_tools", "announcement_chimes")
 
 
-def speech_mp3(text, lang="en") -> bytes:
+def speech_mp3(text, lang="en", chime=True) -> bytes:
+    """`text` spoken, after a chime unless `chime` is off (then gTTS's MP3 as it is, no ffmpeg)."""
     from gtts import gTTS
     speech = io.BytesIO()
     gTTS(text=text, lang=lang).write_to_fp(speech)
+    if not chime:
+        return speech.getvalue()
     chimes = [f for f in os.listdir(CHIMES) if os.path.isfile(os.path.join(CHIMES, f))]
     intro = os.path.join(CHIMES, random.choice(chimes))
     # Chime + speech in one MP3. ffmpeg re-encodes both so differing sample rates join cleanly.

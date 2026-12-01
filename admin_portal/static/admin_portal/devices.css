@@ -19,6 +19,19 @@
 .dv-name .field { width: 100%; }
 .dv-copy { display: flex; gap: 8px; align-items: center; }
 .dv-copy .pm-code { flex: 1; min-width: 0; }
+/* Kitchen display link builder (devices.py: kds_builder) */
+.dv-kds { display: flex; flex-direction: column; gap: 14px; margin: 14px 0; }
+.dv-kds > div, .dv-kds > label { display: flex; flex-direction: column; gap: 6px; }
+.dv-kds .dg-two { display: grid; margin-top: 0; }
+.dv-kds .dg-two > label { display: flex; flex-direction: column; gap: 4px; }
+.dv-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.dv-chip { position: relative; cursor: pointer; }
+.dv-chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.dv-chip span { display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 19px; background: var(--soft); font-size: 14px; font-weight: 700; }
+.dv-chip input:checked + span { background: var(--mint); box-shadow: inset 0 0 0 2px var(--brand); }
+.dv-chip input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
+.dv-unit { display: flex; align-items: center; gap: 8px; }
+.dv-unit .field { width: 110px; }
 
 .block { display: block; }
 .dv-group { display: flex; align-items: center; gap: 12px; padding: 12px 8px 6px; }
