@@ -948,11 +948,13 @@ class CashDrawerSession(models.Model):
 
 class RegisterSignIn(models.Model):
     """
-    Who used a register lately. Updated whenever someone opens the register on a device; its lock screen offers
-    PIN sign-in to the most recent few (see pos_server.register.recent_staff). Everyone else signs in with a
-    password, which puts them on the list.
+    Who used a register lately. Updated whenever someone opens the register or the drawer on a device; its lock
+    screen lists the most recent few (see pos_server.register.recent_staff). Everyone else signs in with a
+    password, which puts them on the list. Kept per registered device, else per browser (`browser`, the id in the
+    register's cookie, when the device check is off), so one computer's list never shows on another.
     """
     device = models.ForeignKey("EligibleDevice", on_delete=models.CASCADE, null=True, blank=True, related_name="sign_ins")
+    browser = models.CharField(max_length=32, blank=True, default="", db_index=True)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="register_sign_ins")
     last_used = models.DateTimeField(default=timezone.now)
 
@@ -963,8 +965,9 @@ class RegisterSignIn(models.Model):
         return f"{self.user} on {self.device or 'the register'}"
 
     @classmethod
-    def record(cls, device, user):
-        cls.objects.update_or_create(device=device, user=user, defaults={"last_used": timezone.now()})
+    def record(cls, device, user, browser=""):
+        cls.objects.update_or_create(device=device, browser="" if device else browser, user=user,
+                                     defaults={"last_used": timezone.now()})
 
 
 class CashMovement(models.Model):

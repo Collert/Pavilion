@@ -109,10 +109,10 @@ class Command(BaseCommand):
             from payments.models import SquareTerminal
             self.terminal, _ = SquareTerminal.objects.get_or_create(device_code_id="demo:code-1", defaults={
                 "name": "Register 1", "register": self.device, "code": "DEMO1A", "status": "PAIRED", "device_id": "demo:terminal-1"})
-            # The register's lock screen offers PIN sign-in to whoever used it last
+            # Register 1's lock screen lists whoever used it last (a browser that isn't a registered device starts
+            # with an empty list and fills it as people sign in on it)
             for username in ("admin", "priya", "cashier"):  # Dana (cashier) most recent
-                for device in (None, self.device):
-                    RegisterSignIn.record(device, User.objects.get(username=username))
+                RegisterSignIn.record(self.device, User.objects.get(username=username))
             Packaging.objects.get_or_create(name="Takeout container", defaults={"quantity": 200, "cost": Decimal("0.35")})
             self.seed_orders()
             self.seed_staff_cards()

@@ -1066,12 +1066,22 @@ class RegisterTests(MenuFixture, TestCase):
 
 @override_settings(ENFORCE_DEVICE_CHECK=False)
 class LockScreenTests(TestCase):
+    """Without a registered device (the check is off), each browser keeps its own list: its id is the
+    pavilion_register cookie the lock screen sets."""
     def setUp(self):
+        self.client.get(reverse("register_lock"))  # this browser gets its id
         self.user = crew(User.objects.create_user("dana", password="x", is_staff=True, first_name="Dana"))
         self.staff = Staff.objects.create(user=self.user)
         self.staff.set_pin("1234")
         self.staff.save()
-        RegisterSignIn.record(None, self.user)  # Dana used this register before
+        self.used_here(self.user)  # Dana used this register before
+
+    def used_here(self, user):
+        from .register import BROWSER_COOKIE
+        RegisterSignIn.record(None, user, self.client.cookies[BROWSER_COOKIE].value.split(":")[0])
+
+    def listed(self, client=None):
+        return [s["name"] for s in (client or self.client).get(reverse("register_lock")).context["staff"]]
 
     def unlock(self, pin):
         return self.client.post(reverse("register_lock"), json.dumps({"staff": self.staff.id, "pin": pin}),
@@ -1079,7 +1089,7 @@ class LockScreenTests(TestCase):
 
     def test_pin_signs_in_and_lock_signs_out(self):
         page = self.client.get(reverse("register_lock"))
-        self.assertEqual(page.context["staff"], [{"id": self.staff.id, "name": "Dana"}])
+        self.assertEqual(page.context["staff"], [{"id": self.staff.id, "name": "Dana", "pin": True}])
         self.assertNotEqual(self.staff.pin, "1234")  # stored hashed
         self.assertEqual(self.unlock("1111").status_code, 403)
         response = self.unlock("1234")
@@ -1113,18 +1123,52 @@ class LockScreenTests(TestCase):
             staff.save()
         return staff
 
-    def test_lists_the_last_three_users_with_a_pin(self):
+    def test_lists_the_last_three_users(self):
         for name in ("Ana", "Ben", "Cal", "Dee"):
-            RegisterSignIn.record(None, self.make_staff(name).user)
-        RegisterSignIn.record(None, self.make_staff("Nopin", pin="").user)
-        names = [s["name"] for s in self.client.get(reverse("register_lock")).context["staff"]]
-        self.assertEqual(names, ["Dee", "Cal", "Ben"])  # most recent first; Dana and Ana fell off
+            self.used_here(self.make_staff(name).user)
+        self.assertEqual(self.listed(), ["Dee", "Cal", "Ben"])  # most recent first; Dana and Ana fell off
+        self.used_here(self.user)  # Dana signs in again: first, and Ben falls off
+        self.assertEqual(self.listed(), ["Dana", "Dee", "Cal"])
+
+    def test_people_without_a_pin_are_listed_and_sign_in_with_their_password(self):
+        """A cashier who signed in with their password but had no PIN was left off the list."""
+        nopin = self.make_staff("Nopin", pin="")
+        self.used_here(nopin.user)
+        page = self.client.get(reverse("register_lock"))
+        self.assertEqual(page.context["staff"][0], {"id": nopin.id, "name": "Nopin", "pin": False})
+        self.assertContains(page, 'id="no-pin"')
+        response = self.client.post(reverse("register_lock"), json.dumps({"staff": nopin.id, "pin": ""}),
+                                    content_type="application/json")
+        self.assertEqual(response.status_code, 403)
+
+    def test_each_computer_has_its_own_list(self):
+        """Without registered devices, everyone who used any register showed on every lock screen."""
+        from django.test import Client
+        olena = self.make_staff("Olena", pin="7777")
+        other = Client()
+        other.force_login(olena.user)
+        other.get(reverse("pos"))  # she opens the register on another computer
+        other.post(reverse("register_lock"), {"action": "lock"})
+        self.assertEqual(self.listed(other), ["Olena"])
+        self.assertEqual(self.listed(), ["Dana"])  # not on this one
+        self.assertEqual(self.listed(Client()), [])  # nor on a computer nobody used
+
+    def test_a_registered_device_keeps_its_list_across_browsers(self):
+        from django.http import HttpResponse
+        from django.test import Client
+        from .devices import DEVICE_COOKIE, set_device_cookie
+        device = EligibleDevice.objects.create(name="Register 2")
+        RegisterSignIn.record(device, self.make_staff("Ana").user)
+        browser = Client()
+        browser.cookies[DEVICE_COOKIE] = set_device_cookie(HttpResponse(), device.token).cookies[DEVICE_COOKIE].value
+        self.assertEqual(self.listed(browser), ["Ana"])
+        self.assertEqual(self.listed(), ["Dana"])
 
     def test_a_pin_only_opens_the_register_for_its_groups(self):
         cook = self.make_staff("Kai", pin="2222")
         cook.user.groups.clear()
         crew(cook.user, "app.cookery")
-        RegisterSignIn.record(None, cook.user)
+        self.used_here(cook.user)
         response = self.client.post(reverse("register_lock"), json.dumps({"staff": cook.id, "pin": "2222"}),
                                     content_type="application/json")
         self.assertEqual((response.status_code, response.json()["message"]), (403, "Your groups don’t include the register. Ask a manager."))
@@ -1136,12 +1180,16 @@ class LockScreenTests(TestCase):
                                     content_type="application/json")
         self.assertEqual(response.status_code, 403)
 
-    def test_opening_the_register_lists_you(self):
+    def test_opening_the_register_or_drawer_lists_you(self):
         eve = self.make_staff("Eve", pin="5555")
         self.client.force_login(eve.user)
         self.client.get(reverse("pos"))
-        self.client.logout()
-        self.assertEqual(self.client.get(reverse("register_lock")).context["staff"][0]["name"], "Eve")
+        self.client.post(reverse("register_lock"), {"action": "lock"})  # (the test client's logout() forgets every cookie)
+        self.assertEqual(self.listed()[0], "Eve")
+        self.client.force_login(self.user)
+        self.client.get(reverse("cash_drawer"))
+        self.client.post(reverse("register_lock"), {"action": "lock"})
+        self.assertEqual(self.listed()[:2], ["Dana", "Eve"])
 
     def test_empty_list_points_to_the_password_sign_in(self):
         RegisterSignIn.objects.all().delete()

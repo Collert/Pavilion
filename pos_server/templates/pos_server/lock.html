@@ -47,6 +47,10 @@
         <div class="dots" role="img" id="dots"></div>
         <div class="pin-error" role="alert" id="pin-error"></div>
         <div class="keypad lock-keys" id="keys"></div>
+        <div class="no-pin" id="no-pin" hidden>
+            <p class="no-pins" id="no-pin-text"></p>
+            <a class="btn btn-primary sign-in-first" href="{{ password_url }}">{% trans "Sign in with a password" %}</a>
+        </div>
         {% else %}
         <p class="no-pins">{% trans "Sign in with your password to start. After that, you can unlock this register with your 4-digit PIN." %}</p>
         <a class="btn btn-primary sign-in-first" href="{{ password_url }}">{% trans "Sign in with a password" %}</a>

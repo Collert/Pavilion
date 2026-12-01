@@ -76,6 +76,7 @@
 .lock-keys .key svg { width: 26px; height: 26px; }
 .lock-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 16px; }
 .lock-foot a { color: var(--brand); font-weight: 700; }
+.no-pin { display: flex; flex-direction: column; margin-top: 8px; }
 .no-pins { font-size: 15px; font-weight: 600; color: var(--muted); line-height: 1.45; margin-top: 20px; }
 
 .welcome { align-items: center; justify-content: center; text-align: center; gap: 14px; }

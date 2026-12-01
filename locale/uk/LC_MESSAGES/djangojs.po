@@ -1029,6 +1029,15 @@ msgid "Enter your 4-digit PIN, %s"
 msgstr "Введіть свій 4-значний PIN, %s"
 
 #: pos_server/static/pos_server/lock.js:40
+#, javascript-format
+msgid ""
+"%s doesn't have a PIN yet. Sign in with your password, and ask a manager to "
+"set one."
+msgstr ""
+"%s ще не має PIN. Увійдіть зі своїм паролем і попросіть менеджера його "
+"встановити."
+
+#: pos_server/static/pos_server/lock.js:40
 #: pos_server/static/pos_server/register.js:1580 team/static/team/clock.js:31
 #, javascript-format
 msgid "%s of 4 digits entered"

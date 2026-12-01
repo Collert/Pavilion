@@ -34,6 +34,10 @@ function render() {
         className: "staff-btn", attrs: { "aria-pressed": String(person.id === state.who) },
         on: { click: () => { Object.assign(state, { who: person.id, pin: "", error: "", shaking: false }); render(); } },
     }, [el("span", { className: "avatar", text: person.name.charAt(0).toUpperCase() }), el("span", { text: person.name })])));
+    // Someone without a PIN yet signs in with their password instead
+    for (const part of ["#prompt", "#dots", "#pin-error", "#keys"]) $(part).hidden = !me.pin;
+    $("#no-pin").hidden = me.pin;
+    $("#no-pin-text").textContent = interpolate(t("%s doesn't have a PIN yet. Sign in with your password, and ask a manager to set one."), [me.name]);
     $("#prompt").textContent = interpolate(t("Enter your 4-digit PIN, %s"), [me.name]);
     const dots = $("#dots");
     dots.className = "dots" + (state.shaking ? " shake bad" : "");
@@ -45,6 +49,7 @@ function render() {
 }
 
 async function press(digit) {
+    if (!(staff.find((s) => s.id === state.who) || staff[0]).pin) return;
     if (state.busy || state.shaking || state.pin.length >= 4) return;
     state.pin += digit;
     state.error = "";

@@ -12,6 +12,7 @@ check is off, as in dev). Cash payments need an open drawer.
 """
 import json
 import logging
+import secrets
 from decimal import Decimal
 from functools import wraps
 
@@ -46,7 +47,9 @@ logger = logging.getLogger(__name__)
 
 PIN_ATTEMPTS = 5          # wrong PINs allowed per staff member and device ...
 PIN_LOCKOUT_SECONDS = 60  # ... before they have to wait this long
-RECENT_ON_LOCK_SCREEN = 3  # the lock screen offers PIN sign-in to this many of the device's latest users
+RECENT_ON_LOCK_SCREEN = 3  # the lock screen lists this many of the device's latest users
+BROWSER_COOKIE = "pavilion_register"  # this browser's id for the lock screen's list when it isn't a registered device
+BROWSER_COOKIE_MAX_AGE = 60 * 60 * 24 * 365
 
 
 def current_device(request):
@@ -55,6 +58,31 @@ def current_device(request):
     if token and token_is_registered(token):
         return EligibleDevice.objects.filter(token=token).first()
     return None
+
+
+def sign_in_place(request, device):
+    """Where this register's sign-ins are kept: (device, "") for a registered device, else (None, this browser's id),
+    made on first use and saved by remember_browser(), so one computer's lock screen never lists another's people."""
+    if device:
+        return device, ""
+    browser = getattr(request, "_register_browser", None) or request.get_signed_cookie(BROWSER_COOKIE, default="")
+    if not browser:
+        browser = request._register_browser = secrets.token_hex(16)
+    return None, browser
+
+
+def remember_browser(request, response):
+    """Save the browser id sign_in_place() just made."""
+    if getattr(request, "_register_browser", None):
+        response.set_signed_cookie(BROWSER_COOKIE, request._register_browser, max_age=BROWSER_COOKIE_MAX_AGE,
+                                   httponly=True, samesite="Lax", secure=not settings.DEBUG)
+    return response
+
+
+def record_sign_in(request, device, user):
+    """Put the person on this register's lock screen."""
+    place, browser = sign_in_place(request, device)
+    RegisterSignIn.record(place, user, browser)
 
 
 def open_drawer(device):
@@ -202,12 +230,12 @@ def register(request):
     live = Menu.live_menus()
     menu = register_menu(request, live)
     device = current_device(request)
-    RegisterSignIn.record(device, request.user)  # puts them on this register's lock screen
+    record_sign_in(request, device, request.user)
     drawer = open_drawer(device)
     next_number = (Order.objects.aggregate(last=Max("id"))["last"] or 0) + 1
     from admin_portal.models import StoreSettings
     from audio.models import AudioChannel
-    return render(request, "pos_server/register.html", {
+    return remember_browser(request, render(request, "pos_server/register.html", {
         "nav": "register",
         "store_name": StoreSettings.load().name,
         "menu": menu,
@@ -244,7 +272,7 @@ def register(request):
             "textChannels": text_channels_for_register(),
             "hasTerminal": square.has_terminal(current_device(request)),  # without one, card payments go to the phone
         },
-    })
+    }))
 
 
 def text_channels_for_register() -> list:
@@ -548,16 +576,19 @@ def terminal(request):
 
 # ---------- lock screen ----------
 
-def recent_staff(device):
-    """The staff with a PIN who used this register most recently (at most RECENT_ON_LOCK_SCREEN)."""
-    recent = (RegisterSignIn.objects.filter(device=device, user__is_active=True, user__is_staff=True)
-              .exclude(user__staff_profile__pin="").exclude(user__staff_profile__isnull=True)
+def recent_staff(request, device):
+    """The staff who used this register (this device, else this browser: sign_in_place) most recently, at most
+    RECENT_ON_LOCK_SCREEN, newest first. People without a PIN are listed too: they sign in with their password."""
+    place, browser = sign_in_place(request, device)
+    recent = (RegisterSignIn.objects.filter(device=place, browser=browser, user__is_active=True, user__is_staff=True,
+                                            user__staff_profile__isnull=False)
               .select_related("user__staff_profile")[:RECENT_ON_LOCK_SCREEN])
     return [entry.user.staff_profile for entry in recent]
 
 
-def _pin_key(device, staff_id):
-    return f"pin-fails:{device.id if device else 0}:{staff_id}"
+def _pin_key(request, device, staff_id):
+    place, browser = sign_in_place(request, device)
+    return f"pin-fails:{place.id if place else browser}:{staff_id}"
 
 
 @device_required
@@ -572,17 +603,17 @@ def lock(request):
     if request.method == "GET":
         drawer = open_drawer(device)
         last_sale = Order.objects.filter(channel="store").order_by("-timestamp").values_list("timestamp", flat=True).first()
-        staff = recent_staff(device)
+        staff = recent_staff(request, device)
         next_url = safe_next_url(request, request.GET.get("next")) or reverse("pos")
-        return render(request, "pos_server/lock.html", {
+        return remember_browser(request, render(request, "pos_server/lock.html", {
             "device_name": device.name if device else _("The register"),
             "drawer": drawer,
             "last_sale": timezone.localtime(last_sale) if last_sale and timezone.localdate(last_sale) == timezone.localdate() else None,
-            "staff": [{"id": s.id, "name": s.display_name} for s in staff],
+            "staff": [{"id": s.id, "name": s.display_name, "pin": bool(s.pin)} for s in staff],
             "next_url": next_url,
             "password_url": f'{reverse("login_view")}?{urlencode({"next": next_url})}',
             "signed_in": staff_name(request.user) if request.user.is_authenticated and request.user.is_staff else None,
-        })
+        }))
     if request.method != "POST":
         return HttpResponseNotAllowed(["GET", "POST"])
     if request.POST.get("action") == "lock":
@@ -593,10 +624,10 @@ def lock(request):
         staff_id, pin = int(body["staff"]), str(body["pin"])
     except (ValueError, KeyError, TypeError):
         return JsonResponse({"message": _("Pick your name and type your PIN.")}, status=400)
-    key = _pin_key(device, staff_id)
+    key = _pin_key(request, device, staff_id)
     if cache.get(key, 0) >= PIN_ATTEMPTS:
         return JsonResponse({"message": _("Too many tries. Wait a minute, then try again.")}, status=429)
-    staff = next((s for s in recent_staff(device) if s.id == staff_id), None)
+    staff = next((s for s in recent_staff(request, device) if s.id == staff_id), None)
     if staff is None or not staff.check_pin(pin):
         cache.set(key, cache.get(key, 0) + 1, timeout=PIN_LOCKOUT_SECONDS)
         return JsonResponse({"message": _("That PIN didn't match. Try again.")}, status=403)
@@ -607,13 +638,13 @@ def lock(request):
         return JsonResponse({"message": _("Your groups don’t include the cash drawer. Ask a manager.") if app == "app.drawer"
                              else _("Your groups don’t include the register. Ask a manager.")}, status=403)
     login(request, staff.user, backend="django.contrib.auth.backends.ModelBackend")
-    RegisterSignIn.record(device, staff.user)
+    record_sign_in(request, device, staff.user)
     drawer = open_drawer(device)
-    return JsonResponse({
+    return remember_browser(request, JsonResponse({
         "name": staff.display_name,
         "drawer": money_text(drawer.opening_amount) if drawer else None,
         "next": next_url,
-    })
+    }))
 
 
 # ---------- cash drawer ----------
@@ -654,7 +685,8 @@ def cash_drawer(request):
     if request.method == "GET":
         drawer = open_drawer(device)
         last = CashDrawerSession.objects.filter(device=device, closed_at__isnull=False).order_by("-closed_at").first()
-        return render(request, "pos_server/drawer.html", {
+        record_sign_in(request, device, request.user)  # the drawer shares the register's lock screen
+        return remember_browser(request, render(request, "pos_server/drawer.html", {
             "nav": "drawer",
             "device_name": device.name if device else _("Register"),
             "boot": {
@@ -664,7 +696,7 @@ def cash_drawer(request):
                 "user": staff_name(request.user),
                 "device": device.name if device else _("Register"),
             },
-        })
+        }))
     if request.method != "POST":
         return HttpResponseNotAllowed(["GET", "POST"])
     try:

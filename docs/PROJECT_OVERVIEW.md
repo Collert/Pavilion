@@ -318,9 +318,13 @@ bottom edge, and the register's order folds into a bar above the rail (count, to
 that opens the order in the menu's place; paying keeps it open, and a finished order folds it again. Landscape phones
 (560px tall or less) keep the side-by-side layout with a narrow rail, and the order panel scrolls as a whole.
 
-1. **Lock screen** (`/restaurant/lock`): lists the last 3 staff with a PIN who used this register
-   (`RegisterSignIn`, updated whenever someone opens the register on the device). Pick your name, type your 4-digit
-   PIN (`Staff.pin`, cheap salted hash; set on the admin's Staff page, Account card, with the password and a reset link); only listed people can use a PIN.
+1. **Lock screen** (`/restaurant/lock`): lists the last 3 staff who used this register, newest first
+   (`RegisterSignIn`, updated whenever someone opens the register or the drawer, or unlocks with a PIN). The list
+   belongs to the registered device, else to the browser (`register.sign_in_place`: a `pavilion_register` cookie id
+   in `RegisterSignIn.browser`, for when the device check is off), so one computer never lists another's people.
+   Pick your name, type your 4-digit PIN (`Staff.pin`, cheap salted hash; set on the admin's Staff page, Account
+   card, with the password and a reset link); only listed people can use a PIN. Someone listed without a PIN gets
+   the password sign-in button in place of the keypad.
    Everyone else taps "Someone else? Sign in with a password", which signs them in (`users.login_view`: email or
    username, "stay signed in") and lands them on the register, so they're listed next time. 5 wrong PINs lock that
    person out for a minute on that device. PINs are register-only; other screens use the password sign-in.
