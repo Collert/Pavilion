@@ -3,10 +3,10 @@ Audio: the music library and the channels screens play (design: AdminAudio, Admi
 
 A **music** channel is a radio station: its queue and timeline (which song, when it started) live here, every screen on
 it plays that song from the media storage at the same moment (audio/music.py), and changes nudge screens over SSE
-("audio"). Staff control it in the Audio app (audio/views.py).
+("audio"). Staff control it in the Channels app (audio/views.py).
 A **voice** channel is push-to-talk: audio is relayed live over a WebSocket (audio/voice.py), and order calls are
 spoken on it.
-A **text** channel carries typed messages (audio/text.py: from the register's Talk sheet and the Audio app). Screens'
+A **text** channel carries typed messages (audio/text.py: from the register's Talk sheet and the Channels app). Screens'
 announcement pop-ups show the messages of the text channels they tick, and a text channel can read each message out
 loud on a voice channel (`speak`, `speak_on`), saying who sent it first (`say_name`).
 """

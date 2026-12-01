@@ -90,7 +90,7 @@ last in the URLconf).
 | `/payments/` | `payments` | `web-payment-window` (iframe), `process-web-payment` |
 | `/users/` | `users` | `login` (= `LOGIN_URL`), `logout`, `register`, `profile` |
 | `/screens/` | `screens` | `""` list of screens + widget catalogue (staff), `<slug>` a screen (public or staff, per screen) |
-| `/audio/` | `audio` | `""` all channels (staff), `music/<id>` and `voice/<id>` (the Audio app), `channels/<id>/now` (a music channel's song, for screens) and `/control` (JSON), `talk/<id>` (old address of `voice/<id>`); `/ws/voice/<id>` is the voice WebSocket |
+| `/audio/` | `audio` | `""` all channels (staff), `music/<id>` and `voice/<id>` (the Channels app), `channels/<id>/now` (a music channel's song, for screens) and `/control` (JSON), `talk/<id>` (old address of `voice/<id>`); `/ws/voice/<id>` is the voice WebSocket |
 | `/devices/` | `devices` | `dongles/pair` (a visual dongle sends its pairing code, JSON), `dongles/open/<signed>` (its browser's launch link: sets the dongle cookie, shows its screen); `/ws/dongle` is the dongles' WebSocket (§6.8.1) |
 | `/apps/` | `app_switcher` | staff launcher (see §6.2) |
 | `/utils/` | `misc_tools` | `get-image-colors/` (staff), `tts?text=` (public, 300 chars max) |
@@ -395,7 +395,7 @@ nudge).
   only when the address picks one): the voice always comes first, and the music drops to `audio-duck` percent
   (default 20) while it speaks. With a voice channel the rail gets **Talk** (hold it, or hold `T`): push-to-talk on
   that channel (`audio/talk.js`); while this screen talks, the player mutes its own voice channel here and ducks the
-  music (`selfTalking`). To talk on another channel, use the Audio app. Nobody sets this on the screen: the admin's
+  music (`selfTalking`). To talk on another channel, use the Channels app. Nobody sets this on the screen: the admin's
   Devices page builds the link (§6.8).
 - `Enter` keeps the order open; a card only moves on when its order leaves the screen.
 - Keyboard only (hints are shown as `<kbd>` labels): `↑`/`↓` open the previous/next order (scrolled into view),
@@ -823,11 +823,11 @@ shared styles in `admin_portal/static/admin_portal/admin.css`, one CSS file per 
   The Audio tab (visual only for now) lists the screen's audio channels (`Screen.audio`, music or voice, top one
   wins): name, order, type, source, the level it drops to while a channel above plays, what uses it, and a "How they
   mix" chart; pop-ups' "Chime on"/"Play on" and Now playing pick from them. Playback comes with the audio backend.
-- **Audio channels** (`admin_audio`, `audio.py`, 2026-10-22): the store's music, voice and text channels filtered by
+- **Channels** (`admin_audio`, `audio.py`, 2026-10-22; "Audio channels" until 2026-12-01): the store's music, voice and text channels filtered by
   type, and the selected one: name, type, notes, the screens that use it (role and priority, from `Screen.audio`; a
   text channel: the announcement pop-ups that tick it) and archiving (saving a type change or an archive takes it off
   those screens). A text channel also has **Read out loud**: on/off, the voice channel, and "Say who sent it"
-  (§6.13). Each channel links to its page in the Audio app.
+  (§6.13). Each channel links to its page in the Channels app.
 - **Staff** (`admin_staff`, `staff.py`, 2026-10-22): staff accounts (search by name, email or phone; filter by
   role; a warning on anyone without an emergency contact) and the picked profile: photo (saved straight away), name,
   email, phone, roles (`users.Role`), groups (Django `Group`s, `users.GroupInfo`), emergency contact, can sign in
@@ -1097,10 +1097,10 @@ start with `demo:` (seed_demo's) are never sent to Square.
 
 ---
 
-### 6.13 Audio (`/audio/`)
+### 6.13 Channels (`/audio/`; called Audio until 2026-12-01)
 
-The store's music and voice channels (`audio.AudioChannel`, set up in the admin's Audio channels page) are played
-by screens (`Screen.audio`, `screens/static/screens/audio-player.js`) and run by staff in the **Audio app** (any
+The store's music and voice channels (`audio.AudioChannel`, set up in the admin's Channels page) are played
+by screens (`Screen.audio`, `screens/static/screens/audio-player.js`) and run by staff in the **Channels app** (any
 staff member; designs `AudioRail`, `AudioChannels`, `AudioMusic`, `AudioVoice`; `audio/views.py`, `pages.py`):
 
 - **All channels** (`/audio/?type=all|music|voice&q`): a card per channel: a music one's song, Playing/Paused/Idle
@@ -1116,8 +1116,8 @@ staff member; designs `AudioRail`, `AudioChannels`, `AudioMusic`, `AudioVoice`; 
   talking, a call playing), a waveform, a chime for everyone, and this device's speaker on/off and volume (it plays
   the channel too). Recent lists the last hour: who talked and for how long (voices aren't recorded), and order
   calls, which play again on this device only (`voice.recent()`, kept in the cache; `voice.talking()` is who's on).
-- **Who may talk** (`voice.TALKERS`): staff who can open the Audio app, the register or order marking. Anyone may
-  listen. Outside the Audio app, push-to-talk is `audio/static/audio/talk.js` (`createTalker`: its own socket, the
+- **Who may talk** (`voice.TALKERS`): staff who can open the Channels app, the register or order marking. Anyone may
+  listen. Outside the Channels app, push-to-talk is `audio/static/audio/talk.js` (`createTalker`: its own socket, the
   microphone opened on the first press), used by:
   - **The register's Talk sheet** (header button "Talk", next to Screen and Menu; `register-talk.js`, 2026-11-29):
     pick a voice channel and hold to talk, or pick a text channel and send it a message (`views.send_text`); a line
@@ -1134,8 +1134,8 @@ staff member; designs `AudioRail`, `AudioChannels`, `AudioMusic`, `AudioVoice`; 
   (`speak_on`; `calls.speak`), as "Andrew says: …" when **Say who sent it** is on (`say_name`; English, like the
   speech), after a chime when **Play a chime first** is on (`chime`; `speech_mp3(chime=False)` skips ffmpeg). Only
   that voice channel hears it: a screen showing the channel's messages speaks them only if its Audio tab plays that
-  voice channel, otherwise it just shows the text. Set on the admin's Audio channels page; archiving a voice channel stops text channels reading out on it,
-  archiving a text channel unticks it on pop-ups. The Audio app has a Text type: `text/<id>` shows the messages
+  voice channel, otherwise it just shows the text. Set on the admin's Channels page; archiving a voice channel stops text channels reading out on it,
+  archiving a text channel unticks it on pop-ups. The Channels app has a Text type: `text/<id>` shows the messages
   (newest at the bottom, live on "audio") with a box to send one; posting needs `voice.TALKERS`. Migration
   `audio/0007` gave existing announcement pop-ups an "Announcements" text channel read out (no name) on the voice
   channel they used.

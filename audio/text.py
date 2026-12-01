@@ -1,5 +1,5 @@
 """
-Text channels (AudioChannel.TEXT): typed messages, from the register's Talk sheet and the Audio app.
+Text channels (AudioChannel.TEXT): typed messages, from the register's Talk sheet and the Channels app.
 
 post() keeps the message (ChannelMessage, a week), shows it on screens whose announcement pop-up ticks this channel
 (screens/popups.py: record "announcement" with the channel), and, when the channel reads messages out loud, speaks it

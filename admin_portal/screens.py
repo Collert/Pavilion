@@ -526,7 +526,7 @@ def source_options(draft) -> dict:
     out["channels:text"] = list(AudioChannel.objects.filter(kind=AudioChannel.TEXT, archived=False).values_list("id", "name"))
     for kind in ("music", "voice"):
         store = list(AudioChannel.objects.filter(kind=kind, archived=False).values_list("id", "name"))
-        out[f"channels:{kind}"] = [(0, _("Pick a channel") if store else _("No channels yet: add one in Store › Audio channels"))] + store
+        out[f"channels:{kind}"] = [(0, _("Pick a channel") if store else _("No channels yet: add one in Store › Channels"))] + store
         channels = [(c["id"], _channel_name(c)) for c in draft.get("audio", []) if c.get("widget") == f"{kind}_channel"]
         none = _("None") if channels else (_("No music channels on this screen yet") if kind == "music" else _("No voice channels on this screen yet"))
         out[f"audio:{kind}"] = [("", none)] + channels

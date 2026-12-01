@@ -88,7 +88,7 @@ function where(channel) {
             : interpolate(gettext("Read out on %s"), [channel.speaksOn]));
     }
     if (channel.screens) parts.push(interpolate(ngettext("shown on %s screen", "shown on %s screens", channel.screens), [channel.screens]));
-    if (!parts.length) return gettext("Only people reading this channel in the Audio app see it.");
+    if (!parts.length) return gettext("Only people reading this channel in the Channels app see it.");
     const line = parts.join(", ");
     return line.charAt(0).toUpperCase() + line.slice(1) + ".";
 }

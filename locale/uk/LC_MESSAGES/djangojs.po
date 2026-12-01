@@ -1323,8 +1323,8 @@ msgstr[2] "показано на %s екранах"
 msgstr[3] "показано на %s екрана"
 
 #: pos_server/static/pos_server/register-talk.js:91
-msgid "Only people reading this channel in the Audio app see it."
-msgstr "Його побачать лише ті, хто читає цей канал у застосунку «Аудіо»."
+msgid "Only people reading this channel in the Channels app see it."
+msgstr "Його побачать лише ті, хто читає цей канал у застосунку «Канали»."
 
 #: pos_server/static/pos_server/register-talk.js:151
 msgid "The message wasn't sent."

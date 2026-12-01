@@ -70,7 +70,7 @@ function music(lane) {
     audio.crossOrigin = "anonymous";  // songs on S3 need CORS for the volume control to reach them
     audio.preload = "auto";
     lane.audio = audio;
-    const volume = ctx.createGain();  // the channel's volume (set in the Audio app), before ducking
+    const volume = ctx.createGain();  // the channel's volume (set in the Channels app), before ducking
     ctx.createMediaElementSource(audio).connect(volume).connect(lane.gain);
     let trackId = null;
     let timer = null;

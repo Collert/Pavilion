@@ -63,7 +63,7 @@
         </div>
     </section>
     {% empty %}
-    <div class="au-none">{% if p.q %}{% blocktrans with q=p.q %}No channels match “{{ q }}”.{% endblocktrans %}{% else %}{% trans "No channels yet. Add them in Admin › Store › Audio channels." %}{% endif %}</div>
+    <div class="au-none">{% if p.q %}{% blocktrans with q=p.q %}No channels match “{{ q }}”.{% endblocktrans %}{% else %}{% trans "No channels yet. Add them in Admin › Store › Channels." %}{% endif %}</div>
     {% endfor %}
 </div>
 {% endblock %}

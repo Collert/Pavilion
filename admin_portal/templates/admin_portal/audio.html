@@ -5,7 +5,7 @@ Audio channels (design: AdminAudio; admin_portal/audio.py: page). One form with 
 the selected channel. Every channel's fields are posted (the others as hidden inputs), so picking another, adding one
 or archiving keeps what's changed until Save.
 {% endcomment %}
-{% block title %}{% trans "Audio channels" %}{% endblock %}
+{% block title %}{% trans "Channels" %}{% endblock %}
 {% block main_class %}st-main{% endblock %}
 {% block head %}<link href="{% static 'admin_portal/stations.css' %}" rel="stylesheet">
 <link href="{% static 'admin_portal/audio.css' %}" rel="stylesheet">
@@ -17,7 +17,7 @@ or archiving keeps what's changed until Save.
 <header class="page-head editor-head" id="audio-head" data-region>
     <div class="grow">
         <div class="page-kicker">{% trans "Store" %}</div>
-        <h1 class="disp page-title">{% trans "Audio channels" %}</h1>
+        <h1 class="disp page-title">{% trans "Channels" %}</h1>
     </div>
     <span class="saved-text {{ a.status_kind }}">{{ a.status }}</span>
     <button class="btn-light" name="op" value="new">{% icon "plus" 18 2.4 %}{% trans "New channel" %}</button>
@@ -75,7 +75,7 @@ or archiving keeps what's changed until Save.
                 {% endfor %}
             </div>
             <div class="au-plays"><span class="au-chip" style="--c: {{ e.t.color }}">{% icon e.t.icon 14 2.4 %}{{ e.t.where }}</span><span class="grow">{{ e.t.plays }}</span>
-                {% if e.open %}<a class="st-link" href="{% if e.r.kind == 'voice' %}{% url 'audio_voice' e.r.id %}{% elif e.r.kind == 'text' %}{% url 'audio_text' e.r.id %}{% else %}{% url 'audio_music' e.r.id %}{% endif %}" target="_blank" rel="noopener">{% if e.talk %}{% trans "Push to talk" %}{% else %}{% trans "Open in Audio" %}{% endif %} ›</a>{% endif %}</div>
+                {% if e.open %}<a class="st-link" href="{% if e.r.kind == 'voice' %}{% url 'audio_voice' e.r.id %}{% elif e.r.kind == 'text' %}{% url 'audio_text' e.r.id %}{% else %}{% url 'audio_music' e.r.id %}{% endif %}" target="_blank" rel="noopener">{% if e.talk %}{% trans "Push to talk" %}{% else %}{% trans "Open in Channels" %}{% endif %} ›</a>{% endif %}</div>
             {% if e.type_warn %}<div class="au-warn">{% icon "M12 4 2.5 20h19z M12 10v4 M12 17h.01" 18 2.2 %}<span>{{ e.type_warn }}</span></div>{% endif %}
             <label class="st-block top18"><span class="lbl">{% trans "Notes" %} <span class="muted">· {% trans "optional" %}</span></span>
                 <textarea class="field au-notes" name="ch-{{ e.k }}-notes" rows="2" maxlength="140" placeholder="{% trans 'Where it plays or what it’s for, e.g. Ceiling speakers in the dining room' %}">{{ e.r.notes }}</textarea></label>
@@ -84,7 +84,7 @@ or archiving keeps what's changed until Save.
         {% if e.r.kind == "text" %}
         <div class="card st-card au-speak">
             <h2 class="disp card-title">{% trans "Read out loud" %}</h2>
-            <div class="card-sub">{% trans "Say each message on a voice channel, for people listening there: screens, or someone with the Audio app on their phone." %}</div>
+            <div class="card-sub">{% trans "Say each message on a voice channel, for people listening there: screens, or someone with the Channels app on their phone." %}</div>
             <button class="au-toggle" name="op" value="tog:speak" role="switch" aria-checked="{% if e.r.speak %}true{% else %}false{% endif %}">
                 <span class="grow two-line"><span class="strong">{% trans "Read messages out loud" %}</span><span class="small muted">{% trans "Text to speech" %}</span></span>
                 <span class="switch{% if e.r.speak %} on{% endif %}"><span></span></span></button>

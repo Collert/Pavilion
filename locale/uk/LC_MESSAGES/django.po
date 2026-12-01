@@ -50,11 +50,11 @@ msgstr "Пісні з вашої бібліотеки. Грають у фоні 
 
 #: admin_portal/audio.py:24
 msgid ""
-"Plays its queue in step on every screen. Staff pick what plays in the Audio "
-"app."
+"Plays its queue in step on every screen. Staff pick what plays in the "
+"Channels app."
 msgstr ""
 "Грає свою чергу синхронно на всіх екранах. Що грати, персонал обирає в "
-"застосунку «Аудіо»."
+"застосунку «Канали»."
 
 #: admin_portal/audio.py:25 admin_portal/audio.py:28 admin_portal/audio.py:255
 #: admin_portal/templates/admin_portal/screen.html:89
@@ -81,11 +81,11 @@ msgstr "Текст"
 
 #: admin_portal/audio.py:31
 msgid ""
-"Typed messages from the register and the Audio app. Screens show them, and "
-"they can be read out."
+"Typed messages from the register and the Channels app. Screens show them, "
+"and they can be read out."
 msgstr ""
-"Набрані повідомлення з каси та застосунку «Аудіо». Екрани їх показують, і їх "
-"можна прочитати вголос."
+"Набрані повідомлення з каси та застосунку «Канали». Екрани їх показують, і "
+"їх можна прочитати вголос."
 
 #: admin_portal/audio.py:32
 msgid "Shown by announcement pop-ups that tick it."
@@ -6335,10 +6335,12 @@ msgstr "Екрани"
 
 #: admin_portal/nav.py:39 admin_portal/templates/admin_portal/audio.html:8
 #: admin_portal/templates/admin_portal/audio.html:20
-#: admin_portal/templates/admin_portal/screen.html:81
-#: audio/templates/audio/base.html:13
-msgid "Audio channels"
-msgstr "Аудіоканали"
+#: admin_portal/templates/admin_portal/audio.html:37 app_switcher/views.py:29
+#: audio/templates/audio/base.html:9 audio/templates/audio/base.html:13
+#: audio/templates/audio/base.html:17 audio/templates/audio/base.html:39
+#: audio/templates/audio/base.html:40 users/access.py:24
+msgid "Channels"
+msgstr "Канали"
 
 #: admin_portal/nav.py:40 admin_portal/templates/admin_portal/library.html:9
 #: admin_portal/templates/admin_portal/library.html:19
@@ -8061,8 +8063,8 @@ msgid "Pick a channel"
 msgstr "Виберіть канал"
 
 #: admin_portal/screens.py:529
-msgid "No channels yet: add one in Store › Audio channels"
-msgstr "Каналів ще немає: додайте в «Заклад › Аудіоканали»"
+msgid "No channels yet: add one in Store › Channels"
+msgstr "Каналів ще немає: додайте в «Заклад › Канали»"
 
 #: admin_portal/screens.py:531
 msgid "No music channels on this screen yet"
@@ -8158,10 +8160,7 @@ msgstr "Портретна 9:16"
 msgid "Pop-ups"
 msgstr "Спливні вікна"
 
-#: admin_portal/screens.py:681 app_switcher/views.py:29
-#: audio/templates/audio/base.html:9 audio/templates/audio/base.html:17
-#: audio/templates/audio/base.html:39 audio/templates/audio/base.html:40
-#: users/access.py:24
+#: admin_portal/screens.py:681
 msgid "Audio"
 msgstr "Аудіо"
 
@@ -9699,8 +9698,8 @@ msgid "More: %(l)s"
 msgstr "Більше: %(l)s"
 
 #: admin_portal/templates/admin_portal/_screen_field.html:8
-msgid "No text channels yet: add one in Store › Audio channels"
-msgstr "Текстових каналів ще немає: додайте в «Заклад › Аудіоканали»"
+msgid "No text channels yet: add one in Store › Channels"
+msgstr "Текстових каналів ще немає: додайте в «Заклад › Канали»"
 
 #: admin_portal/templates/admin_portal/_screen_field.html:13
 #, python-format
@@ -9883,10 +9882,6 @@ msgstr "Новий канал"
 msgid "Save"
 msgstr "Зберегти"
 
-#: admin_portal/templates/admin_portal/audio.html:37
-msgid "Channels"
-msgstr "Канали"
-
 #: admin_portal/templates/admin_portal/audio.html:38
 msgid "Filter channels"
 msgstr "Фільтр каналів"
@@ -9922,8 +9917,8 @@ msgid "Push to talk"
 msgstr "Натисни й говори"
 
 #: admin_portal/templates/admin_portal/audio.html:78
-msgid "Open in Audio"
-msgstr "Відкрити в Аудіо"
+msgid "Open in Channels"
+msgstr "Відкрити в «Каналах»"
 
 #: admin_portal/templates/admin_portal/audio.html:80
 #: admin_portal/templates/admin_portal/restock.html:110
@@ -9960,10 +9955,10 @@ msgstr "Читати вголос"
 #: admin_portal/templates/admin_portal/audio.html:87
 msgid ""
 "Say each message on a voice channel, for people listening there: screens, or "
-"someone with the Audio app on their phone."
+"someone with the Channels app on their phone."
 msgstr ""
 "Промовляти кожне повідомлення в голосовому каналі для тих, хто його слухає: "
-"екранів або когось із застосунком «Аудіо» на телефоні."
+"екранів або когось із застосунком «Канали» на телефоні."
 
 #: admin_portal/templates/admin_portal/audio.html:89
 msgid "Read messages out loud"
@@ -16226,6 +16221,10 @@ msgstr "Додати спливне вікно"
 msgid "+ Add"
 msgstr "+ Додати"
 
+#: admin_portal/templates/admin_portal/screen.html:81
+msgid "Audio channels"
+msgstr "Аудіоканали"
+
 #: admin_portal/templates/admin_portal/screen.html:82
 msgid ""
 "Played through the device’s speakers. Higher in the list wins: while it "
@@ -16286,11 +16285,9 @@ msgid "+ Add channel"
 msgstr "+ Додати канал"
 
 #: admin_portal/templates/admin_portal/screen.html:124
-msgid ""
-"Channels don’t play yet: playback comes with Audio channels and the Library."
+msgid "Channels don’t play yet: playback comes with Channels and the Library."
 msgstr ""
-"Канали ще не відтворюються: це з'явиться разом з аудіоканалами та "
-"бібліотекою."
+"Канали ще не відтворюються: це з’явиться разом із каналами та бібліотекою."
 
 #: admin_portal/templates/admin_portal/screen.html:140
 #: admin_portal/templates/admin_portal/screen.html:141
@@ -17793,10 +17790,9 @@ msgid "Saved. Open screens update within a few seconds."
 msgstr "Збережено. Відкриті екрани оновляться за кілька секунд."
 
 #: admin_portal/views.py:1502
-msgid ""
-"Audio channels saved. Screens pick up the changes on their next refresh."
+msgid "Channels saved. Screens pick up the changes on their next refresh."
 msgstr ""
-"Аудіоканали збережено. Екрани підхоплять зміни під час наступного оновлення."
+"Канали збережено. Екрани підхоплять зміни під час наступного оновлення."
 
 #: admin_portal/views.py:1573
 msgid "Type the 4-digit PIN first."
@@ -18040,8 +18036,8 @@ msgid "Status boards and signage built from widgets"
 msgstr "Інформаційні табло й вивіски з віджетів"
 
 #: app_switcher/views.py:29 users/access.py:24
-msgid "Play music and talk on the speakers"
-msgstr "Вмикати музику й говорити через динаміки"
+msgid "Music, talk and messages for the team"
+msgstr "Музика, розмови й повідомлення для команди"
 
 #: app_switcher/views.py:31
 msgid "Clock in, take a break, clock out"
@@ -18411,8 +18407,8 @@ msgid "No channels match “%(q)s”."
 msgstr "Немає каналів за запитом «%(q)s»."
 
 #: audio/templates/audio/channels.html:67
-msgid "No channels yet. Add them in Admin › Store › Audio channels."
-msgstr "Каналів ще немає. Додайте їх в Адмінпанель › Заклад › Аудіоканали."
+msgid "No channels yet. Add them in Admin › Store › Channels."
+msgstr "Каналів ще немає. Додайте їх в Адмінпанель › Заклад › Канали."
 
 #: audio/templates/audio/music.html:26 audio/templates/audio/music.html:144
 msgid "Browse"
@@ -27051,11 +27047,10 @@ msgid "e.g. Fresh cardamom buns just came out of the oven"
 msgstr "напр., Щойно з печі — свіжі булочки з кардамоном"
 
 #: pos_server/templates/pos_server/register.html:614
-msgid ""
-"No voice or text channels yet: add them on the admin’s Audio channels page."
+msgid "No voice or text channels yet: add them on the admin’s Channels page."
 msgstr ""
-"Голосових і текстових каналів ще немає: додайте їх на сторінці «Аудіоканали» "
-"в адмінці."
+"Голосових і текстових каналів ще немає: додайте їх на сторінці «Канали» в "
+"адмінці."
 
 #: pos_server/templates/pos_server/register.html:622
 msgid "Scan the barcode"
@@ -28439,6 +28434,12 @@ msgstr "Вкажіть, будь ласка, своє ім'я."
 #: users/views.py:205
 msgid "Choose a password."
 msgstr "Виберіть пароль."
+
+#~ msgid "Open in Audio"
+#~ msgstr "Відкрити в Аудіо"
+
+#~ msgid "Play music and talk on the speakers"
+#~ msgstr "Вмикати музику й говорити через динаміки"
 
 #, python-format
 #~ msgid "%(text)s: shown only (it isn’t read out loud)."

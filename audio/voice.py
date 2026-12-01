@@ -2,7 +2,7 @@
 Voice channels: push-to-talk relayed over a WebSocket at /ws/voice/<channel id> (routed in pavilion/asgi.py).
 
 Anyone may listen (screens are the speakers; public ones aren't signed in). Talking needs a signed-in staff account
-that can open the Audio app, the register or order marking (TALKERS: the register's Talk sheet and the order marking
+that can open the Channels app, the register or order marking (TALKERS: the register's Talk sheet and the order marking
 screen's rail talk too).
 A talker's page sends {"type": "start"}, then Opus packets as binary messages (20 ms each, 48 kHz mono, encoded with
 WebCodecs), then {"type": "stop"}. One talker at a time per channel, like a radio: whoever holds the channel ("the
@@ -13,7 +13,7 @@ workers in production), and also sends {"type": "clip", "url"} for order calls (
 decode and play it, ducking the channels below (screens/static/screens/audio-player.js, audio/static/audio/voice.js).
 
 Who's talking (talking()) and the last hour's messages (recent(): who talked and for how long, and the order calls,
-which can be played again) are kept in the cache for the Audio app; each change nudges "audio". Voices aren't
+which can be played again) are kept in the cache for the Channels app; each change nudges "audio". Voices aren't
 recorded.
 """
 import json

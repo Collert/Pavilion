@@ -4,7 +4,7 @@ Audio app, added to with "Play next" and "Add to queue"), which entry is playing
 (off: it stops after the last song; all: the queue starts again; one: the song does) and its volume. Every screen on
 the channel asks now_playing() and plays that song's file straight from the media storage, seeked to the same moment,
 so they all stay in step; nothing streams through Django. Controls (control()) move the timeline and nudge screens
-and the Audio app over SSE ("audio").
+and the Channels app over SSE ("audio").
 
 Time only moves the timeline when someone asks: now_playing() walks forward past songs that have ended and saves
 where it got to.

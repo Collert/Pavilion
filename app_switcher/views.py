@@ -26,7 +26,7 @@ APPS = [
      "M8 9h12l-1 11H9z M11 9V7.5a3 3 0 0 1 6 0V9 M2 12h4 M3 16h4", "#E6ECE8", "#1F4A3A", "app.courier"),
     ("screens", _("Screens"), _("Status boards and signage built from widgets"),
      "M4 5h16 M4 10h16 M4 15h10 M4 20h7", "#FBE9E5", "#8E2914", "app.screens"),
-    ("audio_index", _("Audio"), _("Play music and talk on the speakers"),
+    ("audio_index", _("Channels"), _("Music, talk and messages for the team"),
      "M4 10v4h4l5 4V6L8 10z M16 9a4 4 0 0 1 0 6 M18.5 6.5a7.5 7.5 0 0 1 0 11", "#EDE7F8", "#7A5AC8", "app.audio"),
     ("time_clock", _("Time clock"), _("Clock in, take a break, clock out"),
      "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M12 7v5l3 2", "#FFF3DD", "#8A4B00", None),

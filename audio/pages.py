@@ -1,5 +1,5 @@
 """
-What the Audio app's pages show (designs: AudioRail, AudioChannels, AudioMusic, AudioVoice; views in views.py).
+What the Channels app's pages show (designs: AudioRail, AudioChannels, AudioMusic, AudioVoice; views in views.py).
 Staff pick a channel on the rail: a music channel's page plays, pauses, skips and queues songs from the Library; a
 voice channel's page is push-to-talk (audio/static/audio/voice.js) with the last hour's messages.
 """

@@ -82,7 +82,7 @@ def _speak(text, popup=None, extra=(), chime=True):
         url = default_storage.url(name)
         for channel in channels:
             broadcast(channel, {"type": "clip", "url": url, "text": text})
-            log(channel, {"kind": "call", "text": text, "url": url})  # the Audio app can play it again
+            log(channel, {"kind": "call", "text": text, "url": url})  # the Channels app can play it again
         publish("audio")
         _clean()
     except Exception:

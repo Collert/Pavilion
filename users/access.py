@@ -21,7 +21,7 @@ APPS = [
     ("app.availability", _("Availability"), _("Turn items off or sell past zero"), "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M8 12h8 M12 8v8"),
     ("app.courier", _("Deliveries"), _("The courier app on their phone"), "M5 3h14v18H5z M10 18h4"),
     ("app.screens", _("Screens"), _("Open screens and pair displays"), "M4 5h16v11H4z M9 20h6 M12 16v4"),
-    ("app.audio", _("Audio"), _("Play music and talk on the speakers"), "M4 10v4h4l5 4V6L8 10z M16 9a4 4 0 0 1 0 6"),
+    ("app.audio", _("Channels"), _("Music, talk and messages for the team"), "M4 10v4h4l5 4V6L8 10z M16 9a4 4 0 0 1 0 6"),
     ("app.admin", _("Admin"), _("This website. Pages below say what they see"), "M4 13h6V4H4z M14 20h6v-9h-6z M14 4h6v4h-6z M4 20h6v-3H4z"),
 ]
 ACTIONS = [

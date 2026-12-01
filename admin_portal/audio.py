@@ -21,14 +21,14 @@ TYPES = {
     AudioChannel.MUSIC: {"label": _("Music"), "color": "#7A5AC8",
                          "icon": "M9 18V5l11-2v13 M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
                          "desc": _("Songs from your Library. Plays in the background on screens."),
-                         "plays": _("Plays its queue in step on every screen. Staff pick what plays in the Audio app."), "where": _("Music")},
+                         "plays": _("Plays its queue in step on every screen. Staff pick what plays in the Channels app."), "where": _("Music")},
     AudioChannel.VOICE: {"label": _("Voice"), "color": "#2BA3A0",
                          "icon": "M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z M5 11a7 7 0 0 0 14 0 M12 18v3 M8 21h8",
                          "desc": _("Spoken calls and announcements, like “Order for Maya is ready.”"),
                          "plays": _("Order calls, push-to-talk, and text channels read out loud."), "where": _("Voice")},
     AudioChannel.TEXT: {"label": _("Text"), "color": "#C9821A",
                         "icon": "M4 5h16v11H9l-5 4z M8 9h8 M8 12h5",
-                        "desc": _("Typed messages from the register and the Audio app. Screens show them, and they can be read out."),
+                        "desc": _("Typed messages from the register and the Channels app. Screens show them, and they can be read out."),
                         "plays": _("Shown by announcement pop-ups that tick it."), "where": _("Text")},
 }
 FILTERS = ("all", AudioChannel.MUSIC, AudioChannel.VOICE, AudioChannel.TEXT)

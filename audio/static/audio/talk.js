@@ -1,4 +1,4 @@
-// Push-to-talk on a voice channel (audio/voice.py), for screens that talk but aren't the Audio app: the register's
+// Push-to-talk on a voice channel (audio/voice.py), for screens that talk but aren't the Channels app: the register's
 // Talk sheet and the order marking screen's rail. (The Audio app's own talk screen, voice.js, also plays the channel.)
 //
 //   const talker = createTalker({ onChange(state) {...}, listen: true });
