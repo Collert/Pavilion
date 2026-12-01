@@ -393,7 +393,8 @@ nudge).
   progress (`in_progress_at`); `?auto-pickup=<min>` marks it picked up that long after this screen marked it ready
   (`ready_at`), and while another station is still on it, tries again every minute. Not for deliveries. The screen
   runs these (every 5 s, on the server's clock), so they only happen while a screen with them on is open. Cards show
-  the countdown.
+  the countdown. A countdown never starts before the step was turned on (or given new minutes) on that device, so
+  orders already waiting get the full time; the device keeps that moment in localStorage, so reloads don't restart it.
 - **Sound** (2026-11-29, `audio/kds.py`): `?audio-music=<channel id>&audio-voice=<channel id>&audio-duck=<0-100>` plays
   one music and one voice channel through the Screens player (`screens/audio-player.js`, loaded by `kds-audio.js`
   only when the address picks one): the voice always comes first, and the music drops to `audio-duck` percent

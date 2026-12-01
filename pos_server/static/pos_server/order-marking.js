@@ -13,7 +13,8 @@
 //
 // Auto (?auto-ready=<min>&auto-pickup=<min>, set in the Auto sheet): marks this screen's part ready <min> after the
 // order went in progress (Order.in_progress_since), and marks it picked up <min> after this screen marked it ready
-// (OrderStation.ready_at), trying again every minute while other stations are still on it.
+// (OrderStation.ready_at), trying again every minute while other stations are still on it. Orders already there when
+// a step is turned on get the full <min> from that moment.
 
 import { onLiveUpdate } from "/static/js/live.js";
 import { $, el, post, wireSheets } from "./staff-ui.js";
@@ -49,6 +50,7 @@ const state = {
     busy: false,
     reject: { id: null, picked: new Set() },
     auto: { ready: minutesParam("auto-ready"), pickup: minutesParam("auto-pickup") },
+    autoSince: { ready: 0, pickup: 0 },  // when each auto step was turned on (ms, server time): no countdown starts before
     retryAt: new Map(),         // "<order id>:<action>" -> when auto may try that step again
 };
 data("kds-orders").forEach((order) => state.orders.set(order.order_id, order));
@@ -177,17 +179,39 @@ function primaryAction(order) {
 
 // ---------- auto ----------
 
+// Each step's countdown starts when the order got there or when the step was turned on, whichever is later, so
+// turning auto on doesn't take every order already waiting at once. The start is kept on the device (localStorage)
+// for as long as the minutes stay the same, so reloading the screen doesn't restart the countdowns.
+const AUTO_KEY = "kds-auto-since";
+function syncAutoSince() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(AUTO_KEY)) || {}; } catch { saved = {}; }
+    const now = nowMs();
+    const next = {};
+    for (const action of ["ready", "pickup"]) {
+        const minutes = state.auto[action];
+        if (!minutes) continue;
+        const kept = saved[action];
+        next[action] = kept && kept.minutes === minutes && kept.since <= now ? kept : { minutes, since: now };
+        state.autoSince[action] = next[action].since;
+    }
+    try { localStorage.setItem(AUTO_KEY, JSON.stringify(next)); } catch { /* private mode: the countdowns start now */ }
+}
+syncAutoSince();
+
 // When auto should take the order's next step here: {action, at} (ms, server time), or null
 function autoStep(order) {
     const key = statusKey(order);
     const retry = (action) => state.retryAt.get(`${order.order_id}:${action}`) ?? 0;
+    const due = (action, reachedAt) =>
+        Math.max(Math.max(reachedAt, state.autoSince[action]) + state.auto[action] * 60000, retry(action));
     if (state.auto.ready && key === "progress" && order.in_progress_at) {
-        return { action: "ready", at: Math.max(Date.parse(order.in_progress_at) + state.auto.ready * 60000, retry("ready")) };
+        return { action: "ready", at: due("ready", Date.parse(order.in_progress_at)) };
     }
     if (state.auto.pickup && (key === "ready" || key === "pickup") && order.channel !== "delivery") {
         const readyTimes = mine(order).map((code) => Date.parse(order.ready_at?.[code] ?? "")).filter(Number.isFinite);
         if (!readyTimes.length) return null;
-        return { action: "pickup", at: Math.max(Math.max(...readyTimes) + state.auto.pickup * 60000, retry("pickup")) };
+        return { action: "pickup", at: due("pickup", Math.max(...readyTimes)) };
     }
     return null;
 }
@@ -850,6 +874,7 @@ function saveAuto() {
         return value > 0 ? Math.min(value, 240) : null;
     };
     state.auto = { ready: minutes(autoInputs.ready), pickup: minutes(autoInputs.pickup) };
+    syncAutoSince();  // a step turned on or given new minutes starts its countdowns now
     state.retryAt.clear();
     const query = new URLSearchParams(window.location.search);
     for (const [name, value] of [["auto-ready", state.auto.ready], ["auto-pickup", state.auto.pickup]]) {
