@@ -588,6 +588,7 @@
         </div>
         <button class="icon-btn" data-close aria-label="{% trans 'Close' %}">{% include "pos_server/icons/close.svg" %}</button>
     </div>
+    <div class="sheet-body">
     <div class="talk-voice" id="talk-voice">
         <div class="overline">{% trans "Voice channel" %}</div>
         <div class="talk-channels" role="radiogroup" aria-label="{% trans 'Voice channel' %}" id="talk-channels"></div>
@@ -612,6 +613,7 @@
         <button class="btn btn-primary" id="message-send">{% trans "Send" %}</button>
     </form>
     <p class="hint talk-none" id="talk-none" hidden>{% trans "No voice or text channels yet: add them on the admin’s Channels page." %}</p>
+    </div>
 </dialog>
 
 <!-- Scan a gift card -->
