@@ -234,6 +234,10 @@ function buildRows(order) {
     }
 
     const rows = [];
+    // The quantity is a badge: "2" big with a small "×"; more than one turns dark so it can't be missed
+    const qtyBadge = (qty) => el("span", { className: "disp row-qty" + (qty > 1 ? " many" : ""), attrs: { "aria-label": `${qty}×` } }, [
+        el("span", { className: "qty-n", text: qty }), el("span", { className: "qty-x", text: "×", attrs: { "aria-hidden": "true" } }),
+    ]);
     const row = ({ child = false, qty, name, isCombo, station, allergies = [], tags = [], note }) => {
         const title = el("div", { className: "row-title" }, [
             el("span", { className: "disp row-name", text: name }),
@@ -243,22 +247,26 @@ function buildRows(order) {
         ]);
         const chips = tags.map((tag) => el("span", { className: "mod " + tag.kind, text: tag.text }));
         if (note) chips.push(el("span", { className: "mod note", text: `“${note}”` }));
-        rows.push(el("div", { className: "row" + (child ? " child" : "") }, [
-            el("span", { className: "disp row-qty", text: qty }),
+        return el("div", { className: "row" + (child ? " child" : "") + (isCombo ? " combo-head" : "") }, [
+            child ? el("span", { className: "part-dot", attrs: { "aria-hidden": "true" } }) : qtyBadge(qty),
             el("div", { className: "row-main" }, [title, chips.length ? el("div", { className: "mods" }, chips) : null]),
-        ]));
+        ]);
     };
 
     for (const group of groups) {
         const first = group.dishes[0];
         if (!group.combo) {
-            row({ qty: `${first.quantity}×`, name: first.name, station: first.station, allergies: first.allergies, tags: first.tags, note: first.note });
+            rows.push(row({ qty: first.quantity, name: first.name, station: first.station, allergies: first.allergies, tags: first.tags, note: first.note }));
         } else if (group.dishes.length === 1) {
-            row({ qty: `${first.quantity}×`, name: `${group.combo} (${first.name})`, station: first.station, allergies: first.allergies,
-                  tags: [...first.combo_tags, ...first.tags], note: first.note });
+            rows.push(row({ qty: first.quantity, name: `${group.combo} (${first.name})`, station: first.station, allergies: first.allergies,
+                  tags: [...first.combo_tags, ...first.tags], note: first.note }));
         } else {
-            row({ qty: `${first.quantity}×`, name: group.combo, isCombo: true, tags: first.combo_tags });
-            group.dishes.forEach((dish) => row({ child: true, name: dish.name, station: dish.station, allergies: dish.allergies, tags: dish.tags, note: dish.note }));
+            // A combo is one block: its name on top, its parts hanging off a bracket underneath
+            rows.push(el("div", { className: "combo-group" }, [
+                row({ qty: first.quantity, name: group.combo, isCombo: true, tags: first.combo_tags }),
+                el("div", { className: "combo-parts" }, group.dishes.map((dish) =>
+                    row({ child: true, name: dish.name, station: dish.station, allergies: dish.allergies, tags: dish.tags, note: dish.note }))),
+            ]));
         }
     }
     return rows;

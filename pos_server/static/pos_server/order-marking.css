@@ -145,14 +145,50 @@
 
 .rows { display: flex; flex-direction: column; border-top: 1px solid var(--row-line); }
 .row { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0 12px; }
-.row + .row:not(.child) { border-top: 1px solid var(--row-line); }
-.row.child { padding: 8px 0 8px 62px; }
-.row-qty { width: 48px; flex: none; font-size: 22px; line-height: 30px; color: var(--brand); }
-.row.child .row-qty { display: none; }
+.rows > * + * { border-top: 1px solid var(--row-line); }
 .row-main { flex: 1; min-width: 0; }
+
+/* Quantity badge: 1 is a quiet mint tile, 2+ goes dark so multiples jump out */
+.row-qty {
+    flex: none; min-width: 50px; height: 40px; padding: 0 9px; border-radius: 13px; display: inline-flex;
+    align-items: baseline; justify-content: center; gap: 1px; padding-top: 4px;
+    background: var(--mint); color: var(--brand); font-variant-numeric: tabular-nums;
+    box-shadow: inset 0 -2px 0 rgba(31, 74, 58, .12);
+}
+.row-qty .qty-n { font-size: 26px; line-height: 30px; }
+.row-qty .qty-x { font-size: 16px; line-height: 30px; opacity: .7; }
+.row-qty.many { background: var(--ink); color: #fff; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .3); }
+.row-qty.many .qty-x { color: var(--amber); opacity: 1; }
+
+/* Combos: one tinted block; the parts hang off a bracket that drops from the quantity badge */
+.combo-group {
+    --spine: #87A396; --combo-x: 23px;  /* the spine sits under the badge's middle */
+    margin: 10px -10px; padding: 0 14px 8px 10px; border-radius: 18px;
+    background: linear-gradient(180deg, var(--mint) 0, rgba(220, 235, 226, .4) 60px);
+}
+.rows > .combo-group, .rows > .combo-group + * { border-top: none; }
+.combo-group .combo-head { padding: 12px 0 6px; }
+.combo-group .combo-head .row-qty { background: var(--brand); color: #fff; box-shadow: 0 4px 10px rgba(31, 74, 58, .25); }
+.combo-group .combo-head .row-qty .qty-x { color: var(--amber); opacity: 1; }
+.combo-group .combo-head .pill.combo { background: var(--amber); color: var(--ink); }
+.combo-parts { position: relative; margin-left: var(--combo-x); }
+.combo-group .combo-head { position: relative; }
+.combo-group .combo-head::after {  /* the spine from under the badge down to the parts */
+    content: ""; position: absolute; left: var(--combo-x); top: calc(12px + var(--badge-h, 40px)); bottom: 0; width: 3px; background: var(--spine);
+}
+.combo-group .mod.opt, .combo-group .mod.side { background: var(--surface); }
+.row.child { position: relative; padding: 7px 0 7px 34px; }
+.row.child::before {  /* └ from the spine to the part */
+    content: ""; position: absolute; left: 0; top: 0; width: 16px; height: 20px;
+    border-left: 3px solid var(--spine); border-bottom: 3px solid var(--spine); border-bottom-left-radius: 10px;
+}
+.row.child:not(:last-child)::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--spine); }
+.part-dot { position: absolute; left: 16px; top: 15px; width: 11px; height: 11px; border-radius: 50%;
+    background: var(--surface); box-shadow: inset 0 0 0 3px var(--brand); }
 .row-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .row-name { font-size: 22px; line-height: 30px; }
-.row.child .row-name { font-size: 18px; line-height: 26px; }
+.row.child .row-name { font-size: 19px; line-height: 26px; }
+.row.child .mods { margin-top: 6px; }
 .pill { height: 26px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; }
 .pill.combo { background: var(--mint); color: var(--brand); }
 .pill.station { background: var(--soft); color: var(--muted); padding-left: 7px; }
@@ -311,9 +347,11 @@ dialog.sheet.w-reject { width: min(640px, calc(100vw - 32px)); gap: 18px; }
     .fact-chips { width: 100%; }
     .fact { flex: 1 1 140px; min-width: 0; padding: 6px 12px 6px 8px; }
     .row { gap: 8px; }
-    .row-qty { width: 40px; font-size: 20px; }
+    .row-qty { min-width: 42px; height: 36px; padding: 3px 7px 0; border-radius: 12px; }
+    .row-qty .qty-n { font-size: 22px; line-height: 28px; }
+    .row-qty .qty-x { font-size: 14px; line-height: 28px; }
     .row-name { font-size: 20px; line-height: 28px; overflow-wrap: anywhere; }
-    .row.child { padding-left: 48px; }
+    .combo-group { --combo-x: 19px; --badge-h: 36px; margin: 8px -6px; padding: 0 10px 6px 6px; }
     .note-box, .wait-box, .allergy-alert { padding: 12px 14px; gap: 10px; }
     .wait-box { flex-wrap: wrap; }
     .actions { flex-wrap: wrap; }
