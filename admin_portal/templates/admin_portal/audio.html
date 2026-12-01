@@ -100,7 +100,6 @@ or archiving keeps what's changed until Save.
             <button class="au-toggle" name="op" value="tog:chime" role="switch" aria-checked="{% if e.r.chime %}true{% else %}false{% endif %}">
                 <span class="grow two-line"><span class="strong">{% trans "Play a chime first" %}</span><span class="small muted">{% trans "A short tone so people look up before the message" %}</span></span>
                 <span class="switch{% if e.r.chime %} on{% endif %}"><span></span></span></button>
-            <div class="small muted top18">{% trans "Only that voice channel hears it. A screen that shows this channel’s messages speaks them only if its Audio tab plays that voice channel; otherwise it just shows the text." %}</div>
             {% else %}<input type="hidden" name="ch-{{ e.k }}-speak_on" value="{{ e.r.speak_on }}">{% endif %}
         </div>
         {% endif %}
@@ -113,7 +112,7 @@ or archiving keeps what's changed until Save.
                     {% for u in e.uses %}
                     <div class="au-use"><span class="au-frame {{ u.orient }}"></span>
                         <span class="grow two-line"><span class="strong ellipsis">{{ u.screen }}</span><span class="small muted">{{ u.as }}</span></span>
-                        <span class="au-rank{% if u.rank == 1 %} top{% endif %}">{{ u.rank_text }}</span></div>
+                        {% if u.rank_text %}<span class="au-rank{% if u.rank == 1 %} top{% endif %}">{{ u.rank_text }}</span>{% endif %}</div>
                     {% empty %}
                     <div class="au-empty">{{ e.no_uses }}</div>
                     {% endfor %}

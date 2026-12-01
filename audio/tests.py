@@ -500,6 +500,15 @@ class KitchenAudioTests(TestCase):
         self.assertEqual(parse_qs(urlsplit(every).query), {"device-token": [str(device.token)]})  # every station: no filter
 
 
+def _audio_post(draft):
+    """The admin Audio channels form as posted, for a draft."""
+    out = {"count": len(draft["rows"]), "sel": draft["sel"], "filter": draft["filter"]}
+    for k, r in enumerate(draft["rows"]):
+        out.update({f"ch-{k}-{key}": ("1" if r[key] else "") if isinstance(r[key], bool) else r[key]
+                    for key in ("id", "name", "kind", "notes", "speak", "speak_on", "say_name", "chime")})
+    return out
+
+
 class TextChannelTests(TestCase):
     """audio/text.py: typed messages on text channels, shown by announcement pop-ups that tick them and read out on
     the channel's voice channel (with the sender's name, or not)."""
@@ -582,7 +591,10 @@ class TextChannelTests(TestCase):
         board.refresh_from_db()
         self.assertEqual(board.popups[0]["params"]["channels"], [self.counter.id])
         self.client.force_login(User.objects.create_superuser("owner", password="x"))
-        self.assertContains(self.client.get(reverse("admin_audio")), "Front counter")
+        page = self.client.post(reverse("admin_audio"), {**{k: v for k, v in _audio_post(admin_audio.draft_of()).items()},
+                                                          "op": f"pick:{next(i for i, r in enumerate(admin_audio.draft_of()['rows']) if r['id'] == self.counter.id)}"})
+        self.assertContains(page, "Board")  # where the text channel shows
+        self.assertNotContains(page, 'class="au-rank')  # no priority badge for a text channel
 
     def test_screen_editor_ticks_text_channels(self):
         from django.http import QueryDict
@@ -622,7 +634,7 @@ class TextChannelTests(TestCase):
 
 class TextChannelTargetingTests(TestCase):
     """A text channel's message is read out only on its own voice channel: a screen showing the message speaks it only
-    when its Audio tab plays that channel (admin_portal/screens.py: heard_here says so in the editor)."""
+    when its Audio tab plays that channel."""
 
     def test_only_the_named_voice_channel_hears_it(self):
         from . import text
@@ -638,13 +650,6 @@ class TextChannelTargetingTests(TestCase):
             text.post(staff, "Closing in ten minutes", user)
         self.assertEqual([c.args[0] for c in broadcast.call_args_list], [announcements.id])  # never Order calls
         speech.assert_called_once_with("Closing in ten minutes", chime=True)
-        from admin_portal.screens import heard_here
-        draft = {"audio": [{"id": "c1", "widget": "voice_channel", "params": {"channel": calls.id}}]}
-        notes = heard_here(draft, [staff.id, quiet.id, heard.id])
-        self.assertEqual(len(notes), 3)
-        self.assertIn("Announcements, which this screen doesn’t play", notes[2])  # sorted by name: Counter, Notes, Staff…
-        self.assertIn("read out here (on Order calls)", notes[0])
-        self.assertIn("isn’t read out loud", notes[1])
 
     def test_admin_chime_toggle(self):
         from admin_portal import audio as admin_audio

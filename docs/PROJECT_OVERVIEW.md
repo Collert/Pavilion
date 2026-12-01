@@ -1134,8 +1134,7 @@ staff member; designs `AudioRail`, `AudioChannels`, `AudioMusic`, `AudioVoice`; 
   (`speak_on`; `calls.speak`), as "Andrew says: …" when **Say who sent it** is on (`say_name`; English, like the
   speech), after a chime when **Play a chime first** is on (`chime`; `speech_mp3(chime=False)` skips ffmpeg). Only
   that voice channel hears it: a screen showing the channel's messages speaks them only if its Audio tab plays that
-  voice channel, otherwise it just shows the text; the screen editor says which under the pop-up's checklist
-  (`admin_portal/screens.py: heard_here`). Set on the admin's Audio channels page; archiving a voice channel stops text channels reading out on it,
+  voice channel, otherwise it just shows the text. Set on the admin's Audio channels page; archiving a voice channel stops text channels reading out on it,
   archiving a text channel unticks it on pop-ups. The Audio app has a Text type: `text/<id>` shows the messages
   (newest at the bottom, live on "audio") with a box to send one; posting needs `voice.TALKERS`. Migration
   `audio/0007` gave existing announcement pop-ups an "Announcements" text channel read out (no name) on the voice

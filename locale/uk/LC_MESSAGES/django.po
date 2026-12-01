@@ -148,7 +148,7 @@ msgstr "Фонове аудіо"
 #: admin_portal/hours.py:301 admin_portal/ingredients.py:331
 #: admin_portal/menus.py:596 admin_portal/pars.py:197
 #: admin_portal/recipes.py:327 admin_portal/restocks.py:419
-#: admin_portal/roles.py:151 admin_portal/screens.py:692
+#: admin_portal/roles.py:151 admin_portal/screens.py:671
 #: admin_portal/services.py:338 admin_portal/staff.py:316
 #: admin_portal/staffcards.py:264 admin_portal/stations.py:217
 #: admin_portal/templates/admin_portal/combo.html:33
@@ -173,7 +173,7 @@ msgstr "Незбережені зміни"
 #: admin_portal/hours.py:303 admin_portal/ingredients.py:331
 #: admin_portal/menus.py:596 admin_portal/pars.py:199
 #: admin_portal/recipes.py:327 admin_portal/restocks.py:419
-#: admin_portal/roles.py:153 admin_portal/screens.py:692
+#: admin_portal/roles.py:153 admin_portal/screens.py:671
 #: admin_portal/services.py:338 admin_portal/staff.py:318
 #: admin_portal/staffcards.py:266 admin_portal/stations.py:219
 msgid "All changes saved"
@@ -3399,8 +3399,8 @@ msgstr "Мінімум — це сума, наприклад 40."
 
 #: admin_portal/discounts.py:252
 #: admin_portal/templates/admin_portal/_upload_music.html:14
-#: admin_portal/templates/admin_portal/audio.html:135
-#: admin_portal/templates/admin_portal/audio.html:140
+#: admin_portal/templates/admin_portal/audio.html:134
+#: admin_portal/templates/admin_portal/audio.html:139
 #: admin_portal/templates/admin_portal/catering.html:243
 #: admin_portal/templates/admin_portal/devices.html:196
 #: admin_portal/templates/admin_portal/devices.html:201
@@ -7992,15 +7992,15 @@ msgstr "Видалено: %(name)s. «Скасувати» поверне."
 msgid "Give the screen a name."
 msgstr "Дайте екрану назву."
 
-#: admin_portal/screens.py:481 admin_portal/screens.py:601
-#: admin_portal/screens.py:613
+#: admin_portal/screens.py:481 admin_portal/screens.py:583
+#: admin_portal/screens.py:595
 #: admin_portal/templates/admin_portal/screens.html:52 devices/models.py:20
 #: screens/templates/screens/index.html:26
 msgid "Landscape"
 msgstr "Альбомна"
 
-#: admin_portal/screens.py:481 admin_portal/screens.py:601
-#: admin_portal/screens.py:613
+#: admin_portal/screens.py:481 admin_portal/screens.py:583
+#: admin_portal/screens.py:595
 #: admin_portal/templates/admin_portal/screens.html:54 devices/models.py:20
 #: screens/templates/screens/index.html:26
 msgid "Portrait"
@@ -8072,30 +8072,11 @@ msgstr "На цьому екрані ще немає музичних канал
 msgid "No voice channels on this screen yet"
 msgstr "На цьому екрані ще немає голосових каналів"
 
-#: admin_portal/screens.py:545
-#, python-format
-msgid "%(text)s: shown only (it isn’t read out loud)."
-msgstr "%(text)s: лише показується (не читається вголос)."
-
-#: admin_portal/screens.py:547
-#, python-format
-msgid "%(text)s: shown and read out here (on %(voice)s)."
-msgstr "%(text)s: показується й читається тут (у %(voice)s)."
-
-#: admin_portal/screens.py:549
-#, python-format
-msgid ""
-"%(text)s: shown only. It’s read out on %(voice)s, which this screen doesn’t "
-"play: add it in the Audio tab to hear it here."
-msgstr ""
-"%(text)s: лише показується. Його читають у %(voice)s, якого цей екран не "
-"відтворює: додайте його на вкладці «Аудіо», щоб чути тут."
-
-#: admin_portal/screens.py:558
+#: admin_portal/screens.py:540
 msgid "No channel picked"
 msgstr "Канал не вибрано"
 
-#: admin_portal/screens.py:594 admin_portal/screens.py:600
+#: admin_portal/screens.py:576 admin_portal/screens.py:582
 #: admin_portal/templates/admin_portal/devices.html:92
 #: admin_portal/templates/admin_portal/devices.html:207
 #: admin_portal/templates/admin_portal/screen.html:138
@@ -8103,7 +8084,7 @@ msgstr "Канал не вибрано"
 msgid "Screen"
 msgstr "Екран"
 
-#: admin_portal/screens.py:606
+#: admin_portal/screens.py:588
 #, python-format
 msgid "%(n)d slot"
 msgid_plural "%(n)d slots"
@@ -8112,27 +8093,27 @@ msgstr[1] "%(n)d слоти"
 msgstr[2] "%(n)d слотів"
 msgstr[3] "%(n)d слота"
 
-#: admin_portal/screens.py:617 admin_portal/screens.py:702
+#: admin_portal/screens.py:599 admin_portal/screens.py:681
 #: admin_portal/templates/admin_portal/screen.html:126
 #: admin_portal/templates/admin_portal/screen.html:127 screens/admin.py:19
 msgid "Layout"
 msgstr "Макет"
 
-#: admin_portal/screens.py:617 screens/admin.py:29
+#: admin_portal/screens.py:599 screens/admin.py:29
 msgid "Widgets"
 msgstr "Віджети"
 
-#: admin_portal/screens.py:631
+#: admin_portal/screens.py:613
 #, python-format
 msgid "Row %(n)d"
 msgstr "Рядок %(n)d"
 
-#: admin_portal/screens.py:631
+#: admin_portal/screens.py:613
 #, python-format
 msgid "Column %(n)d"
 msgstr "Стовпець %(n)d"
 
-#: admin_portal/screens.py:639
+#: admin_portal/screens.py:621
 #, python-format
 msgid "%(n)d empty slot shows as blank space on the screen."
 msgid_plural "%(n)d empty slots show as blank space on the screen."
@@ -8141,7 +8122,7 @@ msgstr[1] "%(n)d порожні слоти показуються на екра�
 msgstr[2] "%(n)d порожніх слотів показуються на екрані як пусте місце."
 msgstr[3] "%(n)d порожнього слота показується на екрані як пусте місце."
 
-#: admin_portal/screens.py:678
+#: admin_portal/screens.py:657
 #, python-format
 msgid ""
 "%(name)s at %(n)d%% means it’s still there, just softer, while an order is "
@@ -8150,34 +8131,34 @@ msgstr ""
 "%(name)s на %(n)d%% — музика ще грає, просто тихіше, поки оголошують "
 "замовлення."
 
-#: admin_portal/screens.py:680
+#: admin_portal/screens.py:659
 #, no-python-format
 msgid "At 100% it keeps playing at full volume."
 msgstr "На 100% грає далі на повній гучності."
 
-#: admin_portal/screens.py:681
+#: admin_portal/screens.py:660
 #, python-format
 msgid "Used by %(what)s"
 msgstr "Використовують: %(what)s"
 
-#: admin_portal/screens.py:681
+#: admin_portal/screens.py:660
 msgid "Not used by any widget or pop-up yet."
 msgstr "Ще не використовується жодним віджетом чи спливним вікном."
 
-#: admin_portal/screens.py:700
+#: admin_portal/screens.py:679
 msgid "Landscape 16:9"
 msgstr "Альбомна 16:9"
 
-#: admin_portal/screens.py:700
+#: admin_portal/screens.py:679
 msgid "Portrait 9:16"
 msgstr "Портретна 9:16"
 
-#: admin_portal/screens.py:702
+#: admin_portal/screens.py:681
 #: admin_portal/templates/admin_portal/screen.html:50
 msgid "Pop-ups"
 msgstr "Спливні вікна"
 
-#: admin_portal/screens.py:702 app_switcher/views.py:29
+#: admin_portal/screens.py:681 app_switcher/views.py:29
 #: audio/templates/audio/base.html:9 audio/templates/audio/base.html:17
 #: audio/templates/audio/base.html:39 audio/templates/audio/base.html:40
 #: users/access.py:24
@@ -9721,29 +9702,29 @@ msgstr "Більше: %(l)s"
 msgid "No text channels yet: add one in Store › Audio channels"
 msgstr "Текстових каналів ще немає: додайте в «Заклад › Аудіоканали»"
 
-#: admin_portal/templates/admin_portal/_screen_field.html:14
+#: admin_portal/templates/admin_portal/_screen_field.html:13
 #, python-format
 msgid "Less %(l)s"
 msgstr "Менше %(l)s"
 
-#: admin_portal/templates/admin_portal/_screen_field.html:14
+#: admin_portal/templates/admin_portal/_screen_field.html:13
 #, python-format
 msgid "More %(l)s"
 msgstr "Більше %(l)s"
 
-#: admin_portal/templates/admin_portal/_screen_field.html:21
+#: admin_portal/templates/admin_portal/_screen_field.html:20
 #: admin_portal/templates/admin_portal/branding.html:78
 #: admin_portal/templates/admin_portal/pars.html:49
 #: admin_portal/templates/admin_portal/restock.html:135 team/models.py:56
 msgid "Replace"
 msgstr "Замінити"
 
-#: admin_portal/templates/admin_portal/_screen_field.html:21
+#: admin_portal/templates/admin_portal/_screen_field.html:20
 #: admin_portal/templates/admin_portal/branding.html:78
 msgid "Upload"
 msgstr "Завантажити"
 
-#: admin_portal/templates/admin_portal/_screen_field.html:22
+#: admin_portal/templates/admin_portal/_screen_field.html:21
 #: admin_portal/templates/admin_portal/_upload_music.html:41
 #: admin_portal/templates/admin_portal/branding.html:79
 #: admin_portal/templates/admin_portal/customers.html:114
@@ -9837,7 +9818,7 @@ msgstr ""
 "Ми володіємо цими піснями або маємо ліцензію на їх публічне відтворення"
 
 #: admin_portal/templates/admin_portal/_upload_music.html:72
-#: admin_portal/templates/admin_portal/audio.html:153
+#: admin_portal/templates/admin_portal/audio.html:152
 #: admin_portal/templates/admin_portal/catering.html:216
 #: admin_portal/templates/admin_portal/giftcards.html:141
 #: admin_portal/templates/admin_portal/library.html:208
@@ -9915,7 +9896,7 @@ msgid "Channel settings"
 msgstr "Налаштування каналу"
 
 #: admin_portal/templates/admin_portal/audio.html:64
-#: admin_portal/templates/admin_portal/audio.html:141
+#: admin_portal/templates/admin_portal/audio.html:140
 msgid "Channel name"
 msgstr "Назва каналу"
 
@@ -9924,14 +9905,14 @@ msgid "e.g. Lobby music"
 msgstr "напр. Музика у фоє"
 
 #: admin_portal/templates/admin_portal/audio.html:67
-#: admin_portal/templates/admin_portal/audio.html:142
+#: admin_portal/templates/admin_portal/audio.html:141
 #: admin_portal/templates/admin_portal/recipe.html:64
 #: audio/templates/audio/channels.html:13
 msgid "Type"
 msgstr "Тип"
 
 #: admin_portal/templates/admin_portal/audio.html:68
-#: admin_portal/templates/admin_portal/audio.html:143
+#: admin_portal/templates/admin_portal/audio.html:142
 #: admin_portal/templates/admin_portal/screen.html:103
 msgid "Channel type"
 msgstr "Тип каналу"
@@ -10016,43 +9997,33 @@ msgstr "Спершу сигнал"
 msgid "A short tone so people look up before the message"
 msgstr "Короткий звук, щоб люди звернули увагу перед повідомленням"
 
-#: admin_portal/templates/admin_portal/audio.html:103
-msgid ""
-"Only that voice channel hears it. A screen that shows this channel’s "
-"messages speaks them only if its Audio tab plays that voice channel; "
-"otherwise it just shows the text."
-msgstr ""
-"Його чує лише цей голосовий канал. Екран, що показує повідомлення цього "
-"каналу, промовляє їх, лише якщо на його вкладці «Аудіо» є цей голосовий "
-"канал; інакше він просто показує текст."
-
-#: admin_portal/templates/admin_portal/audio.html:111
+#: admin_portal/templates/admin_portal/audio.html:110
 msgid "Open Screens"
 msgstr "Відкрити Екрани"
 
-#: admin_portal/templates/admin_portal/audio.html:123
+#: admin_portal/templates/admin_portal/audio.html:122
 #: admin_portal/templates/admin_portal/roles.html:102
 #: admin_portal/templates/admin_portal/stations.html:128
 msgid "Archive"
 msgstr "Архівувати"
 
-#: admin_portal/templates/admin_portal/audio.html:130
+#: admin_portal/templates/admin_portal/audio.html:129
 msgid "No channels yet. Add one with New channel."
 msgstr "Каналів поки немає. Додайте канал кнопкою «Новий канал»."
 
-#: admin_portal/templates/admin_portal/audio.html:138
+#: admin_portal/templates/admin_portal/audio.html:137
 msgid "New audio channel"
 msgstr "Новий аудіоканал"
 
-#: admin_portal/templates/admin_portal/audio.html:139
+#: admin_portal/templates/admin_portal/audio.html:138
 msgid "Name it and pick a type. You choose what plays on it later."
 msgstr "Дайте назву й виберіть тип. Що на ньому гратиме, виберете пізніше."
 
-#: admin_portal/templates/admin_portal/audio.html:141
+#: admin_portal/templates/admin_portal/audio.html:140
 msgid "e.g. Bar playlist"
 msgstr "напр. Плейлист бару"
 
-#: admin_portal/templates/admin_portal/audio.html:154
+#: admin_portal/templates/admin_portal/audio.html:153
 msgid "Create channel"
 msgstr "Створити канал"
 
@@ -28468,6 +28439,31 @@ msgstr "Вкажіть, будь ласка, своє ім'я."
 #: users/views.py:205
 msgid "Choose a password."
 msgstr "Виберіть пароль."
+
+#, python-format
+#~ msgid "%(text)s: shown only (it isn’t read out loud)."
+#~ msgstr "%(text)s: лише показується (не читається вголос)."
+
+#, python-format
+#~ msgid "%(text)s: shown and read out here (on %(voice)s)."
+#~ msgstr "%(text)s: показується й читається тут (у %(voice)s)."
+
+#, python-format
+#~ msgid ""
+#~ "%(text)s: shown only. It’s read out on %(voice)s, which this screen "
+#~ "doesn’t play: add it in the Audio tab to hear it here."
+#~ msgstr ""
+#~ "%(text)s: лише показується. Його читають у %(voice)s, якого цей екран не "
+#~ "відтворює: додайте його на вкладці «Аудіо», щоб чути тут."
+
+#~ msgid ""
+#~ "Only that voice channel hears it. A screen that shows this channel’s "
+#~ "messages speaks them only if its Audio tab plays that voice channel; "
+#~ "otherwise it just shows the text."
+#~ msgstr ""
+#~ "Його чує лише цей голосовий канал. Екран, що показує повідомлення цього "
+#~ "каналу, промовляє їх, лише якщо на його вкладці «Аудіо» є цей голосовий "
+#~ "канал; інакше він просто показує текст."
 
 #~ msgid "Text to speech, after a chime"
 #~ msgstr "Синтез мовлення після сигналу"
