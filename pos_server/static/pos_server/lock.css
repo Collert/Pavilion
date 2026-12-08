@@ -117,3 +117,44 @@
     .lock-keys .key { height: 64px; }
     .lock-foot { flex-wrap: wrap; }
 }
+
+/* Phones: everything on one screen, keypad included. The brand moves up beside the date and time, the status card
+   shrinks to the clock and one line, and the sign-in panel tightens. */
+@media (max-width: 520px) and (orientation: portrait) {
+    .app:has(.lock-status .clock) { gap: 10px; }
+    .lock-status:has(.clock) { padding: 18px 20px 16px; }
+    .lock-status:has(.clock) .brand-row { position: absolute; top: 18px; right: 20px; gap: 10px; z-index: 1; }
+    .lock-status:has(.clock) .brand-logo { width: 36px; height: 36px; border-radius: 12px; }
+    .lock-status:has(.clock) .brand-name { font-size: 19px; }
+    .lock-status:has(.clock) .lock-center { margin-top: 0; gap: 6px; }
+    .lock-status:has(.clock) .blob.amber { top: auto; bottom: -46px; right: 64px; width: 92px; height: 92px; }
+    .clock #clock-time { font-size: clamp(52px, 16vw, 68px); }
+    .clock .ampm { font-size: 22px; }
+    .lock-facts { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 2px; }
+    .locked-pill { min-height: 32px; padding: 4px 12px 4px 10px; font-size: 13px; gap: 6px; }
+    .locked-pill svg { width: 15px; height: 15px; }
+    .lock-line { font-size: 12px; padding-left: 0; }
+
+    .lock-panel { padding: 18px 18px 14px; }
+    .lock-title { font-size: 24px; margin-top: 2px; }
+    .staff-list { margin-top: 12px; gap: 6px; }
+    .staff-btn { height: 46px; }
+    .avatar { width: 34px; height: 34px; font-size: 14px; }
+    .someone-else { min-height: 40px; margin-top: 8px; font-size: 14px; }
+    .pin-prompt { margin-top: 12px; font-size: 14px; }
+    .dots { margin-top: 10px; height: 16px; gap: 16px; }
+    .dots span { width: 16px; height: 16px; }
+    .pin-error { min-height: 18px; margin-top: 6px; font-size: 13px; }
+    .lock-keys { gap: 8px; margin-top: 6px; }
+    .lock-keys .key { height: 56px; border-radius: 20px; font-size: 26px; }
+    .lock-foot { margin-top: 10px; }
+}
+
+/* Short phones: drop the locked pill (the screen says it anyway) and shrink the keys a little more */
+@media (max-width: 520px) and (orientation: portrait) and (max-height: 760px) {
+    .locked-pill { display: none; }
+    .lock-status:has(.clock) .blob.amber { right: -40px; bottom: -60px; }
+    .clock #clock-time { font-size: 52px; }
+    .lock-keys .key { height: 50px; }
+    .someone-else { min-height: 36px; }
+}
