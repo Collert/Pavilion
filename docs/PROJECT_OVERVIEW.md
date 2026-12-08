@@ -87,7 +87,8 @@ last in the URLconf).
 | `/inventory/` | `inventory` | `log-shopping`, `shopping-history`, `day-display/<id>`, `crafting` (Cookery), `crafting/data` (its JSON + POST actions), `component-availability` (page), `availability/data` (its JSON + POST changes) |
 | `/deliveries/` | `deliveries` | `""` start shift / orders looking for a courier (`?end=1` end-shift sheet), `shift` (POST start/end), `order/<id>` (accept/pass), `current` (your delivery), `done/<id>`, `eta` (store checkout), `manifest.webmanifest`, `sw.js`, `push/renew`, `save-subscription/` |
 | `/gift-cards/` | `gift_cards` | `card/<number>`, `get-card`, `special`, `card-confirm`, `card-api/<number>`, `email_card-confirm` (preview) |
-| `/payments/` | `payments` | `web-payment-window` (iframe), `process-web-payment` |
+| `/payments/` | `payments` | `web-payment-window` (iframe), `process-web-payment`, `pay/<link>` (the QR code's card page), `pos-app/square-credentials` (the Android app's Square details, §6.2.1) |
+| `/pos-app/version.json` | `payments.pos_app` | the newest Android app release (public, §6.2.1) |
 | `/users/` | `users` | `login` (= `LOGIN_URL`), `logout`, `register`, `profile` |
 | `/screens/` | `screens` | `""` list of screens + widget catalogue (staff), `<slug>` a screen (public or staff, per screen) |
 | `/audio/` | `audio` | `""` all channels (staff), `music/<id>` and `voice/<id>` (the Channels app), `channels/<id>/now` (a music channel's song, for screens) and `/control` (JSON), `talk/<id>` (old address of `voice/<id>`); `/ws/voice/<id>` is the voice WebSocket |
@@ -361,6 +362,31 @@ that opens the order in the menu's place; paying keeps it open, and a finished o
    "Pay by card" page in the store's sheet; Square's script follows `SQUARE_ENVIRONMENT`, not DEBUG.
    `pair-terminal` (superuser) lists every Terminal and its register. Before this, one "active"
    Terminal took every register's payments and the checkout lived under two global cache keys.
+7. **Tap to Pay** (December 2026): in the Pavilion POS Android app, the phone itself takes the card (§6.2.1).
+
+### 6.2.1 The Pavilion POS Android app (`android/`, December 2026)
+
+A WebView wrapper (Kotlin, package `ca.pavilion.pos`, no frameworks) around `/restaurant/register` that adds Square
+Tap to Pay. Its own guide: `android/README.md`; the page ↔ app contract: `docs/pos-bridge.md`.
+
+- **Bridge.** The app injects `window.PavilionPay` (`isAvailable()`, `charge({...})`) only into the configured
+  server's origin (`WebViewCompat.addWebMessageListener` + `addDocumentStartJavaScript`, origin allowlist). In a
+  browser it doesn't exist. The register's provider layer is `pos_server/static/pos_server/pay-providers.js`
+  (availability, `charge` that always resolves, staff-facing reasons); `register.js` uses it for Card when the device
+  can take the card, else the Terminal / QR code as before (with "Tap to Pay is off: <why>" in the app).
+- **Flow.** `register/card` with `tap: true` makes a `TerminalCheckout` of kind `tap` (`square.start_tap_checkout`,
+  id `tap-<random>`) and returns the charge request (its id is Square's `reference_id` and the SDK's
+  `paymentAttemptId`). After the tap, `register/card/<id>` `{op: "verify", paymentId}` runs `square.verify_tap`:
+  Square's Payments API must say COMPLETED, that amount in CAD, that reference, the store's location, and the
+  payment can't have paid another checkout (`TerminalCheckout.payment_id`, unique). "Check with Square"
+  (`?refresh=1`) finds it by reference (`find_tap_payment`). Then the order claims the checkout like any other.
+- **Credentials.** `payments/pos_app.py: square_credentials` (register staff, registered device, HTTPS, never
+  cached) gives the app the application id and the connected account's OAuth token and location (env token in
+  sandbox only). The app initializes Square's Mobile Payments SDK with the id and authorizes with the token.
+- **Updates.** `/pos-app/version.json` reads the newest `android-vX.Y.Z` GitHub release with an APK
+  (`POS_APP_GITHUB_REPO`, cached 10 min); the app offers to download and install it (sideloaded, `PackageInstaller`).
+- **CI.** `.github/workflows/android.yml` builds and tests on `android/**` changes and, on an `android-v*` tag, builds an
+  APK signed with the keystore from Actions secrets and publishes a GitHub Release. `android/` is in `.dockerignore`.
 
 ### 6.3 Kitchen display (`/restaurant/order-marking?filter=kitchen,bar`)
 
@@ -1338,6 +1364,9 @@ Committed. The DB was reset on 2026-10-13; every app starts at `0001_initial` (t
 - Visual dongles (§6.8.1) have been run end to end only with jester-agent's fake network on a laptop and Pavilion's dev
   server; not yet on a Pi with NetworkManager, Cage and Chromium, nor through Redis between workers.
 
+- Tap to Pay (§6.2.1): some Canadian cards need an offline PIN, which Tap to Pay can't take (staff use the Terminal or
+  the QR code); no tips; a page reload during Square's payment screen loses the result (check Square before charging
+  again); only tested against mocks and the sandbox so far.
 - POS card payments: the server checks the Terminal checkout itself (completed, this register's, that amount, once). Terminal
   tips aren't recorded on the order yet.
 - Customer order pages use sequential order IDs, so anyone can view any order's dish list and progress (no names, phones or addresses are shown).
