@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pavilion's mark: static/pavilion/pavilion.svg -->
+    <color name="pavilion_green">#1F4A3A</color>
+    <color name="pavilion_amber">#F4A93B</color>
+    <color name="pavilion_ink">#14261F</color>
+    <color name="pavilion_paper">#E8ECE9</color>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PavilionPOS" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/pavilion_green</item>
+        <item name="colorPrimaryDark">@color/pavilion_green</item>
+        <item name="colorAccent">@color/pavilion_amber</item>
+        <item name="android:windowBackground">@color/pavilion_paper</item>
+        <item name="android:statusBarColor">@color/pavilion_green</item>
+    </style>
+</resources>

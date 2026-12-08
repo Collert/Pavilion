@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Налаштування Pavilion POS</string>
+    <string name="setup_intro">Введіть адресу вашого сервера Pavilion, ту, яку працівники відкривають для каси.</string>
+    <string name="connect">Під\'єднати</string>
+    <string name="address_empty">Введіть адресу сервера.</string>
+    <string name="address_not_https">Працюють лише адреси https://: оплата карткою потребує захищеного з\'єднання.</string>
+    <string name="address_bad">Це не схоже на вебадресу.</string>
+    <string name="address_unreachable">Не вдалося зв\'язатися з сервером. Перевірте адресу та з\'єднання телефона. %1$s</string>
+    <string name="address_not_pavilion">Сервер відповів, але це не Pavilion (або старіша версія без застосунку POS).</string>
+    <string name="tap_to_pay">Tap to Pay</string>
+    <string name="square_settings">Налаштування Square</string>
+    <string name="square_not_ready">Square ще не налаштовано. Спершу увійдіть на касі.</string>
+    <string name="check_updates">Перевірити оновлення</string>
+    <string name="app_version">Версія %1$s (%2$d)</string>
+    <string name="retry">Спробувати ще раз</string>
+    <string name="page_error">Каса не завантажилася: %1$s</string>
+    <string name="no_app_for_link">На цьому телефоні немає застосунку, щоб відкрити це посилання.</string>
+    <string name="webview_too_old">Оновіть «Android System WebView» у Play Маркеті: для Tap to Pay потрібна новіша версія.</string>
+    <string name="permissions_title">Перш ніж приймати оплату</string>
+    <string name="permissions_message">Щоб приймати оплату карткою на цьому телефоні, Square потрібні кілька дозволів:\n\n• Геолокація: Square перевіряє, що оплата відбувається там, де заклад.\n• Телефон: щоб Square розпізнавав цей пристрій.\n• Пристрої поблизу та мікрофон: для зчитувачів карток Square і кнопки «Говорити» в Pavilion.\n\nДалі Android запитає кожен із них. Натисніть «Дозволити».</string>
+    <string name="continue_">Продовжити</string>
+    <string name="later">Пізніше</string>
+    <string name="open_settings">Відкрити налаштування</string>
+    <string name="update_title">Оновити до %1$s</string>
+    <string name="update_message">Доступна новіша версія Pavilion POS.</string>
+    <string name="update_install">Завантажити та встановити</string>
+    <string name="update_none">У вас найновіша версія.</string>
+    <string name="update_check_failed">Не вдалося перевірити оновлення.</string>
+    <string name="update_downloading">Завантажуємо оновлення…</string>
+    <string name="update_failed">Оновлення не встановилося. Спробуйте пізніше.</string>
+    <string name="update_allow_title">Дозвольте встановлювати оновлення</string>
+    <string name="update_allow_message">Android потребує вашого дозволу, щоб Pavilion POS сам встановлював оновлення. На наступному екрані увімкніть «Дозволити з цього джерела», потім поверніться й спробуйте ще раз.</string>
+</resources>

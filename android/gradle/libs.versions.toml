@@ -1,0 +1,22 @@
+# Versions follow Square's Mobile Payments SDK requirements (AGP 9.1+, Gradle 9.3.1+, compileSdk 37):
+# https://developer.squareup.com/docs/mobile-payments-sdk/android
+[versions]
+agp = "9.1.0"
+squareSdk = "2.7.0"
+appcompat = "1.7.0"
+coreKtx = "1.16.0"
+webkit = "1.14.0"
+junit = "4.13.2"
+json = "20250517"
+
+[libraries]
+square-mobile-payments = { group = "com.squareup.sdk", name = "mobile-payments-sdk", version.ref = "squareSdk" }
+square-mockreader-ui = { group = "com.squareup.sdk", name = "mockreader-ui", version.ref = "squareSdk" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-webkit = { group = "androidx.webkit", name = "webkit", version.ref = "webkit" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+json = { group = "org.json", name = "json", version.ref = "json" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
