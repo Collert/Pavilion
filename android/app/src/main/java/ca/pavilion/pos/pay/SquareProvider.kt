@@ -99,7 +99,10 @@ class SquareProvider(private val app: Application, private val prefs: Prefs) : P
                 authorizing = false
                 result.fold(onSuccess = { authorizeWith(it) }, onFailure = { error ->
                     problem = when {
-                        error is Http.HttpError && error.status in setOf(301, 302, 401, 403) -> Availability(false, "signed_out", error.message)
+                        // 401 (or a redirect to the lock screen): nobody signed in on the register
+                        error is Http.HttpError && error.status in setOf(301, 302, 401) -> Availability(false, "signed_out", error.message)
+                        // 403: signed in, but Pavilion said no (this device isn't registered, no register app, not HTTPS…)
+                        error is Http.HttpError && error.status == 403 -> Availability(false, "refused", error.message)
                         error is Http.HttpError -> Availability(false, "server", error.message)
                         else -> Availability(false, "no_network", error.message)
                     }
@@ -234,7 +237,8 @@ class SquareProvider(private val app: Application, private val prefs: Prefs) : P
 
     /** A line for the settings screen. */
     fun describe(): String {
-        if (!initialized) return "Not set up"
+        // Before Pavilion has ever given Square's details, say why it hasn't
+        if (!initialized) return problem?.let { "Not set up: ${it.reason}${it.message?.let { m -> " ($m)" } ?: ""}" } ?: "Not set up yet"
         val location = MobilePaymentsSdk.authorizationManager().location
         val environment = if (MobilePaymentsSdk.isSandboxEnvironment()) "sandbox" else "production"
         val state = availability()

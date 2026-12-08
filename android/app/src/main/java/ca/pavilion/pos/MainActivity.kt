@@ -90,7 +90,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
         webView = findViewById(R.id.web)
         errorPanel = findViewById(R.id.error_panel)
-        goFullScreen()
+        fitBetweenSystemBars()
 
         webView.settings.apply {
             javaScriptEnabled = true
@@ -163,15 +163,19 @@ class MainActivity : AppCompatActivity() {
         super.onDestroy()
     }
 
-    private fun goFullScreen() {
+    /**
+     * The phone's status and navigation bars stay (hiding them left odd empty bands around camera cutouts); the page
+     * sits between them on Pavilion's paper colour, with dark icons, and above the keyboard.
+     */
+    private fun fitBetweenSystemBars() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         WindowInsetsControllerCompat(window, window.decorView).apply {
-            hide(WindowInsetsCompat.Type.systemBars())
-            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            show(WindowInsetsCompat.Type.systemBars())
+            isAppearanceLightStatusBars = true
+            isAppearanceLightNavigationBars = true
         }
-        // Keep the page clear of the notch and the keyboard
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root)) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime())
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime())
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             WindowInsetsCompat.CONSUMED
         }
