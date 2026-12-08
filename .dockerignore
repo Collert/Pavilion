@@ -22,3 +22,6 @@ start.sh
 test.py
 test_image.jpg
 docs/
+
+# The Pavilion POS Android app is built separately (.github/workflows/android.yml), never in the web image
+android/
