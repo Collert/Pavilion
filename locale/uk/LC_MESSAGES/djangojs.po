@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pavilion\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 23:23-0700\n"
+"POT-Creation-Date: 2026-12-08 13:48-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Pavilion\n"
 "Language-Team: Ukrainian\n"
@@ -15,7 +15,10 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != "
+"11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % "
+"100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
+"(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
 
 #: admin_portal/static/admin_portal/editor.js:26
 msgid "Change photo"
@@ -222,8 +225,8 @@ msgstr "Розмір"
 
 #: admin_portal/static/admin_portal/library.js:362
 msgid ""
-"This file has no tags (common for WAV). Fill in what you know; a song without"
-" a title uses its file name."
+"This file has no tags (common for WAV). Fill in what you know; a song "
+"without a title uses its file name."
 msgstr ""
 "У цьому файлі немає тегів (так часто буває з WAV). Заповніть те, що знаєте; "
 "пісня без назви отримає назву файлу."
@@ -564,13 +567,13 @@ msgid "Keeps selling past zero"
 msgstr "Продається й нижче нуля"
 
 #: inventory/static/inventory/availability.js:45
-#: pos_server/static/pos_server/register.js:607
-#: pos_server/static/pos_server/register.js:1011
-#: pos_server/static/pos_server/register.js:1021
-#: pos_server/static/pos_server/register.js:1108
-#: pos_server/static/pos_server/register.js:1135
-#: pos_server/static/pos_server/register.js:1151
-#: pos_server/static/pos_server/register.js:1284
+#: pos_server/static/pos_server/register.js:608
+#: pos_server/static/pos_server/register.js:1012
+#: pos_server/static/pos_server/register.js:1022
+#: pos_server/static/pos_server/register.js:1109
+#: pos_server/static/pos_server/register.js:1136
+#: pos_server/static/pos_server/register.js:1152
+#: pos_server/static/pos_server/register.js:1285
 msgid "Sold out"
 msgstr "Розпродано"
 
@@ -642,9 +645,9 @@ msgid "Try a different search."
 msgstr "Спробуйте інший запит."
 
 #: inventory/static/inventory/availability.js:224
-#: pos_server/static/pos_server/order-marking.js:374
-#: pos_server/static/pos_server/register.js:882
-#: pos_server/static/pos_server/register.js:1644
+#: pos_server/static/pos_server/order-marking.js:406
+#: pos_server/static/pos_server/register.js:883
+#: pos_server/static/pos_server/register.js:1645
 #, javascript-format
 msgid "%s item"
 msgid_plural "%s items"
@@ -671,17 +674,17 @@ msgid "You have %s shift then: %s. If approved, they go to Up for grabs."
 msgid_plural ""
 "You have %s shifts then: %s. If approved, they go to Up for grabs."
 msgstr[0] ""
-"У цей час у вас %s зміна: %s. Якщо запит схвалять, її буде передано у «Вільні"
-" зміни»."
+"У цей час у вас %s зміна: %s. Якщо запит схвалять, її буде передано у "
+"«Вільні зміни»."
 msgstr[1] ""
-"У цей час у вас %s зміни: %s. Якщо запит схвалять, їх буде передано у «Вільні"
-" зміни»."
+"У цей час у вас %s зміни: %s. Якщо запит схвалять, їх буде передано у "
+"«Вільні зміни»."
 msgstr[2] ""
 "У цей час у вас %s змін: %s. Якщо запит схвалять, їх буде передано у «Вільні "
 "зміни»."
 msgstr[3] ""
-"У цей час у вас %s зміни: %s. Якщо запит схвалять, їх буде передано у «Вільні"
-" зміни»."
+"У цей час у вас %s зміни: %s. Якщо запит схвалять, їх буде передано у "
+"«Вільні зміни»."
 
 #: online_store/static/online_store/account-work.js:32
 msgid ""
@@ -833,11 +836,11 @@ msgstr ""
 
 #: pos_server/static/pos_server/drawer.js:74
 msgid ""
-"Cash payments are blocked until the drawer is open. The starting cash is what"
-" you leave in the drawer to make change."
+"Cash payments are blocked until the drawer is open. The starting cash is "
+"what you leave in the drawer to make change."
 msgstr ""
-"Оплата готівкою заблокована, доки шухляда не відкрита. Початкова готівка — це"
-" гроші, які ви залишаєте в шухляді для решти."
+"Оплата готівкою заблокована, доки шухляда не відкрита. Початкова готівка — "
+"це гроші, які ви залишаєте в шухляді для решти."
 
 #: pos_server/static/pos_server/drawer.js:76
 msgid "Opened with"
@@ -968,16 +971,16 @@ msgid "Difference"
 msgstr "Різниця"
 
 #: pos_server/static/pos_server/drawer.js:144
-#: pos_server/static/pos_server/lock.js:55
-#: pos_server/static/pos_server/register.js:346
-#: pos_server/static/pos_server/register.js:1596
-#: pos_server/static/pos_server/register.js:1869
+#: pos_server/static/pos_server/lock.js:60
+#: pos_server/static/pos_server/register.js:347
+#: pos_server/static/pos_server/register.js:1597
+#: pos_server/static/pos_server/register.js:1887
 msgid "The register is offline. Check the connection."
 msgstr "Каса офлайн. Перевірте з'єднання."
 
 #: pos_server/static/pos_server/drawer.js:147
 #: pos_server/static/pos_server/drawer.js:202
-#: pos_server/static/pos_server/order-marking.js:621
+#: pos_server/static/pos_server/order-marking.js:653
 msgid "That didn't work. Try again."
 msgstr "Не вдалося. Спробуйте ще раз."
 
@@ -1022,12 +1025,6 @@ msgstr "Цей обліковий запис не може говорити в �
 msgid "Hold to talk on %s"
 msgstr "Утримуйте, щоб говорити в %s"
 
-#: pos_server/static/pos_server/lock.js:37
-#: pos_server/static/pos_server/register.js:1577
-#, javascript-format
-msgid "Enter your 4-digit PIN, %s"
-msgstr "Введіть свій 4-значний PIN, %s"
-
 #: pos_server/static/pos_server/lock.js:40
 #, javascript-format
 msgid ""
@@ -1037,94 +1034,100 @@ msgstr ""
 "%s ще не має PIN. Увійдіть зі своїм паролем і попросіть менеджера його "
 "встановити."
 
-#: pos_server/static/pos_server/lock.js:40
-#: pos_server/static/pos_server/register.js:1580 team/static/team/clock.js:31
+#: pos_server/static/pos_server/lock.js:41
+#: pos_server/static/pos_server/register.js:1578
+#, javascript-format
+msgid "Enter your 4-digit PIN, %s"
+msgstr "Введіть свій 4-значний PIN, %s"
+
+#: pos_server/static/pos_server/lock.js:44
+#: pos_server/static/pos_server/register.js:1581 team/static/team/clock.js:31
 #, javascript-format
 msgid "%s of 4 digits entered"
 msgstr "Введено %s з 4 цифр"
 
-#: pos_server/static/pos_server/lock.js:60
+#: pos_server/static/pos_server/lock.js:65
 #, javascript-format
 msgid "Welcome back, %s"
 msgstr "З поверненням, %s"
 
-#: pos_server/static/pos_server/lock.js:62
+#: pos_server/static/pos_server/lock.js:67
 #, javascript-format
 msgid "%s is open. The drawer has %s in it."
 msgstr "%s відкрито. У шухляді %s."
 
-#: pos_server/static/pos_server/lock.js:63
+#: pos_server/static/pos_server/lock.js:68
 #, javascript-format
 msgid "%s is open. The drawer is closed."
 msgstr "%s відкрито. Шухляда закрита."
 
-#: pos_server/static/pos_server/lock.js:67
-#: pos_server/static/pos_server/register.js:1605
+#: pos_server/static/pos_server/lock.js:72
+#: pos_server/static/pos_server/register.js:1606
 msgid "That PIN didn't match. Try again."
 msgstr "PIN не збігається. Спробуйте ще раз."
 
-#: pos_server/static/pos_server/order-marking.js:153
-#: pos_server/static/pos_server/order-marking.js:501
+#: pos_server/static/pos_server/order-marking.js:155
+#: pos_server/static/pos_server/order-marking.js:533
 msgid "Not confirmed"
 msgstr "Не підтверджено"
 
-#: pos_server/static/pos_server/order-marking.js:154
+#: pos_server/static/pos_server/order-marking.js:156
 msgid "Confirmed · waiting"
 msgstr "Підтверджено · очікує"
 
-#: pos_server/static/pos_server/order-marking.js:155
-#: pos_server/static/pos_server/order-marking.js:503
+#: pos_server/static/pos_server/order-marking.js:157
+#: pos_server/static/pos_server/order-marking.js:535
 msgid "In progress"
 msgstr "Готується"
 
-#: pos_server/static/pos_server/order-marking.js:156
+#: pos_server/static/pos_server/order-marking.js:158
 msgid "Ready · waiting"
 msgstr "Готово · очікує"
 
-#: pos_server/static/pos_server/order-marking.js:157
+#: pos_server/static/pos_server/order-marking.js:159
 msgid "Waiting for courier"
 msgstr "Чекає на кур'єра"
 
-#: pos_server/static/pos_server/order-marking.js:157
-#: pos_server/static/pos_server/order-marking.js:504
+#: pos_server/static/pos_server/order-marking.js:159
+#: pos_server/static/pos_server/order-marking.js:536
 msgid "Ready for pickup"
 msgstr "Готово до видачі"
 
-#: pos_server/static/pos_server/order-marking.js:216
+#: pos_server/static/pos_server/order-marking.js:240
 #, javascript-format
 msgid "Auto ready in %s"
 msgstr "Автоготовність через %s"
 
-#: pos_server/static/pos_server/order-marking.js:216
+#: pos_server/static/pos_server/order-marking.js:240
 #, javascript-format
 msgid "Auto pickup in %s"
 msgstr "Автовидача через %s"
 
-#: pos_server/static/pos_server/order-marking.js:240
+#: pos_server/static/pos_server/order-marking.js:268
 msgid "Combo"
 msgstr "Комбо"
 
-#: pos_server/static/pos_server/order-marking.js:277
+#: pos_server/static/pos_server/order-marking.js:309
 msgid "In person"
 msgstr "Особисто"
 
-#: pos_server/static/pos_server/order-marking.js:280
+#: pos_server/static/pos_server/order-marking.js:312
 msgid "Online pickup"
 msgstr "Онлайн-самовивіз"
 
-#: pos_server/static/pos_server/order-marking.js:282
+#: pos_server/static/pos_server/order-marking.js:314
 msgid "Delivery"
 msgstr "Доставка"
 
-#: pos_server/static/pos_server/order-marking.js:285
+#: pos_server/static/pos_server/order-marking.js:317
 msgid "Courier"
 msgstr "Кур'єр"
 
-#: pos_server/static/pos_server/order-marking.js:286
+#: pos_server/static/pos_server/order-marking.js:318
 msgid "No courier"
 msgstr "Немає кур'єра"
 
-#: pos_server/static/pos_server/order-marking.js:286
+#: pos_server/static/pos_server/order-marking.js:318
 msgid ""
 "Every courier on shift passed, or nobody's on shift. Reject it or call the "
 "customer."
@@ -1132,125 +1135,125 @@ msgstr ""
 "Усі кур'єри на зміні відмовилися, або на зміні нікого немає. Відхиліть "
 "замовлення або зателефонуйте клієнтові."
 
-#: pos_server/static/pos_server/order-marking.js:288
-#: pos_server/static/pos_server/register.js:1639
+#: pos_server/static/pos_server/order-marking.js:320
+#: pos_server/static/pos_server/register.js:1640
 msgid "To go"
 msgstr "З собою"
 
-#: pos_server/static/pos_server/order-marking.js:288
+#: pos_server/static/pos_server/order-marking.js:320
 msgid "Customer is waiting"
 msgstr "Клієнт чекає"
 
-#: pos_server/static/pos_server/order-marking.js:288
+#: pos_server/static/pos_server/order-marking.js:320
 msgid "Pack for travel"
 msgstr "Запакувати з собою"
 
-#: pos_server/static/pos_server/order-marking.js:289
-#: pos_server/static/pos_server/register.js:1639
+#: pos_server/static/pos_server/order-marking.js:321
+#: pos_server/static/pos_server/register.js:1640
 msgid "For here"
 msgstr "Тут"
 
-#: pos_server/static/pos_server/order-marking.js:289
+#: pos_server/static/pos_server/order-marking.js:321
 msgid "Dine in"
 msgstr "У закладі"
 
-#: pos_server/static/pos_server/order-marking.js:290
+#: pos_server/static/pos_server/order-marking.js:322
 msgid "Phone"
 msgstr "Телефон"
 
-#: pos_server/static/pos_server/order-marking.js:309
+#: pos_server/static/pos_server/order-marking.js:341
 msgid "Waiting for the courier"
 msgstr "Чекає на кур'єра"
 
-#: pos_server/static/pos_server/order-marking.js:310
+#: pos_server/static/pos_server/order-marking.js:342
 msgid "Every station is done. The courier marks it picked up in their app."
 msgstr "Усі станції завершили. Кур'єр позначить отримання у своєму застосунку."
 
-#: pos_server/static/pos_server/order-marking.js:316
+#: pos_server/static/pos_server/order-marking.js:348
 msgid "Cooking starts once every station is in."
 msgstr "Приготування почнеться, коли підтвердять усі станції."
 
-#: pos_server/static/pos_server/order-marking.js:317
+#: pos_server/static/pos_server/order-marking.js:349
 msgid "It's ready for pickup once every station is done."
 msgstr "Замовлення буде готове до видачі, коли всі станції завершать."
 
-#: pos_server/static/pos_server/order-marking.js:320
+#: pos_server/static/pos_server/order-marking.js:352
 msgid "Waiting on other stations"
 msgstr "Чекає на інші станції"
 
-#: pos_server/static/pos_server/order-marking.js:321
+#: pos_server/static/pos_server/order-marking.js:353
 msgid "You confirmed"
 msgstr "Ви підтвердили"
 
-#: pos_server/static/pos_server/order-marking.js:321
+#: pos_server/static/pos_server/order-marking.js:353
 msgid "You marked it ready"
 msgstr "Ви позначили як готове"
 
-#: pos_server/static/pos_server/order-marking.js:330
+#: pos_server/static/pos_server/order-marking.js:362
 msgid "Every station is done"
 msgstr "Усі станції завершили"
 
-#: pos_server/static/pos_server/order-marking.js:336
+#: pos_server/static/pos_server/order-marking.js:368
 msgid "Reject"
 msgstr "Відхилити"
 
-#: pos_server/static/pos_server/order-marking.js:338
+#: pos_server/static/pos_server/order-marking.js:370
 msgid "Confirm"
 msgstr "Підтвердити"
 
-#: pos_server/static/pos_server/order-marking.js:341
+#: pos_server/static/pos_server/order-marking.js:373
 msgid "Mark ready"
 msgstr "Позначити готовим"
 
-#: pos_server/static/pos_server/order-marking.js:344
+#: pos_server/static/pos_server/order-marking.js:376
 msgid "Picked up"
 msgstr "Видано"
 
-#: pos_server/static/pos_server/order-marking.js:366
-#: pos_server/static/pos_server/order-marking.js:713
-#: pos_server/static/pos_server/register.js:1348
-#: pos_server/static/pos_server/register.js:1640
+#: pos_server/static/pos_server/order-marking.js:398
+#: pos_server/static/pos_server/order-marking.js:745
+#: pos_server/static/pos_server/register.js:1349
+#: pos_server/static/pos_server/register.js:1641
 msgid "No name"
 msgstr "Без імені"
 
-#: pos_server/static/pos_server/order-marking.js:376
+#: pos_server/static/pos_server/order-marking.js:408
 msgid "Allergy"
 msgstr "Алергія"
 
-#: pos_server/static/pos_server/order-marking.js:389
+#: pos_server/static/pos_server/order-marking.js:421
 msgid "Allergy alert"
 msgstr "Увага: алергія"
 
-#: pos_server/static/pos_server/order-marking.js:395
+#: pos_server/static/pos_server/order-marking.js:427
 msgid "Stations"
 msgstr "Станції"
 
-#: pos_server/static/pos_server/order-marking.js:401
+#: pos_server/static/pos_server/order-marking.js:433
 msgid "Order note"
 msgstr "Примітка до замовлення"
 
-#: pos_server/static/pos_server/order-marking.js:472
-#: pos_server/static/pos_server/order-marking.js:766
+#: pos_server/static/pos_server/order-marking.js:504
+#: pos_server/static/pos_server/order-marking.js:798
 msgid "All caught up"
 msgstr "Усе опрацьовано"
 
-#: pos_server/static/pos_server/order-marking.js:491
+#: pos_server/static/pos_server/order-marking.js:523
 msgid "All stations"
 msgstr "Усі станції"
 
-#: pos_server/static/pos_server/order-marking.js:502
+#: pos_server/static/pos_server/order-marking.js:534
 msgid "Waiting"
 msgstr "Очікує"
 
-#: pos_server/static/pos_server/order-marking.js:514
+#: pos_server/static/pos_server/order-marking.js:546
 msgid "No open orders"
 msgstr "Немає відкритих замовлень"
 
-#: pos_server/static/pos_server/order-marking.js:699
+#: pos_server/static/pos_server/order-marking.js:731
 msgid "Pick a reason or write one"
 msgstr "Виберіть причину або напишіть свою"
 
-#: pos_server/static/pos_server/order-marking.js:766
+#: pos_server/static/pos_server/order-marking.js:798
 #, javascript-format
 msgid "%s open order"
 msgid_plural "%s open orders"
@@ -1259,7 +1262,7 @@ msgstr[1] "%s відкриті замовлення"
 msgstr[2] "%s відкритих замовлень"
 msgstr[3] "%s відкритого замовлення"
 
-#: pos_server/static/pos_server/order-marking.js:828
+#: pos_server/static/pos_server/order-marking.js:860
 msgid "Auto: off"
 msgstr "Авто: вимк."
 
@@ -1270,18 +1273,86 @@ msgstr "Замовлення №"
 #: pos_server/static/pos_server/orders-status.js:226
 msgid ""
 "\n"
-"    Don't forget to put your browser in fullscreen mode (default key is F11, or in ... settings in Chrome)\n"
+"    Don't forget to put your browser in fullscreen mode (default key is F11, "
+"or in ... settings in Chrome)\n"
 "    Controls:\n"
 "    \n"
 "    Press 1 to open the music player controls\n"
 "    "
 msgstr ""
 "\n"
-"    Не забудьте перевести браузер у повноекранний режим (за замовчуванням клавіша F11, або в налаштуваннях … у Chrome)\n"
+"    Не забудьте перевести браузер у повноекранний режим (за замовчуванням "
+"клавіша F11, або в налаштуваннях … у Chrome)\n"
 "    Керування:\n"
 "    \n"
 "    Натисніть 1, щоб відкрити керування музичним плеєром\n"
 "    "
+
+#: pos_server/static/pos_server/pay-providers.js:59
+msgid ""
+"The phone isn't signed in to Square yet. Wait a moment, or reopen the app."
+msgstr ""
+"Телефон ще не ввійшов у Square. Зачекайте трохи або перезапустіть застосунок."
+
+#: pos_server/static/pos_server/pay-providers.js:60
+msgid "This phone has no NFC, so it can't take tapped cards."
+msgstr "У цьому телефоні немає NFC, тож він не приймає безконтактні картки."
+
+#: pos_server/static/pos_server/pay-providers.js:61
+msgid "NFC is off. Turn it on in the phone's settings."
+msgstr "NFC вимкнено. Увімкніть його в налаштуваннях телефона."
+
+#: pos_server/static/pos_server/pay-providers.js:62
+msgid ""
+"The app is missing a permission it needs. Open the app's settings and allow "
+"it."
+msgstr ""
+"Застосункові бракує потрібного дозволу. Відкрийте налаштування застосунку й "
+"надайте його."
+
+#: pos_server/static/pos_server/pay-providers.js:63
+msgid "Location is off. Square needs it to take payments."
+msgstr "Геолокацію вимкнено. Square потребує її, щоб приймати платежі."
+
+#: pos_server/static/pos_server/pay-providers.js:64
+msgid ""
+"A Square reader is paired with this phone. Forget it in the app's Square "
+"settings to use Tap to Pay."
+msgstr ""
+"З цим телефоном спарено зчитувач Square. Щоб користуватися Tap to Pay, "
+"видаліть його в налаштуваннях Square у застосунку."
+
+#: pos_server/static/pos_server/pay-providers.js:65
+msgid "This phone can't use Tap to Pay."
+msgstr "Цей телефон не підтримує Tap to Pay."
+
+#: pos_server/static/pos_server/pay-providers.js:66
+msgid "Another card payment is already running."
+msgstr "Інша оплата карткою вже триває."
+
+#: pos_server/static/pos_server/pay-providers.js:67
+msgid "The card wasn't tapped in time."
+msgstr "Картку не приклали вчасно."
+
+#: pos_server/static/pos_server/pay-providers.js:68
+msgid "The phone is offline."
+msgstr "Телефон не в мережі."
+
+#: pos_server/static/pos_server/pay-providers.js:69
+msgid "The phone's clock is wrong. Set it to automatic."
+msgstr "На телефоні неправильний час. Увімкніть автоматичне налаштування часу."
+
+#: pos_server/static/pos_server/pay-providers.js:70
+msgid "The card was declined."
+msgstr "Картку відхилено."
+
+#: pos_server/static/pos_server/pay-providers.js:71
+msgid "The app didn't answer."
+msgstr "Застосунок не відповів."
+
+#: pos_server/static/pos_server/pay-providers.js:77
+msgid "Something went wrong on the phone."
+msgstr "На телефоні щось пішло не так."
 
 #: pos_server/static/pos_server/pos-output-screen.js:31
 msgid "Discounts"
@@ -1344,119 +1415,119 @@ msgstr "Повідомлення не надіслано."
 msgid "Sent to %s"
 msgstr "Надіслано в %s"
 
-#: pos_server/static/pos_server/register.js:68
+#: pos_server/static/pos_server/register.js:69
 msgid "Unavailable item"
 msgstr "Недоступна позиція"
 
-#: pos_server/static/pos_server/register.js:123
-#: pos_server/static/pos_server/register.js:255
-#: pos_server/static/pos_server/register.js:1265
+#: pos_server/static/pos_server/register.js:124
+#: pos_server/static/pos_server/register.js:256
+#: pos_server/static/pos_server/register.js:1266
 #, javascript-format
 msgid "No %s"
 msgstr "Без %s"
 
-#: pos_server/static/pos_server/register.js:144
+#: pos_server/static/pos_server/register.js:145
 #, javascript-format
 msgid "Allergy: %s"
 msgstr "Алергія: %s"
 
-#: pos_server/static/pos_server/register.js:188
+#: pos_server/static/pos_server/register.js:189
 msgid "%(n)s free per order, then +%(price)s"
 msgstr "%(n)s безкоштовно на замовлення, далі +%(price)s"
 
-#: pos_server/static/pos_server/register.js:357
+#: pos_server/static/pos_server/register.js:358
 msgid "The order can't be priced."
 msgstr "Не вдається розрахувати ціну замовлення."
 
-#: pos_server/static/pos_server/register.js:394
+#: pos_server/static/pos_server/register.js:395
 #, javascript-format
 msgid "%s · %s"
 msgstr "%s · %s"
 
-#: pos_server/static/pos_server/register.js:482
+#: pos_server/static/pos_server/register.js:483
 #, javascript-format
 msgid "Up to %s"
 msgstr "До %s"
 
-#: pos_server/static/pos_server/register.js:485
+#: pos_server/static/pos_server/register.js:486
 msgid "Remove from order"
 msgstr "Прибрати із замовлення"
 
-#: pos_server/static/pos_server/register.js:485
+#: pos_server/static/pos_server/register.js:486
 msgid "Set quantity"
 msgstr "Вказати кількість"
 
-#: pos_server/static/pos_server/register.js:624
-#: pos_server/static/pos_server/register.js:1689
+#: pos_server/static/pos_server/register.js:625
+#: pos_server/static/pos_server/register.js:1690
 msgid "Other amount"
 msgstr "Інша сума"
 
-#: pos_server/static/pos_server/register.js:654
+#: pos_server/static/pos_server/register.js:655
 msgid "No dishes match your search."
 msgstr "Немає страв за вашим запитом."
 
-#: pos_server/static/pos_server/register.js:654
+#: pos_server/static/pos_server/register.js:655
 msgid "Nothing on the menu here yet."
 msgstr "У цьому меню поки нічого немає."
 
-#: pos_server/static/pos_server/register.js:684
+#: pos_server/static/pos_server/register.js:685
 msgid "Printed or read out"
 msgstr "Роздруковано або прочитано вголос"
 
-#: pos_server/static/pos_server/register.js:691
-#: pos_server/static/pos_server/register.js:1897
+#: pos_server/static/pos_server/register.js:692
+#: pos_server/static/pos_server/register.js:1915
 #, javascript-format
 msgid "%s gift card"
 msgstr "Подарункова картка %s"
 
-#: pos_server/static/pos_server/register.js:695
+#: pos_server/static/pos_server/register.js:696
 msgid "Remove gift card"
 msgstr "Прибрати подарункову картку"
 
-#: pos_server/static/pos_server/register.js:721
+#: pos_server/static/pos_server/register.js:722
 #, javascript-format
 msgid "More options for %s"
 msgstr "Більше опцій для %s"
 
-#: pos_server/static/pos_server/register.js:731
+#: pos_server/static/pos_server/register.js:732
 msgid "Remove one"
 msgstr "Мінус один"
 
-#: pos_server/static/pos_server/register.js:733
+#: pos_server/static/pos_server/register.js:734
 #, javascript-format
 msgid "Quantity %s. Type a new one"
 msgstr "Кількість %s. Введіть нову"
 
-#: pos_server/static/pos_server/register.js:734
+#: pos_server/static/pos_server/register.js:735
 msgid "Add one"
 msgstr "Плюс один"
 
-#: pos_server/static/pos_server/register.js:742
-#: pos_server/static/pos_server/register.js:791
+#: pos_server/static/pos_server/register.js:743
+#: pos_server/static/pos_server/register.js:792
 msgid "Remove"
 msgstr "Прибрати"
 
-#: pos_server/static/pos_server/register.js:743
-#: pos_server/static/pos_server/register.js:792
+#: pos_server/static/pos_server/register.js:744
+#: pos_server/static/pos_server/register.js:793
 msgid "More"
 msgstr "Більше"
 
-#: pos_server/static/pos_server/register.js:752
-#: pos_server/static/pos_server/register.js:866
+#: pos_server/static/pos_server/register.js:753
+#: pos_server/static/pos_server/register.js:867
 msgid "Discount"
 msgstr "Знижка"
 
-#: pos_server/static/pos_server/register.js:753
+#: pos_server/static/pos_server/register.js:754
 msgid "Offers & codes"
 msgstr "Пропозиції та коди"
 
-#: pos_server/static/pos_server/register.js:759
-#: pos_server/static/pos_server/register.js:1062
-#: pos_server/static/pos_server/register.js:1270
+#: pos_server/static/pos_server/register.js:760
+#: pos_server/static/pos_server/register.js:1063
+#: pos_server/static/pos_server/register.js:1271
 msgid "Customize"
 msgstr "Налаштувати"
 
-#: pos_server/static/pos_server/register.js:761
+#: pos_server/static/pos_server/register.js:762
 #, javascript-format
 msgid "Edited · %s change"
 msgid_plural "Edited · %s changes"
@@ -1465,230 +1536,230 @@ msgstr[1] "Змінено · %s зміни"
 msgstr[2] "Змінено · %s змін"
 msgstr[3] "Змінено · %s зміни"
 
-#: pos_server/static/pos_server/register.js:762
+#: pos_server/static/pos_server/register.js:763
 msgid "Swap & customize"
 msgstr "Замінити й налаштувати"
 
-#: pos_server/static/pos_server/register.js:762
+#: pos_server/static/pos_server/register.js:763
 msgid "Parts & add-ons"
 msgstr "Складники та добавки"
 
-#: pos_server/static/pos_server/register.js:791
+#: pos_server/static/pos_server/register.js:792
 msgid "Release to remove"
 msgstr "Відпустіть, щоб прибрати"
 
-#: pos_server/static/pos_server/register.js:792
+#: pos_server/static/pos_server/register.js:793
 msgid "Release for more"
 msgstr "Відпустіть, щоб побачити більше"
 
-#: pos_server/static/pos_server/register.js:836
+#: pos_server/static/pos_server/register.js:837
 msgid "Applied by itself"
 msgstr "Застосовується автоматично"
 
-#: pos_server/static/pos_server/register.js:839
-#: pos_server/static/pos_server/register.js:1450
+#: pos_server/static/pos_server/register.js:840
+#: pos_server/static/pos_server/register.js:1451
 msgid "Whole order"
 msgstr "Усе замовлення"
 
-#: pos_server/static/pos_server/register.js:843
-#: pos_server/static/pos_server/register.js:870
+#: pos_server/static/pos_server/register.js:844
+#: pos_server/static/pos_server/register.js:871
 msgid "Staff card"
 msgstr "Картка працівника"
 
-#: pos_server/static/pos_server/register.js:862
+#: pos_server/static/pos_server/register.js:863
 msgid "Add note"
 msgstr "Додати примітку"
 
-#: pos_server/static/pos_server/register.js:870
+#: pos_server/static/pos_server/register.js:871
 #, javascript-format
 msgid "Staff · %s"
 msgstr "Персонал · %s"
 
-#: pos_server/static/pos_server/register.js:882
+#: pos_server/static/pos_server/register.js:883
 msgid "Tap a dish to start"
 msgstr "Торкніться страви, щоб почати"
 
-#: pos_server/static/pos_server/register.js:954
+#: pos_server/static/pos_server/register.js:955
 msgid "Not paired"
 msgstr "Не під'єднано"
 
-#: pos_server/static/pos_server/register.js:956
+#: pos_server/static/pos_server/register.js:957
 #, javascript-format
 msgid "Screen: paired with %s"
 msgstr "Екран: під'єднано до %s"
 
-#: pos_server/static/pos_server/register.js:956
+#: pos_server/static/pos_server/register.js:957
 msgid "Screen: not paired. Pair one"
 msgstr "Екран: не під'єднано. Під'єднайте"
 
-#: pos_server/static/pos_server/register.js:993
+#: pos_server/static/pos_server/register.js:994
 #, javascript-format
 msgid "Add up to %s %s?"
 msgstr "Додати до %s: %s?"
 
-#: pos_server/static/pos_server/register.js:993
+#: pos_server/static/pos_server/register.js:994
 #, javascript-format
 msgid "Add a %s?"
 msgstr "Додати %s?"
 
-#: pos_server/static/pos_server/register.js:994
+#: pos_server/static/pos_server/register.js:995
 #, javascript-format
 msgid "Choose %s %s"
 msgstr "Виберіть %s: %s"
 
-#: pos_server/static/pos_server/register.js:994
+#: pos_server/static/pos_server/register.js:995
 #, javascript-format
 msgid "Choose a %s"
 msgstr "Виберіть: %s"
 
-#: pos_server/static/pos_server/register.js:1001
+#: pos_server/static/pos_server/register.js:1002
 #, javascript-format
 msgid "%s · step %s of %s"
 msgstr "%s · крок %s з %s"
 
-#: pos_server/static/pos_server/register.js:1029
-#: pos_server/static/pos_server/register.js:1924
+#: pos_server/static/pos_server/register.js:1030
+#: pos_server/static/pos_server/register.js:1942
 msgid "Add to order"
 msgstr "Додати до замовлення"
 
-#: pos_server/static/pos_server/register.js:1029
+#: pos_server/static/pos_server/register.js:1030
 msgid "Skip"
 msgstr "Пропустити"
 
-#: pos_server/static/pos_server/register.js:1029
+#: pos_server/static/pos_server/register.js:1030
 msgid "Next"
 msgstr "Далі"
 
-#: pos_server/static/pos_server/register.js:1064
+#: pos_server/static/pos_server/register.js:1065
 msgid "Changes to this part of the combo"
 msgstr "Зміни в цій частині комбо"
 
-#: pos_server/static/pos_server/register.js:1065
+#: pos_server/static/pos_server/register.js:1066
 #, javascript-format
 msgid "Applies to all %s on this line"
 msgstr "Застосовується до всіх %s у цьому рядку"
 
-#: pos_server/static/pos_server/register.js:1065
+#: pos_server/static/pos_server/register.js:1066
 msgid "One item on this line"
 msgstr "Одна позиція в цьому рядку"
 
-#: pos_server/static/pos_server/register.js:1066
+#: pos_server/static/pos_server/register.js:1067
 msgid "Done"
 msgstr "Готово"
 
-#: pos_server/static/pos_server/register.js:1066
+#: pos_server/static/pos_server/register.js:1067
 msgid "Save changes"
 msgstr "Зберегти зміни"
 
-#: pos_server/static/pos_server/register.js:1083
+#: pos_server/static/pos_server/register.js:1084
 #, javascript-format
 msgid "Fewer %s"
 msgstr "Менше: %s"
 
-#: pos_server/static/pos_server/register.js:1085
+#: pos_server/static/pos_server/register.js:1086
 #, javascript-format
 msgid "More %s"
 msgstr "Більше: %s"
 
-#: pos_server/static/pos_server/register.js:1103
-#: pos_server/static/pos_server/register.js:1127
+#: pos_server/static/pos_server/register.js:1104
+#: pos_server/static/pos_server/register.js:1128
 msgid "Pick one"
 msgstr "Виберіть одне"
 
-#: pos_server/static/pos_server/register.js:1115
+#: pos_server/static/pos_server/register.js:1116
 msgid "Components"
 msgstr "Компоненти"
 
-#: pos_server/static/pos_server/register.js:1115
+#: pos_server/static/pos_server/register.js:1116
 msgid "Set how many of each"
 msgstr "Вкажіть кількість кожного"
 
-#: pos_server/static/pos_server/register.js:1127
+#: pos_server/static/pos_server/register.js:1128
 msgid "Pick any"
 msgstr "Виберіть будь-які"
 
-#: pos_server/static/pos_server/register.js:1128
+#: pos_server/static/pos_server/register.js:1129
 msgid "Required"
 msgstr "Обов'язково"
 
-#: pos_server/static/pos_server/register.js:1159
+#: pos_server/static/pos_server/register.js:1160
 msgid "On the side"
 msgstr "Окремо"
 
-#: pos_server/static/pos_server/register.js:1159
+#: pos_server/static/pos_server/register.js:1160
 msgid "Free"
 msgstr "Безкоштовно"
 
-#: pos_server/static/pos_server/register.js:1170
+#: pos_server/static/pos_server/register.js:1171
 msgid "Allergies"
 msgstr "Алергії"
 
-#: pos_server/static/pos_server/register.js:1170
+#: pos_server/static/pos_server/register.js:1171
 msgid "Tell the kitchen"
 msgstr "Повідомити кухню"
 
-#: pos_server/static/pos_server/register.js:1191
+#: pos_server/static/pos_server/register.js:1192
 #, javascript-format
 msgid "+%s each"
 msgstr "+%s за шт."
 
-#: pos_server/static/pos_server/register.js:1191
+#: pos_server/static/pos_server/register.js:1192
 #, javascript-format
 msgid "%s each"
 msgstr "%s за шт."
 
-#: pos_server/static/pos_server/register.js:1191
+#: pos_server/static/pos_server/register.js:1192
 msgid "No extra charge"
 msgstr "Без доплати"
 
-#: pos_server/static/pos_server/register.js:1196
+#: pos_server/static/pos_server/register.js:1197
 #, javascript-format
 msgid "Pick %s first"
 msgstr "Спершу виберіть %s"
 
-#: pos_server/static/pos_server/register.js:1226
+#: pos_server/static/pos_server/register.js:1227
 msgid "Item customized"
 msgstr "Позицію змінено"
 
-#: pos_server/static/pos_server/register.js:1261
+#: pos_server/static/pos_server/register.js:1262
 #, javascript-format
 msgid "Pick %s"
 msgstr "Виберіть %s"
 
-#: pos_server/static/pos_server/register.js:1261
+#: pos_server/static/pos_server/register.js:1262
 msgid "Optional"
 msgstr "Необов'язково"
 
-#: pos_server/static/pos_server/register.js:1312
+#: pos_server/static/pos_server/register.js:1313
 msgid "As added"
 msgstr "Як додано"
 
-#: pos_server/static/pos_server/register.js:1312
+#: pos_server/static/pos_server/register.js:1313
 #, javascript-format
 msgid "%s from when it was added"
 msgstr "%s порівняно з початковим"
 
-#: pos_server/static/pos_server/register.js:1336
+#: pos_server/static/pos_server/register.js:1337
 msgid "Combo updated"
 msgstr "Комбо оновлено"
 
-#: pos_server/static/pos_server/register.js:1348
+#: pos_server/static/pos_server/register.js:1349
 msgid "Order"
 msgstr "Замовлення"
 
-#: pos_server/static/pos_server/register.js:1349
+#: pos_server/static/pos_server/register.js:1350
 msgid "Edit the note"
 msgstr "Редагувати примітку"
 
-#: pos_server/static/pos_server/register.js:1349
+#: pos_server/static/pos_server/register.js:1350
 msgid "Add a note"
 msgstr "Додати примітку"
 
-#: pos_server/static/pos_server/register.js:1383
+#: pos_server/static/pos_server/register.js:1384
 msgid "Note saved"
 msgstr "Примітку збережено"
 
-#: pos_server/static/pos_server/register.js:1404
+#: pos_server/static/pos_server/register.js:1405
 msgid ""
 "Typed-in discounts need a manager, and nobody who can approve them has a "
 "register PIN yet."
@@ -1696,252 +1767,308 @@ msgstr ""
 "Введені вручну знижки потребують менеджера, але ніхто з тих, хто може їх "
 "схвалити, ще не має PIN для каси."
 
-#: pos_server/static/pos_server/register.js:1405
+#: pos_server/static/pos_server/register.js:1406
 msgid "A manager approves typed-in discounts with their PIN."
 msgstr "Менеджер схвалює введені вручну знижки своїм PIN."
 
-#: pos_server/static/pos_server/register.js:1434
-#: pos_server/static/pos_server/register.js:1437
+#: pos_server/static/pos_server/register.js:1435
+#: pos_server/static/pos_server/register.js:1438
 msgid "Manual"
 msgstr "Вручну"
 
-#: pos_server/static/pos_server/register.js:1449
+#: pos_server/static/pos_server/register.js:1450
 msgid "Discount this item"
 msgstr "Знижка на позицію"
 
-#: pos_server/static/pos_server/register.js:1449
+#: pos_server/static/pos_server/register.js:1450
 msgid "Discount the order"
 msgstr "Знижка на замовлення"
 
-#: pos_server/static/pos_server/register.js:1466
+#: pos_server/static/pos_server/register.js:1467
 msgid "No offers right now."
 msgstr "Зараз немає пропозицій."
 
-#: pos_server/static/pos_server/register.js:1472
+#: pos_server/static/pos_server/register.js:1473
 #, javascript-format
 msgid "%s applied · %s"
 msgstr "%s застосовано · %s"
 
-#: pos_server/static/pos_server/register.js:1491
+#: pos_server/static/pos_server/register.js:1492
 msgid "Ask a manager"
 msgstr "Покликати менеджера"
 
-#: pos_server/static/pos_server/register.js:1491
+#: pos_server/static/pos_server/register.js:1492
 msgid "Apply discount"
 msgstr "Застосувати знижку"
 
-#: pos_server/static/pos_server/register.js:1520
+#: pos_server/static/pos_server/register.js:1521
 msgid "That code isn't valid."
 msgstr "Цей код недійсний."
 
-#: pos_server/static/pos_server/register.js:1556
+#: pos_server/static/pos_server/register.js:1557
 #, javascript-format
 msgid "Approve %s"
 msgstr "Схвалити %s"
 
-#: pos_server/static/pos_server/register.js:1558
+#: pos_server/static/pos_server/register.js:1559
 #, javascript-format
 msgid "On %s"
 msgstr "На %s"
 
-#: pos_server/static/pos_server/register.js:1558
+#: pos_server/static/pos_server/register.js:1559
 msgid "On the whole order"
 msgstr "На все замовлення"
 
-#: pos_server/static/pos_server/register.js:1559
+#: pos_server/static/pos_server/register.js:1560
 #, javascript-format
 msgid "rung up by %s"
 msgstr "пробив(-ла) %s"
 
-#: pos_server/static/pos_server/register.js:1577
+#: pos_server/static/pos_server/register.js:1578
 msgid "Who's approving? Pick your name."
 msgstr "Хто схвалює? Виберіть своє ім'я."
 
-#: pos_server/static/pos_server/register.js:1602
+#: pos_server/static/pos_server/register.js:1603
 #, javascript-format
 msgid "%s approved by %s"
 msgstr "%s схвалив(-ла) %s"
 
-#: pos_server/static/pos_server/register.js:1642
+#: pos_server/static/pos_server/register.js:1643
 msgid "Left to pay"
 msgstr "Залишилось сплатити"
 
-#: pos_server/static/pos_server/register.js:1642
+#: pos_server/static/pos_server/register.js:1643
 msgid "Amount due"
 msgstr "До сплати"
 
-#: pos_server/static/pos_server/register.js:1645
+#: pos_server/static/pos_server/register.js:1646
 #, javascript-format
 msgid "includes %s tax"
 msgstr "включно з податком %s"
 
-#: pos_server/static/pos_server/register.js:1651
+#: pos_server/static/pos_server/register.js:1652
 msgid "Remove this payment"
 msgstr "Видалити цей платіж"
 
-#: pos_server/static/pos_server/register.js:1661
+#: pos_server/static/pos_server/register.js:1662
 msgid "Pay the full amount"
 msgstr "Сплатити всю суму"
 
-#: pos_server/static/pos_server/register.js:1661
+#: pos_server/static/pos_server/register.js:1662
 msgid "Split payment"
 msgstr "Розділити оплату"
 
-#: pos_server/static/pos_server/register.js:1679
-#: pos_server/static/pos_server/register.js:1699
+#: pos_server/static/pos_server/register.js:1680
+#: pos_server/static/pos_server/register.js:1700
 msgid "Complete sale"
 msgstr "Завершити продаж"
 
-#: pos_server/static/pos_server/register.js:1686
+#: pos_server/static/pos_server/register.js:1687
 msgid "Exact"
 msgstr "Без решти"
 
-#: pos_server/static/pos_server/register.js:1689
+#: pos_server/static/pos_server/register.js:1690
 msgid "Other"
 msgstr "Інша"
 
-#: pos_server/static/pos_server/register.js:1698
+#: pos_server/static/pos_server/register.js:1699
 msgid "Open the drawer to take cash"
 msgstr "Відкрийте касову шухляду, щоб приймати готівку"
 
-#: pos_server/static/pos_server/register.js:1699
+#: pos_server/static/pos_server/register.js:1700
 #, javascript-format
 msgid "Take %s cash"
 msgstr "Прийняти %s готівкою"
 
-#: pos_server/static/pos_server/register.js:1705
+#: pos_server/static/pos_server/register.js:1706
+msgid "Starting Tap to Pay…"
+msgstr "Запускаємо Tap to Pay…"
+
+#: pos_server/static/pos_server/register.js:1706
+msgid "Waiting for tap"
+msgstr "Очікуємо дотик картки"
+
+#: pos_server/static/pos_server/register.js:1706
+msgid "Checking with Square…"
+msgstr "Перевіряємо в Square…"
+
+#: pos_server/static/pos_server/register.js:1707
+msgid "Payment not confirmed yet"
+msgstr "Платіж ще не підтверджено"
+
+#: pos_server/static/pos_server/register.js:1708
+msgid "Tap to Pay on this phone"
+msgstr "Tap to Pay на цьому телефоні"
+
+#: pos_server/static/pos_server/register.js:1710
+msgid "The customer holds their card or phone to the back of this phone."
+msgstr "Клієнт прикладає картку або телефон до задньої панелі цього телефона."
+
+#: pos_server/static/pos_server/register.js:1711
+msgid "The card was tapped. Pavilion is confirming the payment with Square."
+msgstr "Картку прикладено. Pavilion підтверджує платіж у Square."
+
+#: pos_server/static/pos_server/register.js:1712
+msgid ""
+"Pavilion couldn't reach Square to confirm the payment. Check with Square "
+"before charging again."
+msgstr ""
+"Pavilion не зміг зв'язатися зі Square, щоб підтвердити платіж. Перевірте в "
+"Square, перш ніж списувати знову."
+
+#: pos_server/static/pos_server/register.js:1713
+#, javascript-format
+msgid "Charge %s, then the customer taps their card on the back of this phone."
+msgstr ""
+"Списати %s, потім клієнт прикладає картку до задньої панелі цього телефона."
+
+#: pos_server/static/pos_server/register.js:1715
+msgid "Waiting for Square…"
+msgstr "Очікуємо Square…"
+
+#: pos_server/static/pos_server/register.js:1715
+msgid "Waiting for tap…"
+msgstr "Очікуємо дотик картки…"
+
+#: pos_server/static/pos_server/register.js:1715
+#: pos_server/static/pos_server/register.js:1729
+#, javascript-format
+msgid "Charge %s"
+msgstr "Списати %s"
+
+#: pos_server/static/pos_server/register.js:1721
 msgid "Waiting for card"
 msgstr "Очікуємо картку"
 
-#: pos_server/static/pos_server/register.js:1705
+#: pos_server/static/pos_server/register.js:1721
 msgid "Card on their phone"
 msgstr "Карткою на телефоні клієнта"
 
-#: pos_server/static/pos_server/register.js:1705
+#: pos_server/static/pos_server/register.js:1721
 msgid "Card on the terminal"
 msgstr "Карткою на терміналі"
 
-#: pos_server/static/pos_server/register.js:1706
+#: pos_server/static/pos_server/register.js:1723
+#, javascript-format
+msgid "Tap to Pay is off: %s"
+msgstr "Tap to Pay недоступний: %s"
+
+#: pos_server/static/pos_server/register.js:1724
 msgid "The customer is paying on their phone."
 msgstr "Клієнт оплачує на своєму телефоні."
 
-#: pos_server/static/pos_server/register.js:1706
+#: pos_server/static/pos_server/register.js:1724
 msgid "The terminal is ready. Tap, insert or swipe."
 msgstr "Термінал готовий. Прикладіть, вставте або проведіть картку."
 
-#: pos_server/static/pos_server/register.js:1707
+#: pos_server/static/pos_server/register.js:1725
 #, javascript-format
 msgid "Show a QR code: the customer pays %s by card on their own phone."
 msgstr "Покажіть QR-код: клієнт сплатить %s карткою на своєму телефоні."
 
-#: pos_server/static/pos_server/register.js:1708
+#: pos_server/static/pos_server/register.js:1726
 #, javascript-format
 msgid "Charge %s on the terminal, then the customer taps, inserts or swipes."
 msgstr ""
 "Виставте %s на терміналі, потім клієнт прикладає, вставляє або проводить "
 "картку."
 
-#: pos_server/static/pos_server/register.js:1710
+#: pos_server/static/pos_server/register.js:1728
 msgid "Waiting for payment…"
 msgstr "Очікуємо оплату…"
 
-#: pos_server/static/pos_server/register.js:1710
+#: pos_server/static/pos_server/register.js:1728
 msgid "Waiting for terminal…"
 msgstr "Очікуємо термінал…"
 
-#: pos_server/static/pos_server/register.js:1711
+#: pos_server/static/pos_server/register.js:1729
 #, javascript-format
 msgid "Show QR code · %s"
 msgstr "Показати QR-код · %s"
 
-#: pos_server/static/pos_server/register.js:1711
-#, javascript-format
-msgid "Charge %s"
-msgstr "Списати %s"
-
-#: pos_server/static/pos_server/register.js:1717
+#: pos_server/static/pos_server/register.js:1735
 #, javascript-format
 msgid "%s · %s x%s"
 msgstr "%s · %s x%s"
 
-#: pos_server/static/pos_server/register.js:1720
+#: pos_server/static/pos_server/register.js:1738
 msgid "It can't pay for everything on this order (alcohol isn't covered)."
 msgstr "Нею не можна оплатити все замовлення (алкоголь не покривається)."
 
-#: pos_server/static/pos_server/register.js:1721
+#: pos_server/static/pos_server/register.js:1739
 #, javascript-format
 msgid "Take %s from %s"
 msgstr "Списати %s з: %s"
 
-#: pos_server/static/pos_server/register.js:1721
+#: pos_server/static/pos_server/register.js:1739
 msgid "Nothing left on the card"
 msgstr "На картці нічого не залишилось"
 
-#: pos_server/static/pos_server/register.js:1728
-#: pos_server/static/pos_server/register.js:1770
+#: pos_server/static/pos_server/register.js:1746
+#: pos_server/static/pos_server/register.js:1788
 #, javascript-format
 msgid "Card x%s"
 msgstr "Картка x%s"
 
-#: pos_server/static/pos_server/register.js:1731
+#: pos_server/static/pos_server/register.js:1749
 #, javascript-format
 msgid "Use %s from the gift card"
 msgstr "Використати %s з подарункової картки"
 
-#: pos_server/static/pos_server/register.js:1731
+#: pos_server/static/pos_server/register.js:1749
 msgid "Look up the card"
 msgstr "Знайти картку"
 
-#: pos_server/static/pos_server/register.js:1734
+#: pos_server/static/pos_server/register.js:1752
 msgid "Sending…"
 msgstr "Надсилання…"
 
-#: pos_server/static/pos_server/register.js:1749
+#: pos_server/static/pos_server/register.js:1767
 msgid "A card payment was taken. Finish this order first."
 msgstr "Оплату карткою вже прийнято. Спершу завершіть це замовлення."
 
-#: pos_server/static/pos_server/register.js:1770
+#: pos_server/static/pos_server/register.js:1788
 #, javascript-format
 msgid "Card x%s · %s left"
 msgstr "Картка x%s · залишок %s"
 
-#: pos_server/static/pos_server/register.js:1772
+#: pos_server/static/pos_server/register.js:1790
 msgid "Take this card off the order"
 msgstr "Прибрати цю картку із замовлення"
 
-#: pos_server/static/pos_server/register.js:1782
+#: pos_server/static/pos_server/register.js:1800
 msgid "Ring up the order first, then scan the card."
 msgstr "Спершу пробийте замовлення, потім скануйте картку."
 
-#: pos_server/static/pos_server/register.js:1824
+#: pos_server/static/pos_server/register.js:1842
 msgid "Cash"
 msgstr "Готівка"
 
-#: pos_server/static/pos_server/register.js:1825
+#: pos_server/static/pos_server/register.js:1843
 #, javascript-format
 msgid "Give %s change"
 msgstr "Видати решту %s"
 
-#: pos_server/static/pos_server/register.js:1832
+#: pos_server/static/pos_server/register.js:1850
 #, javascript-format
 msgid "%s x%s"
 msgstr "%s x%s"
 
-#: pos_server/static/pos_server/register.js:1835
+#: pos_server/static/pos_server/register.js:1853
 #, javascript-format
 msgid "Gift card x%s"
 msgstr "Подарункова картка x%s"
 
-#: pos_server/static/pos_server/register.js:1852
+#: pos_server/static/pos_server/register.js:1870
 #, javascript-format
 msgid "%s left to pay"
 msgstr "Залишилось сплатити %s"
 
-#: pos_server/static/pos_server/register.js:1876
+#: pos_server/static/pos_server/register.js:1894
 msgid "The order was not sent. Please try again."
 msgstr "Замовлення не надіслано. Спробуйте ще раз."
 
-#: pos_server/static/pos_server/register.js:1877
+#: pos_server/static/pos_server/register.js:1895
 #, javascript-format
 msgid ""
 "%s The card was charged %s: fix the order and try again, or refund it on the "
@@ -1950,135 +2077,158 @@ msgstr ""
 "%s З картки списано %s: виправте замовлення й спробуйте ще раз або поверніть "
 "кошти на терміналі."
 
-#: pos_server/static/pos_server/register.js:1886
+#: pos_server/static/pos_server/register.js:1904
 #, javascript-format
 msgid "Order #%s paid"
 msgstr "Замовлення №%s оплачено"
 
-#: pos_server/static/pos_server/register.js:1904
+#: pos_server/static/pos_server/register.js:1922
 #, javascript-format
 msgid "Between %s and %s"
 msgstr "Від %s до %s"
 
-#: pos_server/static/pos_server/register.js:1924
+#: pos_server/static/pos_server/register.js:1942
 #, javascript-format
 msgid "Add %s gift card"
 msgstr "Додати подарункову картку на %s"
 
-#: pos_server/static/pos_server/register.js:1932
+#: pos_server/static/pos_server/register.js:1950
 msgid "Check the email address."
 msgstr "Перевірте адресу ел. пошти."
 
-#: pos_server/static/pos_server/register.js:1946
+#: pos_server/static/pos_server/register.js:1964
 msgid "Gift card ready"
 msgstr "Подарункова картка готова"
 
-#: pos_server/static/pos_server/register.js:1946
+#: pos_server/static/pos_server/register.js:1964
 #, javascript-format
 msgid "%s gift cards ready"
 msgstr "Подарункових карток готово: %s"
 
-#: pos_server/static/pos_server/register.js:1956
+#: pos_server/static/pos_server/register.js:1974
 #, javascript-format
 msgid "Emailed to %s."
 msgstr "Надіслано на %s."
 
-#: pos_server/static/pos_server/register.js:1957
+#: pos_server/static/pos_server/register.js:1975
 #, javascript-format
 msgid "The email to %s didn't go out. Give them the number."
 msgstr "Лист на %s не надіслано. Дайте клієнту номер."
 
-#: pos_server/static/pos_server/register.js:1958
+#: pos_server/static/pos_server/register.js:1976
 #, javascript-format
 msgid "For %s. Print it or read it out."
 msgstr "Для: %s. Роздрукуйте або прочитайте вголос."
 
-#: pos_server/static/pos_server/register.js:1958
+#: pos_server/static/pos_server/register.js:1976
 msgid "Print it or read it out."
 msgstr "Роздрукуйте або прочитайте вголос."
 
-#: pos_server/static/pos_server/register.js:1985
-msgid "The terminal didn't start the payment."
-msgstr "Термінал не розпочав оплату."
+#: pos_server/static/pos_server/register.js:2006
+msgid "The card payment didn't start."
+msgstr "Оплата карткою не почалася."
 
-#: pos_server/static/pos_server/register.js:1999
-msgid "Card"
-msgstr "Картка"
-
-#: pos_server/static/pos_server/register.js:2000
+#: pos_server/static/pos_server/register.js:2018
+#: pos_server/static/pos_server/register.js:2082
 msgid "The card payment was canceled."
 msgstr "Оплату карткою скасовано."
 
-#: pos_server/static/pos_server/register.js:2006
-#: pos_server/static/pos_server/register.js:2014
+#: pos_server/static/pos_server/register.js:2019
+#, javascript-format
+msgid "The card payment failed: %s"
+msgstr "Оплата карткою не вдалася: %s"
+
+#: pos_server/static/pos_server/register.js:2024
+#: pos_server/static/pos_server/register.js:2081
+msgid "Card"
+msgstr "Картка"
+
+#: pos_server/static/pos_server/register.js:2031
+msgid "Square didn't confirm the payment."
+msgstr "Square не підтвердив платіж."
+
+#: pos_server/static/pos_server/register.js:2044
+msgid "Square hasn't confirmed the payment yet. Try again."
+msgstr "Square ще не підтвердив платіж. Спробуйте ще раз."
+
+#: pos_server/static/pos_server/register.js:2050
+msgid "Canceled here. If the card was charged, refund it in Square."
+msgstr "Скасовано тут. Якщо з картки списали гроші, поверніть їх у Square."
+
+#: pos_server/static/pos_server/register.js:2067
+msgid "The terminal didn't start the payment."
+msgstr "Термінал не розпочав оплату."
+
+#: pos_server/static/pos_server/register.js:2088
+#: pos_server/static/pos_server/register.js:2096
 msgid "Square didn't answer. Try again."
 msgstr "Square не відповів. Спробуйте ще раз."
 
-#: pos_server/static/pos_server/register.js:2018
+#: pos_server/static/pos_server/register.js:2100
 msgid "Canceling on the terminal…"
 msgstr "Скасування на терміналі…"
 
-#: pos_server/static/pos_server/register.js:2025
+#: pos_server/static/pos_server/register.js:2107
 #, javascript-format
 msgid "Or open %s · works for %s minutes"
 msgstr "Або відкрийте %s · діє %s хв"
 
-#: pos_server/static/pos_server/register.js:2042
+#: pos_server/static/pos_server/register.js:2124
 #, javascript-format
 msgid "Card #%s wasn't found."
 msgstr "Картку №%s не знайдено."
 
-#: pos_server/static/pos_server/register.js:2042
+#: pos_server/static/pos_server/register.js:2124
 msgid "The card couldn't be looked up."
 msgstr "Не вдалося знайти картку."
 
-#: pos_server/static/pos_server/register.js:2050
+#: pos_server/static/pos_server/register.js:2132
 msgid "This gift card is frozen."
 msgstr "Цю подарункову картку заморожено."
 
-#: pos_server/static/pos_server/register.js:2098
+#: pos_server/static/pos_server/register.js:2180
 #, javascript-format
 msgid "Camera %s"
 msgstr "Камера %s"
 
-#: pos_server/static/pos_server/register.js:2113
+#: pos_server/static/pos_server/register.js:2195
 msgid "The camera couldn't be started. Type the number instead."
 msgstr "Не вдалося увімкнути камеру. Введіть номер вручну."
 
-#: pos_server/static/pos_server/register.js:2151
+#: pos_server/static/pos_server/register.js:2233
 msgid "This code expired (they last 5 minutes). Make a new one."
 msgstr "Термін дії коду минув (він діє 5 хвилин). Створіть новий."
 
-#: pos_server/static/pos_server/register.js:2152
+#: pos_server/static/pos_server/register.js:2234
 #, javascript-format
 msgid "Use it by %s."
 msgstr "Використайте до %s."
 
-#: pos_server/static/pos_server/register.js:2156
+#: pos_server/static/pos_server/register.js:2238
 msgid "Register this device first: Terminals belong to a register."
 msgstr "Спершу зареєструйте цей пристрій: термінали належать касі."
 
-#: pos_server/static/pos_server/register.js:2157
+#: pos_server/static/pos_server/register.js:2239
 msgid ""
 "No Terminal yet: card payments are paid on the customer's phone (a QR code)."
 msgstr ""
 "Термінала ще немає: оплата карткою відбувається на телефоні клієнта (через "
 "QR-код)."
 
-#: pos_server/static/pos_server/register.js:2184
+#: pos_server/static/pos_server/register.js:2266
 msgid "That didn't work."
 msgstr "Не вдалося."
 
-#: pos_server/static/pos_server/register.js:2196
+#: pos_server/static/pos_server/register.js:2278
 msgid "That screen couldn't be paired."
 msgstr "Не вдалося під'єднати цей екран."
 
-#: pos_server/static/pos_server/register.js:2204
+#: pos_server/static/pos_server/register.js:2286
 #, javascript-format
 msgid "Paired with %s"
 msgstr "Під'єднано до %s"
 
-#: pos_server/static/pos_server/register.js:2213
+#: pos_server/static/pos_server/register.js:2295
 msgid "Unpaired"
 msgstr "Від'єднано"
 
