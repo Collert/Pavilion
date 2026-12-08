@@ -1720,7 +1720,7 @@ function renderPay() {
         const phone = !boot.hasTerminal;  // no Terminal: the customer pays on their phone (a QR code)
         $("#card-title").textContent = waiting ? t("Waiting for card") : phone ? t("Card on their phone") : t("Card on the terminal");
         const app = devicePay.deviceState();  // in the POS app, but Tap to Pay can't be used right now: say why
-        const why = app.present && !waiting ? " " + interpolate(t("Tap to Pay is off: %s"), [devicePay.reasonText(app.reason)]) : "";
+        const why = app.present && !waiting ? " " + interpolate(t("Tap to Pay is off: %s"), [devicePay.reasonText(app)]) : "";
         $("#card-text").textContent = (waiting ? (phone ? t("The customer is paying on their phone.") : t("The terminal is ready. Tap, insert or swipe."))
             : phone ? interpolate(t("Show a QR code: the customer pays %s by card on their own phone."), [fmt(now)])
             : interpolate(t("Charge %s on the terminal, then the customer taps, inserts or swipes."), [fmt(now)])) + why;
@@ -2162,23 +2162,57 @@ function loadQuagga() {
     return quaggaLoaded;
 }
 
+const CAMERA_KEY = "pavilion-register-camera";
+
+// One camera by id (exact, so the browser can't swap in another), else the back one
 async function startScanner(deviceId) {
     try { Quagga.stop(); } catch { /* not running */ }
+    const constraints = deviceId ? { deviceId: { exact: deviceId } } : { facingMode: "environment" };
     Quagga.init({
-        inputStream: { type: "LiveStream", target: $("#scanner"), constraints: { deviceId, facingMode: "environment" } },
+        inputStream: { type: "LiveStream", target: $("#scanner"), constraints },
         decoder: { readers: ["code_128_reader"] },
         locate: true,
     }, (err) => { if (!err) Quagga.start(); });
+}
+
+// Every camera (front, back, a webcam on a laptop). Browsers only name and list them all once the page may use the
+// camera, so ask for it first: before that there's one nameless "camera".
+async function listCameras() {
+    const probe = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    const inUse = probe.getVideoTracks()[0]?.getSettings().deviceId;
+    probe.getTracks().forEach((track) => track.stop());
+    const cameras = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput" && d.deviceId);
+    return { cameras, inUse };
+}
+
+// Phones name their cameras "camera2 0, facing back": say Back camera / Front camera (numbered when there are several);
+// webcams keep their own names
+function cameraNames(cameras) {
+    const side = (d) => /back|rear|environment/i.test(d.label) ? "back" : /front|facetime|facing user/i.test(d.label) ? "front" : "";
+    const total = { back: 0, front: 0 }, seen = { back: 0, front: 0 };
+    cameras.forEach((d) => { if (side(d)) total[side(d)] += 1; });
+    return cameras.map((d, i) => {
+        const s = side(d);
+        if (!s) return d.label || interpolate(t("Camera %s"), [i + 1]);
+        seen[s] += 1;
+        const name = s === "back" ? t("Back camera") : t("Front camera");
+        return total[s] > 1 ? `${name} ${seen[s]}` : name;
+    });
 }
 
 $("#scan-btn").addEventListener("click", async () => {
     $("#scan-sheet").showModal();
     try {
         await loadQuagga();
-        const devices = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
+        const { cameras, inUse } = await listCameras();
+        const saved = localStorage.getItem(CAMERA_KEY);
+        const pick = cameras.find((d) => d.deviceId === saved) || cameras.find((d) => d.deviceId === inUse) || cameras[0];
         const select = $("#camera-select");
-        select.replaceChildren(...devices.map((d, i) => el("option", { text: d.label || interpolate(t("Camera %s"), [i + 1]), attrs: { value: d.deviceId } })));
-        select.onchange = () => startScanner(select.value);
+        const names = cameraNames(cameras);
+        select.replaceChildren(...cameras.map((d, i) => el("option", { text: names[i], attrs: { value: d.deviceId } })));
+        if (pick) select.value = pick.deviceId;
+        select.hidden = cameras.length < 2;
+        select.onchange = () => { localStorage.setItem(CAMERA_KEY, select.value); startScanner(select.value); };
         Quagga.offDetected();
         Quagga.onDetected((result) => {
             const code = result?.codeResult?.code;
@@ -2189,7 +2223,7 @@ $("#scan-btn").addEventListener("click", async () => {
             $("#gift-number").value = code;
             lookupGiftCard(code);
         });
-        startScanner(devices[0]?.deviceId);
+        startScanner(pick?.deviceId);
     } catch {
         $("#scan-sheet").close();
         toast(t("The camera couldn't be started. Type the number instead."), { error: true });

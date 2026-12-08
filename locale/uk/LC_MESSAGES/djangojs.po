@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pavilion\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 14:14-0700\n"
+"POT-Creation-Date: 2026-12-08 16:39-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Pavilion\n"
 "Language-Team: Ukrainian\n"
@@ -1288,21 +1288,21 @@ msgstr ""
 "    Натисніть 1, щоб відкрити керування музичним плеєром\n"
 "    "
 
-#: pos_server/static/pos_server/pay-providers.js:59
+#: pos_server/static/pos_server/pay-providers.js:60
 msgid ""
 "The phone isn't signed in to Square yet. Wait a moment, or reopen the app."
 msgstr ""
 "Телефон ще не ввійшов у Square. Зачекайте трохи або перезапустіть застосунок."
 
-#: pos_server/static/pos_server/pay-providers.js:60
+#: pos_server/static/pos_server/pay-providers.js:61
 msgid "This phone has no NFC, so it can't take tapped cards."
 msgstr "У цьому телефоні немає NFC, тож він не приймає безконтактні картки."
 
-#: pos_server/static/pos_server/pay-providers.js:61
+#: pos_server/static/pos_server/pay-providers.js:62
 msgid "NFC is off. Turn it on in the phone's settings."
 msgstr "NFC вимкнено. Увімкніть його в налаштуваннях телефона."
 
-#: pos_server/static/pos_server/pay-providers.js:62
+#: pos_server/static/pos_server/pay-providers.js:63
 msgid ""
 "The app is missing a permission it needs. Open the app's settings and allow "
 "it."
@@ -1310,11 +1310,11 @@ msgstr ""
 "Застосункові бракує потрібного дозволу. Відкрийте налаштування застосунку й "
 "надайте його."
 
-#: pos_server/static/pos_server/pay-providers.js:63
+#: pos_server/static/pos_server/pay-providers.js:64
 msgid "Location is off. Square needs it to take payments."
 msgstr "Геолокацію вимкнено. Square потребує її, щоб приймати платежі."
 
-#: pos_server/static/pos_server/pay-providers.js:64
+#: pos_server/static/pos_server/pay-providers.js:65
 msgid ""
 "A Square reader is paired with this phone. Forget it in the app's Square "
 "settings to use Tap to Pay."
@@ -1322,39 +1322,39 @@ msgstr ""
 "З цим телефоном спарено зчитувач Square. Щоб користуватися Tap to Pay, "
 "видаліть його в налаштуваннях Square у застосунку."
 
-#: pos_server/static/pos_server/pay-providers.js:65
+#: pos_server/static/pos_server/pay-providers.js:66
 msgid "This phone can't use Tap to Pay."
 msgstr "Цей телефон не підтримує Tap to Pay."
 
-#: pos_server/static/pos_server/pay-providers.js:66
+#: pos_server/static/pos_server/pay-providers.js:67
 msgid "Another card payment is already running."
 msgstr "Інша оплата карткою вже триває."
 
-#: pos_server/static/pos_server/pay-providers.js:67
+#: pos_server/static/pos_server/pay-providers.js:68
 msgid "The card wasn't tapped in time."
 msgstr "Картку не приклали вчасно."
 
-#: pos_server/static/pos_server/pay-providers.js:68
+#: pos_server/static/pos_server/pay-providers.js:69
 msgid "The phone is offline."
 msgstr "Телефон не в мережі."
 
-#: pos_server/static/pos_server/pay-providers.js:69
+#: pos_server/static/pos_server/pay-providers.js:70
 msgid "The phone's clock is wrong. Set it to automatic."
 msgstr "На телефоні неправильний час. Увімкніть автоматичне налаштування часу."
 
-#: pos_server/static/pos_server/pay-providers.js:70
+#: pos_server/static/pos_server/pay-providers.js:71
 msgid "The card was declined."
 msgstr "Картку відхилено."
 
-#: pos_server/static/pos_server/pay-providers.js:71
+#: pos_server/static/pos_server/pay-providers.js:72
 msgid "The app didn't answer."
 msgstr "Застосунок не відповів."
 
-#: pos_server/static/pos_server/pay-providers.js:72
+#: pos_server/static/pos_server/pay-providers.js:73
 msgid "Sign in on the register, then Tap to Pay gets ready."
 msgstr "Увійдіть на касі, і Tap to Pay підготується."
 
-#: pos_server/static/pos_server/pay-providers.js:73
+#: pos_server/static/pos_server/pay-providers.js:74
 msgid ""
 "Pavilion couldn't give the phone Square's details. Check Square on the "
 "admin's Payments page."
@@ -1362,43 +1362,48 @@ msgstr ""
 "Pavilion не зміг передати телефону дані Square. Перевірте Square на сторінці "
 "«Платежі» в адмінці."
 
-#: pos_server/static/pos_server/pay-providers.js:74
+#: pos_server/static/pos_server/pay-providers.js:75
+#, javascript-format
+msgid "Pavilion turned the phone away: %s"
+msgstr "Pavilion не прийняв телефон: %s"
+
+#: pos_server/static/pos_server/pay-providers.js:76
 msgid "Square's account changed. Close the app and open it again."
 msgstr ""
 "Обліковий запис Square змінився. Закрийте застосунок і відкрийте його знову."
 
-#: pos_server/static/pos_server/pay-providers.js:75
+#: pos_server/static/pos_server/pay-providers.js:77
 msgid "Square doesn't take payments in this country."
 msgstr "Square не приймає платежі в цій країні."
 
-#: pos_server/static/pos_server/pay-providers.js:76
+#: pos_server/static/pos_server/pay-providers.js:78
 msgid "This version of the app is too old for Square. Update the app."
 msgstr "Ця версія застосунку застара для Square. Оновіть застосунок."
 
-#: pos_server/static/pos_server/pay-providers.js:77
+#: pos_server/static/pos_server/pay-providers.js:79
 msgid "Tap to Pay is still getting ready. Try again in a moment."
 msgstr "Tap to Pay ще готується. Спробуйте за мить."
 
-#: pos_server/static/pos_server/pay-providers.js:78
+#: pos_server/static/pos_server/pay-providers.js:80
 msgid ""
 "Answer Square's question about analytics in the app's Square settings first."
 msgstr ""
 "Спершу дайте відповідь на запитання Square про аналітику в налаштуваннях "
 "Square у застосунку."
 
-#: pos_server/static/pos_server/pay-providers.js:79
+#: pos_server/static/pos_server/pay-providers.js:81
 msgid "Square couldn't be reached, so the card wasn't charged."
 msgstr "Не вдалося зв'язатися зі Square, тож з картки нічого не списано."
 
-#: pos_server/static/pos_server/pay-providers.js:80
+#: pos_server/static/pos_server/pay-providers.js:82
 msgid "The app refused the payment details."
 msgstr "Застосунок відхилив дані платежу."
 
-#: pos_server/static/pos_server/pay-providers.js:81
+#: pos_server/static/pos_server/pay-providers.js:83
 msgid "Square reported a problem on the phone."
 msgstr "Square повідомив про проблему на телефоні."
 
-#: pos_server/static/pos_server/pay-providers.js:87
+#: pos_server/static/pos_server/pay-providers.js:90
 msgid "Something went wrong on the phone."
 msgstr "На телефоні щось пішло не так."
 
@@ -2234,49 +2239,57 @@ msgstr "Не вдалося знайти картку."
 msgid "This gift card is frozen."
 msgstr "Цю подарункову картку заморожено."
 
-#: pos_server/static/pos_server/register.js:2180
+#: pos_server/static/pos_server/register.js:2196
 #, javascript-format
 msgid "Camera %s"
 msgstr "Камера %s"
 
-#: pos_server/static/pos_server/register.js:2195
+#: pos_server/static/pos_server/register.js:2198
+msgid "Back camera"
+msgstr "Задня камера"
+
+#: pos_server/static/pos_server/register.js:2198
+msgid "Front camera"
+msgstr "Передня камера"
+
+#: pos_server/static/pos_server/register.js:2229
 msgid "The camera couldn't be started. Type the number instead."
 msgstr "Не вдалося увімкнути камеру. Введіть номер вручну."
 
-#: pos_server/static/pos_server/register.js:2233
+#: pos_server/static/pos_server/register.js:2267
 msgid "This code expired (they last 5 minutes). Make a new one."
 msgstr "Термін дії коду минув (він діє 5 хвилин). Створіть новий."
 
-#: pos_server/static/pos_server/register.js:2234
+#: pos_server/static/pos_server/register.js:2268
 #, javascript-format
 msgid "Use it by %s."
 msgstr "Використайте до %s."
 
-#: pos_server/static/pos_server/register.js:2238
+#: pos_server/static/pos_server/register.js:2272
 msgid "Register this device first: Terminals belong to a register."
 msgstr "Спершу зареєструйте цей пристрій: термінали належать касі."
 
-#: pos_server/static/pos_server/register.js:2239
+#: pos_server/static/pos_server/register.js:2273
 msgid ""
 "No Terminal yet: card payments are paid on the customer's phone (a QR code)."
 msgstr ""
 "Термінала ще немає: оплата карткою відбувається на телефоні клієнта (через "
 "QR-код)."
 
-#: pos_server/static/pos_server/register.js:2266
+#: pos_server/static/pos_server/register.js:2300
 msgid "That didn't work."
 msgstr "Не вдалося."
 
-#: pos_server/static/pos_server/register.js:2278
+#: pos_server/static/pos_server/register.js:2312
 msgid "That screen couldn't be paired."
 msgstr "Не вдалося під'єднати цей екран."
 
-#: pos_server/static/pos_server/register.js:2286
+#: pos_server/static/pos_server/register.js:2320
 #, javascript-format
 msgid "Paired with %s"
 msgstr "Під'єднано до %s"
 
-#: pos_server/static/pos_server/register.js:2295
+#: pos_server/static/pos_server/register.js:2329
 msgid "Unpaired"
 msgstr "Від'єднано"
 

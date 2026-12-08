@@ -23,7 +23,8 @@ export async function check() {
     } catch {
         answer = { available: false, reason: "bridge_error" };
     }
-    state = { present: true, available: !!answer?.available, provider: answer?.provider || null, reason: answer?.reason || "" };
+    state = { present: true, available: !!answer?.available, provider: answer?.provider || null, reason: answer?.reason || "",
+              message: answer?.message || "" };
     listeners.forEach((listener) => listener(state));
     return state;
 }
@@ -70,7 +71,8 @@ const REASONS = {
     declined: () => t("The card was declined."),
     bridge_error: () => t("The app didn't answer."),
     signed_out: () => t("Sign in on the register, then Tap to Pay gets ready."),
-    server: () => t("Pavilion couldn't give the phone Square's details. Check Square on the admin's Payments page."),
+    server: (m) => t("Pavilion couldn't give the phone Square's details. Check Square on the admin's Payments page.") + (m ? ` (${m})` : ""),
+    refused: (m) => interpolate(t("Pavilion turned the phone away: %s"), [m || "403"]),
     restart_needed: () => t("Square's account changed. Close the app and open it again."),
     unsupported_country: () => t("Square doesn't take payments in this country."),
     update_needed: () => t("This version of the app is too old for Square. Update the app."),
@@ -81,10 +83,11 @@ const REASONS = {
     sdk_error: () => t("Square reported a problem on the phone."),
 };
 
+// A reason code, an error ({code, message}) or the device state ({reason, message})
 export function reasonText(codeOrError) {
-    const code = typeof codeOrError === "string" ? codeOrError : codeOrError?.code;
+    const code = typeof codeOrError === "string" ? codeOrError : codeOrError?.code || codeOrError?.reason;
     const message = typeof codeOrError === "object" ? codeOrError?.message : "";
-    return REASONS[code]?.() || message || t("Something went wrong on the phone.");
+    return REASONS[code]?.(message) || message || t("Something went wrong on the phone.");
 }
 
 if (window.PavilionPay) {
