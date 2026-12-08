@@ -12,6 +12,8 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.widget.doAfterTextChanged
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import ca.pavilion.pos.update.Updater
@@ -38,8 +40,10 @@ class SetupActivity : AppCompatActivity() {
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             WindowInsetsCompat.CONSUMED
         }
+        findViewById<View>(R.id.hero).clipToOutline = true  // keep the blobs inside the rounded panel (the XML attribute needs API 31)
         val address = findViewById<EditText>(R.id.address)
         address.setText(prefs.serverOrigin ?: "")
+        address.doAfterTextChanged { showError(null) }
         address.setOnEditorActionListener { _, action, _ -> (action == EditorInfo.IME_ACTION_GO).also { if (it) connect() } }
         findViewById<Button>(R.id.connect).setOnClickListener { connect() }
 
@@ -60,19 +64,17 @@ class SetupActivity : AppCompatActivity() {
     }
 
     private fun connect() {
-        val error = findViewById<TextView>(R.id.error)
         val parsed = ServerUrl.parse(findViewById<EditText>(R.id.address).text.toString())
         if (parsed is ServerUrl.Parsed.Invalid) {
-            error.setText(when (parsed.reason) {
+            showError(getString(when (parsed.reason) {
                 ServerUrl.Reason.EMPTY -> R.string.address_empty
                 ServerUrl.Reason.NOT_HTTPS -> R.string.address_not_https
                 ServerUrl.Reason.BAD_ADDRESS -> R.string.address_bad
-            })
-            error.visibility = View.VISIBLE
+            }))
             return
         }
         val origin = (parsed as ServerUrl.Parsed.Ok).origin
-        error.visibility = View.GONE
+        showError(null)
         busy(true)
         io.execute {
             val ok = runCatching { VersionInfo.isPavilion(Http.getJson("$origin/pos-app/version.json")) }
@@ -81,23 +83,34 @@ class SetupActivity : AppCompatActivity() {
                 val failure = ok.exceptionOrNull()
                 when {
                     // The server answered but has no /pos-app/version.json: not Pavilion, or a Pavilion without the app's endpoints
-                    failure is Http.HttpError && failure.status in 400..499 -> error.setText(R.string.address_not_pavilion)
-                    ok.isFailure -> error.text = getString(R.string.address_unreachable, ok.exceptionOrNull()?.message ?: "")
-                    ok.getOrNull() != true -> error.setText(R.string.address_not_pavilion)
+                    failure is Http.HttpError && failure.status in 400..499 -> showError(getString(R.string.address_not_pavilion))
+                    failure != null -> showError(getString(R.string.address_unreachable, failure.message ?: ""))
+                    ok.getOrNull() != true -> showError(getString(R.string.address_not_pavilion))
                     else -> {
                         prefs.serverOrigin = origin
                         startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
                         finish()
-                        return@post
                     }
                 }
-                error.visibility = View.VISIBLE
             }
         }
     }
 
+    /** The error under the address, with the field ringed in red (users/login.css .si-field.bad); null hides it. */
+    private fun showError(message: String?) {
+        val error = findViewById<TextView>(R.id.error)
+        error.text = message
+        error.visibility = if (message == null) View.GONE else View.VISIBLE
+        findViewById<View>(R.id.address_field).isActivated = message != null
+    }
+
     private fun busy(on: Boolean) {
         findViewById<ProgressBar>(R.id.progress).visibility = if (on) View.VISIBLE else View.GONE
-        findViewById<Button>(R.id.connect).isEnabled = !on
+        findViewById<Button>(R.id.connect).apply {
+            isEnabled = !on
+            setText(if (on) R.string.connecting else R.string.connect)
+            // the spinner takes the arrow's place
+            setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, if (on) null else AppCompatResources.getDrawable(context, R.drawable.ic_arrow), null)
+        }
     }
 }

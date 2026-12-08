@@ -31,4 +31,9 @@
     <string name="update_failed">Оновлення не встановилося. Спробуйте пізніше.</string>
     <string name="update_allow_title">Дозвольте встановлювати оновлення</string>
     <string name="update_allow_message">Android потребує вашого дозволу, щоб Pavilion POS сам встановлював оновлення. На наступному екрані увімкніть «Дозволити з цього джерела», потім поверніться й спробуйте ще раз.</string>
+    <string name="setup_tagline">Налаштуйте один раз.\n<font color="#F4A93B">Готово</font> щодня після цього.</string>
+    <string name="setup_title">Під\'єднання до Pavilion</string>
+    <string name="address_label">Адреса сервера</string>
+    <string name="this_phone">Цей телефон</string>
+    <string name="connecting">Під\'єднання…</string>
 </resources>

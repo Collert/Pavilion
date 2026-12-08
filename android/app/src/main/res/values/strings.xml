@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Pavilion POS</string>
+    <string name="app_name" translatable="false">Pavilion POS</string>
     <string name="settings_title">Pavilion POS settings</string>
     <string name="setup_intro">Type the address of your Pavilion server, the one staff open for the register.</string>
-    <string name="address_hint">pavilion.example.com</string>
+    <string name="address_hint" translatable="false">pavilion.example.com</string>
     <string name="connect">Connect</string>
     <string name="address_empty">Type the server\'s address.</string>
     <string name="address_not_https">Only https:// addresses work: card payments need a secure connection.</string>
@@ -33,4 +33,9 @@
     <string name="update_failed">The update didn\'t install. Try again later.</string>
     <string name="update_allow_title">Allow installing updates</string>
     <string name="update_allow_message">Android needs your OK for Pavilion POS to install its own updates. In the next screen, turn on \"Allow from this source\", then come back and try again.</string>
+    <string name="setup_tagline">Set it up once.\n<font color="#F4A93B">Ready</font> every day after.</string>
+    <string name="setup_title">Connect to Pavilion</string>
+    <string name="address_label">Server address</string>
+    <string name="this_phone">This phone</string>
+    <string name="connecting">Connecting…</string>
 </resources>

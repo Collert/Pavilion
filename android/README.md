@@ -144,6 +144,16 @@ With a release build (or a debug build whose signature you added), on the produc
 
 ## 6. The release key (do this once, back it up)
 
+> **On Windows**, `keytool` isn't on the PATH: use the copy inside Android Studio, in PowerShell with `&` in front and
+> `$HOME` instead of `~`:
+>
+> ```powershell
+> & "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v -keystore "$HOME\pavilion-release.jks" -alias pavilion -keyalg RSA -keysize 4096 -validity 10000
+> ```
+>
+> The other `keytool` commands below work the same way. The base64 for the GitHub secret:
+> `[Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\pavilion-release.jks")) | Set-Clipboard`.
+
 Android only installs an update signed with **the same key** as the installed app. Lose the key and every phone has to
 uninstall the app (and you register a new signature with Square). **Back the keystore and its passwords up** somewhere
 safe and separate (a password manager, an encrypted USB stick). Never commit it: `*.jks`, `*.keystore` and

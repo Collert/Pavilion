@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The dark panel of Pavilion's lock and device-setup screens (lock.css .lock-status): brand row, drifting blobs, tagline -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/hero"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/pv_hero"
+    android:minHeight="236dp">
+
+    <View
+        android:id="@+id/blob_big"
+        android:layout_width="380dp"
+        android:layout_height="380dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="-150dp"
+        android:layout_marginBottom="-230dp"
+        android:background="@drawable/pv_blob_green" />
+
+    <View
+        android:id="@+id/blob_amber"
+        android:layout_width="76dp"
+        android:layout_height="76dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="120dp"
+        android:layout_marginBottom="64dp"
+        android:background="@drawable/pv_blob_amber" />
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="40dp"
+        android:layout_marginEnd="36dp"
+        android:background="@drawable/pv_blob_glow" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="28dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:contentDescription="@null"
+                android:src="@drawable/pv_mark" />
+
+            <TextView
+                style="@style/Pv.Heading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:fontFamily="@font/bricolage_700"
+                android:text="Pavilion"
+                android:textColor="@android:color/white"
+                android:textSize="24sp"
+                tools:ignore="HardcodedText"
+                xmlns:tools="http://schemas.android.com/tools" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="44dp" />
+
+        <TextView
+            android:id="@+id/tagline"
+            style="@style/Pv.Heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxWidth="420dp"
+            android:letterSpacing="-0.035"
+            android:lineSpacingMultiplier="0.98"
+            android:text="@string/setup_tagline"
+            android:textColor="@android:color/white"
+            android:textSize="38sp" />
+    </LinearLayout>
+</FrameLayout>
