@@ -78,7 +78,10 @@ class SetupActivity : AppCompatActivity() {
             val ok = runCatching { VersionInfo.isPavilion(Http.getJson("$origin/pos-app/version.json")) }
             main.post {
                 busy(false)
+                val failure = ok.exceptionOrNull()
                 when {
+                    // The server answered but has no /pos-app/version.json: not Pavilion, or a Pavilion without the app's endpoints
+                    failure is Http.HttpError && failure.status in 400..499 -> error.setText(R.string.address_not_pavilion)
                     ok.isFailure -> error.text = getString(R.string.address_unreachable, ok.exceptionOrNull()?.message ?: "")
                     ok.getOrNull() != true -> error.setText(R.string.address_not_pavilion)
                     else -> {
