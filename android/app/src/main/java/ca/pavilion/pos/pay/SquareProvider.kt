@@ -80,11 +80,16 @@ class SquareProvider(private val app: Application, private val prefs: Prefs) : P
 
     private fun isAuthorized() = initialized && MobilePaymentsSdk.authorizationManager().authorizationState.isAuthorized
 
-    /** Fetch Square's credentials from Pavilion and authorize the SDK, unless it already is (or we just tried). */
+    /**
+     * Fetch Square's credentials from Pavilion and authorize the SDK, unless it already is or is on its way. `force`
+     * (a page loaded, the app came back, Square signed out) always tries; otherwise (the page asking whether Tap to
+     * Pay is available) at most every 3 seconds. A wait after a page load once kept the lock screen's "sign in first"
+     * answer after someone signed in, until the app restarted.
+     */
     override fun prepare(force: Boolean) {
         if (authorizing || isAuthorized()) return
         val now = SystemClock.elapsedRealtime()
-        if (now - lastAttempt < if (force) 3_000 else 15_000) return
+        if (!force && now - lastAttempt < 3_000) return
         val origin = prefs.serverOrigin ?: return
         authorizing = true
         lastAttempt = now

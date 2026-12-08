@@ -138,7 +138,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         if (prefs.serverOrigin != origin) return recreate()  // the address was changed in Settings
-        square.prepare()
+        square.prepare(force = true)
         if (!updateChecked) {
             updateChecked = true
             Updater(this, origin).check(quiet = true)
@@ -220,7 +220,7 @@ class MainActivity : AppCompatActivity() {
 
         override fun onPageFinished(view: WebView, url: String?) {
             CookieManager.getInstance().flush()
-            if (ServerUrl.isSameOrigin(url, origin)) square.prepare()  // signing in on the register makes credentials available
+            if (ServerUrl.isSameOrigin(url, origin)) square.prepare(force = true)  // signing in on the register makes credentials available
         }
 
         override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {

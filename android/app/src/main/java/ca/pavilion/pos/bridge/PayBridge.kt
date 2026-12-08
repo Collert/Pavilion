@@ -51,7 +51,12 @@ class PayBridge(
             return
         }
         when (call.method) {
-            "isAvailable" -> reply.postMessage(BridgeMessages.ok(call.id, BridgeMessages.availability(provider.id, provider.availability())))
+            "isAvailable" -> {
+                val availability = provider.availability()
+                reply.postMessage(BridgeMessages.ok(call.id, BridgeMessages.availability(provider.id, availability)))
+                // Not ready: try again now (someone may have signed in since); a "change" event follows if that helps
+                if (!availability.available) provider.prepare()
+            }
             "charge" -> {
                 if (charging) return reply.postMessage(BridgeMessages.error(call.id, "busy", "A card payment is already in progress"))
                 val request = try {
