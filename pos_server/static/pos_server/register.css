@@ -461,8 +461,13 @@
     .cart-bar:not(:disabled):active { transform: none; }
     .cart-bar > span { display: flex; align-items: center; gap: 12px; width: 100%; }
     .order-panel.open .cart-bar-closed, .order-panel:not(.open) .cart-bar-open { display: none; }
-    .order-panel.open .cart-bar { min-height: 52px; padding: 8px 0; color: var(--brand); }
-    .order-panel.open .cart-bar-open { justify-content: center; gap: 6px; }
+    /* Open: a clear button back to the menu (.btn-md, soft), not a faint link */
+    .order-panel.open .cart-bar {
+        min-height: 48px; margin: 14px 0 8px; padding: 0 18px; border-radius: 24px; background: var(--soft); color: var(--ink);
+        font-size: 15px;
+    }
+    .order-panel.open .cart-bar:active { background: var(--soft-hover); }
+    .order-panel.open .cart-bar-open { justify-content: center; gap: 8px; }
     .order-panel:has(> #pay-view:not([hidden])) .cart-bar { display: none; }  /* paying: Back goes to the order */
     .order-panel:has(> #pay-view:not([hidden])) { padding-top: 14px; }
     .cart-bar-count {
