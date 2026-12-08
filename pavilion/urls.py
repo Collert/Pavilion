@@ -25,6 +25,7 @@ from pavilion.i18n import javascript_catalog
 
 from admin_portal import views as admin_views  # noqa: E402
 from pos_server import views as pos_views  # noqa: E402
+from payments import pos_app  # noqa: E402
 
 # No language prefixes: the language is the cookie the pickers set (i18n/), else the browser's (LocaleMiddleware).
 urlpatterns = [
@@ -49,6 +50,7 @@ urlpatterns = [
     path('inventory/', include("inventory.urls")),
     path('gift-cards/', include("gift_cards.urls")),
     path('payments/', include("payments.urls")),
+    path('pos-app/version.json', pos_app.version_json, name='pos_app_version'),  # the Pavilion POS Android app's updates
     path('apps/', include("app_switcher.urls")),
     path('users/', include("users.urls")),
     path("screens/", include("screens.urls")),

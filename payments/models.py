@@ -110,13 +110,16 @@ class TerminalCheckout(models.Model):
     terminal.checkout.updated webhook keeps `status` current. On the customer's phone (start_phone_checkout, for
     registers without a Terminal): the register shows a QR code for /pay/<link>, where the customer pays by card
     (payments/views.py: phone_pay). Either way the register that started it waits on the "checkout" nudge and asks for
-    its own checkout only, and placing the order claims it (`order`), once.
+    its own checkout only, and placing the order claims it (`order`), once. With Tap to Pay (start_tap_checkout, a
+    register running in the Pavilion POS Android app): the phone itself takes the card through Square's Mobile Payments
+    SDK and the register hands the payment's id back (verify_tap), which is checked with Square before the row completes.
     """
     PENDING, IN_PROGRESS, CANCEL_REQUESTED, CANCELED, COMPLETED = "PENDING", "IN_PROGRESS", "CANCEL_REQUESTED", "CANCELED", "COMPLETED"
     FINISHED = (CANCELED, COMPLETED)
-    TERMINAL, PHONE = "terminal", "phone"
+    TERMINAL, PHONE, TAP = "terminal", "phone", "tap"
     checkout_id = models.CharField(max_length=64, unique=True)
-    kind = models.CharField(max_length=8, choices=[(TERMINAL, "Square Terminal"), (PHONE, "Customer's phone")], default=TERMINAL)
+    kind = models.CharField(max_length=8, choices=[(TERMINAL, "Square Terminal"), (PHONE, "Customer's phone"), (TAP, "Tap to Pay")],
+                            default=TERMINAL)
     link = models.CharField(max_length=40, blank=True, db_index=True, help_text="Phone payments: the /pay/<link> address")
     summary = models.JSONField(default=list, blank=True, help_text="Phone payments: what's being paid for [{qty, title, total}]")
     register = models.ForeignKey("pos_server.EligibleDevice", null=True, blank=True, on_delete=models.SET_NULL, related_name="checkouts")
@@ -125,6 +128,8 @@ class TerminalCheckout(models.Model):
     amount = models.DecimalField(max_digits=8, decimal_places=2)
     status = models.CharField(max_length=20, default=PENDING)
     payment_ids = models.JSONField(default=list, blank=True)
+    payment_id = models.CharField(max_length=64, blank=True, help_text="Tap to Pay: the Square payment the phone took, "
+                                  "checked with Square (payments/square.py: verify_tap) and never used for another checkout")
     cancel_reason = models.CharField(max_length=40, blank=True)
     started_by = models.ForeignKey("auth.User", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
     order = models.ForeignKey("pos_server.Order", null=True, blank=True, on_delete=models.SET_NULL, related_name="terminal_checkouts",
@@ -134,6 +139,7 @@ class TerminalCheckout(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+        constraints = [models.UniqueConstraint(fields=["payment_id"], condition=~models.Q(payment_id=""), name="checkout_payment_once")]
 
     def __str__(self):
         return f"{self.checkout_id} ${self.amount} {self.status}"

@@ -448,3 +448,177 @@ class PhonePaymentTests(RegistersAndTerminals):
         self.assertContains(page, "sandbox.web.squarecdn.com")
         self.assertNotContains(page, "UrkVan")
         self.assertNotContains(page, "&#x27;")  # the theme's font names arrive as written, not HTML-escaped
+
+
+def square_payment(payment_id, checkout_id, cents=300, status="COMPLETED", currency="CAD", location="L1"):
+    return ok({"payment": {"id": payment_id, "status": status, "reference_id": checkout_id, "location_id": location,
+                           "amount_money": {"amount": cents, "currency": currency}}})
+
+
+@override_settings(SQUARE_LOCATION_ID="L1", SQUARE_ACCESS_TOKEN="env-token", SQUARE_ENVIRONMENT="sandbox")
+class TapToPayTests(RegistersAndTerminals):
+    """Tap to Pay in the Pavilion POS Android app: the phone takes the card, the server checks it with Square (verify_tap)."""
+
+    def tap_row(self, amount="3.00", register=None):
+        return square.start_tap_checkout(register or self.front, Decimal(amount), self.staff)
+
+    @mock.patch("payments.square.square_client")
+    def test_a_matching_payment_completes_the_checkout(self, client):
+        row = self.tap_row()
+        client.payments.get_payment.return_value = square_payment("pay-1", row.checkout_id)
+        row = square.verify_tap(row, "pay-1")
+        self.assertEqual((row.status, row.payment_id, row.payment_ids), ("COMPLETED", "pay-1", ["pay-1"]))
+        client.payments.get_payment.assert_called_once_with("pay-1")
+
+    @mock.patch("payments.square.square_client")
+    def test_verifying_again_is_idempotent(self, client):
+        row = self.tap_row()
+        client.payments.get_payment.return_value = square_payment("pay-1", row.checkout_id)
+        square.verify_tap(row, "pay-1")
+        again = square.verify_tap(row, "pay-1")  # a retry or a double submit: same answer, Square isn't asked again
+        self.assertEqual(again.status, "COMPLETED")
+        self.assertEqual(client.payments.get_payment.call_count, 1)
+        with self.assertRaises(square.SquareError):
+            square.verify_tap(row, "pay-2")  # but a different payment can't replace it
+
+    @mock.patch("payments.square.square_client")
+    def test_a_payment_counts_for_one_checkout_only(self, client):
+        first, second = self.tap_row(), self.tap_row()
+        client.payments.get_payment.return_value = square_payment("pay-1", first.checkout_id)
+        square.verify_tap(first, "pay-1")
+        with self.assertRaises(square.SquareError):
+            square.verify_tap(second, "pay-1")
+        second.refresh_from_db()
+        self.assertEqual(second.status, "PENDING")
+
+    @mock.patch("payments.square.square_client")
+    def test_mismatches_are_refused(self, client):
+        cases = {
+            "not completed": dict(status="APPROVED"),
+            "other amount": dict(cents=299),
+            "other currency": dict(currency="USD"),
+            "other location": dict(location="L2"),
+        }
+        for label, wrong in cases.items():
+            with self.subTest(label):
+                row = self.tap_row()
+                client.payments.get_payment.return_value = square_payment("pay-x", row.checkout_id, **wrong)
+                with self.assertRaises(square.SquareError):
+                    square.verify_tap(row, "pay-x")
+                row.refresh_from_db()
+                self.assertEqual((row.status, row.payment_id), ("PENDING", ""))
+        row = self.tap_row()
+        client.payments.get_payment.return_value = square_payment("pay-y", "tap-another-checkout")  # someone else's reference
+        with self.assertRaises(square.SquareError):
+            square.verify_tap(row, "pay-y")
+        client.payments.get_payment.return_value = mock.Mock(is_success=lambda: False, body={}, errors=[{"code": "NOT_FOUND"}])
+        with self.assertRaises(square.SquareError):
+            square.verify_tap(row, "made-up")
+
+    @mock.patch("payments.square.square_client")
+    def test_canceled_and_other_kinds_are_refused(self, client):
+        row = self.tap_row()
+        square.cancel_checkout(row)
+        with self.assertRaises(square.SquareError):
+            square.verify_tap(row, "pay-1")
+        terminal = TerminalCheckout.objects.create(checkout_id="c-term", register=self.front, amount=Decimal("3.00"))
+        with self.assertRaises(square.SquareError):
+            square.verify_tap(terminal, "pay-1")
+        client.payments.get_payment.assert_not_called()
+
+    @mock.patch("payments.square.square_client")
+    def test_check_with_square_finds_the_payment_by_reference(self, client):
+        row = self.tap_row()
+        client.payments.list_payments.return_value = ok({"payments": [
+            {"id": "other", "status": "COMPLETED", "reference_id": "tap-x"},
+            {"id": "pay-1", "status": "COMPLETED", "reference_id": row.checkout_id}]})
+        client.payments.get_payment.return_value = square_payment("pay-1", row.checkout_id)
+        self.assertEqual(square.refresh_checkout(row).status, "COMPLETED")
+
+    @mock.patch("payments.square.fill_card_details")
+    @mock.patch("payments.square.square_client")
+    def test_the_register_takes_a_tap_payment_and_places_the_order(self, client, _details):
+        kitchen = Station.objects.get_or_create(code="kitchen", defaults={"name": "Kitchen"})[0]
+        tea = Dish.objects.create(title="Tea", price=Decimal("3.00"), station=kitchen)
+        front = self.client_on(self.front)
+        cart = {"lines": [{"type": "dish", "id": tea.id, "qty": 1}], "total": "3.00"}
+        started_ = front.post(reverse("register_card"), json.dumps({**cart, "amount": "3.00", "tap": True}), content_type="application/json").json()
+        tap = started_["tap"]
+        self.assertEqual((tap["amountCents"], tap["currency"], tap["orderId"]), (300, "CAD", started_["checkoutId"]))
+        client.terminal.create_terminal_checkout.assert_not_called()  # no Terminal involved
+        url = reverse("register_card_status", args=[started_["checkoutId"]])
+        verify = lambda pid: front.post(url, json.dumps({"op": "verify", "paymentId": pid}), content_type="application/json")  # noqa: E731
+        client.payments.get_payment.return_value = square_payment("pay-1", started_["checkoutId"], cents=250)
+        self.assertEqual(verify("pay-1").status_code, 409)  # Square says $2.50: not enough
+        client.payments.get_payment.return_value = square_payment("pay-1", started_["checkoutId"])
+        self.assertEqual(verify("pay-1").json()["status"], "COMPLETED")
+        self.assertEqual(verify("pay-1").status_code, 200)  # twice is fine
+        self.assertEqual(self.client_on(self.patio).post(url, json.dumps({"op": "verify", "paymentId": "pay-1"}),
+                                                          content_type="application/json").status_code, 404)  # another register's
+        payment = {"method": "card", "amount": "3.00", "checkoutId": started_["checkoutId"]}
+        self.assertEqual(front.post(reverse("pos"), json.dumps({**cart, "payments": [payment]}), content_type="application/json").status_code, 200)
+        self.assertEqual(TerminalCheckout.objects.get(checkout_id=started_["checkoutId"]).order, Order.objects.get())
+        self.assertEqual(front.post(reverse("pos"), json.dumps({**cart, "payments": [payment]}), content_type="application/json").status_code, 400)
+
+
+@override_settings(SQUARE_APPLICATION_ID="sandbox-sq0idb-app", SQUARE_ENVIRONMENT="sandbox", SQUARE_ACCESS_TOKEN="env-token",
+                   SQUARE_LOCATION_ID="L1")
+class PosAppTests(RegistersAndTerminals):
+    """What the Pavilion POS Android app asks of the server (payments/pos_app.py)."""
+
+    def credentials(self, client, secure=True):
+        return client.get(reverse("pos_app_square_credentials"), secure=secure, HTTP_ACCEPT="application/json")
+
+    def test_register_staff_on_a_registered_device_get_credentials(self):
+        response = self.credentials(self.client_on(self.front))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual({k: response.json()[k] for k in ("applicationId", "accessToken", "locationId", "currency")},
+                         {"applicationId": "sandbox-sq0idb-app", "accessToken": "env-token", "locationId": "L1", "currency": "CAD"})
+        self.assertIn("no-store", response["Cache-Control"])
+
+    def test_others_get_nothing(self):
+        self.assertEqual(self.credentials(self.client).status_code, 401)  # not signed in
+        customer = self.client_class()
+        customer.force_login(User.objects.create_user("pat", password="x"))
+        self.assertNotEqual(self.credentials(customer).status_code, 200)
+        unregistered = self.client_class()
+        unregistered.force_login(self.staff)
+        with override_settings(ENFORCE_DEVICE_CHECK=True):
+            self.assertEqual(self.credentials(unregistered).status_code, 403)  # not a registered device
+        with override_settings(DEBUG=False):
+            self.assertEqual(self.credentials(self.client_on(self.front), secure=False).status_code, 403)  # HTTPS only
+        response = self.credentials(self.client)
+        self.assertIn("no-store", response["Cache-Control"])  # refusals aren't cached either
+        self.assertNotIn("env-token", response.content.decode())
+
+    def test_production_needs_a_connected_account(self):
+        with override_settings(SQUARE_ENVIRONMENT="production"):  # a personal token isn't allowed in production
+            self.assertEqual(self.credentials(self.client_on(self.front)).status_code, 503)
+
+    def test_the_connected_account_is_used(self):
+        from payments.models import SquareConnection
+        from payments.secrets import encrypt
+        SquareConnection.objects.create(merchant_id="M1", access_token=encrypt("oauth-token"), location_id="L9")
+        data = self.credentials(self.client_on(self.front)).json()
+        self.assertEqual((data["accessToken"], data["locationId"]), ("oauth-token", "L9"))
+
+    @mock.patch("payments.pos_app.requests.get")
+    def test_version_json_comes_from_the_newest_android_release(self, get):
+        from django.core.cache import cache
+        from payments import pos_app
+        cache.delete(pos_app.VERSION_CACHE)
+        apk = lambda name: {"name": name, "browser_download_url": f"https://example.com/{name}"}  # noqa: E731
+        get.return_value = mock.Mock(raise_for_status=lambda: None, json=lambda: [
+            {"tag_name": "android-v1.10.0", "draft": False, "prerelease": True, "assets": [apk("beta.apk")]},
+            {"tag_name": "android-v1.2.0", "draft": False, "prerelease": False, "assets": [apk("pavilion-pos-1.2.0.apk")], "body": "Fixes"},
+            {"tag_name": "android-v1.1.9", "draft": False, "prerelease": False, "assets": [apk("old.apk")]},
+            {"tag_name": "v9.0.0", "draft": False, "prerelease": False, "assets": [apk("web.apk")]},
+        ])
+        data = self.client.get(reverse("pos_app_version")).json()
+        self.assertEqual((data["app"], data["versionCode"], data["versionName"], data["apkUrl"]),
+                         ("pavilion-pos", 10200, "1.2.0", "https://example.com/pavilion-pos-1.2.0.apk"))
+        self.client.get(reverse("pos_app_version"))
+        self.assertEqual(get.call_count, 1)  # cached
+        cache.delete(pos_app.VERSION_CACHE)
+        get.side_effect = pos_app.requests.ConnectionError()
+        self.assertEqual(self.client.get(reverse("pos_app_version")).json(), {"app": "pavilion-pos", "versionCode": 0})
