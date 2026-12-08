@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pavilion\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 13:48-0700\n"
+"POT-Creation-Date: 2026-12-08 14:14-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Pavilion\n"
 "Language-Team: Ukrainian\n"
@@ -1350,7 +1350,55 @@ msgstr "Картку відхилено."
 msgid "The app didn't answer."
 msgstr "Застосунок не відповів."
 
+#: pos_server/static/pos_server/pay-providers.js:72
+msgid "Sign in on the register, then Tap to Pay gets ready."
+msgstr "Увійдіть на касі, і Tap to Pay підготується."
+
+#: pos_server/static/pos_server/pay-providers.js:73
+msgid ""
+"Pavilion couldn't give the phone Square's details. Check Square on the "
+"admin's Payments page."
+msgstr ""
+"Pavilion не зміг передати телефону дані Square. Перевірте Square на сторінці "
+"«Платежі» в адмінці."
+
+#: pos_server/static/pos_server/pay-providers.js:74
+msgid "Square's account changed. Close the app and open it again."
+msgstr ""
+"Обліковий запис Square змінився. Закрийте застосунок і відкрийте його знову."
+
+#: pos_server/static/pos_server/pay-providers.js:75
+msgid "Square doesn't take payments in this country."
+msgstr "Square не приймає платежі в цій країні."
+
+#: pos_server/static/pos_server/pay-providers.js:76
+msgid "This version of the app is too old for Square. Update the app."
+msgstr "Ця версія застосунку застара для Square. Оновіть застосунок."
+
 #: pos_server/static/pos_server/pay-providers.js:77
+msgid "Tap to Pay is still getting ready. Try again in a moment."
+msgstr "Tap to Pay ще готується. Спробуйте за мить."
+
+#: pos_server/static/pos_server/pay-providers.js:78
+msgid ""
+"Answer Square's question about analytics in the app's Square settings first."
+msgstr ""
+"Спершу дайте відповідь на запитання Square про аналітику в налаштуваннях "
+"Square у застосунку."
+
+#: pos_server/static/pos_server/pay-providers.js:79
+msgid "Square couldn't be reached, so the card wasn't charged."
+msgstr "Не вдалося зв'язатися зі Square, тож з картки нічого не списано."
+
+#: pos_server/static/pos_server/pay-providers.js:80
+msgid "The app refused the payment details."
+msgstr "Застосунок відхилив дані платежу."
+
+#: pos_server/static/pos_server/pay-providers.js:81
+msgid "Square reported a problem on the phone."
+msgstr "Square повідомив про проблему на телефоні."
+
+#: pos_server/static/pos_server/pay-providers.js:87
 msgid "Something went wrong on the phone."
 msgstr "На телефоні щось пішло не так."
 

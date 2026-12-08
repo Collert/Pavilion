@@ -69,6 +69,16 @@ const REASONS = {
     clock_skewed: () => t("The phone's clock is wrong. Set it to automatic."),
     declined: () => t("The card was declined."),
     bridge_error: () => t("The app didn't answer."),
+    signed_out: () => t("Sign in on the register, then Tap to Pay gets ready."),
+    server: () => t("Pavilion couldn't give the phone Square's details. Check Square on the admin's Payments page."),
+    restart_needed: () => t("Square's account changed. Close the app and open it again."),
+    unsupported_country: () => t("Square doesn't take payments in this country."),
+    update_needed: () => t("This version of the app is too old for Square. Update the app."),
+    reader_not_ready: () => t("Tap to Pay is still getting ready. Try again in a moment."),
+    consent: () => t("Answer Square's question about analytics in the app's Square settings first."),
+    offline: () => t("Square couldn't be reached, so the card wasn't charged."),
+    bad_request: () => t("The app refused the payment details."),
+    sdk_error: () => t("Square reported a problem on the phone."),
 };
 
 export function reasonText(codeOrError) {
