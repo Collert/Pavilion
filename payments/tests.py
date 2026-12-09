@@ -583,8 +583,13 @@ class PosAppTests(RegistersAndTerminals):
         self.assertNotEqual(self.credentials(customer).status_code, 200)
         unregistered = self.client_class()
         unregistered.force_login(self.staff)
-        with override_settings(ENFORCE_DEVICE_CHECK=True):
-            self.assertEqual(self.credentials(unregistered).status_code, 403)  # not a registered device
+        with override_settings(ENFORCE_DEVICE_CHECK=True), self.assertLogs("pos_server.devices", "INFO") as logs:
+            refused = self.credentials(unregistered)  # not a registered device
+            self.assertEqual(refused.status_code, 403)
+            self.assertIn("without this device", refused.json()["message"])  # the app shows why (no device cookie)
+            unregistered.cookies["pavilion_device"] = "forged"
+            self.assertIn("isn't registered", self.credentials(unregistered).json()["message"])
+        self.assertIn("device cookie missing", logs.output[0])
         with override_settings(DEBUG=False):
             self.assertEqual(self.credentials(self.client_on(self.front), secure=False).status_code, 403)  # HTTPS only
         response = self.credentials(self.client)

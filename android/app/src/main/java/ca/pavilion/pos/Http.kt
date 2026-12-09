@@ -28,8 +28,15 @@ object Http {
             val status = connection.responseCode
             val body = (if (status in 200..299) connection.inputStream else connection.errorStream)
                 ?.bufferedReader()?.use { it.readText() }.orEmpty()
-            val json = try { JSONObject(body) } catch (e: Exception) { JSONObject() }
-            if (status !in 200..299) throw HttpError(status, json.optString("message", "HTTP $status"))
+            val json = try { JSONObject(body) } catch (e: Exception) { null }
+            if (status !in 200..299) {
+                // Pavilion's refusals carry a message; anything else came from something in front of it (a proxy, a
+                // firewall such as Cloudflare): say which, from its Server header
+                val message = json?.optString("message")?.takeIf { it.isNotBlank() }
+                    ?: "HTTP $status" + (if (json == null) " (not from Pavilion: ${connection.getHeaderField("Server") ?: "unknown server"})" else "")
+                throw HttpError(status, message)
+            }
+            if (json == null) throw HttpError(status, "Not JSON")
             return json
         } finally {
             connection.disconnect()

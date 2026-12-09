@@ -5,6 +5,7 @@ A superuser registers a device (``device_elig`` POST). The device then proves it
 its localStorage (``device_elig`` PUT), and the server answers with a signed, HttpOnly cookie. Views wrapped in
 ``device_required`` check that cookie, so the check no longer depends on client-side JS.
 """
+import logging
 import uuid
 from functools import wraps
 
@@ -19,6 +20,8 @@ from django.utils.http import urlencode, url_has_allowed_host_and_scheme
 from users.access import APPS, can
 
 from .models import EligibleDevice
+
+logger = logging.getLogger(__name__)
 
 DEVICE_COOKIE = "pavilion_device"
 DEVICE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365
@@ -64,7 +67,13 @@ def device_required(view):
             return view(request, *args, **kwargs)
         if request.method == "GET" and "text/html" in request.headers.get("Accept", ""):
             return redirect(f'{reverse("device_elig")}?{urlencode({"next": request.get_full_path()})}')
-        return JsonResponse({"error": "Device not authorized"}, status=403)
+        # Say which: no device cookie came with the request, or it came but isn't a registered device (any more)
+        sent = DEVICE_COOKIE in request.COOKIES
+        message = (_("This device isn't registered with Pavilion (or was removed). Set it up again.") if sent
+                   else _("The request came without this device's registration."))
+        logger.info("Device check refused %s: device cookie %s; cookies sent: %s", request.path,
+                    "not valid" if sent else "missing", ", ".join(sorted(request.COOKIES)) or "none")
+        return JsonResponse({"error": "Device not authorized", "message": message}, status=403)
     return wrapper
 
 

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pavilion\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 13:48-0700\n"
+"POT-Creation-Date: 2026-12-08 18:11-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Pavilion\n"
 "Language-Team: Ukrainian\n"
@@ -25570,14 +25570,25 @@ msgstr "Забагато спроб. Зачекайте хвилину й спр
 msgid "That PIN didn't match. Try again."
 msgstr "PIN не збігається. Спробуйте ще раз."
 
-#: pos_server/devices.py:84
+#: pos_server/devices.py:72
+msgid ""
+"This device isn't registered with Pavilion (or was removed). Set it up again."
+msgstr ""
+"Цей пристрій не зареєстровано в Pavilion (або його вилучено). Налаштуйте "
+"його знову."
+
+#: pos_server/devices.py:73
+msgid "The request came without this device's registration."
+msgstr "Запит надійшов без реєстрації цього пристрою."
+
+#: pos_server/devices.py:93
 #, python-format
 msgid "You can’t open %(app)s. Ask a manager to add you to a group that can."
 msgstr ""
 "Ви не можете відкрити %(app)s. Попросіть менеджера додати вас до групи з "
 "таким доступом."
 
-#: pos_server/devices.py:85
+#: pos_server/devices.py:94
 msgid "You can’t do that. Ask a manager to add you to a group that can."
 msgstr ""
 "Ви не можете цього зробити. Попросіть менеджера додати вас до групи з таким "
