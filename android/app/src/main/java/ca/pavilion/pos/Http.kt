@@ -11,9 +11,9 @@ object Http {
     class HttpError(val status: Int, message: String) : Exception(message)
 
     /**
-     * The register WebView's User-Agent (MainActivity sets it). Requests that carry the WebView's cookies must send it
-     * too: Cloudflare ties its clearance cookie to the browser that got it, and refused (403) the app's own requests
-     * that sent that cookie with another User-Agent.
+     * The register WebView's User-Agent (MainActivity sets it). Requests that carry the WebView's cookies send it too,
+     * so to the server and anything in front of it (Cloudflare ties its clearance cookie to a browser) they look like
+     * the register's own.
      */
     @Volatile var browserUserAgent: String? = null
 

@@ -87,7 +87,7 @@ last in the URLconf).
 | `/inventory/` | `inventory` | `log-shopping`, `shopping-history`, `day-display/<id>`, `crafting` (Cookery), `crafting/data` (its JSON + POST actions), `component-availability` (page), `availability/data` (its JSON + POST changes) |
 | `/deliveries/` | `deliveries` | `""` start shift / orders looking for a courier (`?end=1` end-shift sheet), `shift` (POST start/end), `order/<id>` (accept/pass), `current` (your delivery), `done/<id>`, `eta` (store checkout), `manifest.webmanifest`, `sw.js`, `push/renew`, `save-subscription/` |
 | `/gift-cards/` | `gift_cards` | `card/<number>`, `get-card`, `special`, `card-confirm`, `card-api/<number>`, `email_card-confirm` (preview) |
-| `/payments/` | `payments` | `web-payment-window` (iframe), `process-web-payment`, `pay/<link>` (the QR code's card page), `pos-app/square-credentials` (the Android app's Square details, §6.2.1) |
+| `/payments/` | `payments` | `web-payment-window` (iframe), `process-web-payment`, `pay/<link>` (the QR code's card page), `pos-app/square` (the Android app's Square details, §6.2.1) |
 | `/pos-app/version.json` | `payments.pos_app` | the newest Android app release (public, §6.2.1) |
 | `/users/` | `users` | `login` (= `LOGIN_URL`), `logout`, `register`, `profile` |
 | `/screens/` | `screens` | `""` list of screens + widget catalogue (staff), `<slug>` a screen (public or staff, per screen) |

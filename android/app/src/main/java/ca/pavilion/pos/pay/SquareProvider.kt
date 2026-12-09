@@ -34,7 +34,7 @@ import java.util.concurrent.Executors
  * - The SDK is initialized with the Square application id the Pavilion server gave last (Application.onCreate), or
  *   on first contact. A different id (sandbox ↔ production) needs the app restarted.
  * - It's authorized with the store's OAuth access token and location from Pavilion
- *   (GET /payments/pos-app/square-credentials, as the signed-in staff member), as early as possible and again when
+ *   (GET /payments/pos-app/square, as the signed-in staff member), as early as possible and again when
  *   Square drops the authorization (a token runs out after 30 days; Pavilion refreshes it).
  * - Payments are online only (Tap to Pay can't take offline payments, and Pavilion checks every payment with Square).
  *
@@ -94,7 +94,7 @@ class SquareProvider(private val app: Application, private val prefs: Prefs) : P
         authorizing = true
         lastAttempt = now
         io.execute {
-            val result = runCatching { Http.getJson("$origin/payments/pos-app/square-credentials", withCookies = true) }
+            val result = runCatching { Http.getJson("$origin/payments/pos-app/square", withCookies = true) }
             main.post {
                 authorizing = false
                 result.fold(onSuccess = { authorizeWith(it) }, onFailure = { error ->
