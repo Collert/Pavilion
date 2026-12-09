@@ -52,9 +52,11 @@ This guide assumes Linux and no Android experience. It goes from nothing to an A
 - Google Play services, a screen lock (PIN/pattern), and not rooted.
 - **No Square card reader paired** with the Square SDK on this phone: a paired reader hides Tap to Pay.
 - For development: **Developer options** and **USB debugging** on (Settings → About phone → tap *Build number* seven
-  times, then Settings → System → Developer options → USB debugging). Square's Tap to Pay security checks may refuse
-  payments while Developer options is on. That is reported on Square's forums, not in their docs, so if real taps
-  fail with a security error, turn Developer options **off** on the phones staff use. Sandbox testing isn't affected.
+  times, then Settings → System → Developer options → USB debugging). **Square refuses real Tap to Pay while Developer
+  options is on** (the SDK reports `DEVICE_DEVELOPER_MODE`; the register says "Developer options are on"). So running
+  from Android Studio is for everything else; to test a real tap, build an APK (Build → Build App Bundle(s) / APK(s) →
+  Build APK(s), or a release), install it on the phone as in section 8, and turn Developer options **off** (Settings →
+  System → Developer options → the switch at the top). Sandbox testing isn't affected.
 
 ## 2. Build and run a debug version
 
@@ -242,7 +244,8 @@ The app's settings screen (long-press the icon → Settings) shows the Tap to Pa
 | "A Square reader is paired…" | Open Square settings in the app's settings and forget the reader |
 | "Square's account changed…" | Close the app fully and open it again |
 | "NFC is off" / "Location is off" | Turn them on; the register notices when you come back |
-| A security error on a real tap | Turn Developer options off; check the signature is registered with Square for this package and key |
+| "Developer options are on" | Turn Developer options off (the switch at the top of Settings → System → Developer options) |
+| "couldn't connect securely to Square" | Check the signature is registered with Square for this package (`ca.pavilion.pos` or `.debug`) and key |
 | "Update Android System WebView" | Update it (and Chrome) from the Play Store |
 | Gradle can't find `android-37` | Install SDK Platform 37 in Android Studio's SDK Manager |
 | The update won't install | It must be signed with the same key; a debug build can't update a release build or the reverse |

@@ -15,6 +15,7 @@ import ca.pavilion.pos.Prefs
 import com.squareup.sdk.mobilepayments.MobilePaymentsSdk
 import com.squareup.sdk.mobilepayments.authorization.AuthorizeErrorCode
 import com.squareup.sdk.mobilepayments.cardreader.ReaderInfo
+import com.squareup.sdk.mobilepayments.cardreader.ReaderInfo.Status.ReaderUnavailable.ReaderUnavailableReason
 import com.squareup.sdk.mobilepayments.core.CallbackReference
 import com.squareup.sdk.mobilepayments.core.Result
 import com.squareup.sdk.mobilepayments.payment.CurrencyCode
@@ -172,12 +173,47 @@ class SquareProvider(private val app: Application, private val prefs: Prefs) : P
         val readers: List<ReaderInfo> = manager.getReaders()
         // Square shows Tap to Pay only while no other reader is paired with the phone
         if (readers.any { it.model != ReaderInfo.Model.TAP_TO_PAY }) return Availability(false, "reader_paired")
+        // A capable phone is its own "reader" (model TAP_TO_PAY): it must be Ready
         val tap = readers.firstOrNull { it.model == ReaderInfo.Model.TAP_TO_PAY }
-        val status: ReaderInfo.Status? = tap?.status
-        if (status !is ReaderInfo.Status.Ready) {
-            return Availability(false, "reader_not_ready", status?.let { (it as Any).javaClass.simpleName } ?: "No Tap to Pay reader yet")
+            ?: return Availability(false, "reader_not_ready", "No Tap to Pay reader yet")
+        return when (val status = tap.status) {
+            is ReaderInfo.Status.Ready -> Availability(true)
+            is ReaderInfo.Status.ConnectingToSquare, is ReaderInfo.Status.ConnectingToDevice ->
+                Availability(false, "reader_not_ready", "Connecting to Square")
+            is ReaderInfo.Status.Faulty -> Availability(false, "reader_unavailable", "FAULTY")
+            is ReaderInfo.Status.ReaderUnavailable -> unavailable(tap, status.reason)
+            else -> Availability(false, "reader_not_ready", (status as Any?)?.javaClass?.simpleName)
         }
-        return Availability(true)
+    }
+
+    private var lastRetry = 0L
+
+    /** Why Square won't let this phone take taps, in the register's words; retry the connection when that can help. */
+    private fun unavailable(tap: ReaderInfo, reason: ReaderUnavailableReason): Availability {
+        val code = when (reason) {
+            ReaderUnavailableReason.DEVICE_DEVELOPER_MODE -> "developer_mode"
+            ReaderUnavailableReason.DEVICE_ROOTED -> "rooted"
+            ReaderUnavailableReason.DEVICE_NOT_SUPPORTED, ReaderUnavailableReason.READER_NOT_SUPPORTED -> "unsupported_device"
+            ReaderUnavailableReason.MICROPHONE_PERMISSION_REQUIRED -> "permissions"
+            ReaderUnavailableReason.MERCHANT_SUSPENDED, ReaderUnavailableReason.MERCHANT_INELIGIBLE,
+            ReaderUnavailableReason.MERCHANT_NOT_ACTIVATED -> "merchant"
+            ReaderUnavailableReason.SECURE_CONNECTION_NETWORK_FAILURE -> "no_network"
+            ReaderUnavailableReason.SECURE_CONNECTION_TO_SQUARE_FAILURE -> "secure_connection"
+            ReaderUnavailableReason.READER_UPDATE_FAILED, ReaderUnavailableReason.BLOCKING_UPDATE,
+            ReaderUnavailableReason.READER_FIRMWARE_UPDATE_REQUIRED -> "updating"
+            else -> "reader_unavailable"
+        }
+        if (reason == ReaderUnavailableReason.SECURE_CONNECTION_TO_SQUARE_FAILURE ||
+            reason == ReaderUnavailableReason.SECURE_CONNECTION_NETWORK_FAILURE) {
+            val now = SystemClock.elapsedRealtime()
+            if (now - lastRetry > 20_000) {
+                lastRetry = now
+                val result = MobilePaymentsSdk.readerManager().retryConnection(tap)
+                Log.i(TAG, "Tap to Pay unavailable ($reason): retrying, $result")
+            }
+        }
+        Log.i(TAG, "Tap to Pay unavailable: $reason")
+        return Availability(false, code, reason.name)
     }
 
     override fun charge(activity: Activity, request: ChargeRequest, done: (ChargeResult) -> Unit) {
