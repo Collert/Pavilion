@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bootstrap-sha": "4db013bf9f08ee9c22d36b4ebfeeb683779348c9",
+  "separate-pull-requests": true,
+  "packages": {
+    ".": {
+      "release-type": "simple",
+      "package-name": "pavilion",
+      "component": "pavilion",
+      "include-component-in-tag": false,
+      "exclude-paths": ["android"],
+      "changelog-path": "CHANGELOG.md"
+    },
+    "android": {
+      "release-type": "simple",
+      "package-name": "pavilion-pos",
+      "component": "android",
+      "include-component-in-tag": true,
+      "changelog-path": "CHANGELOG.md"
+    }
+  }
+}
