@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pavilion's mark (static/pavilion/pavilion.svg) and the staff screens' palette (pos_server/static/pos_server/staff.css) -->
+    <color name="pavilion_green">#1F4A3A</color>
+    <color name="pavilion_amber">#F4A93B</color>
+    <color name="pavilion_ink">#14261F</color>
+    <color name="pavilion_paper">#E8EDE9</color>
+    <color name="pavilion_surface">#FFFFFF</color>
+    <color name="pavilion_soft">#F1F4F2</color>
+    <color name="pavilion_soft_pressed">#E6ECE8</color>
+    <color name="pavilion_muted">#5B6A62</color>
+    <color name="pavilion_placeholder">#7C8A83</color>
+    <color name="pavilion_mint">#DCEBE2</color>
+    <color name="pavilion_danger">#B3361F</color>
+    <color name="pavilion_disabled">#E3E9E5</color>
+    <color name="pavilion_glow">#14FFFFFF</color>
+</resources>

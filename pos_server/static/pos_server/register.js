@@ -7,6 +7,7 @@
 import { onLiveUpdate } from "/static/js/live.js";
 import { $, csrftoken, dollars, el, fmt, fmtSigned, keypad, post, toCents, toast, wireSheets } from "./staff-ui.js";
 import { bumpStats } from "./device-stats.js";
+import * as devicePay from "./pay-providers.js";
 
 const boot = JSON.parse(document.getElementById("register-boot").textContent);
 const urls = boot.urls;
@@ -49,7 +50,7 @@ const ui = {
     quoteSeq: 0,
     tendered: null,          // cents handed over, null = exact
     splitOn: false,
-    card: "idle",            // idle | starting | waiting
+    card: "idle",            // idle | starting | waiting | verifying (Tap to Pay) | unconfirmed (Tap to Pay, Square not reached)
     gift: null,              // {number, balance} found
     submitting: false,
     orderNumber: boot.orderNumber,
@@ -1698,14 +1699,31 @@ function renderPay() {
         label = blocked ? t("Open the drawer to take cash")
             : now < left ? interpolate(t("Take %s cash"), [fmt(now)]) : t("Complete sale");
         disabled = disabled || blocked;
+    } else if (ui.method === "card" && devicePay.onDevice()) {  // the register is a phone in the Pavilion POS app: Tap to Pay
+        const waiting = ui.card !== "idle";
+        $("#card-panel").classList.toggle("waiting", waiting && ui.card !== "unconfirmed");
+        $("#card-title").textContent = {
+            starting: t("Starting Tap to Pay…"), waiting: t("Waiting for tap"), verifying: t("Checking with Square…"),
+            unconfirmed: t("Payment not confirmed yet"),
+        }[ui.card] || t("Tap to Pay on this phone");
+        $("#card-text").textContent = {
+            waiting: t("The customer holds their card or phone to the back of this phone."),
+            verifying: t("The card was tapped. Pavilion is confirming the payment with Square."),
+            unconfirmed: t("Pavilion couldn't reach Square to confirm the payment. Check with Square before charging again."),
+        }[ui.card] || interpolate(t("Charge %s, then the customer taps their card on the back of this phone."), [fmt(now)]);
+        $("#card-actions").hidden = ui.card !== "unconfirmed";
+        label = waiting ? (ui.card === "unconfirmed" ? t("Waiting for Square…") : t("Waiting for tap…")) : interpolate(t("Charge %s"), [fmt(now)]);
+        disabled = disabled || waiting;
     } else if (ui.method === "card") {
         const waiting = ui.card !== "idle";
         $("#card-panel").classList.toggle("waiting", waiting);
         const phone = !boot.hasTerminal;  // no Terminal: the customer pays on their phone (a QR code)
         $("#card-title").textContent = waiting ? t("Waiting for card") : phone ? t("Card on their phone") : t("Card on the terminal");
-        $("#card-text").textContent = waiting ? (phone ? t("The customer is paying on their phone.") : t("The terminal is ready. Tap, insert or swipe."))
+        const app = devicePay.deviceState();  // in the POS app, but Tap to Pay can't be used right now: say why
+        const why = app.present && !waiting ? " " + interpolate(t("Tap to Pay is off: %s"), [devicePay.reasonText(app)]) : "";
+        $("#card-text").textContent = (waiting ? (phone ? t("The customer is paying on their phone.") : t("The terminal is ready. Tap, insert or swipe."))
             : phone ? interpolate(t("Show a QR code: the customer pays %s by card on their own phone."), [fmt(now)])
-            : interpolate(t("Charge %s on the terminal, then the customer taps, inserts or swipes."), [fmt(now)]);
+            : interpolate(t("Charge %s on the terminal, then the customer taps, inserts or swipes."), [fmt(now)])) + why;
         $("#card-actions").hidden = ui.card !== "waiting" || phone;
         label = waiting ? (phone ? t("Waiting for payment…") : t("Waiting for terminal…"))
             : phone ? interpolate(t("Show QR code · %s"), [fmt(now)]) : interpolate(t("Charge %s"), [fmt(now)]);
@@ -1972,7 +1990,71 @@ $("#gd-done").addEventListener("click", () => {
 // own checkout only. "Check with Square" asks Square directly (no webhook in development); Cancel stops the Terminal.
 let stopCardWatch = null;
 
+// Tap to Pay (the register is a phone in the Pavilion POS app, docs/pos-bridge.md): the server opens a checkout and
+// checks the cart, the phone takes the card with that checkout as the payment's reference, and the server confirms the
+// payment with Square (op "verify") before it counts. Placing the order then claims the checkout like a Terminal's.
+async function chargeOnDevice(amount) {
+    ui.card = "starting";
+    renderPay();
+    const result = await post(urls.card, cartBody({
+        amount: dollars(amount), total: dollars(ui.quote.total), tap: true,
+        payments: state.payments.map((p) => ({ method: p.method, amount: dollars(p.amount), ...(p.number ? { number: p.number } : {}) })),
+    })).catch(() => ({ ok: false, data: {} }));
+    if (!result.ok || !result.data.tap) {
+        ui.card = "idle";
+        renderPay();
+        toast(result.data.message || t("The card payment didn't start."), { error: true });
+        return;
+    }
+    const checkoutId = result.data.checkoutId;
+    const statusUrl = urls.cardStatus.replace("CHECKOUT", encodeURIComponent(checkoutId));
+    ui.card = "waiting";
+    renderPay();
+    const outcome = await devicePay.charge(result.data.tap);
+    if (outcome.status !== "succeeded" || !outcome.paymentId) {
+        post(statusUrl, { op: "cancel" }).catch(() => null);  // so it can't be used; the card wasn't charged
+        ui.card = "idle";
+        renderPay();
+        toast(outcome.status === "canceled" ? t("The card payment was canceled.")
+            : interpolate(t("The card payment failed: %s"), [devicePay.reasonText(outcome.error)]), { error: true });
+        return;
+    }
+    ui.card = "verifying";
+    renderPay();
+    const done = () => { ui.card = "idle"; addPayment({ method: "card", amount, label: t("Card"), checkoutId }); };
+    for (let attempt = 0; attempt < 3; attempt++) {
+        const answer = await post(statusUrl, { op: "verify", paymentId: outcome.paymentId }).catch(() => null);
+        if (answer?.ok && answer.data.status === "COMPLETED") return done();
+        if (answer && answer.status !== 502 && answer.status < 500) {  // Square answered, and the payment doesn't fit
+            ui.card = "idle";
+            renderPay();
+            toast(answer.data.message || t("Square didn't confirm the payment."), { error: true });
+            return;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 1500 * (attempt + 1)));
+    }
+    // Square couldn't be reached: the card may be charged. The cashier checks again (Square is searched for the
+    // payment by its reference) or cancels and settles it in Square.
+    ui.card = "unconfirmed";
+    renderPay();
+    $("#card-check").onclick = async () => {
+        const response = await fetch(statusUrl + "?refresh=1", { headers: { Accept: "application/json" } }).catch(() => null);
+        const data = response ? await response.json().catch(() => null) : null;
+        if (data?.status === "COMPLETED") done();
+        else toast(data?.message || t("Square hasn't confirmed the payment yet. Try again."), { error: true });
+    };
+    $("#card-cancel").onclick = async () => {
+        await post(statusUrl, { op: "cancel" }).catch(() => null);
+        ui.card = "idle";
+        renderPay();
+        toast(t("Canceled here. If the card was charged, refund it in Square."), { error: true });
+    };
+}
+
+devicePay.onChange(() => { if (ui.card === "idle") renderPay(); });
+
 async function chargeCard(amount) {
+    if (devicePay.onDevice()) return chargeOnDevice(amount);
     ui.card = "starting";
     renderPay();
     const result = await post(urls.card, cartBody({
@@ -2080,23 +2162,57 @@ function loadQuagga() {
     return quaggaLoaded;
 }
 
+const CAMERA_KEY = "pavilion-register-camera";
+
+// One camera by id (exact, so the browser can't swap in another), else the back one
 async function startScanner(deviceId) {
     try { Quagga.stop(); } catch { /* not running */ }
+    const constraints = deviceId ? { deviceId: { exact: deviceId } } : { facingMode: "environment" };
     Quagga.init({
-        inputStream: { type: "LiveStream", target: $("#scanner"), constraints: { deviceId, facingMode: "environment" } },
+        inputStream: { type: "LiveStream", target: $("#scanner"), constraints },
         decoder: { readers: ["code_128_reader"] },
         locate: true,
     }, (err) => { if (!err) Quagga.start(); });
+}
+
+// Every camera (front, back, a webcam on a laptop). Browsers only name and list them all once the page may use the
+// camera, so ask for it first: before that there's one nameless "camera".
+async function listCameras() {
+    const probe = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    const inUse = probe.getVideoTracks()[0]?.getSettings().deviceId;
+    probe.getTracks().forEach((track) => track.stop());
+    const cameras = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput" && d.deviceId);
+    return { cameras, inUse };
+}
+
+// Phones name their cameras "camera2 0, facing back": say Back camera / Front camera (numbered when there are several);
+// webcams keep their own names
+function cameraNames(cameras) {
+    const side = (d) => /back|rear|environment/i.test(d.label) ? "back" : /front|facetime|facing user/i.test(d.label) ? "front" : "";
+    const total = { back: 0, front: 0 }, seen = { back: 0, front: 0 };
+    cameras.forEach((d) => { if (side(d)) total[side(d)] += 1; });
+    return cameras.map((d, i) => {
+        const s = side(d);
+        if (!s) return d.label || interpolate(t("Camera %s"), [i + 1]);
+        seen[s] += 1;
+        const name = s === "back" ? t("Back camera") : t("Front camera");
+        return total[s] > 1 ? `${name} ${seen[s]}` : name;
+    });
 }
 
 $("#scan-btn").addEventListener("click", async () => {
     $("#scan-sheet").showModal();
     try {
         await loadQuagga();
-        const devices = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
+        const { cameras, inUse } = await listCameras();
+        const saved = localStorage.getItem(CAMERA_KEY);
+        const pick = cameras.find((d) => d.deviceId === saved) || cameras.find((d) => d.deviceId === inUse) || cameras[0];
         const select = $("#camera-select");
-        select.replaceChildren(...devices.map((d, i) => el("option", { text: d.label || interpolate(t("Camera %s"), [i + 1]), attrs: { value: d.deviceId } })));
-        select.onchange = () => startScanner(select.value);
+        const names = cameraNames(cameras);
+        select.replaceChildren(...cameras.map((d, i) => el("option", { text: names[i], attrs: { value: d.deviceId } })));
+        if (pick) select.value = pick.deviceId;
+        select.hidden = cameras.length < 2;
+        select.onchange = () => { localStorage.setItem(CAMERA_KEY, select.value); startScanner(select.value); };
         Quagga.offDetected();
         Quagga.onDetected((result) => {
             const code = result?.codeResult?.code;
@@ -2107,7 +2223,7 @@ $("#scan-btn").addEventListener("click", async () => {
             $("#gift-number").value = code;
             lookupGiftCard(code);
         });
-        startScanner(devices[0]?.deviceId);
+        startScanner(pick?.deviceId);
     } catch {
         $("#scan-sheet").close();
         toast(t("The camera couldn't be started. Type the number instead."), { error: true });

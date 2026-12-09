@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bricolage Grotesque has no Cyrillic: Ukrainian headings use Manrope ExtraBold -->
+    <style name="Pv.Heading">
+        <item name="android:fontFamily">@font/manrope_800</item>
+        <item name="android:textColor">@color/pavilion_ink</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:lineSpacingMultiplier">1.05</item>
+    </style>
+</resources>

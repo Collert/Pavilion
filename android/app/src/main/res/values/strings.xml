@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Pavilion POS</string>
+    <string name="settings_title">Pavilion POS settings</string>
+    <string name="setup_intro">Type the address of your Pavilion server, the one staff open for the register.</string>
+    <string name="address_hint" translatable="false">pavilion.example.com</string>
+    <string name="connect">Connect</string>
+    <string name="address_empty">Type the server\'s address.</string>
+    <string name="address_not_https">Only https:// addresses work: card payments need a secure connection.</string>
+    <string name="address_bad">That doesn\'t look like a web address.</string>
+    <string name="address_unreachable">Couldn\'t reach that server. Check the address and the phone\'s connection. %1$s</string>
+    <string name="address_not_pavilion">That server answered, but it isn\'t Pavilion (or it\'s an older version without the POS app).</string>
+    <string name="tap_to_pay">Tap to Pay</string>
+    <string name="square_settings">Square settings</string>
+    <string name="square_not_ready">Square isn\'t set up yet. Sign in on the register first.</string>
+    <string name="check_updates">Check for updates</string>
+    <string name="app_version">Version %1$s (%2$d)</string>
+    <string name="retry">Try again</string>
+    <string name="page_error">The register didn\'t load: %1$s</string>
+    <string name="no_app_for_link">No app on this phone can open that link.</string>
+    <string name="webview_too_old">Update \"Android System WebView\" in the Play Store: Tap to Pay needs a newer one.</string>
+    <string name="permissions_title">Before you take payments</string>
+    <string name="permissions_message">Square needs a few permissions to take card payments on this phone:\n\n• Location: Square checks that payments happen where the store is.\n• Phone: identifies this device to Square.\n• Nearby devices and microphone: for Square card readers, and Pavilion\'s Talk button.\n\nAndroid will ask for each one next. Tap Allow.</string>
+    <string name="continue_">Continue</string>
+    <string name="later">Later</string>
+    <string name="open_settings">Open settings</string>
+    <string name="update_title">Update to %1$s</string>
+    <string name="update_message">A newer version of Pavilion POS is available.</string>
+    <string name="update_install">Download and install</string>
+    <string name="update_none">You have the latest version.</string>
+    <string name="update_check_failed">Couldn\'t check for updates.</string>
+    <string name="update_downloading">Downloading the update…</string>
+    <string name="update_failed">The update didn\'t install. Try again later.</string>
+    <string name="update_allow_title">Allow installing updates</string>
+    <string name="update_allow_message">Android needs your OK for Pavilion POS to install its own updates. In the next screen, turn on \"Allow from this source\", then come back and try again.</string>
+    <string name="setup_tagline">Set it up once.\n<font color="#F4A93B">Ready</font> every day after.</string>
+    <string name="setup_title">Connect to Pavilion</string>
+    <string name="address_label">Server address</string>
+    <string name="this_phone">This phone</string>
+    <string name="connecting">Connecting…</string>
+</resources>

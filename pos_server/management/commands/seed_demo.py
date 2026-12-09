@@ -1672,12 +1672,19 @@ class Command(BaseCommand):
             for payment in created.payments.filter(method=OrderPayment.CARD):  # what Square would have reported
                 brand, last4 = random.choice(cards)
                 payment.square_payment_id = f"demo-{created.pk}-{payment.pk}"
-                if channel == "store":  # taken on Register 1's Terminal: the checkout the webhook completed
-                    from payments.models import TerminalCheckout
-                    checkout = TerminalCheckout.objects.create(
-                        checkout_id=f"demo-checkout-{created.pk}-{payment.pk}", register=self.device, terminal=self.terminal,
-                        device_id=self.terminal.device_id, amount=payment.amount, status=TerminalCheckout.COMPLETED,
-                        payment_ids=[payment.square_payment_id], order=created)
+                if channel == "store":  # taken on Register 1's Terminal (the checkout the webhook completed), some with
+                    from payments.models import TerminalCheckout  # Tap to Pay on a phone in the POS app (verified with Square)
+                    if random.random() < 0.25:
+                        checkout = TerminalCheckout.objects.create(
+                            checkout_id=f"tap-demo-{created.pk}-{payment.pk}", kind=TerminalCheckout.TAP, register=self.device,
+                            amount=payment.amount, status=TerminalCheckout.COMPLETED, payment_id=payment.square_payment_id,
+                            payment_ids=[payment.square_payment_id], order=created)
+                        payment.entry_method = "tap"
+                    else:
+                        checkout = TerminalCheckout.objects.create(
+                            checkout_id=f"demo-checkout-{created.pk}-{payment.pk}", register=self.device, terminal=self.terminal,
+                            device_id=self.terminal.device_id, amount=payment.amount, status=TerminalCheckout.COMPLETED,
+                            payment_ids=[payment.square_payment_id], order=created)
                     payment.square_checkout_id = checkout.checkout_id
                 payment.card_brand, payment.card_last4 = brand, last4
                 payment.entry_method = payment.entry_method or random.choice(["tap", "tap", "chip"])

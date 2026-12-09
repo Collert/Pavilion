@@ -1,0 +1,15 @@
+# Gradle and Android Studio
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing: never commit a keystore or its passwords (see README.md, "Release signing")
+*.jks
+*.keystore
+keystore.properties

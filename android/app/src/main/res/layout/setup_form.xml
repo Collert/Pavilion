@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The white panels: the server address (users/login.css fields) and, once set up, Tap to Pay and updates -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/pv_card"
+        android:elevation="1dp"
+        android:orientation="vertical"
+        android:padding="28dp">
+
+        <TextView
+            style="@style/Pv.Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name" />
+
+        <TextView
+            style="@style/Pv.Heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/setup_title"
+            android:textSize="30sp" />
+
+        <TextView
+            style="@style/Pv.Text.Sub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/setup_intro" />
+
+        <TextView
+            style="@style/Pv.Text.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:text="@string/address_label" />
+
+        <LinearLayout
+            android:id="@+id/address_field"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="8dp"
+            android:addStatesFromChildren="true"
+            android:background="@drawable/pv_field"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="18dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_globe" />
+
+            <EditText
+                android:id="@+id/address"
+                style="@style/Pv.Text"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:autofillHints="url"
+                android:background="@null"
+                android:hint="@string/address_hint"
+                android:imeOptions="actionGo"
+                android:inputType="textUri"
+                android:singleLine="true"
+                android:textColorHint="@color/pavilion_placeholder"
+                android:textSize="17sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/error"
+            style="@style/Pv.Text.Error"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:drawableStart="@drawable/ic_alert"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp">
+
+            <Button
+                android:id="@+id/connect"
+                style="@style/Pv.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:drawableEnd="@drawable/ic_arrow"
+                android:text="@string/connect" />
+
+            <ProgressBar
+                android:id="@+id/progress"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="24dp"
+                android:elevation="2dp"
+                android:indeterminateTint="@color/pavilion_ink"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/more"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/pv_card"
+        android:elevation="1dp"
+        android:orientation="vertical"
+        android:padding="28dp">
+
+        <TextView
+            style="@style/Pv.Text.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/this_phone" />
+
+        <TextView
+            style="@style/Pv.Heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/tap_to_pay"
+            android:textSize="24sp" />
+
+        <TextView
+            android:id="@+id/tap_status"
+            style="@style/Pv.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/pv_soft_box"
+            android:lineSpacingMultiplier="1.2"
+            android:padding="16dp" />
+
+        <Button
+            android:id="@+id/square_settings"
+            style="@style/Pv.Button.Medium"
+            android:layout_width="match_parent"
+            android:layout_marginTop="14dp"
+            android:drawableStart="@drawable/ic_settings"
+            android:gravity="start|center_vertical"
+            android:text="@string/square_settings" />
+
+        <Button
+            android:id="@+id/check_updates"
+            style="@style/Pv.Button.Medium"
+            android:layout_width="match_parent"
+            android:layout_marginTop="10dp"
+            android:drawableStart="@drawable/ic_update"
+            android:gravity="start|center_vertical"
+            android:text="@string/check_updates" />
+
+        <TextView
+            android:id="@+id/version"
+            style="@style/Pv.Text.Sub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:textSize="13sp" />
+    </LinearLayout>
+</LinearLayout>

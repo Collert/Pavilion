@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pavilion\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 23:29-0700\n"
+"POT-Creation-Date: 2026-12-08 13:48-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Pavilion\n"
 "Language-Team: Ukrainian\n"
@@ -3172,8 +3172,8 @@ msgstr "Сер. час чека"
 #: admin_portal/templates/admin_portal/discounts.html:40
 #: admin_portal/templates/admin_portal/giftdesigns.html:141
 #: admin_portal/templates/admin_portal/orders.html:47 app_switcher/views.py:14
-#: pos_server/register.py:189 pos_server/register.py:659
-#: pos_server/register.py:665 pos_server/templates/pos_server/pair_pos.html:22
+#: pos_server/register.py:217 pos_server/register.py:703
+#: pos_server/register.py:709 pos_server/templates/pos_server/pair_pos.html:22
 #: pos_server/templates/pos_server/register.html:4
 #: pos_server/templates/pos_server/register.html:11
 #: pos_server/templates/pos_server/register.html:540
@@ -3187,7 +3187,7 @@ msgstr "Кухонний екран"
 
 #: admin_portal/devices.py:24
 #: admin_portal/templates/admin_portal/shifts.html:145 app_switcher/views.py:31
-#: pos_server/templates/pos_server/lock.html:58
+#: pos_server/templates/pos_server/lock.html:62
 #: team/templates/team/clock.html:9 team/templates/team/clock.html:21
 #: team/templates/team/clock.html:51 team/templates/team/clock.html:54
 msgid "Time clock"
@@ -3444,7 +3444,7 @@ msgstr "Мінімум — це сума, наприклад 40."
 #: pos_server/templates/pos_server/register.html:524
 #: pos_server/templates/pos_server/register.html:543
 #: pos_server/templates/pos_server/register.html:589
-#: pos_server/templates/pos_server/register.html:624
+#: pos_server/templates/pos_server/register.html:626
 msgid "Close"
 msgstr "Закрити"
 
@@ -4196,7 +4196,7 @@ msgstr "Новини кейтерингу"
 #: online_store/templates/themes/neighbourhood/gift_cards.html:9
 #: online_store/templates/themes/neighbourhood/gift_cards.html:13
 #: online_store/templates/themes/neighbourhood/home.html:79
-#: online_store/views.py:29 pos_server/register.py:176
+#: online_store/views.py:29 pos_server/register.py:204
 #: pos_server/templates/pos_server/register.html:121
 msgid "Gift cards"
 msgstr "Подарункові картки"
@@ -4675,7 +4675,7 @@ msgstr "Залишок %(v)s"
 #: gift_cards/templates/gift_cards/card.html:36
 #: pos_server/templates/pos_server/register.html:153
 #: pos_server/templates/pos_server/register.html:336
-#: pos_server/templates/pos_server/register.html:621
+#: pos_server/templates/pos_server/register.html:623
 msgid "Gift card"
 msgstr "Подарункова картка"
 
@@ -10265,7 +10265,7 @@ msgstr "Повідомлення для %(name)s"
 #: audio/templates/audio/text.html:37
 #: online_store/templates/themes/neighbourhood/catering_order.html:109
 #: pos_server/templates/pos_server/history.html:97
-#: pos_server/templates/pos_server/register.html:612
+#: pos_server/templates/pos_server/register.html:613
 msgid "Send"
 msgstr "Надіслати"
 
@@ -12173,8 +12173,8 @@ msgstr "Без музики"
 
 #: admin_portal/templates/admin_portal/devices.html:175
 #: audio/templates/audio/voice.html:14
-#: pos_server/templates/pos_server/register.html:592
 #: pos_server/templates/pos_server/register.html:593
+#: pos_server/templates/pos_server/register.html:594
 msgid "Voice channel"
 msgstr "Голосовий канал"
 
@@ -13402,7 +13402,7 @@ msgstr "Ел. пошта отримувача"
 #: audio/templates/audio/text.html:36 catering/models.py:183
 #: online_store/templates/themes/neighbourhood/gift_cards.html:65
 #: pos_server/templates/pos_server/register.html:351
-#: pos_server/templates/pos_server/register.html:608
+#: pos_server/templates/pos_server/register.html:609
 msgid "Message"
 msgstr "Повідомлення"
 
@@ -18542,7 +18542,7 @@ msgid "Connecting…"
 msgstr "З'єднання…"
 
 #: audio/templates/audio/voice.html:37
-#: pos_server/templates/pos_server/register.html:600
+#: pos_server/templates/pos_server/register.html:601
 msgid "Hold to talk"
 msgstr "Утримуйте, щоб говорити"
 
@@ -25313,15 +25313,15 @@ msgstr "Відкликати можна лише запити, що ще очі�
 msgid "Request withdrawn."
 msgstr "Запит відкликано."
 
-#: pavilion/settings.py:343
+#: pavilion/settings.py:344
 msgid "English"
 msgstr "Англійська"
 
-#: pavilion/settings.py:344
+#: pavilion/settings.py:345
 msgid "Ukrainian"
 msgstr "Українська"
 
-#: pavilion/settings.py:345
+#: pavilion/settings.py:346
 msgid "Cantonese (Hong Kong)"
 msgstr "Кантонська (Гонконг)"
 
@@ -25345,40 +25345,55 @@ msgstr "Цей платіж уже використано."
 msgid "The amount paid doesn't cover the order total. Please try again."
 msgstr "Сплаченої суми не вистачає на замовлення. Спробуйте ще раз."
 
-#: payments/square.py:102
+#: payments/pos_app.py:48
+msgid "Connect Square on the admin's Payments page first."
+msgstr "Спершу під'єднайте Square на сторінці «Платежі» в адмінці."
+
+#: payments/pos_app.py:50
+msgid ""
+"Square isn't fully set up: pick a location on the admin's Payments page."
+msgstr ""
+"Square налаштовано не до кінця: виберіть локацію на сторінці «Платежі» в "
+"адмінці."
+
+#: payments/pos_app.py:63
+msgid "Pavilion only hands out payment credentials over HTTPS."
+msgstr "Pavilion видає платіжні облікові дані лише через HTTPS."
+
+#: payments/square.py:106
 msgid "Card approved"
 msgstr "Картку схвалено"
 
-#: payments/square.py:103
+#: payments/square.py:107
 msgid "Card approved, with a 20% tip"
 msgstr "Картку схвалено, з чайовими 20%"
 
-#: payments/square.py:104
+#: payments/square.py:108
 msgid "Interac approved (CAD)"
 msgstr "Interac схвалено (CAD)"
 
-#: payments/square.py:105
+#: payments/square.py:109
 msgid "Buyer cancels"
 msgstr "Покупець скасовує"
 
-#: payments/square.py:106
+#: payments/square.py:110
 msgid "Times out"
 msgstr "Час вичерпано"
 
-#: payments/square.py:107
+#: payments/square.py:111
 msgid "Terminal offline"
 msgstr "Термінал офлайн"
 
-#: payments/square.py:120
+#: payments/square.py:124
 msgid "Test Terminals are only for Square's sandbox."
 msgstr "Тестові термінали лише для пісочниці Square."
 
-#: payments/square.py:124
+#: payments/square.py:128
 #, python-format
 msgid "Test Terminal: %(what)s"
 msgstr "Тестовий термінал: %(what)s"
 
-#: payments/square.py:156
+#: payments/square.py:160
 msgid ""
 "No card terminal is paired with this register. Pair one from the Screen "
 "button."
@@ -25386,28 +25401,63 @@ msgstr ""
 "До цієї каси не підключено картковий термінал. Підключіть його через кнопку "
 "«Екран»."
 
-#: payments/square.py:214
+#: payments/square.py:218
 msgid "This payment was canceled at the counter. Ask for a new code."
 msgstr "Цей платіж скасовано на касі. Попросіть новий код."
 
-#: payments/square.py:220
+#: payments/square.py:224
 msgid "The card was declined. Try another card."
 msgstr "Картку відхилено. Спробуйте іншу картку."
 
-#: payments/square.py:264
+#: payments/square.py:267
+msgid "The phone didn't say which payment it took."
+msgstr "Телефон не повідомив, який платіж він провів."
+
+#: payments/square.py:271
+msgid "That card payment wasn't taken with Tap to Pay."
+msgstr "Цей платіж карткою було проведено не через Tap to Pay."
+
+#: payments/square.py:275
+msgid "This card payment was already recorded."
+msgstr "Цей платіж карткою вже записано."
+
+#: payments/square.py:277
+msgid ""
+"This card payment was canceled. Refund it in Square if the card was charged."
+msgstr ""
+"Цю оплату карткою скасовано. Якщо з картки списали гроші, поверніть їх у "
+"Square."
+
+#: payments/square.py:279
+msgid "That payment was already used for another order."
+msgstr "Цей платіж уже використано для іншого замовлення."
+
+#: payments/square.py:282
+msgid "Square doesn't know that payment."
+msgstr "Square не знає такого платежу."
+
+#: payments/square.py:286
+msgid ""
+"Square's record of that payment doesn't match this order. Check it in Square "
+"before trying again."
+msgstr ""
+"Запис цього платежу в Square не збігається з цим замовленням. Перевірте його "
+"в Square, перш ніж пробувати знову."
+
+#: payments/square.py:346
 msgid "That card payment wasn't taken on this register."
 msgstr "Цей платіж карткою було проведено не на цій касі."
 
-#: payments/square.py:266
+#: payments/square.py:348
 msgid "That card payment hasn't gone through."
 msgstr "Цей платіж карткою ще не пройшов."
 
-#: payments/square.py:268
+#: payments/square.py:350
 #, python-format
 msgid "That card payment was for $%(amount)s."
 msgstr "Цей платіж карткою був на $%(amount)s."
 
-#: payments/square.py:270
+#: payments/square.py:352
 #, python-format
 msgid "That card payment was already used for order #%(n)s."
 msgstr "Цей платіж карткою вже використано для замовлення №%(n)s."
@@ -25511,12 +25561,12 @@ msgstr "Платіж не пройшов. Спробуйте ще раз."
 msgid "Type the discount first."
 msgstr "Спершу введіть знижку."
 
-#: pos_server/approvals.py:51 pos_server/register.py:598
+#: pos_server/approvals.py:51 pos_server/register.py:641
 #: team/clock_views.py:143 team/clock_views.py:191
 msgid "Too many tries. Wait a minute, then try again."
 msgstr "Забагато спроб. Зачекайте хвилину й спробуйте ще раз."
 
-#: pos_server/approvals.py:55 pos_server/register.py:602
+#: pos_server/approvals.py:55 pos_server/register.py:645
 msgid "That PIN didn't match. Try again."
 msgstr "PIN не збігається. Спробуйте ще раз."
 
@@ -25628,7 +25678,7 @@ msgstr "%(name)s вичерпано."
 msgid "The cart is empty."
 msgstr "Кошик порожній."
 
-#: pos_server/orders.py:104 pos_server/register.py:456
+#: pos_server/orders.py:104 pos_server/register.py:484
 #, python-format
 msgid "The total changed to $%(total)s. Please check the order and try again."
 msgstr "Сума змінилася на $%(total)s. Перевірте замовлення й спробуйте ще раз."
@@ -25695,8 +25745,8 @@ msgstr "Недійсна сума: %(value)s"
 #: pos_server/pricing.py:484 pos_server/pricing.py:492
 #: pos_server/pricing.py:613 pos_server/pricing.py:622
 #: pos_server/pricing.py:643 pos_server/pricing.py:692
-#: pos_server/pricing.py:843 pos_server/register.py:323
-#: pos_server/register.py:328 pos_server/register.py:387
+#: pos_server/pricing.py:843 pos_server/register.py:351
+#: pos_server/register.py:356 pos_server/register.py:415
 msgid "The cart is malformed."
 msgstr "Кошик пошкоджено."
 
@@ -25991,111 +26041,115 @@ msgstr "%(amount)s із цього сплачено готівкою. Повер
 msgid "Square refused the refund: %(error)s"
 msgstr "Square відхилив повернення коштів: %(error)s"
 
-#: pos_server/register.py:76
+#: pos_server/register.py:104
 msgid "Sign in on the register first."
 msgstr "Спершу увійдіть на касі."
 
-#: pos_server/register.py:140
+#: pos_server/register.py:168
 #, python-format
 msgid "Choose a %(slot)s"
 msgstr "Виберіть: %(slot)s"
 
-#: pos_server/register.py:190
+#: pos_server/register.py:218
 #, python-format
 msgid "Drawer opened with %(amount)s"
 msgstr "Шухляду відкрито з %(amount)s"
 
-#: pos_server/register.py:190 pos_server/templates/pos_server/drawer.html:81
+#: pos_server/register.py:218 pos_server/templates/pos_server/drawer.html:81
 #: pos_server/templates/pos_server/lock.html:29
 msgid "Drawer closed"
 msgstr "Шухляду закрито"
 
-#: pos_server/register.py:343
+#: pos_server/register.py:371
 #, python-format
 msgid "Card %(number)s isn’t a staff card, or it was revoked."
 msgstr "Картка %(number)s не є карткою працівника або її відкликано."
 
-#: pos_server/register.py:361
+#: pos_server/register.py:389
 msgid "Pick who's approving and type their PIN."
 msgstr "Виберіть, хто схвалює, і введіть його PIN."
 
-#: pos_server/register.py:389
+#: pos_server/register.py:417
 msgid "Card payments are taken on the Terminal."
 msgstr "Оплата карткою приймається на терміналі."
 
-#: pos_server/register.py:391
+#: pos_server/register.py:419
 msgid "A staff card on this order isn’t valid any more."
 msgstr "Картка працівника в цьому замовленні вже недійсна."
 
-#: pos_server/register.py:448 pos_server/register.py:458
+#: pos_server/register.py:476 pos_server/register.py:486
 msgid "The amount is invalid."
 msgstr "Недійсна сума."
 
-#: pos_server/register.py:462
+#: pos_server/register.py:490
 #, python-format
 msgid "Card x%(last4)s no longer has enough balance for $%(amount)s."
 msgstr "На картці x%(last4)s уже недостатньо коштів для $%(amount)s."
 
-#: pos_server/register.py:476 pos_server/register.py:479
+#: pos_server/register.py:497
+msgid "Pavilion register"
+msgstr "Каса Pavilion"
+
+#: pos_server/register.py:509 pos_server/register.py:512
 msgid "The terminal didn't start the payment."
 msgstr "Термінал не почав платіж."
 
-#: pos_server/register.py:498
+#: pos_server/register.py:532
 msgid "That card payment wasn't started on this register."
 msgstr "Цей платіж карткою було розпочато не на цій касі."
 
-#: pos_server/register.py:506 pos_server/register.py:545
+#: pos_server/register.py:546 pos_server/register.py:585
 msgid "Square didn't answer. Try again."
 msgstr "Square не відповів. Спробуйте ще раз."
 
-#: pos_server/register.py:530
+#: pos_server/register.py:570
 msgid "Register this device first: Terminals belong to a register."
 msgstr "Спершу зареєструйте цей пристрій: термінали належать касі."
 
-#: pos_server/register.py:578
+#: pos_server/register.py:621
 msgid "The register"
 msgstr "Каса"
 
-#: pos_server/register.py:595
+#: pos_server/register.py:638
 msgid "Pick your name and type your PIN."
 msgstr "Виберіть своє ім'я і введіть PIN."
 
-#: pos_server/register.py:607
+#: pos_server/register.py:650
 msgid "Your groups don’t include the cash drawer. Ask a manager."
 msgstr ""
 "Ваші групи не мають доступу до касової шухляди. Зверніться до менеджера."
 
-#: pos_server/register.py:608
+#: pos_server/register.py:651
 msgid "Your groups don’t include the register. Ask a manager."
 msgstr "Ваші групи не мають доступу до каси. Зверніться до менеджера."
 
-#: pos_server/register.py:674
+#: pos_server/register.py:718
 msgid "Malformed request"
 msgstr "Некоректний запит"
 
-#: pos_server/register.py:680
+#: pos_server/register.py:724
 msgid "The drawer is already open."
 msgstr "Шухляда вже відкрита."
 
-#: pos_server/register.py:685
+#: pos_server/register.py:729
 msgid "The drawer isn't open."
 msgstr "Шухляда не відкрита."
 
-#: pos_server/register.py:688
+#: pos_server/register.py:732
 msgid "Paying cash in or out isn’t in your groups. Ask a manager."
 msgstr ""
 "Ваші групи не дозволяють вносити чи видавати готівку. Зверніться до "
 "менеджера."
 
-#: pos_server/register.py:692
+#: pos_server/register.py:736
 msgid "Enter an amount."
 msgstr "Введіть суму."
 
-#: pos_server/register.py:706
+#: pos_server/register.py:750
 msgid "Enter a valid amount."
 msgstr "Введіть правильну суму."
 
-#: pos_server/register.py:707
+#: pos_server/register.py:751
 msgid "Unknown action"
 msgstr "Невідома дія"
 
@@ -26425,7 +26479,12 @@ msgstr "Нещодавні працівники на цій касі"
 msgid "Someone else? Sign in with a password"
 msgstr "Хтось інший? Увійдіть із паролем"
 
-#: pos_server/templates/pos_server/lock.html:51
+#: pos_server/templates/pos_server/lock.html:52
+#: pos_server/templates/pos_server/lock.html:56
+msgid "Sign in with a password"
+msgstr "Увійти з паролем"
+
+#: pos_server/templates/pos_server/lock.html:55
 msgid ""
 "Sign in with your password to start. After that, you can unlock this "
 "register with your 4-digit PIN."
@@ -26433,11 +26492,7 @@ msgstr ""
 "Щоб почати, увійдіть із паролем. Після цього ви зможете розблоковувати цю "
 "касу своїм 4-значним PIN."
 
-#: pos_server/templates/pos_server/lock.html:52
-msgid "Sign in with a password"
-msgstr "Увійти з паролем"
-
-#: pos_server/templates/pos_server/lock.html:57
+#: pos_server/templates/pos_server/lock.html:61
 #: team/templates/team/clock.html:85
 msgid "Forgot your PIN? Ask a manager"
 msgstr "Забули PIN? Зверніться до менеджера"
@@ -27034,29 +27089,29 @@ msgstr ""
 msgid "Talk to the team"
 msgstr "Говорити з командою"
 
-#: pos_server/templates/pos_server/register.html:603
+#: pos_server/templates/pos_server/register.html:604
 msgid "Play on this register"
 msgstr "Відтворювати на цій касі"
 
-#: pos_server/templates/pos_server/register.html:603
+#: pos_server/templates/pos_server/register.html:604
 msgid "Hear people talking and order calls on this channel."
 msgstr "Чути, хто говорить, і виклики замовлень у цьому каналі."
 
-#: pos_server/templates/pos_server/register.html:611
+#: pos_server/templates/pos_server/register.html:612
 msgid "e.g. Fresh cardamom buns just came out of the oven"
 msgstr "напр., Щойно з печі — свіжі булочки з кардамоном"
 
-#: pos_server/templates/pos_server/register.html:614
+#: pos_server/templates/pos_server/register.html:615
 msgid "No voice or text channels yet: add them on the admin’s Channels page."
 msgstr ""
 "Голосових і текстових каналів ще немає: додайте їх на сторінці «Канали» в "
 "адмінці."
 
-#: pos_server/templates/pos_server/register.html:622
+#: pos_server/templates/pos_server/register.html:624
 msgid "Scan the barcode"
 msgstr "Скануйте штрихкод"
 
-#: pos_server/templates/pos_server/register.html:627
+#: pos_server/templates/pos_server/register.html:629
 msgid "Camera"
 msgstr "Камера"
 

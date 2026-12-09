@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HTTPS only: the register and Square's credentials never travel in clear text -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

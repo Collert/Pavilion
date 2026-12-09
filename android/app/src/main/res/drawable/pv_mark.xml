@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pavilion's mark flipped for dark panels: an amber tile with a green cloche (static/pavilion/pavilion.svg) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp" android:viewportWidth="64" android:viewportHeight="64">
+    <path android:fillColor="#F4A93B" android:pathData="M18,0H46A18,18 0,0 1,64 18V46A18,18 0,0 1,46 64H18A18,18 0,0 1,0 46V18A18,18 0,0 1,18 0Z" />
+    <path android:fillColor="#1F4A3A" android:pathData="M32,19.5m-3.2,0a3.2,3.2 0,1 1,6.4 0a3.2,3.2 0,1 1,-6.4 0" />
+    <path android:fillColor="#1F4A3A" android:pathData="M12,42.5A20,18.5 0,0 1,52 42.5Z" />
+    <path android:strokeColor="#F4A93B" android:strokeWidth="2.6" android:strokeLineCap="round" android:pathData="M19.5,37.5A13.5,12 0,0 1,26.5 29" />
+    <path android:strokeColor="#1F4A3A" android:strokeWidth="4.5" android:strokeLineCap="round" android:pathData="M9,47.5H55" />
+</vector>

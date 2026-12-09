@@ -490,6 +490,11 @@ def card_checkout(request):
             return JsonResponse({"message": _("Card x%(last4)s no longer has enough balance for $%(amount)s.") % {
                 "last4": str(number)[-4:], "amount": part}}, status=402)
     device = current_device(request)
+    if body.get("tap"):  # the register is a phone in the Pavilion POS app: it takes the card itself (docs/pos-bridge.md)
+        checkout = square.start_tap_checkout(device, amount, request.user)
+        return JsonResponse({"checkoutId": checkout.checkout_id, "status": checkout.status, "tap": {
+            "amountCents": to_cents(amount), "currency": square.CURRENCY, "orderId": checkout.checkout_id,
+            "idempotencyKey": checkout.checkout_id, "note": _("Pavilion register")}})
     if not square.has_terminal(device):  # no Terminal: the customer pays on their phone (a QR code for /pay/<link>)
         import segno
         summary = [{"qty": line.quantity, "title": line.item.title, "total": str(line.unit_price * line.quantity)} for line in cart.lines]
@@ -519,13 +524,20 @@ def card_status(request, checkout_id):
     """
     This register's card payment (payments.TerminalCheckout), kept current by Square's webhook. The register asks
     on each "checkout" nudge. GET ?refresh=1 asks Square itself (the "Check with Square" button, for when no webhook
-    reaches us); POST {"op": "cancel"} stops it on the Terminal.
+    reaches us); POST {"op": "cancel"} stops it on the Terminal. Tap to Pay: POST {"op": "verify", "paymentId"} records the
+    payment the phone took once Square confirms it (payments.square.verify_tap).
     """
     row = TerminalCheckout.objects.filter(checkout_id=checkout_id, register=current_device(request)).first()
     if row is None:
         return JsonResponse({"message": _("That card payment wasn't started on this register.")}, status=404)
     try:
-        if request.method == "POST" and json.loads(request.body or "{}").get("op") == "cancel":
+        op = json.loads(request.body or "{}") if request.method == "POST" else {}
+        if op.get("op") == "verify":
+            try:
+                row = square.verify_tap(row, op.get("paymentId"))
+            except square.SquareError as e:
+                return JsonResponse({**checkout_json(row), "message": str(e)}, status=409)
+        elif op.get("op") == "cancel":
             row = square.cancel_checkout(row)
         elif request.GET.get("refresh") and not row.finished:
             row = square.refresh_checkout(row)

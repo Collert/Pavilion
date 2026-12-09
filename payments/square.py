@@ -8,6 +8,10 @@ or refresh_device_code, finishes it). A card payment starts a TerminalCheckout o
 "checkout", and the register asks for its own checkout. Nothing is kept in process memory or under global cache
 keys, so any number of registers and workers can take card payments at once. Placing the order claims the
 checkout (claim_checkout): this register's, completed, for that amount, used once.
+
+Tap to Pay (a register running in the Pavilion POS Android app, docs/pos-bridge.md): the phone takes the card itself
+with Square's Mobile Payments SDK, using a TerminalCheckout's id as the payment's reference id (start_tap_checkout);
+the register sends back the payment id and verify_tap checks it with Square before the checkout completes.
 """
 import logging
 import uuid
@@ -224,8 +228,86 @@ def charge_phone(row, card_token: str) -> TerminalCheckout:
     return row
 
 
+# ---------- Tap to Pay: the register is a phone in the Pavilion POS Android app (docs/pos-bridge.md) ----------
+
+CURRENCY = "CAD"  # what every register payment is taken in (the pilot is in Canada)
+
+
+def start_tap_checkout(register, amount: Decimal, user=None) -> TerminalCheckout:
+    """A card payment the phone running the register takes itself, with Square's Mobile Payments SDK. Its
+    checkout_id is the payment's reference id at Square, so the payment can be checked against it (verify_tap)."""
+    import secrets
+    return TerminalCheckout.objects.create(checkout_id=f"tap-{secrets.token_urlsafe(16)}", kind=TerminalCheckout.TAP, register=register,
+                                           amount=amount, status=TerminalCheckout.PENDING, started_by=user)
+
+
+def _tap_problem(row, payment: dict):
+    """Why a Square payment can't count for this Tap to Pay checkout, or "" when it can."""
+    money = payment.get("amount_money") or {}
+    if payment.get("status") != "COMPLETED":
+        return f"status {payment.get('status')}"
+    if money.get("amount") != to_cents(row.amount) or money.get("currency") != CURRENCY:
+        return f"amount {money.get('amount')} {money.get('currency')}, expected {to_cents(row.amount)} {CURRENCY}"
+    if payment.get("reference_id") != row.checkout_id:
+        return f"reference {payment.get('reference_id')!r}"
+    if location_id() and payment.get("location_id") != location_id():
+        return f"location {payment.get('location_id')}"
+    return ""
+
+
+def verify_tap(row, payment_id: str) -> TerminalCheckout:
+    """
+    The phone says Square took the card: never trust that alone. Ask Square's Payments API for the payment and complete
+    the checkout only if it's COMPLETED, for this checkout's amount in CAD, with this checkout as its reference id, at our
+    location, and not already counted for another checkout. Idempotent: the same payment again answers the same row.
+    Raises SquareError with a message for the cashier.
+    """
+    payment_id = str(payment_id or "").strip()
+    if not payment_id or len(payment_id) > 64:
+        raise SquareError(_("The phone didn't say which payment it took."))
+    with transaction.atomic():
+        row = TerminalCheckout.objects.select_for_update().get(pk=row.pk)
+        if row.kind != TerminalCheckout.TAP:
+            raise SquareError(_("That card payment wasn't taken with Tap to Pay."))
+        if row.status == TerminalCheckout.COMPLETED:
+            if row.payment_id == payment_id:
+                return row  # a retry, or the page asking twice
+            raise SquareError(_("This card payment was already recorded."))
+        if row.status == TerminalCheckout.CANCELED:
+            raise SquareError(_("This card payment was canceled. Refund it in Square if the card was charged."))
+        if TerminalCheckout.objects.filter(payment_id=payment_id).exists():
+            raise SquareError(_("That payment was already used for another order."))
+        result = square_client.payments.get_payment(payment_id)
+        if not result.is_success():
+            raise SquareError(_("Square doesn't know that payment."))
+        problem = _tap_problem(row, result.body.get("payment") or {})
+        if problem:
+            logger.warning("Tap to Pay payment %s doesn't match checkout %s: %s", payment_id, row.checkout_id, problem)
+            raise SquareError(_("Square's record of that payment doesn't match this order. Check it in Square before trying again."))
+        row.status, row.payment_id, row.payment_ids = TerminalCheckout.COMPLETED, payment_id, [payment_id]
+        row.save(update_fields=["status", "payment_id", "payment_ids", "updated_at"])
+    publish("checkout")
+    return row
+
+
+def find_tap_payment(row) -> TerminalCheckout:
+    """"Check with Square" for a Tap to Pay checkout (the register reloaded while the phone was taking the card): look
+    for a completed payment with this checkout as its reference id and record it (verify_tap)."""
+    import datetime
+    begin = (row.created_at - datetime.timedelta(minutes=1)).isoformat()
+    result = square_client.payments.list_payments(begin_time=begin, location_id=location_id() or None, sort_order="ASC", limit=100)
+    if not result.is_success():
+        raise SquareError(result.errors)
+    for payment in result.body.get("payments") or []:
+        if payment.get("reference_id") == row.checkout_id and payment.get("status") == "COMPLETED":
+            return verify_tap(row, payment["id"])
+    return row
+
+
 def refresh_checkout(row) -> TerminalCheckout:
     """Ask Square for a checkout's status (when the register checks and no webhook reached us)."""
+    if row.kind == TerminalCheckout.TAP:
+        return find_tap_payment(row) if not row.finished else row
     if row.kind == TerminalCheckout.PHONE:
         if phone_expired(row):
             row.status = TerminalCheckout.CANCELED
@@ -241,7 +323,7 @@ def cancel_checkout(row) -> TerminalCheckout:
     """Stop a checkout on the Terminal (the cashier pressed Cancel)."""
     if row.finished:
         return row
-    if row.kind == TerminalCheckout.PHONE:
+    if row.kind in (TerminalCheckout.PHONE, TerminalCheckout.TAP):  # nothing to stop at Square: only the row changes
         with transaction.atomic():
             row = TerminalCheckout.objects.select_for_update().get(pk=row.pk)
             if not row.finished:  # the phone may have paid a moment ago: then it stays paid

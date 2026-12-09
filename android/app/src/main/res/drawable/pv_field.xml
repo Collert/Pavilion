@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape><solid android:color="@color/pavilion_surface" /><stroke android:width="2dp" android:color="@color/pavilion_danger" /><corners android:radius="20dp" /></shape>
+    </item>
+    <item android:state_focused="true">
+        <shape><solid android:color="@color/pavilion_surface" /><stroke android:width="2dp" android:color="@color/pavilion_green" /><corners android:radius="20dp" /></shape>
+    </item>
+    <item>
+        <shape><solid android:color="@color/pavilion_soft" /><corners android:radius="20dp" /></shape>
+    </item>
+</selector>

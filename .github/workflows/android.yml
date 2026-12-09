@@ -1,0 +1,107 @@
+# The Pavilion POS Android app (android/). Runs only when android/ (or this file) changes, and on tags android-v*.
+# - Every change: unit tests and a debug build.
+# - A tag like android-v1.2.0: a release APK signed with the keystore from the repository's secrets, attached to a
+#   GitHub Release. Pavilion's /pos-app/version.json reads the newest release, and the app offers it to staff phones.
+# Setting up the secrets: android/README.md, "Release signing". (GitHub doesn't apply path filters to tag pushes, so
+# every android-v* tag builds a release.)
+name: Android app
+
+on:
+  push:
+    branches: ["**"]
+    paths: ["android/**", ".github/workflows/android.yml"]
+    tags: ["android-v*"]
+  pull_request:
+    paths: ["android/**", ".github/workflows/android.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Unit tests
+        run: ./gradlew --no-daemon :app:testDebugUnitTest
+
+      - name: Debug build
+        if: ${{ !startsWith(github.ref, 'refs/tags/android-v') }}
+        run: ./gradlew --no-daemon :app:assembleDebug
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/android-v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # to create the GitHub Release
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Version from the tag
+        id: version
+        run: |
+          version="${GITHUB_REF_NAME#android-v}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Tags look like android-v1.2.3, not $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Keystore from secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "The ANDROID_KEYSTORE_BASE64 secret isn't set: see android/README.md" >&2
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+
+      - name: Signed release APK
+        env:
+          PAVILION_KEYSTORE: ${{ runner.temp }}/release.jks
+          PAVILION_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          PAVILION_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          PAVILION_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          ./gradlew --no-daemon :app:assembleRelease -PpavilionVersion=${{ steps.version.outputs.version }}
+          apk="pavilion-pos-${{ steps.version.outputs.version }}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/$apk"
+          # Refuse to publish an unsigned APK, and print the certificate's SHA-256 (what Square needs)
+          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          "$apksigner" verify --print-certs "$RUNNER_TEMP/$apk" | tee "$RUNNER_TEMP/certs.txt"
+          grep -q "SHA-256" "$RUNNER_TEMP/certs.txt"
+          rm -f "$PAVILION_KEYSTORE"
+
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/pavilion-pos-${{ steps.version.outputs.version }}.apk" \
+            --title "Pavilion POS ${{ steps.version.outputs.version }}" --generate-notes
