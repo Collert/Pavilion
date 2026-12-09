@@ -1312,7 +1312,7 @@ the admin (or Store info, to restart for a new time zone).
 ### Local dev (Windows)
 
 - Use **`venv/`**. `venv\Scripts\python manage.py runserver` (ASGI via daphne), then `http://127.0.0.1:8000/apps/`.
-- Fresh database: `manage.py migrate` then `manage.py seed_demo` (admin/admin, cashier/cashier, courier/courier, customer/customer).
+- Fresh database: `manage.py seed_demo`, which runs `migrate` first (admin/admin, cashier/cashier, courier/courier, customer/customer).
 - Tests: `manage.py test` (Square and listmonk are mocked). `pip install -r requirements-dev.txt` adds `fakeredis` for the Redis broker test.
 - `start.bat` / `start.sh` start ngrok and pass its domain to Django via `EXTRA_HOSTS`. This exposes a DEBUG server; don't leave it running.
 - Translations: `makemessages -l uk -l zh_HK` and `makemessages -d djangojs -l uk -l zh_HK` (the project's

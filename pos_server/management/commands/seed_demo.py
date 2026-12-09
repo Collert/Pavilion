@@ -1,7 +1,7 @@
 """
 Fill an empty database with demo data for local development and testing.
 
-    python manage.py seed_demo            # refuses if there are already orders or dishes
+    python manage.py seed_demo            # runs migrate first; refuses if there are already orders or dishes
     python manage.py seed_demo --force    # seed anyway (adds to what's there)
 
 Creates users (admin/admin, cashier/cashier, courier/courier, customer/customer; register PINs: Alex 0000,
@@ -76,6 +76,9 @@ class Command(BaseCommand):
         self.history_days = history_days
         if not settings.DEBUG and not allow_production:
             raise CommandError("Refusing to seed demo data with DEBUG off. Pass --allow-production if you really mean it.")
+        # Bring the database up to date first, so a fresh one (or one behind the code) can be seeded in one step
+        call_command("migrate", interactive=False, verbosity=options.get("verbosity", 1),
+                     stdout=self.stdout, stderr=self.stderr)
         if not force and (Order.objects.exists() or Dish.objects.exists()):
             raise CommandError("The database already has dishes or orders. Use --force to seed anyway.")
         random.seed(42)
