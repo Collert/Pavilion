@@ -342,4 +342,21 @@ Django 6.0's serializer started ending output with a newline, and it's an inject
 
 - Solo project. Current work is on `fix-all-problems-for-real`. **Don't create new branches unless asked.**
 - Commit each fix as its own commit with a descriptive message; **don't push unless asked**.
+
+## Commits and releases
+
+Releases are made by Release Please (`.github/workflows/release-please.yml`) from commit messages, so every commit on
+`main` must start with a [Conventional Commits](https://www.conventionalcommits.org/) type. The scope is the part of
+Pavilion it touches, the way messages used to start with "Register:":
+
+- `feat(register): take cards with Tap to Pay` - something new a user can see or use (minor: 2.2.0 → 2.3.0)
+- `fix(kds): orders no longer stick after swipe-away` - a bug fix (patch: 2.2.0 → 2.2.1)
+- `feat(admin)!: …` plus a `BREAKING CHANGE: <what the person upgrading has to do>` line in the body - an upgrade that
+  needs manual work: a migration that isn't automatic, a renamed or removed env setting, a removed feature, a changed
+  API other apps use (major: 2.x → 3.0.0)
+- `chore:`, `docs:`, `refactor:`, `style:`, `test:`, `ci:`, `build:`, `perf:` - no release on their own
+
+The description after the colon is what goes into the CHANGELOG, so write it for the people running Pavilion.
+Changes only under `android/` release the Pavilion POS app (tags `android-v*`), everything else releases the web app
+(tags `v*`). Never edit `version.txt`, `CHANGELOG.md` or `.release-please-manifest.json` by hand.
 - The three `origin/copilot/*` branches are superseded by the overhaul; `stash@{0}` (menu fonts/styles) is unapplied.

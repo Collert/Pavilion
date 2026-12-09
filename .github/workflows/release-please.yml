@@ -1,0 +1,37 @@
+# Keeps a "Release PR" open on main. Merging it bumps the version, updates CHANGELOG.md and tags the release:
+# v2.3.0 for the web app, android-v1.1.0 for the Pavilion POS app (android/). The version comes from commit messages
+# (feat: = minor, fix: = patch, feat!: or "BREAKING CHANGE:" = major); see "Commits and releases" in CLAUDE.md.
+# Repo setting needed once: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+name: Release Please
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    outputs:
+      android_release: ${{ steps.release.outputs['android--release_created'] }}
+      android_tag: ${{ steps.release.outputs['android--tag_name'] }}
+    steps:
+      - uses: googleapis/release-please-action@v4
+        id: release
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  # A tag made with the workflow's own token doesn't start other workflows, so the signed APK is built from here.
+  android-apk:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.android_release == 'true' }}
+    uses: ./.github/workflows/android.yml
+    with:
+      tag: ${{ needs.release-please.outputs.android_tag }}
+    secrets: inherit
+    permissions:
+      contents: write
