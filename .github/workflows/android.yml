@@ -31,7 +31,11 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      # The runner already has the SDK; ask only for platform-tools (the action's default also asks for the old
+      # "tools" package, which Google removed, and the step failed). Gradle installs the platform it needs.
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - uses: gradle/actions/setup-gradle@v4
 
@@ -59,7 +63,11 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      # The runner already has the SDK; ask only for platform-tools (the action's default also asks for the old
+      # "tools" package, which Google removed, and the step failed). Gradle installs the platform it needs.
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - uses: gradle/actions/setup-gradle@v4
 
