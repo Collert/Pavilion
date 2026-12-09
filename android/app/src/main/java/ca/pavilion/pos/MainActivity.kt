@@ -97,6 +97,7 @@ class MainActivity : AppCompatActivity() {
             domStorageEnabled = true
             mediaPlaybackRequiresUserGesture = false  // the register's sounds and the Talk button
             userAgentString = "$userAgentString ${Http.userAgentSuffix()}"
+            Http.browserUserAgent = userAgentString  // the app's own requests with the WebView's cookies look the same
         }
         CookieManager.getInstance().setAcceptCookie(true)  // persistent: staff stay signed in
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
