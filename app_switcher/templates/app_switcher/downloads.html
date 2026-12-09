@@ -1,0 +1,129 @@
+{% extends "pos_server/staff_layout.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Downloads" %} · Pavilion{% endblock %}
+{% block head %}<link href="{% static 'app_switcher/downloads.css' %}" rel="stylesheet">{% endblock %}
+
+{% block rail %}{% endblock %}
+
+{% block body %}
+<main class="dl-main">
+    <header class="dl-header">
+        <a class="icon-btn dl-back" href="{% url 'app_switcher_index' %}" aria-label="{% trans 'Back to the apps' %}">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5 M11 6l-6 6 6 6"></path></svg>
+        </a>
+        <div>
+            <div class="overline">Pavilion</div>
+            <h1 class="dl-title">{% trans "Downloads" %}</h1>
+        </div>
+    </header>
+
+    {# The Android POS app: the newest android-v* release on GitHub (payments/pos_app.py) #}
+    <section class="dl-card" aria-labelledby="dl-pos">
+        <div class="dl-card-head">
+            <span class="dl-icon" style="background: #1F4A3A; color: #F4A93B">
+                <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M11 18h2 M9 9a4 4 0 0 1 6 0 M10.5 11a2 2 0 0 1 3 0"></path></svg>
+            </span>
+            <div class="grow">
+                <h2 class="dl-name" id="dl-pos">{% trans "Pavilion POS for Android" %}</h2>
+                <p class="dl-desc">{% trans "The register as a phone app that takes cards itself with Square Tap to Pay. For staff phones." %}</p>
+            </div>
+        </div>
+        {% if release.apkUrl %}
+        <div class="dl-body">
+            <div class="dl-main-col">
+                <div class="dl-facts">
+                    <span class="dl-pill">{% blocktrans with version=release.versionName %}Version {{ version }}{% endblocktrans %}</span>
+                    {% if release.published %}<span class="dl-pill">{{ release.published|date:"M j, Y" }}</span>{% endif %}
+                    {% if release.size %}<span class="dl-pill">{{ release.size|filesizeformat }}</span>{% endif %}
+                </div>
+                <a class="btn btn-primary dl-get" href="{{ release.apkUrl }}" download>
+                    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12 M7 10l5 5 5-5 M5 21h14"></path></svg>
+                    {% trans "Download the APK" %}
+                </a>
+                <h3 class="dl-steps-title">{% trans "Install it" %}</h3>
+                <ol class="dl-steps">
+                    <li>{% trans "Open this page on the phone and tap Download the APK (or scan the code with the phone's camera)." %}</li>
+                    <li>{% trans "Open the downloaded file. Android asks to allow installing apps from your browser: tap Settings, turn on Allow from this source, then go back and tap Install." %}</li>
+                    <li>{% trans "If Play Protect warns about an unknown app, tap More details, then Install anyway." %}</li>
+                    <li>{% blocktrans %}Open Pavilion POS and type this server's address: <strong>{{ server }}</strong>{% endblocktrans %}</li>
+                    <li>{% trans "Set the phone up as a device when Pavilion asks, sign in, and allow the permissions it asks for." %}</li>
+                </ol>
+                <p class="dl-note">{% trans "Needs Android 9 or newer. To take cards with Tap to Pay, the phone needs NFC turned on and Developer options turned off. The app checks for updates by itself." %}</p>
+                {% if release.page %}<a class="dl-link" href="{{ release.page }}" target="_blank" rel="noopener">{% trans "What's new in this version" %}</a>{% endif %}
+            </div>
+            <figure class="dl-qr">
+                <img src="{{ apk_qr }}" alt="{% trans 'QR code for the APK download' %}" width="200" height="200">
+                <figcaption>{% trans "Scan with the phone" %}</figcaption>
+            </figure>
+        </div>
+        {% else %}
+        <p class="dl-empty">{% trans "No version has been released yet. Once one is published on GitHub, it shows up here." %}</p>
+        {% endif %}
+    </section>
+
+    {# The courier app: a web app (deliveries) installed from the browser #}
+    <section class="dl-card" aria-labelledby="dl-courier">
+        <div class="dl-card-head">
+            <span class="dl-icon" style="background: #E6ECE8; color: #1F4A3A">
+                <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h12l-1 11H9z M11 9V7.5a3 3 0 0 1 6 0V9 M2 12h4 M3 16h4"></path></svg>
+            </span>
+            <div class="grow">
+                <h2 class="dl-name" id="dl-courier">{% trans "Courier app" %}</h2>
+                <p class="dl-desc">{% trans "For couriers: take delivery orders to the door, with directions and notifications. Installs from the browser, nothing to download." %}</p>
+            </div>
+        </div>
+        <div class="dl-body">
+            <div class="dl-main-col">
+                <a class="btn btn-dark dl-get" href="{{ courier_url }}">{% trans "Open the courier app" %}</a>
+                <div class="dl-platforms">
+                    <div>
+                        <h3 class="dl-steps-title">{% trans "Android (Chrome)" %}</h3>
+                        <ol class="dl-steps">
+                            <li>{% trans "Open the courier app in Chrome and sign in." %}</li>
+                            <li>{% trans "Tap the ⋮ menu, then Install app (or Add to Home screen)." %}</li>
+                            <li>{% trans "Open it from the home screen and allow notifications." %}</li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h3 class="dl-steps-title">{% trans "iPhone (Safari)" %}</h3>
+                        <ol class="dl-steps">
+                            <li>{% trans "Open the courier app in Safari and sign in." %}</li>
+                            <li>{% trans "Tap Share, then Add to Home Screen." %}</li>
+                            <li>{% trans "Open it from the home screen (notifications only work from there) and allow notifications." %}</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            <figure class="dl-qr">
+                <img src="{{ courier_qr }}" alt="{% trans 'QR code for the courier app' %}" width="200" height="200">
+                <figcaption>{% trans "Scan with the phone" %}</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    {# The store app: for customers; its own page explains installing #}
+    <section class="dl-card" aria-labelledby="dl-store">
+        <div class="dl-card-head">
+            <span class="dl-icon" style="background: #FDEBD0; color: #8A4B00">
+                <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9 M4 9h16v11H4z M4 9a3 3 0 0 0 5.3 1.9A3 3 0 0 0 12 12a3 3 0 0 0 2.7-1.1A3 3 0 0 0 20 9 M10 20v-5h4v5"></path></svg>
+            </span>
+            <div class="grow">
+                <h2 class="dl-name" id="dl-store">{% trans "Store app" %}</h2>
+                <p class="dl-desc">{% trans "For customers: the online store on their home screen, with order notifications. Share this link or code with them." %}</p>
+            </div>
+        </div>
+        <div class="dl-body">
+            <div class="dl-main-col">
+                <a class="btn dl-get" href="{{ store_url }}" target="_blank" rel="noopener">{% trans "Open the store's install page" %}</a>
+                <p class="dl-note">{% trans "That page walks customers through installing on Android and iPhone." %}</p>
+                <code class="dl-url">{{ store_url }}</code>
+            </div>
+            <figure class="dl-qr">
+                <img src="{{ store_qr }}" alt="{% trans 'QR code for the store app' %}" width="200" height="200">
+                <figcaption>{% trans "For customers to scan" %}</figcaption>
+            </figure>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pavilion\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 18:11-0700\n"
+"POT-Creation-Date: 2026-12-08 19:38-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Pavilion\n"
 "Language-Team: Ukrainian\n"
@@ -3171,7 +3171,7 @@ msgstr "Сер. час чека"
 #: admin_portal/orders.py:267 admin_portal/team.py:8
 #: admin_portal/templates/admin_portal/discounts.html:40
 #: admin_portal/templates/admin_portal/giftdesigns.html:141
-#: admin_portal/templates/admin_portal/orders.html:47 app_switcher/views.py:14
+#: admin_portal/templates/admin_portal/orders.html:47 app_switcher/views.py:17
 #: pos_server/register.py:217 pos_server/register.py:703
 #: pos_server/register.py:709 pos_server/templates/pos_server/pair_pos.html:22
 #: pos_server/templates/pos_server/register.html:4
@@ -3186,14 +3186,14 @@ msgid "Kitchen display"
 msgstr "Кухонний екран"
 
 #: admin_portal/devices.py:24
-#: admin_portal/templates/admin_portal/shifts.html:145 app_switcher/views.py:31
+#: admin_portal/templates/admin_portal/shifts.html:145 app_switcher/views.py:34
 #: pos_server/templates/pos_server/lock.html:62
 #: team/templates/team/clock.html:9 team/templates/team/clock.html:21
 #: team/templates/team/clock.html:51 team/templates/team/clock.html:54
 msgid "Time clock"
 msgstr "Облік часу"
 
-#: admin_portal/devices.py:24 app_switcher/views.py:23
+#: admin_portal/devices.py:24 app_switcher/views.py:26
 #: pos_server/templates/pos_server/drawer.html:4
 #: pos_server/templates/pos_server/drawer.html:11
 #: pos_server/templates/pos_server/drawer.html:99
@@ -3201,7 +3201,7 @@ msgstr "Облік часу"
 msgid "Cash drawer"
 msgstr "Касова шухляда"
 
-#: admin_portal/devices.py:25 app_switcher/views.py:18
+#: admin_portal/devices.py:25 app_switcher/views.py:21
 #: inventory/templates/inventory/cookery/base.html:11
 #: inventory/templates/inventory/cookery/base.html:15
 #: inventory/templates/inventory/cookery/home.html:8 users/access.py:20
@@ -6324,7 +6324,7 @@ msgstr "Події"
 #: admin_portal/nav.py:38 admin_portal/templates/admin_portal/screen.html:8
 #: admin_portal/templates/admin_portal/screen.html:21
 #: admin_portal/templates/admin_portal/screens.html:7
-#: admin_portal/templates/admin_portal/screens.html:15 app_switcher/views.py:27
+#: admin_portal/templates/admin_portal/screens.html:15 app_switcher/views.py:30
 #: screens/templates/screens/index.html:7
 #: screens/templates/screens/index.html:15
 #: screens/templates/screens/index.html:21
@@ -6335,7 +6335,7 @@ msgstr "Екрани"
 
 #: admin_portal/nav.py:39 admin_portal/templates/admin_portal/audio.html:8
 #: admin_portal/templates/admin_portal/audio.html:20
-#: admin_portal/templates/admin_portal/audio.html:37 app_switcher/views.py:29
+#: admin_portal/templates/admin_portal/audio.html:37 app_switcher/views.py:32
 #: audio/templates/audio/base.html:9 audio/templates/audio/base.html:13
 #: audio/templates/audio/base.html:17 audio/templates/audio/base.html:39
 #: audio/templates/audio/base.html:40 users/access.py:24
@@ -12600,7 +12600,7 @@ msgstr "Редагувати в компоненті"
 #: admin_portal/templates/admin_portal/dish.html:246
 #: admin_portal/templates/admin_portal/requests.html:37
 #: admin_portal/templates/admin_portal/requests.html:91
-#: app_switcher/views.py:21 inventory/templates/inventory/availability.html:4
+#: app_switcher/views.py:24 inventory/templates/inventory/availability.html:4
 #: inventory/templates/inventory/availability_panel.html:13
 #: online_store/work.py:386
 #: pos_server/templates/pos_server/order-marking.html:114 users/access.py:21
@@ -14184,7 +14184,7 @@ msgstr ""
 "показуються так, як ви їх ввели."
 
 #: admin_portal/templates/admin_portal/layout.html:15
-#: admin_portal/templates/admin_portal/rail.html:5 app_switcher/views.py:35
+#: admin_portal/templates/admin_portal/rail.html:5 app_switcher/views.py:40
 #: users/access.py:25
 msgid "Admin"
 msgstr "Адмінпанель"
@@ -17967,6 +17967,202 @@ msgstr "Спершу дайте закладу назву."
 msgid "%(name)s is live on your online store"
 msgstr "%(name)s тепер працює у вашому онлайн-магазині"
 
+#: app_switcher/templates/app_switcher/downloads.html:4
+#: app_switcher/templates/app_switcher/downloads.html:17
+#: app_switcher/views.py:36
+msgid "Downloads"
+msgstr "Завантаження"
+
+#: app_switcher/templates/app_switcher/downloads.html:12
+msgid "Back to the apps"
+msgstr "Назад до застосунків"
+
+#: app_switcher/templates/app_switcher/downloads.html:28
+msgid "Pavilion POS for Android"
+msgstr "Pavilion POS для Android"
+
+#: app_switcher/templates/app_switcher/downloads.html:29
+msgid ""
+"The register as a phone app that takes cards itself with Square Tap to Pay. "
+"For staff phones."
+msgstr ""
+"Каса як застосунок на телефоні, що сам приймає картки через Square Tap to "
+"Pay. Для телефонів працівників."
+
+#: app_switcher/templates/app_switcher/downloads.html:36
+#, python-format
+msgid "Version %(version)s"
+msgstr "Версія %(version)s"
+
+#: app_switcher/templates/app_switcher/downloads.html:42
+msgid "Download the APK"
+msgstr "Завантажити APK"
+
+#: app_switcher/templates/app_switcher/downloads.html:44
+msgid "Install it"
+msgstr "Як встановити"
+
+#: app_switcher/templates/app_switcher/downloads.html:46
+msgid ""
+"Open this page on the phone and tap Download the APK (or scan the code with "
+"the phone's camera)."
+msgstr ""
+"Відкрийте цю сторінку на телефоні й натисніть «Завантажити APK» (або "
+"відскануйте код камерою телефона)."
+
+#: app_switcher/templates/app_switcher/downloads.html:47
+msgid ""
+"Open the downloaded file. Android asks to allow installing apps from your "
+"browser: tap Settings, turn on Allow from this source, then go back and tap "
+"Install."
+msgstr ""
+"Відкрийте завантажений файл. Android попросить дозволити встановлення "
+"застосунків із браузера: натисніть «Налаштування», увімкніть «Дозволити з "
+"цього джерела», поверніться й натисніть «Встановити»."
+
+#: app_switcher/templates/app_switcher/downloads.html:48
+msgid ""
+"If Play Protect warns about an unknown app, tap More details, then Install "
+"anyway."
+msgstr ""
+"Якщо Play Protect попереджає про невідомий застосунок, натисніть "
+"«Докладніше», потім «Усе одно встановити»."
+
+#: app_switcher/templates/app_switcher/downloads.html:49
+#, python-format
+msgid ""
+"Open Pavilion POS and type this server's address: <strong>%(server)s</strong>"
+msgstr ""
+"Відкрийте Pavilion POS і введіть адресу цього сервера: <strong>%(server)s</"
+"strong>"
+
+#: app_switcher/templates/app_switcher/downloads.html:50
+msgid ""
+"Set the phone up as a device when Pavilion asks, sign in, and allow the "
+"permissions it asks for."
+msgstr ""
+"Налаштуйте телефон як пристрій, коли Pavilion попросить, увійдіть і надайте "
+"дозволи, які він запитує."
+
+#: app_switcher/templates/app_switcher/downloads.html:52
+msgid ""
+"Needs Android 9 or newer. To take cards with Tap to Pay, the phone needs NFC "
+"turned on and Developer options turned off. The app checks for updates by "
+"itself."
+msgstr ""
+"Потрібен Android 9 або новіший. Щоб приймати картки через Tap to Pay, на "
+"телефоні має бути увімкнено NFC і вимкнено параметри розробника. Застосунок "
+"сам перевіряє оновлення."
+
+#: app_switcher/templates/app_switcher/downloads.html:53
+msgid "What's new in this version"
+msgstr "Що нового в цій версії"
+
+#: app_switcher/templates/app_switcher/downloads.html:56
+msgid "QR code for the APK download"
+msgstr "QR-код для завантаження APK"
+
+#: app_switcher/templates/app_switcher/downloads.html:57
+#: app_switcher/templates/app_switcher/downloads.html:100
+msgid "Scan with the phone"
+msgstr "Відскануйте телефоном"
+
+#: app_switcher/templates/app_switcher/downloads.html:61
+msgid ""
+"No version has been released yet. Once one is published on GitHub, it shows "
+"up here."
+msgstr ""
+"Ще не випущено жодної версії. Щойно її опублікують на GitHub, вона з’явиться "
+"тут."
+
+#: app_switcher/templates/app_switcher/downloads.html:72
+msgid "Courier app"
+msgstr "Застосунок кур'єра"
+
+#: app_switcher/templates/app_switcher/downloads.html:73
+msgid ""
+"For couriers: take delivery orders to the door, with directions and "
+"notifications. Installs from the browser, nothing to download."
+msgstr ""
+"Для кур'єрів: доставка замовлень до дверей, з маршрутами й сповіщеннями. "
+"Встановлюється з браузера, нічого не треба завантажувати."
+
+#: app_switcher/templates/app_switcher/downloads.html:78
+msgid "Open the courier app"
+msgstr "Відкрити застосунок кур'єра"
+
+#: app_switcher/templates/app_switcher/downloads.html:81
+msgid "Android (Chrome)"
+msgstr "Android (Chrome)"
+
+#: app_switcher/templates/app_switcher/downloads.html:83
+msgid "Open the courier app in Chrome and sign in."
+msgstr "Відкрийте застосунок кур'єра в Chrome і увійдіть."
+
+#: app_switcher/templates/app_switcher/downloads.html:84
+msgid "Tap the ⋮ menu, then Install app (or Add to Home screen)."
+msgstr ""
+"Натисніть меню ⋮, потім «Установити застосунок» (або «Додати на головний "
+"екран»)."
+
+#: app_switcher/templates/app_switcher/downloads.html:85
+msgid "Open it from the home screen and allow notifications."
+msgstr "Відкрийте його з головного екрана й дозвольте сповіщення."
+
+#: app_switcher/templates/app_switcher/downloads.html:89
+msgid "iPhone (Safari)"
+msgstr "iPhone (Safari)"
+
+#: app_switcher/templates/app_switcher/downloads.html:91
+msgid "Open the courier app in Safari and sign in."
+msgstr "Відкрийте застосунок кур'єра в Safari і увійдіть."
+
+#: app_switcher/templates/app_switcher/downloads.html:92
+msgid "Tap Share, then Add to Home Screen."
+msgstr "Натисніть «Поширити», потім «На початковий екран»."
+
+#: app_switcher/templates/app_switcher/downloads.html:93
+msgid ""
+"Open it from the home screen (notifications only work from there) and allow "
+"notifications."
+msgstr ""
+"Відкрийте його з головного екрана (сповіщення працюють лише звідти) і "
+"дозвольте сповіщення."
+
+#: app_switcher/templates/app_switcher/downloads.html:99
+msgid "QR code for the courier app"
+msgstr "QR-код застосунку кур'єра"
+
+#: app_switcher/templates/app_switcher/downloads.html:112
+msgid "Store app"
+msgstr "Застосунок закладу"
+
+#: app_switcher/templates/app_switcher/downloads.html:113
+msgid ""
+"For customers: the online store on their home screen, with order "
+"notifications. Share this link or code with them."
+msgstr ""
+"Для клієнтів: онлайн-магазин на їхньому головному екрані зі сповіщеннями про "
+"замовлення. Поділіться з ними цим посиланням або кодом."
+
+#: app_switcher/templates/app_switcher/downloads.html:118
+msgid "Open the store's install page"
+msgstr "Відкрити сторінку встановлення"
+
+#: app_switcher/templates/app_switcher/downloads.html:119
+msgid "That page walks customers through installing on Android and iPhone."
+msgstr ""
+"Ця сторінка покроково пояснює клієнтам, як встановити застосунок на Android "
+"та iPhone."
+
+#: app_switcher/templates/app_switcher/downloads.html:123
+msgid "QR code for the store app"
+msgstr "QR-код застосунку закладу"
+
+#: app_switcher/templates/app_switcher/downloads.html:124
+msgid "For customers to scan"
+msgstr "Для клієнтів, щоб відсканувати"
+
 #: app_switcher/templates/app_switcher/index.html:10
 #: app_switcher/templates/app_switcher/index.html:18
 #: online_store/templates/online_store/account/notifications.html:15
@@ -17999,67 +18195,71 @@ msgstr "Заблокувати"
 msgid "Sign out"
 msgstr "Вийти"
 
-#: app_switcher/views.py:14
+#: app_switcher/views.py:17
 msgid "Ring up orders and take payment"
 msgstr "Пробивати замовлення й приймати оплату"
 
-#: app_switcher/views.py:16 users/access.py:18
+#: app_switcher/views.py:19 users/access.py:18
 msgid "Order marking"
 msgstr "Позначення замовлень"
 
-#: app_switcher/views.py:16
+#: app_switcher/views.py:19
 msgid "See station tickets and move them along"
 msgstr "Переглядати чеки станцій і просувати їх далі"
 
-#: app_switcher/views.py:18
+#: app_switcher/views.py:21
 msgid "Craft components and run transforms"
 msgstr "Готувати компоненти й виконувати перетворення"
 
-#: app_switcher/views.py:21
+#: app_switcher/views.py:24
 msgid "Turn items off or keep selling past zero"
 msgstr "Вимикати позиції або продавати понад нуль"
 
-#: app_switcher/views.py:23 users/access.py:19
+#: app_switcher/views.py:26 users/access.py:19
 msgid "Open, count and close the till"
 msgstr "Відкривати, рахувати й закривати касу"
 
-#: app_switcher/views.py:25 push/models.py:17 users/access.py:22
+#: app_switcher/views.py:28 push/models.py:17 users/access.py:22
 msgid "Deliveries"
 msgstr "Доставка"
 
-#: app_switcher/views.py:25
+#: app_switcher/views.py:28
 msgid "Courier app: take delivery orders to the door"
 msgstr "Застосунок кур'єра: доставка замовлень до дверей"
 
-#: app_switcher/views.py:27
+#: app_switcher/views.py:30
 msgid "Status boards and signage built from widgets"
 msgstr "Інформаційні табло й вивіски з віджетів"
 
-#: app_switcher/views.py:29 users/access.py:24
+#: app_switcher/views.py:32 users/access.py:24
 msgid "Music, talk and messages for the team"
 msgstr "Музика, розмови й повідомлення для команди"
 
-#: app_switcher/views.py:31
+#: app_switcher/views.py:34
 msgid "Clock in, take a break, clock out"
 msgstr "Почати зміну, піти на перерву, завершити зміну"
 
-#: app_switcher/views.py:33
+#: app_switcher/views.py:36
+msgid "Get Pavilion's apps on phones and tablets"
+msgstr "Застосунки Pavilion для телефонів і планшетів"
+
+#: app_switcher/views.py:38
 msgid "My profile"
 msgstr "Мій профіль"
 
-#: app_switcher/views.py:33
+#: app_switcher/views.py:38
 msgid "Your name, contact details and language"
 msgstr "Ваше ім'я, контакти й мова"
 
-#: app_switcher/views.py:35
+#: app_switcher/views.py:40
 msgid "Menus, staff, stations and reports"
 msgstr "Меню, персонал, станції та звіти"
 
-#: app_switcher/views.py:43
+#: app_switcher/views.py:48
 msgid "Give feedback"
 msgstr "Залишити відгук"
 
-#: app_switcher/views.py:43
+#: app_switcher/views.py:48
 msgid "Report a bug or request a feature"
 msgstr "Повідомити про помилку або запропонувати функцію"
 

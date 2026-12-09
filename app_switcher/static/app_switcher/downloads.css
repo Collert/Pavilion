@@ -1,0 +1,49 @@
+/* Downloads (app_switcher/templates/app_switcher/downloads.html): Pavilion's apps and how to install them.
+   Builds on pos_server/staff.css; a page that scrolls, unlike the other staff screens. */
+
+.app:has(> .dl-main) { height: auto; min-height: 100dvh; }
+.dl-main { flex: 1; min-width: 0; max-width: 1080px; margin-inline: auto; display: flex; flex-direction: column; gap: 14px; }
+.grow { flex: 1; min-width: 0; }
+
+.dl-header { display: flex; align-items: center; gap: 14px; padding: 10px 6px 4px; }
+.dl-back { background: var(--surface); text-decoration: none; width: 48px; height: 48px; border-radius: 24px; }
+.dl-title { margin: 2px 0 0; font-family: var(--heading); font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -.02em; }
+
+.dl-card { border-radius: 28px; background: var(--surface); padding: 26px 28px; box-shadow: var(--shadow-panel); }
+.dl-card-head { display: flex; align-items: center; gap: 16px; }
+.dl-icon { width: 64px; height: 64px; border-radius: 20px; flex: none; display: flex; align-items: center; justify-content: center; }
+.dl-name { margin: 0; font-family: var(--heading); font-size: 24px; line-height: 28px; font-weight: 700; letter-spacing: -.02em; }
+.dl-desc { margin: 4px 0 0; font-size: 15px; line-height: 21px; font-weight: 600; color: var(--muted); }
+
+.dl-body { display: flex; gap: 28px; margin-top: 20px; align-items: flex-start; }
+.dl-main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.dl-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.dl-pill { height: 32px; padding: 0 14px; border-radius: 16px; background: var(--soft); display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; }
+.dl-get { text-decoration: none; height: 60px; }
+.dl-steps-title { margin: 22px 0 8px; font-size: 14px; font-weight: 800; letter-spacing: .02em; }
+.dl-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 22px; font-weight: 600; }
+.dl-steps li::marker { color: var(--brand); font-weight: 800; }
+.dl-steps strong { font-weight: 800; color: var(--brand); word-break: break-all; }
+.dl-note { margin: 16px 0 0; padding: 12px 16px; border-radius: 18px; background: var(--mint); font-size: 14px; line-height: 20px; font-weight: 600; }
+.dl-link { margin-top: 14px; color: var(--brand); font-size: 15px; font-weight: 700; }
+.dl-empty { margin: 18px 0 0; padding: 16px 18px; border-radius: 18px; background: var(--soft); font-size: 15px; font-weight: 600; color: var(--muted); }
+.dl-platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 28px; width: 100%; }
+.dl-url { margin-top: 14px; padding: 10px 14px; border-radius: 14px; background: var(--soft); font-size: 14px; word-break: break-all; }
+
+.dl-qr { margin: 0; flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px; border-radius: 22px; background: var(--soft); }
+.dl-qr img { display: block; width: 176px; height: 176px; border-radius: 12px; }
+.dl-qr figcaption { font-size: 13px; font-weight: 700; color: var(--muted); }
+
+/* Portrait (last, so it wins): the code under the steps; phones don't need it (they're the device) */
+@media (orientation: portrait) {
+    .dl-body { flex-direction: column; }
+    .dl-qr { align-self: center; }
+}
+@media (orientation: portrait) and (max-width: 640px) {
+    .dl-card { padding: 20px; border-radius: 24px; }
+    .dl-icon { width: 52px; height: 52px; border-radius: 16px; }
+    .dl-name { font-size: 20px; line-height: 24px; }
+    .dl-get { width: 100%; }
+    .dl-platforms { grid-template-columns: minmax(0, 1fr); }
+    .dl-qr { display: none; }
+}

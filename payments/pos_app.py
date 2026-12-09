@@ -68,7 +68,10 @@ def square_credentials(request):
 
 
 def latest_release() -> dict:
-    """The newest android-v* release on GitHub with an APK: {versionCode, versionName, apkUrl, notes}, or {}."""
+    """
+    The newest android-v* release on GitHub with an APK: {versionCode, versionName, apkUrl, notes, size (bytes),
+    published (ISO time), page (the release's GitHub page)}, or {}.
+    """
     repo = getattr(settings, "POS_APP_GITHUB_REPO", "")
     if not repo:
         return {}
@@ -84,13 +87,13 @@ def latest_release() -> dict:
         name = ".".join(match.groups())
         if version_code(name) > best.get("versionCode", 0):
             best = {"versionCode": version_code(name), "versionName": name, "apkUrl": apk["browser_download_url"],
-                    "notes": (release.get("body") or "")[:2000]}
+                    "notes": (release.get("body") or "")[:2000], "size": apk.get("size") or 0,
+                    "published": release.get("published_at") or "", "page": release.get("html_url") or ""}
     return best
 
 
-@never_cache
-def version_json(request):
-    """GET /pos-app/version.json: public (the app reads it before anyone signs in, and to check a typed address)."""
+def cached_release() -> dict:
+    """latest_release(), asking GitHub at most every 10 minutes (every minute while it fails)."""
     release = cache.get(VERSION_CACHE)
     if release is None:
         try:
@@ -100,4 +103,10 @@ def version_json(request):
             logger.warning("Couldn't read the POS app's releases", exc_info=True)
             release = {}
             cache.set(VERSION_CACHE, release, 60)
-    return JsonResponse({"app": APP_ID, "versionCode": 0, **release})
+    return release
+
+
+@never_cache
+def version_json(request):
+    """GET /pos-app/version.json: public (the app reads it before anyone signs in, and to check a typed address)."""
+    return JsonResponse({"app": APP_ID, "versionCode": 0, **cached_release()})

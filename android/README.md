@@ -223,7 +223,9 @@ If the repo is private, phones can't download from GitHub Releases without signi
 
 ## 8. Install on staff phones
 
-1. On the phone, open the release's page in Chrome and download `pavilion-pos-X.Y.Z.apk`.
+1. On the phone, open Pavilion's **Downloads** page (Apps → Downloads, `/apps/downloads`) in Chrome and tap
+   *Download the APK* (on a computer, scan its QR code with the phone instead). It always offers the newest release;
+   the release's GitHub page works too.
 2. Open it. Android says Chrome isn't allowed to install apps: tap **Settings**, turn on **Allow from this source**,
    go back, and **Install**. (Settings → Apps → Special app access → Install unknown apps → Chrome, if you need to find
    it again.) Play Protect may warn about an unknown app: choose *Install anyway*.

@@ -383,6 +383,8 @@ Tap to Pay. Its own guide: `android/README.md`; the page ↔ app contract: `docs
 - **Credentials.** `payments/pos_app.py: square_credentials` (register staff, registered device, HTTPS, never
   cached) gives the app the application id and the connected account's OAuth token and location (env token in
   sandbox only). The app initializes Square's Mobile Payments SDK with the id and authorizes with the token.
+- **Downloads.** Apps → Downloads (`/apps/downloads`, `app_switcher.views.downloads`, any staff member) links the
+  newest APK with install steps and a QR code, and has install guides for the courier and store web apps.
 - **Updates.** `/pos-app/version.json` reads the newest `android-vX.Y.Z` GitHub release with an APK
   (`POS_APP_GITHUB_REPO`, cached 10 min); the app offers to download and install it (sideloaded, `PackageInstaller`).
 - **CI.** `.github/workflows/android.yml` builds and tests on `android/**` changes and, on an `android-v*` tag, builds an

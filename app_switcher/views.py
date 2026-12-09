@@ -1,8 +1,11 @@
 import uuid
+from datetime import datetime
 
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
+
+import segno
 
 from pos_server.devices import DEVICE_COOKIE, staff_required
 from pos_server.models import EligibleDevice
@@ -30,6 +33,8 @@ APPS = [
      "M4 10v4h4l5 4V6L8 10z M16 9a4 4 0 0 1 0 6 M18.5 6.5a7.5 7.5 0 0 1 0 11", "#EDE7F8", "#7A5AC8", "app.audio"),
     ("time_clock", _("Time clock"), _("Clock in, take a break, clock out"),
      "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M12 7v5l3 2", "#FFF3DD", "#8A4B00", None),
+    ("app_downloads", _("Downloads"), _("Get Pavilion's apps on phones and tablets"),
+     "M12 3v12 M7 10l5 5 5-5 M5 21h14", "#E1F0E8", "#1F4A3A", None),
     ("account_profile", _("My profile"), _("Your name, contact details and language"),
      "M12 8a3.5 3.5 0 1 0 0-.01 M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5", "#EAF0F8", "#2C4E7C", None),
     ("admin_home", _("Admin"), _("Menus, staff, stations and reports"),
@@ -70,4 +75,35 @@ def index(request):
         "apps": apps,
         "device_name": device_name(request),
         "first_name": user.first_name or user.username,
+    })
+
+
+def qr(url):
+    """An SVG QR code (an <img> src) for a link, in Pavilion's ink."""
+    return segno.make(url, error="m").svg_data_uri(scale=6, border=2, dark="#14261F", light="#FFFFFF")
+
+
+@staff_required
+def downloads(request):
+    """
+    Pavilion's apps and how to install them: the Android POS app (the newest GitHub release's APK, read through
+    payments.pos_app, cached), the courier app and the store app (both web apps installed from the browser).
+    """
+    from payments.pos_app import cached_release
+
+    release = dict(cached_release())
+    if release.get("published"):
+        try:
+            release["published"] = datetime.fromisoformat(release["published"].replace("Z", "+00:00"))
+        except ValueError:
+            release["published"] = None
+    origin = request.build_absolute_uri("/").rstrip("/")
+    courier = request.build_absolute_uri(reverse("delivery_orders"))
+    store = request.build_absolute_uri(reverse("store_install"))
+    return render(request, "app_switcher/downloads.html", {
+        "release": release,
+        "apk_qr": qr(release["apkUrl"]) if release.get("apkUrl") else None,
+        "server": origin.split("://", 1)[-1],
+        "courier_url": courier, "courier_qr": qr(courier),
+        "store_url": store, "store_qr": qr(store),
     })
