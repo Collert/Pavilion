@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pavilion's cloche (static/pavilion/pavilion.svg) in the adaptive icon's safe zone -->
+<!-- Pavilion POS: the Apps launcher's Register icon as the app's own, four rounded keys, one outlined as if pressed.
+     Amber on Pavilion's green (the adaptive icon's background), inside the 66-unit safe zone. Also the themed
+     (monochrome) icon: Android tints it, so only its shapes matter. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group android:translateX="18.8" android:translateY="18.8" android:scaleX="1.1" android:scaleY="1.1">
-        <path android:fillColor="#F4A93B" android:pathData="M32,19.5m-3.2,0a3.2,3.2 0,1 1,6.4 0a3.2,3.2 0,1 1,-6.4 0" />
-        <path android:fillColor="#F4A93B" android:pathData="M12,42.5A20,18.5 0,0 1,52 42.5Z" />
-        <path android:strokeColor="#1F4A3A" android:strokeWidth="2.6" android:strokeLineCap="round"
-            android:pathData="M19.5,37.5A13.5,12 0,0 1,26.5 29" />
-        <path android:strokeColor="#F4A93B" android:strokeWidth="4.5" android:strokeLineCap="round"
-            android:pathData="M9,47.5H55" />
-    </group>
+    <path android:fillColor="#F4A93B" android:pathData="M37.06,31.01H45.53A6.05,6.05 0 0 1 51.58,37.06V45.53A6.05,6.05 0 0 1 45.53,51.58H37.06A6.05,6.05 0 0 1 31.01,45.53V37.06A6.05,6.05 0 0 1 37.06,31.01Z M62.47,31.01H70.94A6.05,6.05 0 0 1 76.99,37.06V45.53A6.05,6.05 0 0 1 70.94,51.58H62.47A6.05,6.05 0 0 1 56.42,45.53V37.06A6.05,6.05 0 0 1 62.47,31.01Z M37.06,56.42H45.53A6.05,6.05 0 0 1 51.58,62.47V70.94A6.05,6.05 0 0 1 45.53,76.99H37.06A6.05,6.05 0 0 1 31.01,70.94V62.47A6.05,6.05 0 0 1 37.06,56.42Z" />
+    <path android:strokeColor="#F4A93B" android:strokeWidth="4.84" android:pathData="M62.47,56.42H70.94A6.05,6.05 0 0 1 76.99,62.47V70.94A6.05,6.05 0 0 1 70.94,76.99H62.47A6.05,6.05 0 0 1 56.42,70.94V62.47A6.05,6.05 0 0 1 62.47,56.42Z" />
 </vector>
