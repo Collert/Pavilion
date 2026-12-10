@@ -93,6 +93,7 @@ last in the URLconf).
 | `/screens/` | `screens` | `""` list of screens + widget catalogue (staff), `<slug>` a screen (public or staff, per screen) |
 | `/audio/` | `audio` | `""` all channels (staff), `music/<id>` and `voice/<id>` (the Channels app), `channels/<id>/now` (a music channel's song, for screens) and `/control` (JSON), `talk/<id>` (old address of `voice/<id>`); `/ws/voice/<id>` is the voice WebSocket |
 | `/devices/` | `devices` | `dongles/pair` (a visual dongle sends its pairing code, JSON), `dongles/open/<signed>` (its browser's launch link: sets the dongle cookie, shows its screen); `/ws/dongle` is the dongles' WebSocket (§6.8.1) |
+| `/.well-known/switchboard`, `/switchboard/` | `switchboard` | the manifest (public JSON); `switchboard/authorize` (the consent page, needs `admin.switchboard.edit`); `switchboard/v1/token`, `switchboard/v1/` (checks a key), `switchboard/v1/actions/<name>`, `switchboard/v1/connection` (DELETE): Switchboard's server-to-server JSON API (§6.15) |
 | `/apps/` | `app_switcher` | staff launcher (see §6.2) |
 | `/utils/` | `misc_tools` | `get-image-colors/` (staff), `tts?text=` (public, 300 chars max) |
 | `/events/<topic>` | `pavilion.realtime` | SSE streams: `orders`, `screens` and `catering` (public), `inventory` and `cookery` (staff), `checkout` (staff + registered device) |
@@ -200,6 +201,9 @@ Component ─ OptionGroup (component-owned, e.g. Patty temperature, Milk) ─ Op
 ### 5.3 Other models
 
 - `EligibleDevice(token, name)`: registered POS/KDS devices (§6.8).
+- `switchboard.SwitchboardConnection` (a connected Switchboard: name, `webhook_url`, `key_hash`, encrypted `secret`,
+  `broken_at`), `AuthorizeCode` (one-time, 10 minutes, hashed), `IdempotencyRecord` ((connection, key) → the answer
+  given), `Delivery` (the event log: type, status, attempts), `IssuedCard` (the staff cards a connection issued). §6.15.
 - `payments.Transaction(uuid, amount, successful, used)`: one online card payment. Only the server marks it `successful`;
   `Transaction.consume()` spends it once. `PaymentAuthorization(payment_id, amount cents, currency, status)`: `""`
   authorized, `cap` captured, `del` voided/refunded. `SquareTerminal`: a Terminal and the register (`EligibleDevice`) it takes
@@ -869,8 +873,12 @@ shared styles in `admin_portal/static/admin_portal/admin.css`, one CSS file per 
   profiles are checked (first name, a valid email no other account uses). Owners: members are superusers, the last
   active owner can't leave the group or be removed, and nobody can turn off or remove themselves. **Add staff**
   promotes an existing account or makes a new one (username = email, no password) and can email an invite
-  (`staff_invite`) to `users/welcome/<uid>/<token>`, where they set a password (Django's reset token: one use, a few
-  days).
+  (`staff_invite`) to `users/welcome/<uid>/<token>`, where they set a password (Django's reset token: one use,
+  `PASSWORD_RESET_TIMEOUT`, 3 days). With the invite switched off, the link itself is shown in a sheet to send another
+  way (`staff.link_sheet`, kept in the page's state until closed); a profile without a password offers it again
+  ("Show a sign-in link", op `pwlink`). The add sheet is swapped in again on every change, so it carries
+  `data-appear` (no replayed entrance) and its button and email warning are `data-calc` (they follow the draft while
+  a field has focus); editor.js turns a `data-enable-on-input` button on as you type.
 - **Shifts** (`admin_shifts`, `shifts.py`, 2026-10-22): a week strip (shifts, hours and conflicts or open shifts
   per day) and one day's timeline, by staff or by role: open shifts on top, each person's shifts as blocks (dashed:
   open; ringed amber: unpublished; striped red: a conflict), their unavailability and time off hatched, hours this
@@ -1243,6 +1251,204 @@ and sends on a small pool (`push.send.pooled`). Guests have no subscriber, so ca
 placed it (a signed cookie, `online_store/guest_orders.py`, a year, the last 20). Everyone else gets "This order isn't
 yours to see" (403).
 
+### 6.15 Switchboard (`switchboard/`, November 2026)
+
+**Switchboard** is Hamlet's workflow builder, a separate app: something that happens in one building (Town Hall,
+Pavilion) starts a workflow that calls actions in others ("a volunteer reached level 3 → find them in Pavilion's
+staff → issue a $15 meal card"). A building only emits events and exposes actions; Switchboard builds its nodes from
+the building's manifest. The contract is Switchboard's `docs/PROTOCOL.md` (version 1), and this app is Pavilion's
+side of it. **The names in `switchboard/manifest.py` (trigger types, action names, every field key) are stored in
+people's workflows: add to them, never rename or remove.** People are matched between buildings by email.
+
+- **Manifest** (`GET /.well-known/switchboard`, public, `no-store`; `manifest.py`): `building` "pavilion", the store's
+  name as `instance`, the three URLs built from the request's host, the triggers and the actions with typed params and
+  outputs and an example for each field. Always English (the protocol's language): its texts and the API's error
+  messages aren't wrapped for translation.
+- **Connecting** (`connections.py`, `views.authorize`, `views.token`): an admin types this Pavilion's address into
+  Switchboard, which sends their browser to `/switchboard/authorize?callback=&state=&name=`. That page needs someone
+  signed in with `admin.switchboard.edit` (signed-out people go through the login page and come back), names the host
+  the callback is on and what a connection allows, and on Approve redirects to the callback with a one-time code
+  (`AuthorizeCode`: only its hash is kept, 10 minutes, claimed once with a conditional update); Cancel sends
+  `error=access_denied`. Switchboard then posts `{code, webhook_url, name}` to `/switchboard/v1/token` and gets
+  `api_key` (`sbk_…`), `webhook_secret` and `connection_id`, shown that once: Pavilion keeps the key as a SHA-256 hash
+  and the secret encrypted (`payments/secrets.py`), since it signs with it. Several Switchboards can be connected.
+- **The API** (`views.py`; bearer key, CSRF-exempt, never a redirect or an HTML page): `GET /switchboard/v1/` checks
+  the key, `POST /switchboard/v1/actions/<name>` runs an action, `DELETE /switchboard/v1/connection` disconnects.
+  Errors are `{"error": {"code", "message"}}`: 400 `invalid_request`, 401 `unauthorized`, 404 `unknown_action`, 422
+  `invalid_params` (says which), 409 `conflict`, 500 `server_error`. These paths skip first-time setup's redirect
+  (`users/setup.py`) and the per-browser throttle (`pavilion/throttle.py`); their own cap (300 calls per address per
+  10 s) answers 503 with `Retry-After`, which Switchboard retries (it never retries a 4xx).
+- **Idempotency**: an action call's `Idempotency-Key` is stored with the answer given (`IdempotencyRecord`, 200 and
+  4xx alike, a month); a repeated key gets that answer back without the work being done again. The record and the
+  action's writes share one transaction, so an unexpected error leaves nothing and a retry runs it. Lookups ignore it.
+- **Actions** (`actions.py`, one function per name in `RUN`; ids are strings, a staff member's is their account's id).
+  Each calls the function the admin page or screen for it calls, so its rules are the page's rules. `clean()` turns
+  the body into typed params and holds them to the limits the manifest states (`max_length`, `min`/`max`, `choices`:
+  422, saying which). Lookups answer `200 {"found": false}` when there is nothing; "find by name" lookups (`dish.find`,
+  `stock.find`) answer the closest match's fields plus `count`, `matches` (names joined with commas, from before
+  Switchboard had loops) and the matches as a list. **Lists** (the protocol's `list` type, which Switchboard's "For
+  each" step loops over; `manifest.listing(key, label, items)`): an array of flat objects, each with what a later step
+  needs to act on it (its id, a name, an email for a person) under the keys single answers use (`dish_id`, `item_id`,
+  `staff_id`, `shift_id`...); `[]` when there is nothing, even when a lookup answers `found: false`; at most 200 items
+  (`contract.LIST_LIMIT`) in an order the label states, always beside an int that counts everything (`count`, or
+  `line_count`, `upcoming`, `dish_count`); no list inside a list (a list of orders has no `lines`: `order.find` does).
+  Lists of orders and catering orders are built without a query per row (`_orders` prefetches lines, stations, the
+  delivery and the customer; `catering.upcoming` prices every order from one `pricing.Catalog`). A list shows only
+  what the one-at-a-time lookups and events already show. **Left out on purpose**: anything that charges, captures or refunds a
+  payment; creating, editing, rejecting or marking orders (orders only come from `create_order`; station statuses only
+  from the kitchen screen); accepting, rejecting or changing catering orders (they charge the card on file); taking
+  money off a gift card; anything that deletes; menu switching and publishing the schedule (both are a manager's
+  review step); groups, PINs and passwords.
+  - **Dropdowns** (`options.py`, `GET /switchboard/v1/options/<name>`, the protocol's "Options from the building"):
+    params that name something here say which list Switchboard offers for them, read live when a step is opened:
+    `roles` (by the Roles page's order; role params), `stations` (`station.set_taking_tickets`), `staff` (the id,
+    labelled "name · email"; every `staff_id` param), `dishes` (the id, "dish · station"; `dish.set_availability`),
+    `staff_card_types` (balance types only; `staff_card.issue`'s label) and `time_off.kinds` (the usual kinds, then
+    ones used before). Only what the lookups already answer; an unknown name is 404 `unknown_options`.
+  - **Staff**: `staff.find` (lookup: `email` → `found`, `staff_id`, `name`, `email`, `roles`, `active`),
+    `staff.ensure` (`name`, `email`, optional `role`, `invite` → `staff_id`, `name`, `email`, `created`: what the Staff
+    page's Add does, `admin_portal/staff.py`; a customer's account with that email becomes staff, else a new account
+    with no password; a role by name comes with its starting groups, never Owners; owners are returned untouched),
+    `staff.invite` (`email`, optional `name`, `role` → `staff_id`, `name`, `email`, `created`, `sent`: the
+    set-your-password email, sent straight away; someone without a staff account gets one first, as `staff.ensure`
+    makes it, so `name` is needed then; not for owners or deactivated accounts; 409 when email isn't connected, and the
+    new account is rolled back), `staff.invite_link` (the same params → `created`, `link`, `expires_at`: the
+    set-your-password link answered instead of emailed; only for accounts without a password, so it can never take
+    over someone's sign-in; a customer account with a password is refused before it's promoted), `team.on_now` (lookup: `count`, `names`, `on_break`, and `staff`: each person
+    with `role`, `clocked_in_at`, `on_break`, first in first), `staff.list` (lookup, optional `role`: the staff who can
+    sign in, by name, with `roles`), `staff_card.list` (lookup, optional `include_retired`: the cards this connection
+    issued, `IssuedCard`, newest first, with holder, `label`, `balance`, `active`), `staff_card.issue`
+    (`staff_id`, `amount`, optional `label`, `replace_previous` → `card_id`, `amount`, `label`, `replaced`: the label
+    is a **card type** on the Staff cards page, default "Switchboard"; a balance type with that name is used as it is,
+    otherwise a one-time balance type is made; one live card per person and type, a second is a 409 unless
+    `replace_previous`, which revokes the cards this connection issued them, `IssuedCard`, matched by host too).
+  - **The schedule**: `shift.add` (`staff_id`, `starts_at`, `ends_at`, optional `role`, `note` → `shift_id`, `status`,
+    `created`: a published `team.Shift` in the store's time, not past midnight; the same shift again is returned, an
+    overlap is a 409; the person is emailed), `shift.cancel` (`shift_id` → `status`, `cancelled`: the Shifts page's
+    Delete, so a shift staff were told about is marked deleted and **waits for a manager's Publish**
+    (`waiting_for_publish`), one never published is removed; a started shift is a 409), `shift.next` (lookup:
+    `staff_id` → `shift_id`, `starts_at`, `ends_at`, `role`, `upcoming`, and `shifts`: the next 14 days, soonest
+    first), `shift.on_day` (lookup, optional `date`: the day's published shifts that someone is on, with who, by start
+    then name), `shift.not_clocked_in` (lookup, optional `grace` minutes, default 5: today's shifts that have started
+    and not ended, have no `TimeEntry` and whose person isn't clocked in on another shift, with `minutes_late`),
+    `time_off.upcoming` (lookup, optional `days`, default 30, and `status`: approved and pending time off going on or
+    starting within that, by first day), `time_off.request` (`staff_id`, `first_day`,
+    optional `last_day`, `category`, `reason` → `request_id`, `status`, `created`: `requests.ask_time_off`, a pending
+    request a manager still decides; the same days again return the request there is).
+  - **Customers and orders**: `customer.find` (lookup by `email`: `customer_id`, name, phone, `orders`,
+    `total_spent`, `last_order_at`, `newsletter`, `email_verified`, `notes`), `customer.add_note` (a line added to
+    `Customer.staff_notes`, 200 characters in all: full is a 409; a line already there isn't added twice),
+    `order.find` (lookup by `number`: type, channel, `status` waiting / in_progress / ready / picked_up / delivered,
+    `payment` paid / partial / refunded, totals, `summary`, and `lines` with `line_count`: what was sold as a
+    receipt lists it, `dish_id`, `name`, `quantity`, `unit_price`, `total`, `station`; a combo is one line),
+    `order.open` (lookup, optional `older_than` minutes: orders not picked up yet, the one waiting longest first, each
+    with its `status` and `minutes` since it was placed), `order.list` (lookup, optional `date`, `channel`: a day's
+    orders without voided ones, newest first, with `count` and `sales`), `order.send_receipt` (`order_id`, optional `email`: the
+    order history's Send, logged in `ReceiptLog`), `sales.summary` (lookup, optional `date`: orders, sales, average,
+    tax, tips, discounts, refunds, items, top dish, online orders, and `top_dishes`: name and quantity, best seller
+    first, with `dish_count`; `admin_portal/reports.py: summaries`), `catering.find` (lookup by `number`; `lines`
+    with `line_count`: `kind`, `name`, `quantity`, `amount` hours or days, `total` before tax), `catering.upcoming`
+    (lookup, optional `days`, default 14: open catering orders with an event from today on, soonest first),
+    `catering.send_message` (`number`, `message`: `flow.write` as staff, emailed
+    to the customer; a closed order is a 409).
+  - **Menu and stock**: `dish.find` (lookup by `name`: price, station, `available`, `mode`, `reason`; `dishes`:
+    every match, closest first), `dish.sold_out` (lookup: the dishes that can't be sold now and why, by station then
+    name), `stock.below_par` (lookup, optional `kind`: counted ingredients and components under their par, the
+    emptiest compared with its par first; `stock.find` answers its matches as `items` too),
+    `dish.set_availability` (`dish_id`, `mode` off / auto / always: `inventory/availability.py: apply_changes`),
+    `station.set_taking_tickets` (`station` by name or code, `taking_tickets`), `stock.find` (lookup by `name`,
+    optional `kind`: ingredients first, then components; `on_hand`, `unit`, `par`, `below_par`), `stock.adjust`
+    (`kind`, `item_id`, `change`: Cookery's `_adjust`, locked and saved so dishes follow; never below zero, never for
+    uncounted ingredients).
+  - **Gift cards and coupons**: `gift_card.issue` (`name`, `email`, `amount` in whole dollars up to 1,000, optional
+    `message`, `note` → `card_id`, `last4`, `balance`, `amount`, `emailed`). **The number is never answered, logged or
+    stored**: `giftcards.issue` makes the card, `giftcards.email_issued` sends it to the recipient inside the same
+    transaction, and if email isn't connected (409 before anything is made) or the send fails (409, the card is rolled
+    back) no card exists, so there is never a card whose number nobody can read. `gift_card.get` (lookup by
+    `card_id`: balance, original, frozen, who it's for), `gift_card.load` (adds only, `giftcards.adjust`, up to the
+    $1,000 cap), `gift_card.freeze`, `gift_card.resend` (the balance email: last 4 and a balance link, no number).
+    `coupon.create` (optional `name`, `code`, `kind` pct / amt, `value`, optional `ends_on`, `max_uses`,
+    `once_per_customer`, `first_order_only`, `min_subtotal`, `online_only` → `coupon_id`, `code`, `name`: a whole-order
+    coupon checked by the Coupons page's `errors` and saved by its `save`; without a code one is made up; a code in
+    use is a 409), `coupon.find` (lookup by `code`: value, `active`, `times_used`, `max_uses`, `ends_on`).
+  - **The store**: `store.status` (lookup: `open`, `ordering_paused`, `paused_until`, `closes_at` or `opens_at`,
+    `hours_today`), `store.pause_ordering` (optional `minutes` up to 240, as the Store hours page) and
+    `store.resume_ordering`, `store_event.create` (a closure or extra hours through the Events page's `errors` and
+    `save`; the same title, kind and days is returned, not added twice; customers are **not** emailed, that is the
+    page's own Save), `announcement.post` (`text`, optional `speak`: the register's Announce, `popups.record` plus
+    `audio.calls.speak`).
+  - Dates without a time are text like `2026-12-24` (the protocol has no date type); times of day are `09:00`.
+- **Events** (`events.py`, one function per trigger; each is called from the one place the thing happens, after
+  which nothing more is needed there). `emit(type, build)` never raises and only registers an on-commit hook; after
+  the commit one query looks for connections that aren't broken (none: `build` is never called), then the envelope
+  (`id` `evt_…`, the same for every connection and retry, `source.instance` this Pavilion's address as that
+  Switchboard knows it) is written to `Delivery` and posted from a background thread with
+  `X-Switchboard-Signature: sha256=<HMAC of the raw body>`. `build` may return a list (one event each) or None;
+  `emit_all` sends several types from one occurrence with one lookup; `emit_now` builds straight away for something
+  about to be deleted (a rejected order), after one query for a connection. Because `build` runs after the commit,
+  an event describes the row as it is then. Anything but a 2xx within 10 s is retried, 5 tries in all with waits of
+  5 s, 30 s, 2 min and 10 min; a 410 marks the connection broken (`broken_at`) and nothing more is sent to it. What
+  is due lives in the database (`next_attempt_at`), each try is claimed with a conditional update, and deliveries a
+  restart left behind are taken up with the next event (`sweep`, which also drops log rows older than two weeks).
+  The signed body is cleared once a delivery is over. **No event is time-based**, so there is no command to run.
+  - **Orders** (fields `order.id|number|type|channel|total|items|subtotal|discount|tax|tip|summary|placed_at`,
+    `customer.name|email|phone`, and the list `order.lines` with `order.line_count`: one query, lines with their
+    stations, `events.order_lines`): `order.placed` (the end of `create_order`, every channel), `order.approved` (the last
+    pending station confirmed an online or delivery order; register orders start approved), `order.station_done`
+    (each station finishing its part, with `station.code|name`), `order.ready` (the `order_ready` signal), all three
+    from `Order.set_station_status`; `order.rejected` (the kitchen screen's Reject, with `reason`, built before the
+    order is deleted), `order.picked_up` (the kitchen screen, or the courier collecting), `order.refunded`
+    (`refund_order`: `refund.amount|reason|to|whole|by`), `discount.used` (one per `OrderDiscount` of a new order:
+    `discount.id|name|code|kind|amount`, kind coupon / offer / automatic / manual / staff_card).
+  - **Deliveries** (`deliveries/views.py`; the order's fields plus the courier as `staff.*` and `delivery.id|address`):
+    `delivery.assigned`, `delivery.picked_up`, `delivery.delivered` (`handoff`, `minutes`).
+  - **Catering** (`catering/flow.py`; `catering.id|number|title|status|event_at|fulfilment|total|rush`,
+    `customer.name|email|phone|organization`, and the list `catering.lines` with `catering.line_count`, figured from
+    the catalog its total already loads): `catering.requested`, `catering.confirmed` (`confirmed_by` store or
+    customer), `catering.changes_proposed` and `catering.counter_proposed` (`previous_total`, `message`),
+    `catering.message_received` (the customer wrote), `catering.rejected`, `catering.cancelled` (`cancelled_by`,
+    `reason`, `refunded`), `catering.deposit_held` (`payments.place_hold`: at confirmation or from the daily
+    `catering_deposits` job), `catering.completed` (`deposit_kept`); `service.booked` (a `services.Booking` made by
+    a confirmed order).
+  - **Gift and staff cards**: every `GiftCardEvent` written (`hooks.py`) becomes `gift_card.sold` (online or
+    register), `gift_card.issued` (by staff or Switchboard), `gift_card.used`, `gift_card.loaded` (a refund or an
+    adjustment up) or `gift_card.emptied`, with `card.id|last4|balance|design` and the recipient as `customer.*`,
+    **never the number**; `staff_card.issued` (a `StaffCard` made) and `staff_card.refilled` (`staff_cards.refill`,
+    `clocked_in`).
+  - **Menu and stock**: `dish.sold_out` (`reason` out_of_stock / turned_off / part_turned_off) and
+    `dish.back_in_stock` come from `Dish.save`, which compares what the row was loaded as (`from_db`) with what it is
+    saved as (no query; archiving and new dishes send nothing); `station.paused` / `station.resumed` (the Stations
+    page and the action); `stock.low` (a count crossed its par going down, once per crossing) and `stock.ran_out`
+    (reached zero) from `CountWatch` on `Component` and `Ingredient` (the same from_db trick; uncounted ingredients
+    and self-crafting components never send them; packaging taken with a queryset `update()` reports through
+    `events.stock_drawn`); `restock.placed` / `restock.delivered` (the Restocks page's `save_draft`;
+    the list `restock.ingredients`: `item_id`, `name`, `quantity`, `unit`, `cases`, `case_price`, `total`),
+    `stock.received` (the shopping log; the list `ingredients`), `batch.cooked` (Cookery's `finish`).
+  - **Cash**: `drawer.opened`, `drawer.closed` (`expected`, `counted`, `difference`, `cash_sales`, `orders`),
+    `drawer.cash_moved` (every `CashMovement`: paid in, paid out, cash refunds).
+  - **People and the schedule**: `customer.registered` (store sign-up), `staff.added` (`staff.create` / `promote`),
+    `staff.clocked_in`, `staff.clocked_out` (`hours` without unpaid breaks), `staff.break_started`,
+    `staff.break_ended` (`minutes`), `schedule.published` (one per person told, with their upcoming `shifts` and, as a
+    list, `upcoming_shifts`),
+    `shift.offered`, `shift.taken`, `shift.swapped` (a manager approved a hand-off or swap), `time_off.requested`,
+    `time_off.decided`, `availability.requested`, `availability.decided`.
+  - **The store**: `store.paused` (`until`), `store.resumed` (only when staff end a pause early: a pause running out
+    is nothing happening, so nothing is sent), `store_event.created` (an `events.Event` made), `dongle.offline` and
+    `dongle.online` (`devices/socket.py`: the WebSocket closing, and opening when it was offline; a dongle that dies
+    without closing its socket is only noticed when the connection times out).
+  - **Not offered**: `order.voided` (nothing sets `voided_at`), "shift starts soon" and other reminders (they would
+    need a scheduler Pavilion doesn't have), cleanup of empty gift cards, menu changes.
+- **The admin's Switchboard page** (`admin_switchboard`, `admin_portal/switchboard.py`, Settings; no mockup, laid out
+  like Payments; `admin.switchboard.view|edit`): what Switchboard is, this Pavilion's address to type there, each
+  connection (name, host, connected when and by whom, last delivery, last call, broken or failing) with Disconnect
+  (asks first; the connection is deleted, so its key stops working and events stop; the cards, shifts and the rest it added
+  stay), and the recent deliveries. Live on the `switchboard` topic.
+- **Adding a trigger or an action**: an entry in `manifest.py`; a function in `events.py` that calls `emit`, called
+  where the thing happens (or connected in `hooks.py`), or a function in `actions.py: RUN`; a line in
+  `admin_portal/switchboard.py: allows` if it is a new kind of thing; and a test in `switchboard/tests.py`, whose
+  `setUpModule` replaces the three seams (`events.post`, `background`, `wait`) so nothing leaves the test, and whose
+  `Events.sending()` and `Api.call` hold whatever is sent or answered to the manifest.
+
 ## 7. Real-time: history and current design
 
 **What existed before June 2024:** `pos_server/signals.py` appended orders to module-level Python lists, and views
@@ -1363,6 +1569,9 @@ Committed. The DB was reset on 2026-10-13; every app starts at `0001_initial` (t
    in-process broker and a fakeredis test were exercised.
 
 ### Known limits (not bugs, but worth knowing)
+- Switchboard (§6.15) has only been tested against its protocol document and a faked sender, not yet against a running
+  Switchboard. A delivery's retries wait on a thread of the worker that sent it; after a restart they continue with the
+  next event, not on their own.
 - Visual dongles (§6.8.1) have been run end to end only with jester-agent's fake network on a laptop and Pavilion's dev
   server; not yet on a Pi with NetworkManager, Cage and Chromium, nor through Redis between workers.
 

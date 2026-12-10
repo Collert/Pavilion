@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) 2025
 # ANDREW DZOBKO MYTYBER@GMAIL.COM, 2025.
-#
+# 
 msgid ""
 msgstr ""
 "Project-Id-Version: Pavilion\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 19:38-0700\n"
+"POT-Creation-Date: 2026-12-10 10:24-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Pavilion\n"
 "Language-Team: Ukrainian\n"
@@ -145,12 +145,12 @@ msgstr "Фонове аудіо"
 #: admin_portal/discounts.py:334 admin_portal/dishes.py:490
 #: admin_portal/disposables.py:359 admin_portal/events.py:266
 #: admin_portal/giftdesigns.py:240 admin_portal/groups.py:181
-#: admin_portal/hours.py:301 admin_portal/ingredients.py:331
+#: admin_portal/hours.py:309 admin_portal/ingredients.py:331
 #: admin_portal/menus.py:596 admin_portal/pars.py:197
-#: admin_portal/recipes.py:327 admin_portal/restocks.py:419
+#: admin_portal/recipes.py:327 admin_portal/restocks.py:425
 #: admin_portal/roles.py:151 admin_portal/screens.py:671
-#: admin_portal/services.py:338 admin_portal/staff.py:316
-#: admin_portal/staffcards.py:264 admin_portal/stations.py:217
+#: admin_portal/services.py:338 admin_portal/staff.py:346
+#: admin_portal/staffcards.py:264 admin_portal/stations.py:221
 #: admin_portal/templates/admin_portal/combo.html:33
 #: admin_portal/templates/admin_portal/component.html:33
 #: admin_portal/templates/admin_portal/condiment.html:36
@@ -170,12 +170,12 @@ msgstr "Незбережені зміни"
 #: admin_portal/discounts.py:334 admin_portal/dishes.py:490
 #: admin_portal/disposables.py:359 admin_portal/events.py:268
 #: admin_portal/giftdesigns.py:240 admin_portal/groups.py:183
-#: admin_portal/hours.py:303 admin_portal/ingredients.py:331
+#: admin_portal/hours.py:311 admin_portal/ingredients.py:331
 #: admin_portal/menus.py:596 admin_portal/pars.py:199
-#: admin_portal/recipes.py:327 admin_portal/restocks.py:419
+#: admin_portal/recipes.py:327 admin_portal/restocks.py:425
 #: admin_portal/roles.py:153 admin_portal/screens.py:671
-#: admin_portal/services.py:338 admin_portal/staff.py:318
-#: admin_portal/staffcards.py:266 admin_portal/stations.py:219
+#: admin_portal/services.py:338 admin_portal/staff.py:348
+#: admin_portal/staffcards.py:266 admin_portal/stations.py:223
 msgid "All changes saved"
 msgstr "Усі зміни збережено"
 
@@ -335,7 +335,7 @@ msgstr "Його немає на жодному екрані, тож більш�
 msgid "Remove from screens and archive"
 msgstr "Прибрати з екранів і архівувати"
 
-#: admin_portal/audio.py:251 admin_portal/stations.py:253
+#: admin_portal/audio.py:251 admin_portal/stations.py:257
 #: admin_portal/templates/admin_portal/roles.html:104
 #, python-format
 msgid "Archive %(name)s"
@@ -353,8 +353,8 @@ msgstr "канал"
 #: admin_portal/ingredients.py:242 admin_portal/ingredients.py:247
 #: admin_portal/menus.py:359 admin_portal/orders.py:18
 #: admin_portal/orders.py:19 admin_portal/requests.py:23
-#: admin_portal/restocks.py:298 admin_portal/services.py:253
-#: admin_portal/staff.py:328
+#: admin_portal/restocks.py:304 admin_portal/services.py:253
+#: admin_portal/staff.py:358
 #: admin_portal/templates/admin_portal/languages.html:37 audio/pages.py:159
 msgid "All"
 msgstr "Усі"
@@ -406,7 +406,7 @@ msgstr "Місто й поштовий індекс"
 #: admin_portal/branding.py:26
 #: admin_portal/templates/admin_portal/customers.html:68
 #: admin_portal/templates/admin_portal/staff.html:69
-#: admin_portal/templates/admin_portal/staff.html:182
+#: admin_portal/templates/admin_portal/staff.html:183
 #: admin_portal/templates/admin_portal/store_info.html:36
 #: online_store/templates/online_store/account/profile.html:27
 #: online_store/templates/online_store/account/profile.html:45
@@ -577,7 +577,7 @@ msgstr "Одноразова упаковка"
 #: admin_portal/dashboard.py:185 admin_portal/dashboard.py:222
 #: admin_portal/dashboard.py:235 admin_portal/giftcards.py:51
 #: admin_portal/orders.py:17 admin_portal/orders.py:46
-#: admin_portal/restocks.py:291
+#: admin_portal/restocks.py:297
 #: admin_portal/templates/admin_portal/events.html:45
 #: admin_portal/templates/admin_portal/shifts.html:38 audio/pages.py:297
 #: catering/views.py:206 pos_server/history.py:33
@@ -618,7 +618,7 @@ msgstr[3] "%(n)d дня тому"
 
 #: admin_portal/catering.py:71 admin_portal/catering.py:280
 #: admin_portal/dashboard.py:238 admin_portal/events.py:301
-#: admin_portal/hours.py:178 services/models.py:128
+#: admin_portal/hours.py:186 services/models.py:128
 #, python-format
 msgid "%(n)d day"
 msgid_plural "%(n)d days"
@@ -797,7 +797,7 @@ msgstr "Разом, не стягнуто"
 
 #: admin_portal/catering.py:337
 #: admin_portal/templates/admin_portal/service.html:103
-#: online_store/account.py:223
+#: online_store/account.py:225
 msgid "Charged"
 msgstr "Стягнуто"
 
@@ -898,7 +898,7 @@ msgid "Contact"
 msgstr "Контакт"
 
 #: admin_portal/catering.py:399 catering/views.py:264
-#: online_store/account.py:223
+#: online_store/account.py:225
 #: online_store/templates/themes/neighbourhood/catering.html:163
 msgid "Card on file"
 msgstr "Збережена картка"
@@ -953,7 +953,7 @@ msgstr "Ваші запропоновані зміни"
 #: admin_portal/templates/admin_portal/catering.html:92
 #: admin_portal/templates/admin_portal/orders.html:47
 #: admin_portal/templates/admin_portal/restocks.html:61
-#: online_store/account.py:157
+#: online_store/account.py:159
 #: online_store/templates/themes/neighbourhood/_dock.html:12
 #: online_store/templates/themes/neighbourhood/_footer.html:19
 #: online_store/templates/themes/neighbourhood/order.html:5
@@ -1012,7 +1012,7 @@ msgstr "Депозит за обладнання %(d)s, утримується �
 msgid "Write to %(name)s…"
 msgstr "Написати %(name)s…"
 
-#: admin_portal/catering.py:434 catering/flow.py:302
+#: admin_portal/catering.py:434 catering/flow.py:318
 msgid "This order is closed."
 msgstr "Це замовлення закрито."
 
@@ -1311,7 +1311,7 @@ msgstr "Нд"
 #: admin_portal/templates/admin_portal/discounts.html:185 catering/models.py:77
 #: catering/views.py:97 catering/views.py:207
 #: misc_tools/templates/emails/listmonk/event_content.html:27
-#: online_store/account.py:156
+#: online_store/account.py:158
 #: online_store/templates/themes/neighbourhood/cart.html:94
 msgid "Pickup"
 msgstr "Самовивіз"
@@ -1327,7 +1327,7 @@ msgstr "Вони забирають його із закладу."
 #: catering/views.py:98 deliveries/templates/deliveries/base.html:33
 #: deliveries/templates/deliveries/base.html:36
 #: misc_tools/templates/emails/listmonk/event_content.html:27
-#: online_store/account.py:156
+#: online_store/account.py:158
 #: online_store/templates/themes/neighbourhood/cart.html:98
 #: pos_server/pricing.py:889
 msgid "Delivery"
@@ -1701,7 +1701,7 @@ msgstr "Активне, але ще немає в жодному меню, то�
 msgid "Untitled combo"
 msgstr "Комбо без назви"
 
-#: admin_portal/combos.py:421 admin_portal/hours.py:299
+#: admin_portal/combos.py:421 admin_portal/hours.py:307
 #, python-format
 msgid "%(n)d thing to fix"
 msgid_plural "%(n)d things to fix"
@@ -1867,7 +1867,7 @@ msgstr "не пропонується"
 
 #: admin_portal/components.py:404 admin_portal/coupons.py:332
 #: admin_portal/discounts.py:385 admin_portal/reports.py:303
-#: admin_portal/stations.py:224
+#: admin_portal/stations.py:228
 #, python-format
 msgid "%(n)d dish"
 msgid_plural "%(n)d dishes"
@@ -2211,7 +2211,7 @@ msgid "%(n)s servings short"
 msgstr "Бракує %(n)s порцій"
 
 #: admin_portal/condiments.py:384 admin_portal/disposables.py:305
-#: admin_portal/ingredients.py:308 admin_portal/restocks.py:390
+#: admin_portal/ingredients.py:308 admin_portal/restocks.py:396
 msgid "the supplier"
 msgstr "постачальника"
 
@@ -2387,7 +2387,7 @@ msgstr "Виберіть щонайменше одне меню."
 
 #: admin_portal/coupons.py:183 admin_portal/discounts.py:195
 #: admin_portal/giftdesigns.py:172 admin_portal/giftdesigns.py:270
-#: admin_portal/pars.py:141 team/requests.py:165
+#: admin_portal/pars.py:141 team/requests.py:167
 msgid "The end date is before the start date."
 msgstr "Дата завершення раніше за дату початку."
 
@@ -2409,7 +2409,7 @@ msgstr "Завершено"
 msgid "Used up"
 msgstr "Вичерпано"
 
-#: admin_portal/coupons.py:252 admin_portal/hours.py:251 audio/pages.py:63
+#: admin_portal/coupons.py:252 admin_portal/hours.py:259 audio/pages.py:63
 #: audio/pages.py:65 audio/pages.py:184
 #: inventory/templates/inventory/cookery/guided.html:55
 #: screens/templates/screens/widgets/now_playing.html:16
@@ -2417,7 +2417,7 @@ msgid "Paused"
 msgstr "Призупинено"
 
 #: admin_portal/coupons.py:254 admin_portal/discounts.py:307
-#: online_store/account.py:150 online_store/storefront.py:398
+#: online_store/account.py:152 online_store/storefront.py:398
 msgid "Scheduled"
 msgstr "Заплановано"
 
@@ -2652,11 +2652,11 @@ msgstr "Економія %(amount)s на цьому прикладі замов�
 msgid "Capped at %(cap)s."
 msgstr "Не більше %(cap)s."
 
-#: admin_portal/customers.py:147 admin_portal/staff.py:149
+#: admin_portal/customers.py:147 admin_portal/staff.py:151
 msgid "Enter a valid email. It’s what they sign in with."
 msgstr "Введіть правильну адресу ел. пошти. Саме з нею клієнт входить."
 
-#: admin_portal/customers.py:153 admin_portal/staff.py:152
+#: admin_portal/customers.py:153 admin_portal/staff.py:154
 #, python-format
 msgid "%(name)s already uses this email."
 msgstr "%(name)s уже використовує цю адресу ел. пошти."
@@ -2694,7 +2694,7 @@ msgstr "Square не вдалося видалити цю картку. Спро�
 msgid "%(card)s removed. It can’t be charged any more."
 msgstr "%(card)s видалено. З неї більше не можна стягувати кошти."
 
-#: admin_portal/customers.py:271 admin_portal/staff.py:314
+#: admin_portal/customers.py:271 admin_portal/staff.py:344
 #, python-format
 msgid "Fix %(name)s’s profile to save"
 msgstr "Виправте профіль %(name)s, щоб зберегти"
@@ -2762,7 +2762,7 @@ msgid "Completed"
 msgstr "Виконано"
 
 #: admin_portal/customers.py:333 admin_portal/customers.py:340
-#: deliveries/views.py:258
+#: deliveries/views.py:260
 msgid "Preparing"
 msgstr "Готується"
 
@@ -2826,6 +2826,7 @@ msgid "Mostly %(how)s"
 msgstr "Здебільшого: %(how)s"
 
 #: admin_portal/customers.py:358
+#: admin_portal/templates/admin_portal/switchboard.html:52
 msgid "None yet"
 msgstr "Ще немає"
 
@@ -2916,7 +2917,7 @@ msgid "Joined"
 msgstr "Приєднався(-лася)"
 
 #: admin_portal/customers.py:369
-#: admin_portal/templates/admin_portal/staff.html:131
+#: admin_portal/templates/admin_portal/staff.html:132
 msgid "Last signed in"
 msgstr "Останній вхід"
 
@@ -2926,7 +2927,7 @@ msgstr "Останній вхід"
 #: admin_portal/templates/admin_portal/email.html:19
 #: admin_portal/templates/admin_portal/notifications.html:41
 #: admin_portal/templates/admin_portal/staff.html:68
-#: admin_portal/templates/admin_portal/staff.html:180
+#: admin_portal/templates/admin_portal/staff.html:181
 #: admin_portal/templates/admin_portal/store_info.html:38
 #: online_store/templates/online_store/account/profile.html:26
 #: online_store/templates/themes/neighbourhood/catering.html:115
@@ -2966,7 +2967,7 @@ msgid "so far"
 msgstr "поки що"
 
 #: admin_portal/dashboard.py:147 admin_portal/events.py:249
-#: admin_portal/hours.py:205 admin_portal/templates/admin_portal/events.html:60
+#: admin_portal/hours.py:213 admin_portal/templates/admin_portal/events.html:60
 #: admin_portal/templates/admin_portal/events.html:144
 #: admin_portal/templates/admin_portal/hours.html:86 online_store/pages.py:420
 #: online_store/storefront.py:71 online_store/storefront.py:79
@@ -3070,7 +3071,7 @@ msgstr "порівняно з попереднім періодом"
 msgid "Last %(unit)s"
 msgstr "Останні %(unit)s"
 
-#: admin_portal/dashboard.py:276 admin_portal/hours.py:178
+#: admin_portal/dashboard.py:276 admin_portal/hours.py:186
 #: admin_portal/shifts.py:384 events/hours.py:176 team/clock_views.py:42
 #, python-format
 msgid "%(n)d min"
@@ -3289,7 +3290,7 @@ msgstr ""
 "Під'єднано, але показувати ще нічого. На телевізорі написано «Екран не "
 "призначено»."
 
-#: admin_portal/devices.py:118
+#: admin_portal/devices.py:118 admin_portal/switchboard.py:63
 #, python-format
 msgid "%(when)s by %(who)s"
 msgstr "%(when)s, %(who)s"
@@ -3418,8 +3419,11 @@ msgstr "Мінімум — це сума, наприклад 40."
 #: admin_portal/templates/admin_portal/screens.html:48
 #: admin_portal/templates/admin_portal/shifts.html:118
 #: admin_portal/templates/admin_portal/shifts.html:125
-#: admin_portal/templates/admin_portal/staff.html:150
-#: admin_portal/templates/admin_portal/staff.html:154
+#: admin_portal/templates/admin_portal/staff.html:151
+#: admin_portal/templates/admin_portal/staff.html:155
+#: admin_portal/templates/admin_portal/staff.html:197
+#: admin_portal/templates/admin_portal/staff.html:201
+#: admin_portal/templates/admin_portal/switchboard.html:85
 #: audio/templates/audio/music.html:180
 #: inventory/templates/inventory/availability_panel.html:25
 #: inventory/templates/inventory/availability_panel.html:58
@@ -3449,7 +3453,7 @@ msgid "Close"
 msgstr "Закрити"
 
 #: admin_portal/discounts.py:261 admin_portal/discounts.py:273
-#: admin_portal/hours.py:308 admin_portal/staffcards.py:323
+#: admin_portal/hours.py:316 admin_portal/staffcards.py:323
 msgid "Every day"
 msgstr "Щодня"
 
@@ -4209,7 +4213,7 @@ msgstr "Скидання пароля"
 msgid "Schedules"
 msgstr "Розклади"
 
-#: admin_portal/events.py:21 admin_portal/hours.py:288
+#: admin_portal/events.py:21 admin_portal/hours.py:296
 #: admin_portal/templates/admin_portal/condiment.html:166
 #: misc_tools/templates/emails/listmonk/event_content.html:27
 msgid "Dine-in"
@@ -4333,7 +4337,7 @@ msgstr " чи "
 
 #: admin_portal/events.py:254 admin_portal/templates/admin_portal/hours.html:73
 #: deliveries/signals.py:40 deliveries/signals.py:56
-#: online_store/account.py:224 screens/admin.py:22
+#: online_store/account.py:226 screens/admin.py:22
 #: screens/templates/screens/index.html:28
 #: screens/templates/screens/sessions.html:28
 msgid "Open"
@@ -4398,7 +4402,7 @@ msgstr "без назви"
 msgid "Closing wins where they overlap."
 msgstr "Де вони перетинаються, закриття має перевагу."
 
-#: admin_portal/events.py:320 team/requests.py:167
+#: admin_portal/events.py:320 team/requests.py:169
 msgid "Check the times."
 msgstr "Перевірте час."
 
@@ -4459,7 +4463,7 @@ msgstr "Смуга вгорі з деталями події"
 msgid "Warns customers before they try to order"
 msgstr "Попереджає клієнтів, перш ніж вони спробують замовити"
 
-#: admin_portal/events.py:344 admin_portal/hours.py:172
+#: admin_portal/events.py:344 admin_portal/hours.py:180
 msgid "(next day)"
 msgstr "(наступного дня)"
 
@@ -4471,8 +4475,8 @@ msgstr "Виберіть суму (цілі долари, до $1,000)"
 msgid "Who is it for?"
 msgstr "Для кого вона?"
 
-#: admin_portal/giftcards.py:95 admin_portal/staff.py:246
-#: admin_portal/staff.py:397
+#: admin_portal/giftcards.py:95 admin_portal/staff.py:252
+#: admin_portal/staff.py:427
 msgid "That doesn’t look like an email."
 msgstr "Це не схоже на адресу ел. пошти."
 
@@ -4800,7 +4804,7 @@ msgstr "Додайте хоча б одну суму або дозвольте �
 msgid "The highest amount has to be more than the lowest."
 msgstr "Найбільша сума має бути більшою за найменшу."
 
-#: admin_portal/giftdesigns.py:170 gift_cards/giftcards.py:118
+#: admin_portal/giftdesigns.py:170 gift_cards/giftcards.py:126
 msgid "Cards can hold up to $1,000."
 msgstr "На картці може бути до $1,000."
 
@@ -5129,15 +5133,15 @@ msgstr "%(a)s – %(b)s: кінець раніше за початок."
 msgid "%(a)s overlaps the period before it."
 msgstr "%(a)s перетинається з попереднім проміжком."
 
-#: admin_portal/hours.py:180
+#: admin_portal/hours.py:188
 msgid "Today only"
 msgstr "Лише сьогодні"
 
-#: admin_portal/hours.py:180
+#: admin_portal/hours.py:188
 msgid "Right away"
 msgstr "Одразу"
 
-#: admin_portal/hours.py:198
+#: admin_portal/hours.py:206
 #, python-format
 msgid "%(n)d break"
 msgid_plural "%(n)d breaks"
@@ -5146,133 +5150,133 @@ msgstr[1] "%(n)d перерви"
 msgstr[2] "%(n)d перерв"
 msgstr[3] "%(n)d перерви"
 
-#: admin_portal/hours.py:198
+#: admin_portal/hours.py:206
 msgid "No hours"
 msgstr "Немає годин"
 
-#: admin_portal/hours.py:203
+#: admin_portal/hours.py:211
 #, python-format
 msgid "Break %(a)s to %(b)s · %(len)s"
 msgstr "Перерва з %(a)s до %(b)s · %(len)s"
 
-#: admin_portal/hours.py:228
+#: admin_portal/hours.py:236
 #, python-format
 msgid "Open %(a)s to %(b)s"
 msgstr "Відчинено з %(a)s до %(b)s"
 
-#: admin_portal/hours.py:229 admin_portal/hours.py:274
+#: admin_portal/hours.py:237 admin_portal/hours.py:282
 #: admin_portal/templates/admin_portal/hours.html:74
 msgid "Pickup orders"
 msgstr "Замовлення на самовивіз"
 
-#: admin_portal/hours.py:230 admin_portal/hours.py:274
-#: admin_portal/hours.py:284 admin_portal/templates/admin_portal/hours.html:75
+#: admin_portal/hours.py:238 admin_portal/hours.py:282
+#: admin_portal/hours.py:292 admin_portal/templates/admin_portal/hours.html:75
 msgid "Delivery orders"
 msgstr "Замовлення на доставку"
 
-#: admin_portal/hours.py:251
+#: admin_portal/hours.py:259
 #, python-format
 msgid "Until %(t)s"
 msgstr "До %(t)s"
 
-#: admin_portal/hours.py:251
+#: admin_portal/hours.py:259
 #, python-format
 msgid "From %(t)s"
 msgstr "З %(t)s"
 
-#: admin_portal/hours.py:251
+#: admin_portal/hours.py:259
 msgid "Done for today"
 msgstr "На сьогодні все"
 
-#: admin_portal/hours.py:255
+#: admin_portal/hours.py:263
 #, python-format
 msgid "Today: %(events)s"
 msgstr "Сьогодні: %(events)s"
 
-#: admin_portal/hours.py:257
+#: admin_portal/hours.py:265
 #, python-format
 msgid "Break after %(a)s, back at %(b)s"
 msgstr "Перерва після %(a)s, повернемося о %(b)s"
 
-#: admin_portal/hours.py:259
+#: admin_portal/hours.py:267
 #, python-format
 msgid "%(day)s hours"
 msgstr "Години: %(day)s"
 
-#: admin_portal/hours.py:262
+#: admin_portal/hours.py:270
 #, python-format
 msgid "Open today %(hours)s"
 msgstr "Сьогодні відчинено %(hours)s"
 
-#: admin_portal/hours.py:264 online_store/storefront.py:108
+#: admin_portal/hours.py:272 online_store/storefront.py:108
 msgid "Closed today"
 msgstr "Сьогодні зачинено"
 
-#: admin_portal/hours.py:267
+#: admin_portal/hours.py:275
 msgid "order ahead for tomorrow"
 msgstr "замовлення наперед на завтра"
 
-#: admin_portal/hours.py:267
+#: admin_portal/hours.py:275
 msgid "order ahead for later"
 msgstr "замовлення наперед на потім"
 
-#: admin_portal/hours.py:270
+#: admin_portal/hours.py:278
 #, python-format
 msgid "Open · closes at %(t)s"
 msgstr "Відчинено · зачиняється о %(t)s"
 
-#: admin_portal/hours.py:270
+#: admin_portal/hours.py:278
 #, python-format
 msgid "Closed · opens at %(t)s"
 msgstr "Зачинено · відчиняється о %(t)s"
 
-#: admin_portal/hours.py:270
+#: admin_portal/hours.py:278
 msgid "Closed for today"
 msgstr "На сьогодні зачинено"
 
-#: admin_portal/hours.py:272
+#: admin_portal/hours.py:280
 msgid "Dine-in kitchen"
 msgstr "Кухня в закладі"
 
-#: admin_portal/hours.py:273
+#: admin_portal/hours.py:281
 #, python-format
 msgid "Last call %(t)s"
 msgstr "Останнє замовлення о %(t)s"
 
-#: admin_portal/hours.py:280
+#: admin_portal/hours.py:288
 msgid "Pickup and online orders"
 msgstr "Самовивіз і онлайн-замовлення"
 
-#: admin_portal/hours.py:281 admin_portal/hours.py:285
+#: admin_portal/hours.py:289 admin_portal/hours.py:293
 #, python-format
 msgid "e.g. %(a)s to %(b)s"
 msgstr "напр. з %(a)s до %(b)s"
 
-#: admin_portal/hours.py:282 admin_portal/hours.py:286
+#: admin_portal/hours.py:290 admin_portal/hours.py:294
 msgid "Start taking orders after opening"
 msgstr "Почати приймати замовлення після відкриття"
 
-#: admin_portal/hours.py:283 admin_portal/hours.py:287
+#: admin_portal/hours.py:291 admin_portal/hours.py:295
 msgid "Stop taking orders before closing"
 msgstr "Перестати приймати замовлення до закриття"
 
-#: admin_portal/hours.py:288
+#: admin_portal/hours.py:296
 #, python-format
 msgid "e.g. last call %(t)s"
 msgstr "напр. останнє замовлення о %(t)s"
 
-#: admin_portal/hours.py:289
+#: admin_portal/hours.py:297
 msgid "Kitchen last call before closing"
 msgstr "Останнє замовлення на кухні до закриття"
 
-#: admin_portal/hours.py:293
+#: admin_portal/hours.py:301
 msgid ""
 "Deliveries stop later than pickup. Drivers usually need more time, not less."
 msgstr ""
 "Доставка зупиняється пізніше за самовивіз. Кур'єрам зазвичай потрібно більше "
 "часу, а не менше."
 
-#: admin_portal/hours.py:296
+#: admin_portal/hours.py:304
 msgid ""
 "With a short break, delivery stays off for a long stretch around it. Turn "
 "off “Apply cutoffs around breaks” if that’s too much."
@@ -5280,48 +5284,48 @@ msgstr ""
 "Через коротку перерву доставка буде вимкнена надовго до і після неї. "
 "Вимкніть «Крайні терміни навколо перерв», якщо це забагато."
 
-#: admin_portal/hours.py:306
+#: admin_portal/hours.py:314
 #, python-format
 msgid "Open %(t)s a week"
 msgstr "Відчинено %(t)s на тиждень"
 
-#: admin_portal/hours.py:308
+#: admin_portal/hours.py:316
 msgid "Copy to…"
 msgstr "Копіювати на…"
 
-#: admin_portal/hours.py:308
+#: admin_portal/hours.py:316
 msgid "Mon to Fri"
 msgstr "Пн–Пт"
 
-#: admin_portal/hours.py:308
+#: admin_portal/hours.py:316
 msgid "Sat and Sun"
 msgstr "Сб і Нд"
 
-#: admin_portal/hours.py:308
+#: admin_portal/hours.py:316
 msgid "Open days"
 msgstr "Робочі дні"
 
-#: admin_portal/hours.py:311
+#: admin_portal/hours.py:319
 msgid "15 min"
 msgstr "15 хв"
 
-#: admin_portal/hours.py:311
+#: admin_portal/hours.py:319
 msgid "30 min"
 msgstr "30 хв"
 
-#: admin_portal/hours.py:311
+#: admin_portal/hours.py:319
 msgid "1 hour"
 msgstr "1 год"
 
-#: admin_portal/hours.py:311
+#: admin_portal/hours.py:319
 msgid "Rest of day"
 msgstr "До кінця дня"
 
-#: admin_portal/hours.py:313
+#: admin_portal/hours.py:321
 msgid "How far ahead"
 msgstr "На скільки наперед"
 
-#: admin_portal/hours.py:314
+#: admin_portal/hours.py:322
 msgid "Soonest a pickup can be ready"
 msgstr "Найшвидше, коли може бути готовий самовивіз"
 
@@ -5681,7 +5685,7 @@ msgstr[2] "%(n)d збігів для «%(q)s»"
 msgstr[3] "%(n)d збігу для «%(q)s»"
 
 #: admin_portal/library.py:152 admin_portal/pars.py:218
-#: admin_portal/staffcards.py:277
+#: admin_portal/recipes.py:341 admin_portal/staffcards.py:277
 #: admin_portal/templates/admin_portal/audio.html:46
 #: admin_portal/templates/admin_portal/discounts.html:39
 #: admin_portal/templates/admin_portal/giftdesigns.html:38
@@ -6020,8 +6024,8 @@ msgstr "— Порожньо —"
 
 #: admin_portal/menus.py:487 admin_portal/menus.py:543
 #: admin_portal/orders.py:133 admin_portal/orders.py:204
-#: admin_portal/reports.py:356 admin_portal/restocks.py:296
-#: admin_portal/restocks.py:326 admin_portal/restocks.py:427
+#: admin_portal/reports.py:356 admin_portal/restocks.py:302
+#: admin_portal/restocks.py:332 admin_portal/restocks.py:433
 #: services/models.py:129
 #, python-format
 msgid "%(n)d item"
@@ -6213,7 +6217,7 @@ msgstr "налаштування закладу"
 msgid "Dashboard"
 msgstr "Інфопанель"
 
-#: admin_portal/nav.py:12 online_store/account.py:324 online_store/pages.py:240
+#: admin_portal/nav.py:12 online_store/account.py:326 online_store/pages.py:240
 #: online_store/templates/themes/neighbourhood/_dock.html:8
 #: online_store/views.py:29
 msgid "Home"
@@ -6433,6 +6437,7 @@ msgstr "Дизайни подарункових карток"
 #: admin_portal/templates/admin_portal/notifications.html:20
 #: admin_portal/templates/admin_portal/payments.html:16
 #: admin_portal/templates/admin_portal/store_info.html:22
+#: admin_portal/templates/admin_portal/switchboard.html:19
 msgid "Settings"
 msgstr "Налаштування"
 
@@ -6466,6 +6471,14 @@ msgstr "Платежі"
 #: admin_portal/templates/admin_portal/devices.html:27
 msgid "Devices"
 msgstr "Пристрої"
+
+#: admin_portal/nav.py:64
+#: admin_portal/templates/admin_portal/switchboard.html:8
+#: admin_portal/templates/admin_portal/switchboard.html:20
+#: admin_portal/templates/admin_portal/switchboard.html:29
+#: switchboard/templates/switchboard/authorize.html:19
+msgid "Switchboard"
+msgstr "Switchboard"
 
 #: admin_portal/notifications.py:53
 msgid ""
@@ -6583,7 +6596,7 @@ msgstr "Онлайн-картка"
 
 #: admin_portal/orders.py:66 admin_portal/orders.py:238
 #: admin_portal/staffcards.py:126
-#: admin_portal/templates/admin_portal/giftcards.html:39
+#: admin_portal/templates/admin_portal/giftcards.html:39 catering/models.py:133
 #: pos_server/templates/pos_server/register.html:152
 msgid "Card"
 msgstr "Картка"
@@ -6653,10 +6666,10 @@ msgstr "Надіслано на кухню"
 msgid "%(stations)s confirmed"
 msgstr "Підтверджено: %(stations)s"
 
-#: admin_portal/orders.py:212 deliveries/views.py:258
+#: admin_portal/orders.py:212 deliveries/views.py:260
 #: inventory/templates/inventory/cookery/guided.html:55
 #: inventory/templates/inventory/cookery/transforming.html:23
-#: online_store/account.py:152 online_store/storefront.py:390
+#: online_store/account.py:154 online_store/storefront.py:390
 #: pos_server/templates/pos_server/ineligible-device.html:27
 msgid "Ready"
 msgstr "Готово"
@@ -6724,7 +6737,7 @@ msgstr "Магнітною смугою"
 msgid "Keyed in"
 msgstr "Введено вручну"
 
-#: admin_portal/orders.py:238 online_store/account.py:169
+#: admin_portal/orders.py:238 online_store/account.py:171
 msgid "Paid online"
 msgstr "Оплачено онлайн"
 
@@ -6903,7 +6916,7 @@ msgstr ""
 msgid "Runs %(from)s to %(to)s on %(days)s."
 msgstr "Діє з %(from)s до %(to)s: %(days)s."
 
-#: admin_portal/pars.py:255 gift_cards/staff_cards.py:125
+#: admin_portal/pars.py:255 gift_cards/staff_cards.py:129
 msgid "every day"
 msgstr "щодня"
 
@@ -6948,6 +6961,8 @@ msgstr "Пісочниця (тестові платежі)"
 
 #: admin_portal/payment_settings.py:44
 #: admin_portal/templates/admin_portal/email.html:21
+#: admin_portal/templates/admin_portal/switchboard.html:47
+#: admin_portal/templates/admin_portal/switchboard.html:50
 msgid "Connected"
 msgstr "Підключено"
 
@@ -7526,21 +7541,21 @@ msgstr "Перевірте ящики й ціни"
 msgid "Check the delivery fee and tax"
 msgstr "Перевірте збір за доставку й податок"
 
-#: admin_portal/restocks.py:284
+#: admin_portal/restocks.py:290
 #, python-format
 msgid "Started %(d)s"
 msgstr "Розпочато %(d)s"
 
-#: admin_portal/restocks.py:284
+#: admin_portal/restocks.py:290
 msgid "Not sent yet"
 msgstr "Ще не надіслано"
 
-#: admin_portal/restocks.py:286
+#: admin_portal/restocks.py:292
 #, python-format
 msgid "Due %(d)s"
 msgstr "Очікується %(d)s"
 
-#: admin_portal/restocks.py:291
+#: admin_portal/restocks.py:297
 #, python-format
 msgid "%(n)d day late"
 msgid_plural "%(n)d days late"
@@ -7549,51 +7564,51 @@ msgstr[1] "Запізнюється на %(n)d дні"
 msgstr[2] "Запізнюється на %(n)d днів"
 msgstr[3] "Запізнюється на %(n)d дня"
 
-#: admin_portal/restocks.py:291 catering/views.py:206
+#: admin_portal/restocks.py:297 catering/views.py:206
 msgid "Tomorrow"
 msgstr "Завтра"
 
-#: admin_portal/restocks.py:292 catering/views.py:206
+#: admin_portal/restocks.py:298 catering/views.py:206
 #, python-format
 msgid "In %(n)d days"
 msgstr "Через %(n)d дн."
 
-#: admin_portal/restocks.py:294 admin_portal/restocks.py:382
+#: admin_portal/restocks.py:300 admin_portal/restocks.py:388
 #, python-format
 msgid "Arrived %(d)s"
 msgstr "Прибуло %(d)s"
 
-#: admin_portal/restocks.py:294
+#: admin_portal/restocks.py:300
 #, python-format
 msgid "Placed %(d)s"
 msgstr "Оформлено %(d)s"
 
-#: admin_portal/restocks.py:297
+#: admin_portal/restocks.py:303
 #, python-format
 msgid "By %(name)s"
 msgstr "Хто: %(name)s"
 
-#: admin_portal/restocks.py:298 admin_portal/restocks.py:319
+#: admin_portal/restocks.py:304 admin_portal/restocks.py:325
 msgid "Drafts"
 msgstr "Чернетки"
 
-#: admin_portal/restocks.py:298 admin_portal/restocks.py:376
+#: admin_portal/restocks.py:304 admin_portal/restocks.py:382
 #: catering/models.py:182
 msgid "Placed"
 msgstr "Оформлені"
 
-#: admin_portal/restocks.py:298 admin_portal/restocks.py:377
-#: deliveries/views.py:145 deliveries/views.py:258 deliveries/views.py:367
-#: online_store/account.py:154 online_store/storefront.py:391
+#: admin_portal/restocks.py:304 admin_portal/restocks.py:383
+#: deliveries/views.py:145 deliveries/views.py:260 deliveries/views.py:374
+#: online_store/account.py:156 online_store/storefront.py:391
 msgid "Delivered"
 msgstr "Доставлені"
 
-#: admin_portal/restocks.py:313 deliveries/templates/deliveries/current.html:47
+#: admin_portal/restocks.py:319 deliveries/templates/deliveries/current.html:47
 #: online_store/storefront.py:390
 msgid "On the way"
 msgstr "У дорозі"
 
-#: admin_portal/restocks.py:314
+#: admin_portal/restocks.py:320
 #, python-format
 msgid "%(n)d placed order"
 msgid_plural "%(n)d placed orders"
@@ -7602,16 +7617,16 @@ msgstr[1] "%(n)d оформлені замовлення"
 msgstr[2] "%(n)d оформлених замовлень"
 msgstr[3] "%(n)d оформленого замовлення"
 
-#: admin_portal/restocks.py:314
+#: admin_portal/restocks.py:320
 #, python-format
 msgid " · next %(d)s"
 msgstr " · наступне %(d)s"
 
-#: admin_portal/restocks.py:315
+#: admin_portal/restocks.py:321
 msgid "Spent · last 30 days"
 msgstr "Витрачено · останні 30 днів"
 
-#: admin_portal/restocks.py:316
+#: admin_portal/restocks.py:322
 #, python-format
 msgid "%(n)d delivery received"
 msgid_plural "%(n)d deliveries received"
@@ -7620,16 +7635,16 @@ msgstr[1] "Отримано %(n)d доставки"
 msgstr[2] "Отримано %(n)d доставок"
 msgstr[3] "Отримано %(n)d доставки"
 
-#: admin_portal/restocks.py:317
+#: admin_portal/restocks.py:323
 msgid "Price changes · 30 days"
 msgstr "Зміни цін · 30 днів"
 
-#: admin_portal/restocks.py:318
+#: admin_portal/restocks.py:324
 #, python-format
 msgid "%(up)d went up, %(down)d went down"
 msgstr "Подорожчало: %(up)d, подешевшало: %(down)d"
 
-#: admin_portal/restocks.py:320
+#: admin_portal/restocks.py:326
 #, python-format
 msgid "%(n)d delivery is missing a receipt"
 msgid_plural "%(n)d deliveries are missing a receipt"
@@ -7638,16 +7653,16 @@ msgstr[1] "%(n)d доставки без чека"
 msgstr[2] "%(n)d доставок без чека"
 msgstr[3] "%(n)d доставки без чека"
 
-#: admin_portal/restocks.py:320
+#: admin_portal/restocks.py:326
 msgid "Every delivery has a receipt"
 msgstr "Усі доставки мають чек"
 
-#: admin_portal/restocks.py:327
+#: admin_portal/restocks.py:333
 #, python-format
 msgid "about %(money)s"
 msgstr "близько %(money)s"
 
-#: admin_portal/restocks.py:330
+#: admin_portal/restocks.py:336
 #, python-format
 msgid "%(n)d item is under par"
 msgid_plural "%(n)d items are under par"
@@ -7656,7 +7671,7 @@ msgstr[1] "%(n)d позиції нижче норми"
 msgstr[2] "%(n)d позицій нижче норми"
 msgstr[3] "%(n)d позиції нижче норми"
 
-#: admin_portal/restocks.py:356
+#: admin_portal/restocks.py:362
 #: admin_portal/templates/admin_portal/ingredients.html:40
 #: admin_portal/templates/admin_portal/recipe.html:70
 #: admin_portal/templates/admin_portal/report_day.html:80
@@ -7665,77 +7680,77 @@ msgstr[3] "%(n)d позиції нижче норми"
 msgid "Ingredient"
 msgstr "Інгредієнт"
 
-#: admin_portal/restocks.py:357
+#: admin_portal/restocks.py:363
 #, python-format
 msgid "%(pack)s a case · %(total)s in total"
 msgstr "%(pack)s за ящик · разом %(total)s"
 
-#: admin_portal/restocks.py:358
+#: admin_portal/restocks.py:364
 msgid " · under par"
 msgstr " · нижче норми"
 
-#: admin_portal/restocks.py:359
+#: admin_portal/restocks.py:365
 msgid "Last paid"
 msgstr "Остання ціна"
 
-#: admin_portal/restocks.py:365
+#: admin_portal/restocks.py:371
 #, python-format
 msgid "%(old)s → %(new)s a case (%(sign)s%(pct).1f%%) · %(a)s → %(b)s"
 msgstr "%(old)s → %(new)s за ящик (%(sign)s%(pct).1f%%) · %(a)s → %(b)s"
 
-#: admin_portal/restocks.py:368
+#: admin_portal/restocks.py:374
 #, python-format
 msgid "Changes the cost of %(list)s"
 msgstr "Змінює собівартість: %(list)s"
 
-#: admin_portal/restocks.py:368
+#: admin_portal/restocks.py:374
 msgid "Changes its cost per unit"
 msgstr "Змінює собівартість одиниці"
 
-#: admin_portal/restocks.py:375
+#: admin_portal/restocks.py:381
 #: admin_portal/templates/admin_portal/dish.html:274
 msgid "Draft"
 msgstr "Чернетка"
 
-#: admin_portal/restocks.py:375
+#: admin_portal/restocks.py:381
 msgid "Still being put together"
 msgstr "Ще складається"
 
-#: admin_portal/restocks.py:376
+#: admin_portal/restocks.py:382
 msgid "Sent to the supplier"
 msgstr "Надіслано постачальнику"
 
-#: admin_portal/restocks.py:377
+#: admin_portal/restocks.py:383
 msgid "Received and counted"
 msgstr "Отримано й перераховано"
 
-#: admin_portal/restocks.py:380
+#: admin_portal/restocks.py:386
 #, python-format
 msgid "Sent %(d)s"
 msgstr "Надіслано %(d)s"
 
-#: admin_portal/restocks.py:385 admin_portal/restocks.py:387
+#: admin_portal/restocks.py:391 admin_portal/restocks.py:393
 msgid "Placed on"
 msgstr "Дата оформлення"
 
-#: admin_portal/restocks.py:385
+#: admin_portal/restocks.py:391
 msgid "Delivered on"
 msgstr "Дата доставки"
 
-#: admin_portal/restocks.py:387 inventory/cookery_views.py:318
+#: admin_portal/restocks.py:393 inventory/cookery_views.py:318
 msgid "Expected"
 msgstr "Очікується"
 
-#: admin_portal/restocks.py:389
+#: admin_portal/restocks.py:395
 #: inventory/templates/inventory/cookery/yield.html:15
 msgid "Started"
 msgstr "Розпочато"
 
-#: admin_portal/restocks.py:389
+#: admin_portal/restocks.py:395
 msgid "Want it by"
 msgstr "Потрібно до"
 
-#: admin_portal/restocks.py:392
+#: admin_portal/restocks.py:398
 #, python-format
 msgid ""
 "Received %(d)s. Stock and prices were updated then. You can still fix prices "
@@ -7744,7 +7759,7 @@ msgstr ""
 "Отримано %(d)s. Тоді ж оновлено запаси й ціни. Ви ще можете виправити ціни й "
 "додати чек."
 
-#: admin_portal/restocks.py:394
+#: admin_portal/restocks.py:400
 #, python-format
 msgid ""
 "When you save, %(n)d item is added to stock and the new prices flow into "
@@ -7765,32 +7780,36 @@ msgstr[3] ""
 "Після збереження %(n)d позиції буде додано до запасів, а нові ціни вплинуть "
 "на собівартість рецептів і страв."
 
-#: admin_portal/restocks.py:397
+#: admin_portal/restocks.py:403
 #, python-format
 msgid "Waiting on %(s)s. Mark it delivered when it arrives to add the stock."
 msgstr ""
 "Чекаємо на %(s)s. Коли прибуде, позначте як доставлене, щоб додати запаси."
 
-#: admin_portal/restocks.py:399
+#: admin_portal/restocks.py:405
 msgid "Drafts don’t change stock or prices."
 msgstr "Чернетки не змінюють запаси й ціни."
 
-#: admin_portal/restocks.py:402
+#: admin_portal/restocks.py:408
 #, python-format
 msgid "%(pack)s a case"
 msgstr "%(pack)s за ящик"
 
-#: admin_portal/restocks.py:415
+#: admin_portal/restocks.py:410
+msgid "No supplier"
+msgstr "Без постачальника"
+
+#: admin_portal/restocks.py:421
 #: online_store/templates/online_store/account/profile.html:18
 msgid "Photo"
 msgstr "Фото"
 
-#: admin_portal/restocks.py:418
+#: admin_portal/restocks.py:424
 #: admin_portal/templates/admin_portal/restocks.html:24
 msgid "New restock"
 msgstr "Нове поповнення"
 
-#: admin_portal/restocks.py:425
+#: admin_portal/restocks.py:431
 #, python-format
 msgid "%(n)d more item usually comes from %(s)s"
 msgid_plural "%(n)d more items usually come from %(s)s"
@@ -7799,17 +7818,17 @@ msgstr[1] "Ще %(n)d позиції зазвичай надходять від 
 msgstr[2] "Ще %(n)d позицій зазвичай надходять від %(s)s"
 msgstr[3] "Ще %(n)d позиції зазвичай надходять від %(s)s"
 
-#: admin_portal/restocks.py:429
+#: admin_portal/restocks.py:435
 msgid ""
 "Delivered without a receipt. Add one so the totals can be checked later."
 msgstr ""
 "Доставлено без чека. Додайте його, щоб потім можна було перевірити суми."
 
-#: admin_portal/restocks.py:430
+#: admin_portal/restocks.py:436
 msgid "Delivered orders stay on record"
 msgstr "Доставлені замовлення зберігаються в історії"
 
-#: admin_portal/restocks.py:430
+#: admin_portal/restocks.py:436
 msgid "Delete this order"
 msgstr "Видалити це замовлення"
 
@@ -7945,7 +7964,7 @@ msgstr "Папір"
 msgid "Empty slot"
 msgstr "Порожній слот"
 
-#: admin_portal/screens.py:229 admin_portal/views.py:2023
+#: admin_portal/screens.py:229 admin_portal/views.py:2054
 msgid "Use a PNG, JPEG, WebP, GIF or SVG image under 8 MB."
 msgstr "Використайте зображення PNG, JPEG, WebP, GIF або SVG до 8 МБ."
 
@@ -8526,7 +8545,7 @@ msgstr "Додавати до замовлень кейтерингу"
 msgid "Clocked in %(from)s – %(to)s"
 msgstr "На зміні %(from)s – %(to)s"
 
-#: admin_portal/shifts.py:124
+#: admin_portal/shifts.py:124 admin_portal/shifts.py:332
 #: admin_portal/templates/admin_portal/notifications.html:93
 #: team/clock_views.py:115
 msgid "now"
@@ -8612,7 +8631,7 @@ msgstr "Ще не опубліковано"
 msgid "Time off · %(what)s"
 msgstr "Відгул · %(what)s"
 
-#: admin_portal/shifts.py:225 team/requests.py:124 team/swaps.py:215
+#: admin_portal/shifts.py:225 team/requests.py:126 team/swaps.py:223
 msgid "approved"
 msgstr "схвалено"
 
@@ -8693,7 +8712,7 @@ msgstr "За працівниками"
 msgid "By role"
 msgstr "За ролями"
 
-#: admin_portal/shifts.py:330 team/clock.py:151
+#: admin_portal/shifts.py:330 team/clock.py:160
 msgid "Clocked in"
 msgstr "Почав(-ла) зміну"
 
@@ -8702,7 +8721,7 @@ msgstr "Почав(-ла) зміну"
 msgid "Unpaid break"
 msgstr "Неоплачувана перерва"
 
-#: admin_portal/shifts.py:333 team/clock.py:155
+#: admin_portal/shifts.py:333 team/clock.py:164
 msgid "Clocked out"
 msgstr "Завершив(-ла) зміну"
 
@@ -8731,7 +8750,7 @@ msgstr "Ніхто не почав цю зміну."
 msgid "Shifts over 5 hours usually need a 30 minute meal break."
 msgstr "Змінам понад 5 годин зазвичай потрібна 30-хвилинна перерва на їжу."
 
-#: admin_portal/shifts.py:365 admin_portal/views.py:1667
+#: admin_portal/shifts.py:365 admin_portal/views.py:1698
 msgid "The shift ends before it starts."
 msgstr "Зміна закінчується раніше, ніж починається."
 
@@ -8829,52 +8848,52 @@ msgstr "%(who)s · %(from)s–%(to)s. Опублікуйте, щоб їм пов
 msgid "Open shifts"
 msgstr "Відкриті зміни"
 
-#: admin_portal/staff.py:108
+#: admin_portal/staff.py:110
 msgid "Give someone else Owners first. A store always needs one owner."
 msgstr ""
 "Спершу додайте когось іще до групи «Власники». У закладі завжди має бути "
 "власник."
 
-#: admin_portal/staff.py:113
+#: admin_portal/staff.py:115
 msgid "You can’t turn off your own sign-in."
 msgstr "Не можна вимкнути власний вхід."
 
-#: admin_portal/staff.py:147 admin_portal/staff.py:244
+#: admin_portal/staff.py:149 admin_portal/staff.py:250
 msgid "Add a first name."
 msgstr "Додайте ім'я."
 
-#: admin_portal/staff.py:154
+#: admin_portal/staff.py:156
 msgid "Another account already uses this email."
 msgstr "Ця адреса ел. пошти вже використовується іншим обліковим записом."
 
-#: admin_portal/staff.py:216
+#: admin_portal/staff.py:218
 #, python-format
 msgid "%(name)s removed from staff. Save to keep it."
 msgstr "%(name)s видалено з персоналу. Збережіть, щоб підтвердити."
 
-#: admin_portal/staff.py:248 admin_portal/staff.py:395
+#: admin_portal/staff.py:254 admin_portal/staff.py:425
 msgid "An account with this email exists. Use Existing account instead."
 msgstr ""
 "Обліковий запис із цією адресою вже існує. Виберіть «Наявний обліковий "
 "запис»."
 
-#: admin_portal/staff.py:279 users/views.py:214
+#: admin_portal/staff.py:309 users/views.py:216
 msgid "A PIN is 4 digits."
 msgstr "PIN складається з 4 цифр."
 
-#: admin_portal/staff.py:291
+#: admin_portal/staff.py:321
 msgid "Type the new password first."
 msgstr "Спершу введіть новий пароль."
 
-#: admin_portal/staff.py:348
+#: admin_portal/staff.py:378
 msgid "(you)"
 msgstr "(ви)"
 
-#: admin_portal/staff.py:350
+#: admin_portal/staff.py:380
 msgid "No roles yet"
 msgstr "Ролей ще немає"
 
-#: admin_portal/staff.py:355
+#: admin_portal/staff.py:385
 #, python-format
 msgid "%(n)d active staff member"
 msgid_plural "%(n)d active staff members"
@@ -8883,62 +8902,62 @@ msgstr[1] "%(n)d активні працівники"
 msgstr[2] "%(n)d активних працівників"
 msgstr[3] "%(n)d активного працівника"
 
-#: admin_portal/staff.py:357
+#: admin_portal/staff.py:387
 #, python-format
 msgid "%(n)d off"
 msgstr "вимкнено: %(n)d"
 
-#: admin_portal/staff.py:367
+#: admin_portal/staff.py:397
 msgid "No emergency contact on file yet."
 msgstr "Контакту для екстрених випадків ще немає."
 
-#: admin_portal/staff.py:368
+#: admin_portal/staff.py:398
 msgid "Add both a name and a phone number."
 msgstr "Додайте і ім'я, і номер телефону."
 
-#: admin_portal/staff.py:375
+#: admin_portal/staff.py:405
 msgid "No groups yet, so they can’t open any part of Pavilion."
 msgstr "Груп ще немає, тож вони не можуть відкрити жодну частину Pavilion."
 
-#: admin_portal/staff.py:376
+#: admin_portal/staff.py:406
 msgid "Only owner. Someone else needs Owners before this can be removed."
 msgstr ""
 "Єдиний власник. Щоб це прибрати, хтось інший має бути в групі «Власники»."
 
-#: admin_portal/staff.py:378
+#: admin_portal/staff.py:408
 msgid "This is you."
 msgstr "Це ви."
 
-#: admin_portal/staff.py:378
+#: admin_portal/staff.py:408
 msgid "Off for seasonal staff or leave. Their profile stays."
 msgstr ""
 "Вимкніть для сезонних працівників чи на час відпустки. Профіль залишиться."
 
-#: admin_portal/staff.py:379
+#: admin_portal/staff.py:409
 msgid "Off. They can’t sign in to the register or admin."
 msgstr "Вимкнено. Не можуть увійти ні в касу, ні в адмінпанель."
 
-#: admin_portal/staff.py:382
+#: admin_portal/staff.py:412
 msgid "You can’t remove yourself"
 msgstr "Не можна видалити себе"
 
-#: admin_portal/staff.py:382
+#: admin_portal/staff.py:412
 msgid "Only owner, can’t remove"
 msgstr "Єдиний власник, не можна видалити"
 
-#: admin_portal/staff.py:383
+#: admin_portal/staff.py:413
 msgid "Yes, remove from staff"
 msgstr "Так, видалити з персоналу"
 
-#: admin_portal/staff.py:383
+#: admin_portal/staff.py:413
 msgid "Remove from staff"
 msgstr "Видалити з персоналу"
 
-#: admin_portal/staff.py:395
+#: admin_portal/staff.py:425
 msgid "Already on staff."
 msgstr "Уже в персоналі."
 
-#: admin_portal/staff.py:400
+#: admin_portal/staff.py:430
 #, python-format
 msgid "Customer · %(n)d order"
 msgid_plural "Customer · %(n)d orders"
@@ -8947,30 +8966,30 @@ msgstr[1] "Клієнт · %(n)d замовлення"
 msgstr[2] "Клієнт · %(n)d замовлень"
 msgstr[3] "Клієнт · %(n)d замовлення"
 
-#: admin_portal/staff.py:401
+#: admin_portal/staff.py:431
 msgid "Account · no orders"
 msgstr "Обліковий запис · без замовлень"
 
-#: admin_portal/staff.py:404
+#: admin_portal/staff.py:434
 #, python-format
 msgid "Make %(name)s staff"
 msgstr "Додати %(name)s до персоналу"
 
-#: admin_portal/staff.py:404
+#: admin_portal/staff.py:434
 #: admin_portal/templates/admin_portal/customers.html:159
 msgid "Make staff"
 msgstr "Додати до персоналу"
 
-#: admin_portal/staff.py:405
+#: admin_portal/staff.py:435
 msgid "Create and send invite"
 msgstr "Створити й надіслати запрошення"
 
-#: admin_portal/staff.py:405
+#: admin_portal/staff.py:435
 #: online_store/templates/themes/neighbourhood/login.html:51
 msgid "Create account"
 msgstr "Створити обліковий запис"
 
-#: admin_portal/staff.py:408
+#: admin_portal/staff.py:438
 #, python-format
 msgid "%(n)d without an emergency contact"
 msgid_plural "%(n)d without an emergency contact"
@@ -8979,7 +8998,7 @@ msgstr[1] "%(n)d без контакту для екстрених випадк�
 msgstr[2] "%(n)d без контакту для екстрених випадків"
 msgstr[3] "%(n)d без контакту для екстрених випадків"
 
-#: admin_portal/staff.py:409
+#: admin_portal/staff.py:439
 msgid "Everyone has an emergency contact"
 msgstr "У всіх є контакт для екстрених випадків"
 
@@ -9162,11 +9181,11 @@ msgstr "Щомісяця"
 msgid "Never, one-time balance"
 msgstr "Ніколи, одноразовий баланс"
 
-#: admin_portal/staffcards.py:324 gift_cards/staff_cards.py:117
+#: admin_portal/staffcards.py:324 gift_cards/staff_cards.py:121
 msgid "1st"
 msgstr "1-го"
 
-#: admin_portal/staffcards.py:324 gift_cards/staff_cards.py:117
+#: admin_portal/staffcards.py:324 gift_cards/staff_cards.py:121
 msgid "15th"
 msgstr "15-го"
 
@@ -9333,7 +9352,7 @@ msgstr "Не більше %(cap)s на замовлення."
 msgid "Takes %(amount)s off this order."
 msgstr "Знімає %(amount)s з цього замовлення."
 
-#: admin_portal/staffcards.py:384 online_store/account.py:376
+#: admin_portal/staffcards.py:384 online_store/account.py:378
 msgid "One-time balance"
 msgstr "Одноразовий баланс"
 
@@ -9411,48 +9430,48 @@ msgstr "Дайте їй короткий код для чеків, наприк�
 msgid "Another station already uses %(code)s."
 msgstr "Інша станція вже використовує %(code)s."
 
-#: admin_portal/stations.py:197
+#: admin_portal/stations.py:201
 #: admin_portal/templates/admin_portal/stations.html:87
 msgid "Tickets"
 msgstr "Чеки"
 
-#: admin_portal/stations.py:198
+#: admin_portal/stations.py:202
 #, python-format
 msgid "%(n).1f min"
 msgstr "%(n).1f хв"
 
-#: admin_portal/stations.py:198
+#: admin_portal/stations.py:202
 msgid "Average ticket time"
 msgstr "Середній час чека"
 
-#: admin_portal/stations.py:200
+#: admin_portal/stations.py:204
 msgid "On target"
 msgstr "У межах норми"
 
-#: admin_portal/stations.py:200
+#: admin_portal/stations.py:204
 #, python-format
 msgid "+%(n).1f min"
 msgstr "+%(n).1f хв"
 
-#: admin_portal/stations.py:201
+#: admin_portal/stations.py:205
 msgid "Against target"
 msgstr "Порівняно з нормою"
 
-#: admin_portal/stations.py:202
+#: admin_portal/stations.py:206
 msgid "Tickets that went red"
 msgstr "Чеки, що стали червоними"
 
-#: admin_portal/stations.py:224
+#: admin_portal/stations.py:228
 #, python-format
 msgid "%(t)d min target"
 msgstr "Норма %(t)d хв"
 
-#: admin_portal/stations.py:237
+#: admin_portal/stations.py:241
 #, python-format
 msgid "used by %(name)s"
 msgstr "використовує %(name)s"
 
-#: admin_portal/stations.py:239
+#: admin_portal/stations.py:243
 #, python-format
 msgid ""
 "Heads up: %(name)s uses this color too, so the two will be hard to tell "
@@ -9461,7 +9480,7 @@ msgstr ""
 "Увага: %(name)s теж використовує цей колір, тож на екранах і у звітах їх "
 "буде важко розрізнити."
 
-#: admin_portal/stations.py:240
+#: admin_portal/stations.py:244
 msgid ""
 "Used on kitchen screens, tickets, the order marking screen and in reports. "
 "Colors with a ring are taken."
@@ -9469,13 +9488,13 @@ msgstr ""
 "Використовується на кухонних екранах, чеках, екрані позначення замовлень і у "
 "звітах. Кольори з кільцем уже зайняті."
 
-#: admin_portal/stations.py:241
+#: admin_portal/stations.py:245
 msgid "On. Turn off to mark its dishes sold out, e.g. when the fryer is down."
 msgstr ""
 "Увімкнено. Вимкніть, щоб позначити її страви як розпродані, наприклад коли "
 "не працює фритюрниця."
 
-#: admin_portal/stations.py:242
+#: admin_portal/stations.py:246
 #, python-format
 msgid "Off. Its %(n)d dish shows as sold out until you turn it back on."
 msgid_plural ""
@@ -9493,7 +9512,7 @@ msgstr[3] ""
 "Вимкнено. Її %(n)d страви показуються як розпродані, доки ви не ввімкнете "
 "станцію знову."
 
-#: admin_portal/stations.py:243
+#: admin_portal/stations.py:247
 #, python-format
 msgid "%(n)d dish is made here"
 msgid_plural "%(n)d dishes are made here"
@@ -9502,24 +9521,31 @@ msgstr[1] "Тут готують %(n)d страви"
 msgstr[2] "Тут готують %(n)d страв"
 msgstr[3] "Тут готують %(n)d страви"
 
-#: admin_portal/stations.py:244
+#: admin_portal/stations.py:248
 msgid "Each dish belongs to one station. Change it on the dish."
 msgstr "Кожна страва належить одній станції. Змініть це в самій страві."
 
-#: admin_portal/stations.py:244
+#: admin_portal/stations.py:248
 msgid "No dishes yet. Pick this station when you edit a dish."
 msgstr "Страв поки немає. Виберіть цю станцію, коли редагуватимете страву."
 
-#: admin_portal/stations.py:246
+#: admin_portal/stations.py:249
+#: admin_portal/templates/admin_portal/order.html:41
+#: admin_portal/templates/admin_portal/report_day.html:56
+#: admin_portal/templates/admin_portal/report_day.html:99
+msgid "Station"
+msgstr "Станція"
+
+#: admin_portal/stations.py:250
 msgid "Dish name"
 msgstr "Назва страви"
 
-#: admin_portal/stations.py:248
+#: admin_portal/stations.py:252
 #, python-format
 msgid "Turns amber at %(a)d min and red at %(b)d min."
 msgstr "Стає жовтим на %(a)d хв і червоним на %(b)d хв."
 
-#: admin_portal/stations.py:251
+#: admin_portal/stations.py:255
 #, python-format
 msgid "Move its %(n)d dish to"
 msgid_plural "Move its %(n)d dishes to"
@@ -9528,12 +9554,12 @@ msgstr[1] "Перенести її %(n)d страви до"
 msgstr[2] "Перенести її %(n)d страв до"
 msgstr[3] "Перенести її %(n)d страви до"
 
-#: admin_portal/stations.py:253
+#: admin_portal/stations.py:257
 #, python-format
 msgid "Move dishes and archive %(name)s"
 msgstr "Перенести страви й архівувати %(name)s"
 
-#: admin_portal/stations.py:253
+#: admin_portal/stations.py:257
 msgid "station"
 msgstr "станція"
 
@@ -9545,7 +9571,7 @@ msgstr "Закладу потрібна назва."
 msgid "Keep the name under 60 characters."
 msgstr "Назва має бути коротшою за 60 символів."
 
-#: admin_portal/store_info.py:151 users/views.py:203
+#: admin_portal/store_info.py:151 users/views.py:205
 msgid "That doesn’t look like an email address."
 msgstr "Це не схоже на адресу ел. пошти."
 
@@ -9581,6 +9607,86 @@ msgstr "Виберіть часовий пояс зі списку."
 #: admin_portal/store_info.py:171
 msgid "A number of GB, like 10 or 2.5."
 msgstr "Кількість ГБ, наприклад 10 або 2.5."
+
+#: admin_portal/switchboard.py:20
+msgid ""
+"Start workflows from what happens here: orders, deliveries, catering, gift "
+"cards, stock, the cash drawer, staff and the schedule"
+msgstr ""
+"Запускати сценарії з того, що тут відбувається: замовлення, доставка, "
+"кейтеринг, подарункові картки, запаси, касова шухляда, працівники та розклад"
+
+#: admin_portal/switchboard.py:21
+msgid ""
+"Look up staff, customers, orders, dishes, stock, gift cards, coupons and a "
+"day’s sales"
+msgstr ""
+"Шукати працівників, клієнтів, замовлення, страви, запаси, подарункові "
+"картки, купони та продажі за день"
+
+#: admin_portal/switchboard.py:22
+msgid ""
+"Add staff accounts and make their sign-in links, issue staff cards, add and "
+"cancel shifts, and ask for time off"
+msgstr ""
+"Додавати акаунти працівників і створювати посилання для входу, видавати "
+"картки працівників, додавати й скасовувати зміни та просити про відгули"
+
+#: admin_portal/switchboard.py:23
+msgid ""
+"Issue gift cards by email, add money to them or freeze them, and create "
+"coupon codes"
+msgstr ""
+"Видавати подарункові картки електронною поштою, поповнювати чи заморожувати "
+"їх і створювати коди купонів"
+
+#: admin_portal/switchboard.py:24
+msgid ""
+"Turn dishes and stations off or on, change stock counts, pause online orders "
+"and add closures"
+msgstr ""
+"Вимикати й вмикати страви та станції, змінювати кількість запасів, "
+"призупиняти онлайн-замовлення й додавати вихідні дні"
+
+#: admin_portal/switchboard.py:25
+msgid ""
+"Announce on the screens, and email receipts, invitations and catering "
+"messages"
+msgstr ""
+"Робити оголошення на екранах і надсилати електронною поштою чеки, запрошення "
+"та повідомлення щодо кейтерингу"
+
+#: admin_portal/switchboard.py:33
+msgctxt "an event"
+msgid "Delivered"
+msgstr "Доставлено"
+
+#: admin_portal/switchboard.py:36
+msgid "Sending"
+msgstr "Надсилається"
+
+#: admin_portal/switchboard.py:37
+#, python-format
+msgid "Trying again (%(n)s of %(of)s)"
+msgstr "Повторна спроба (%(n)s з %(of)s)"
+
+#: admin_portal/switchboard.py:39
+msgid "Not sent: connection gone"
+msgstr "Не надіслано: підключення зникло"
+
+#: admin_portal/switchboard.py:40
+msgctxt "an event"
+msgid "Failed"
+msgstr "Не вдалося"
+
+#: admin_portal/switchboard.py:45
+#, python-format
+msgid "Switchboard answered %(status)s"
+msgstr "Switchboard відповів %(status)s"
+
+#: admin_portal/switchboard.py:47
+msgid "Couldn’t reach Switchboard"
+msgstr "Не вдалося з'єднатися зі Switchboard"
 
 #: admin_portal/team.py:7
 msgid "Pan"
@@ -9826,7 +9932,7 @@ msgstr ""
 #: admin_portal/templates/admin_portal/order.html:227
 #: admin_portal/templates/admin_portal/screens.html:58
 #: admin_portal/templates/admin_portal/shifts.html:161
-#: admin_portal/templates/admin_portal/staff.html:189
+#: admin_portal/templates/admin_portal/staff.html:190
 #: audio/templates/audio/music.html:193
 #: online_store/templates/online_store/account/_address_form.html:17
 #: online_store/templates/online_store/account/shifts.html:93
@@ -9845,6 +9951,7 @@ msgstr ""
 #: pos_server/templates/pos_server/register.html:427
 #: pos_server/templates/pos_server/register.html:492
 #: pos_server/templates/pos_server/register.html:512
+#: switchboard/templates/switchboard/authorize.html:33
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -9930,7 +10037,7 @@ msgstr "Нотатки"
 #: admin_portal/templates/admin_portal/discounts.html:114
 #: admin_portal/templates/admin_portal/email.html:47
 #: admin_portal/templates/admin_portal/giftcards.html:124
-#: admin_portal/templates/admin_portal/staff.html:182
+#: admin_portal/templates/admin_portal/staff.html:183
 #: admin_portal/templates/admin_portal/store_info.html:48
 #: online_store/templates/online_store/account/shifts.html:90
 #: online_store/templates/online_store/account/time.html:60
@@ -11765,7 +11872,7 @@ msgstr "Профіль клієнта"
 
 #: admin_portal/templates/admin_portal/customers.html:65
 #: admin_portal/templates/admin_portal/staff.html:66
-#: admin_portal/templates/admin_portal/staff.html:177
+#: admin_portal/templates/admin_portal/staff.html:178
 #: online_store/templates/online_store/account/profile.html:23
 #: online_store/templates/themes/neighbourhood/login.html:43
 #: users/templates/users/setup.html:84
@@ -11774,7 +11881,7 @@ msgstr "Ім'я"
 
 #: admin_portal/templates/admin_portal/customers.html:66
 #: admin_portal/templates/admin_portal/staff.html:67
-#: admin_portal/templates/admin_portal/staff.html:178
+#: admin_portal/templates/admin_portal/staff.html:179
 #: online_store/templates/online_store/account/profile.html:24
 #: online_store/templates/themes/neighbourhood/login.html:44
 #: users/templates/users/setup.html:89
@@ -11812,7 +11919,7 @@ msgid "Refresh from Square"
 msgstr "Оновити зі Square"
 
 #: admin_portal/templates/admin_portal/customers.html:113
-#: admin_portal/templates/admin_portal/staff.html:136
+#: admin_portal/templates/admin_portal/staff.html:137
 msgid "Keep"
 msgstr "Залишити"
 
@@ -12080,6 +12187,8 @@ msgstr "Код пристрою"
 #: admin_portal/templates/admin_portal/devices.html:186
 #: admin_portal/templates/admin_portal/devices.html:224
 #: admin_portal/templates/admin_portal/pars.html:71
+#: admin_portal/templates/admin_portal/staff.html:203
+#: admin_portal/templates/admin_portal/switchboard.html:33
 msgid "Copy"
 msgstr "Копіювати"
 
@@ -12237,6 +12346,7 @@ msgid "No screen for now"
 msgstr "Поки без екрана"
 
 #: admin_portal/templates/admin_portal/devices.html:211
+#: admin_portal/templates/admin_portal/staff.html:205
 #: online_store/storefront.py:398
 #: online_store/templates/themes/neighbourhood/catering.html:32
 #: pos_server/templates/pos_server/drawer.html:90
@@ -12314,6 +12424,7 @@ msgstr ""
 "його з новим кодом."
 
 #: admin_portal/templates/admin_portal/devices.html:237
+#: admin_portal/templates/admin_portal/switchboard.html:89
 #: online_store/templates/themes/neighbourhood/catering_order.html:36
 msgid "Keep it"
 msgstr "Залишити"
@@ -12852,6 +12963,7 @@ msgstr "Не вдається з'єднатися з listmonk"
 
 #: admin_portal/templates/admin_portal/email.html:21
 #: admin_portal/templates/admin_portal/payments.html:19
+#: admin_portal/templates/admin_portal/switchboard.html:22
 msgid "Not connected"
 msgstr "Не під'єднано"
 
@@ -12873,6 +12985,8 @@ msgstr "Оновити шаблони"
 
 #: admin_portal/templates/admin_portal/email.html:36
 #: admin_portal/templates/admin_portal/payments.html:41
+#: admin_portal/templates/admin_portal/switchboard.html:56
+#: admin_portal/templates/admin_portal/switchboard.html:89
 msgid "Disconnect"
 msgstr "Від'єднати"
 
@@ -13825,7 +13939,7 @@ msgstr "Потребує уваги"
 #: admin_portal/templates/admin_portal/menu.html:85
 #: admin_portal/templates/admin_portal/order.html:40
 #: admin_portal/templates/admin_portal/report_day.html:54
-#: deliveries/views.py:127 deliveries/views.py:229 deliveries/views.py:259
+#: deliveries/views.py:127 deliveries/views.py:231 deliveries/views.py:261
 #: online_store/templates/themes/neighbourhood/cart.html:41
 #: online_store/templates/themes/neighbourhood/menu.html:71
 #: screens/templates/screens/popups/order_summary.html:9
@@ -14875,12 +14989,6 @@ msgstr "Надіслати чек"
 #: admin_portal/templates/admin_portal/order.html:41
 msgid "Qty"
 msgstr "К-сть"
-
-#: admin_portal/templates/admin_portal/order.html:41
-#: admin_portal/templates/admin_portal/report_day.html:56
-#: admin_portal/templates/admin_portal/report_day.html:99
-msgid "Station"
-msgstr "Станція"
 
 #: admin_portal/templates/admin_portal/order.html:41
 msgid "Each"
@@ -16677,7 +16785,7 @@ msgid "Same shift on other days this week"
 msgstr "Така сама зміна в інші дні цього тижня"
 
 #: admin_portal/templates/admin_portal/staff.html:22
-#: admin_portal/templates/admin_portal/staff.html:152
+#: admin_portal/templates/admin_portal/staff.html:153
 msgid "Add staff"
 msgstr "Додати працівника"
 
@@ -16807,11 +16915,15 @@ msgstr "Задати"
 msgid "Email a reset link"
 msgstr "Надіслати посилання для скидання"
 
-#: admin_portal/templates/admin_portal/staff.html:130
+#: admin_portal/templates/admin_portal/staff.html:128
+msgid "Show a sign-in link"
+msgstr "Показати посилання для входу"
+
+#: admin_portal/templates/admin_portal/staff.html:131
 msgid "Staff since"
 msgstr "У персоналі з"
 
-#: admin_portal/templates/admin_portal/staff.html:134
+#: admin_portal/templates/admin_portal/staff.html:135
 msgid ""
 "Their account stays, along with their order history. They lose access to the "
 "register and admin, and drop off this list."
@@ -16819,11 +16931,11 @@ msgstr ""
 "Обліковий запис лишається разом з історією замовлень. Вони втратять доступ "
 "до каси й адмінпанелі та зникнуть із цього списку."
 
-#: admin_portal/templates/admin_portal/staff.html:143
+#: admin_portal/templates/admin_portal/staff.html:144
 msgid "Pick someone on the left, or add staff."
 msgstr "Виберіть когось ліворуч або додайте працівника."
 
-#: admin_portal/templates/admin_portal/staff.html:153
+#: admin_portal/templates/admin_portal/staff.html:154
 msgid ""
 "Staff are accounts marked as staff. Promote someone who already has an "
 "account, or make a new one."
@@ -16831,35 +16943,35 @@ msgstr ""
 "Персонал — це облікові записи з позначкою працівника. Підвищте того, хто вже "
 "має обліковий запис, або створіть новий."
 
-#: admin_portal/templates/admin_portal/staff.html:156
+#: admin_portal/templates/admin_portal/staff.html:157
 msgid "Existing account"
 msgstr "Наявний обліковий запис"
 
-#: admin_portal/templates/admin_portal/staff.html:157
+#: admin_portal/templates/admin_portal/staff.html:158
 msgid "New account"
 msgstr "Новий обліковий запис"
 
-#: admin_portal/templates/admin_portal/staff.html:160
+#: admin_portal/templates/admin_portal/staff.html:161
 msgid "Search accounts by name or email"
 msgstr "Шукати облікові записи за іменем або ел. поштою"
 
-#: admin_portal/templates/admin_portal/staff.html:160
+#: admin_portal/templates/admin_portal/staff.html:161
 msgid "Search accounts"
 msgstr "Пошук облікових записів"
 
-#: admin_portal/templates/admin_portal/staff.html:161 misc_tools/emails.py:56
+#: admin_portal/templates/admin_portal/staff.html:162 misc_tools/emails.py:56
 msgid "Accounts"
 msgstr "Облікові записи"
 
-#: admin_portal/templates/admin_portal/staff.html:169
+#: admin_portal/templates/admin_portal/staff.html:170
 msgid "No account matches."
 msgstr "Жоден обліковий запис не підходить."
 
-#: admin_portal/templates/admin_portal/staff.html:169
+#: admin_portal/templates/admin_portal/staff.html:170
 msgid "Make a new one"
 msgstr "Створити новий"
 
-#: admin_portal/templates/admin_portal/staff.html:172
+#: admin_portal/templates/admin_portal/staff.html:173
 msgid ""
 "Only accounts that aren’t staff yet are shown. Their order history stays "
 "with them."
@@ -16867,21 +16979,47 @@ msgstr ""
 "Показано лише облікові записи, які ще не належать персоналу. Їхня історія "
 "замовлень лишається з ними."
 
-#: admin_portal/templates/admin_portal/staff.html:180
+#: admin_portal/templates/admin_portal/staff.html:181
 msgid "They’ll sign in with this"
 msgstr "Вони входитимуть із цим"
 
-#: admin_portal/templates/admin_portal/staff.html:183
+#: admin_portal/templates/admin_portal/staff.html:184
 msgid "Email them an invite"
 msgstr "Надіслати запрошення"
 
-#: admin_portal/templates/admin_portal/staff.html:183
-msgid "They set their own password from the link"
-msgstr "Вони самі задають пароль за посиланням"
+#: admin_portal/templates/admin_portal/staff.html:184
+msgid ""
+"They set their own password from the link. Off: you get the link to send "
+"them yourself."
+msgstr ""
+"Вони самі задають пароль за посиланням. Якщо вимкнено, ви отримаєте "
+"посилання, щоб надіслати його самостійно."
 
-#: admin_portal/templates/admin_portal/staff.html:188
+#: admin_portal/templates/admin_portal/staff.html:189
 msgid "You can add roles and groups on their profile next."
 msgstr "Далі ви зможете додати ролі й групи в їхньому профілі."
+
+#: admin_portal/templates/admin_portal/staff.html:199
+#, python-format
+msgid "%(name)s’s sign-in link"
+msgstr "Посилання для входу: %(name)s"
+
+#: admin_portal/templates/admin_portal/staff.html:200
+msgid ""
+"Send it to them yourself, by text or chat. They open it to choose their "
+"password, then they’re signed in."
+msgstr ""
+"Надішліть його самі, повідомленням або в чаті. Відкривши його, вони оберуть "
+"пароль і одразу ввійдуть."
+
+#: admin_portal/templates/admin_portal/staff.html:204
+#, python-format
+msgid ""
+"It works once, until %(until)s. Anyone with it can set this password, so "
+"send it only to them."
+msgstr ""
+"Посилання спрацює один раз, до %(until)s. Будь-хто з ним може задати цей "
+"пароль, тож надсилайте його лише цій людині."
 
 #: admin_portal/templates/admin_portal/staff_card_print.html:53
 #: admin_portal/templates/admin_portal/staffcards.html:131
@@ -17274,6 +17412,148 @@ msgstr ""
 msgid "Remove the saved key"
 msgstr "Видалити збережений ключ"
 
+#: admin_portal/templates/admin_portal/switchboard.html:22
+#, python-format
+msgid "%(n)s connected"
+msgid_plural "%(n)s connected"
+msgstr[0] "%(n)s підключено"
+msgstr[1] "%(n)s підключено"
+msgstr[2] "%(n)s підключено"
+msgstr[3] "%(n)s підключено"
+
+#: admin_portal/templates/admin_portal/switchboard.html:22
+msgid "Connection broken"
+msgstr "Підключення розірвано"
+
+#: admin_portal/templates/admin_portal/switchboard.html:27
+msgid "About Switchboard"
+msgstr "Про Switchboard"
+
+#: admin_portal/templates/admin_portal/switchboard.html:29
+msgid "Workflows between your Hamlet apps"
+msgstr "Сценарії між вашими застосунками Hamlet"
+
+#: admin_portal/templates/admin_portal/switchboard.html:30
+msgid ""
+"Switchboard is Hamlet’s workflow builder: something that happens in one app "
+"starts steps in another, such as giving a volunteer who reaches a level a "
+"staff meal card here. Connecting starts in Switchboard: add Pavilion there "
+"with the address below, then approve it on the page that opens."
+msgstr ""
+"Switchboard — це конструктор сценаріїв Hamlet: подія в одному застосунку "
+"запускає кроки в іншому, наприклад волонтер, який досяг рівня, отримує тут "
+"картку працівника на обід. Підключення починається у Switchboard: додайте "
+"там Pavilion за адресою нижче, а потім схваліть його на сторінці, що "
+"відкриється."
+
+#: admin_portal/templates/admin_portal/switchboard.html:32
+msgid "This Pavilion’s address"
+msgstr "Адреса цього Pavilion"
+
+#: admin_portal/templates/admin_portal/switchboard.html:34
+msgid "A connected Switchboard can"
+msgstr "Підключений Switchboard може"
+
+#: admin_portal/templates/admin_portal/switchboard.html:37
+msgid ""
+"It never sees passwords, card details or gift card numbers, and it can’t "
+"charge or refund anyone or change an order. People are matched between apps "
+"by their email."
+msgstr ""
+"Він ніколи не бачить паролів, даних платіжних карток чи номерів подарункових "
+"карток і не може ні з кого списати кошти, повернути їх чи змінити "
+"замовлення. Людей у різних застосунках зіставляють за електронною поштою."
+
+#: admin_portal/templates/admin_portal/switchboard.html:40
+#: admin_portal/templates/admin_portal/switchboard.html:41
+msgid "Connections"
+msgstr "Підключення"
+
+#: admin_portal/templates/admin_portal/switchboard.html:47
+msgid "Broken"
+msgstr "Розірвано"
+
+#: admin_portal/templates/admin_portal/switchboard.html:51
+msgid "Last delivery"
+msgstr "Останнє надсилання"
+
+#: admin_portal/templates/admin_portal/switchboard.html:51
+msgid "Nothing sent yet"
+msgstr "Ще нічого не надіслано"
+
+#: admin_portal/templates/admin_portal/switchboard.html:52
+msgid "Last call"
+msgstr "Останній запит"
+
+#: admin_portal/templates/admin_portal/switchboard.html:54
+#, python-format
+msgid ""
+"Switchboard said on %(when)s that it no longer knows this connection, so "
+"nothing is sent to it. Disconnect it here, then connect again from "
+"Switchboard."
+msgstr ""
+"%(when)s Switchboard повідомив, що більше не знає цього підключення, тож "
+"йому нічого не надсилається. Від'єднайте його тут, а потім підключіть знову "
+"зі Switchboard."
+
+#: admin_portal/templates/admin_portal/switchboard.html:55
+#, python-format
+msgid ""
+"%(n)s event didn’t get through in the last 7 days. Check that Switchboard is "
+"running."
+msgid_plural ""
+"%(n)s events didn’t get through in the last 7 days. Check that Switchboard "
+"is running."
+msgstr[0] ""
+"%(n)s подія не дійшла за останні 7 днів. Перевірте, чи працює Switchboard."
+msgstr[1] ""
+"%(n)s події не дійшли за останні 7 днів. Перевірте, чи працює Switchboard."
+msgstr[2] ""
+"%(n)s подій не дійшло за останні 7 днів. Перевірте, чи працює Switchboard."
+msgstr[3] ""
+"%(n)s події не дійшло за останні 7 днів. Перевірте, чи працює Switchboard."
+
+#: admin_portal/templates/admin_portal/switchboard.html:59
+msgid "No Switchboard is connected. Nothing is sent anywhere until one is."
+msgstr ""
+"Жоден Switchboard не підключено. Доки його немає, нікуди нічого не "
+"надсилається."
+
+#: admin_portal/templates/admin_portal/switchboard.html:65
+#: admin_portal/templates/admin_portal/switchboard.html:66
+msgid "Recent deliveries"
+msgstr "Останні надсилання"
+
+#: admin_portal/templates/admin_portal/switchboard.html:67
+msgid ""
+"Events Pavilion sent to Switchboard. An event that doesn’t get through is "
+"tried 5 times over about 13 minutes. Kept for two weeks."
+msgstr ""
+"Події, які Pavilion надіслав до Switchboard. Подію, що не дійшла, надсилають "
+"5 разів протягом приблизно 13 хвилин. Зберігаються два тижні."
+
+#: admin_portal/templates/admin_portal/switchboard.html:76
+msgid "Nothing sent yet."
+msgstr "Ще нічого не надіслано."
+
+#: admin_portal/templates/admin_portal/switchboard.html:87
+#, python-format
+msgid "Disconnect %(n)s?"
+msgstr "Від'єднати %(n)s?"
+
+#: admin_portal/templates/admin_portal/switchboard.html:88
+#, python-format
+msgid ""
+"Pavilion stops sending events to %(host)s and its key stops working, so "
+"workflows that use Pavilion fail until it’s connected again from "
+"Switchboard. What it already added (staff cards, shifts, gift cards, "
+"coupons) stays."
+msgstr ""
+"Pavilion перестане надсилати події на %(host)s, а його ключ перестане діяти, "
+"тож сценарії з Pavilion не працюватимуть, доки його знову не підключать зі "
+"Switchboard. Те, що він уже додав (картки працівників, зміни, подарункові "
+"картки, купони), залишиться."
+
 #: admin_portal/views.py:86
 msgid "Owner"
 msgstr "Власник"
@@ -17303,8 +17583,8 @@ msgstr "Введіть адресу ел. пошти."
 msgid "The receipt wasn't sent: %(error)s"
 msgstr "Чек не надіслано: %(error)s"
 
-#: admin_portal/views.py:217 admin_portal/views.py:1874
-#: admin_portal/views.py:1879
+#: admin_portal/views.py:217 admin_portal/views.py:1905
+#: admin_portal/views.py:1910
 msgid ""
 "Email isn’t set up yet (connect listmonk on the Email page), so nothing was "
 "sent."
@@ -17570,7 +17850,7 @@ msgstr "Нагадування надіслано: %(name)s."
 msgid "Deposit kept and the order is completed."
 msgstr "Депозит утримано, замовлення завершено."
 
-#: admin_portal/views.py:977 catering/flow.py:326 catering/flow.py:355
+#: admin_portal/views.py:977 catering/flow.py:344 catering/flow.py:374
 msgid "Order completed."
 msgstr "Замовлення завершено."
 
@@ -17591,7 +17871,7 @@ msgstr "Збережено. Кейтеринг для клієнтів вимк�
 msgid "Languages saved. Restart Pavilion to use them."
 msgstr "Мови збережено. Перезапустіть Pavilion, щоб їх застосувати."
 
-#: admin_portal/views.py:1039 admin_portal/views.py:1294
+#: admin_portal/views.py:1039 admin_portal/views.py:1315
 msgid "Pavilion can’t restart itself here. Restart it the way you started it."
 msgstr ""
 "Pavilion не може перезапуститися тут сам. Перезапустіть його так само, як "
@@ -17639,45 +17919,50 @@ msgstr ""
 "Введіть вебадресу, що починається з https://, або шлях у Pavilion, як-от /"
 "store/."
 
-#: admin_portal/views.py:1138
+#: admin_portal/views.py:1126
+#, python-format
+msgid "%(name)s is disconnected. Its workflows no longer reach this Pavilion."
+msgstr "%(name)s від'єднано. Його сценарії більше не досягають цього Pavilion."
+
+#: admin_portal/views.py:1159
 #, python-format
 msgid "%(name)s is ready."
 msgstr "%(name)s готовий."
 
-#: admin_portal/views.py:1150
+#: admin_portal/views.py:1171
 msgid "Saved. The TV picks it up in a few seconds."
 msgstr "Збережено. Телевізор підхопить це за кілька секунд."
 
-#: admin_portal/views.py:1150
+#: admin_portal/views.py:1171
 msgid "Saved. The TV picks it up when it’s back online."
 msgstr "Збережено. Телевізор підхопить це, щойно знову буде в мережі."
 
-#: admin_portal/views.py:1155
+#: admin_portal/views.py:1176
 #, python-format
 msgid "%(name)s is offline, so it can’t hear that."
 msgstr "%(name)s не в мережі, тож не отримає цієї команди."
 
-#: admin_portal/views.py:1157
+#: admin_portal/views.py:1178
 #, python-format
 msgid "“%(name)s” is on the TV for 10 seconds."
 msgstr "«%(name)s» показується на телевізорі 10 секунд."
 
-#: admin_portal/views.py:1159
+#: admin_portal/views.py:1180
 #, python-format
 msgid "%(name)s is restarting. Back in about a minute."
 msgstr "%(name)s перезапускається. Повернеться приблизно за хвилину."
 
-#: admin_portal/views.py:1161
+#: admin_portal/views.py:1182
 #, python-format
 msgid "Setup Wi-Fi is on. Scan the code on %(name)s."
 msgstr "Wi-Fi для налаштування ввімкнено. Відскануйте код на %(name)s."
 
-#: admin_portal/views.py:1168
+#: admin_portal/views.py:1189
 #, python-format
 msgid "%(name)s is unpaired."
 msgstr "%(name)s від'єднано."
 
-#: admin_portal/views.py:1185
+#: admin_portal/views.py:1206
 msgid ""
 "Pavilion’s Square app isn’t set up yet (SQUARE_APPLICATION_ID and "
 "SQUARE_APPLICATION_SECRET)."
@@ -17685,76 +17970,76 @@ msgstr ""
 "Застосунок Square для Pavilion ще не налаштовано (SQUARE_APPLICATION_ID і "
 "SQUARE_APPLICATION_SECRET)."
 
-#: admin_portal/views.py:1192
+#: admin_portal/views.py:1213
 msgid "Square is disconnected. Card payments stop until it’s connected again."
 msgstr ""
 "Square від'єднано. Оплата карткою не працюватиме, доки його знову не "
 "під'єднають."
 
-#: admin_portal/views.py:1199
+#: admin_portal/views.py:1220
 #, python-format
 msgid "Payments go to %(name)s."
 msgstr "Платежі надходять на %(name)s."
 
-#: admin_portal/views.py:1203
+#: admin_portal/views.py:1224
 msgid "Square access renewed."
 msgstr "Доступ до Square поновлено."
 
-#: admin_portal/views.py:1222 admin_portal/views.py:1230
+#: admin_portal/views.py:1243 admin_portal/views.py:1251
 #, python-format
 msgid "Square wasn’t connected: %(why)s"
 msgstr "Square не під'єднано: %(why)s"
 
-#: admin_portal/views.py:1224
+#: admin_portal/views.py:1245
 msgid "That Square sign-in link expired. Press Connect with Square again."
 msgstr ""
 "Термін дії посилання для входу в Square минув. Натисніть «Під'єднати Square» "
 "ще раз."
 
-#: admin_portal/views.py:1228
+#: admin_portal/views.py:1249
 #, python-format
 msgid "Connected to %(name)s on Square."
 msgstr "Під'єднано до %(name)s у Square."
 
-#: admin_portal/views.py:1247
+#: admin_portal/views.py:1268
 msgid "Email settings saved."
 msgstr "Налаштування ел. пошти збережено."
 
-#: admin_portal/views.py:1270
+#: admin_portal/views.py:1291
 msgid "Notification settings saved."
 msgstr "Налаштування сповіщень збережено."
 
-#: admin_portal/views.py:1299
+#: admin_portal/views.py:1320
 msgid "Fix the fields marked in red first."
 msgstr "Спершу виправте поля, позначені червоним."
 
-#: admin_portal/views.py:1303
+#: admin_portal/views.py:1324
 msgid "Store info saved. Restart Pavilion to use the new time zone."
 msgstr ""
 "Інформацію про заклад збережено. Перезапустіть Pavilion, щоб застосувати "
 "новий часовий пояс."
 
-#: admin_portal/views.py:1305
+#: admin_portal/views.py:1326
 msgid "Store info saved."
 msgstr "Інформацію про заклад збережено."
 
-#: admin_portal/views.py:1334
+#: admin_portal/views.py:1355
 msgid "Fix the hours marked in red first."
 msgstr "Спершу виправте години, позначені червоним."
 
-#: admin_portal/views.py:1337
+#: admin_portal/views.py:1358
 msgid "Store hours saved. The online store and register are updated."
 msgstr "Години роботи збережено. Онлайн-магазин і касу оновлено."
 
-#: admin_portal/views.py:1341
+#: admin_portal/views.py:1362
 msgid "Online orders paused. The store shows “Back soon”."
 msgstr "Онлайн-замовлення призупинено. Магазин показує «Скоро повернемося»."
 
-#: admin_portal/views.py:1344
+#: admin_portal/views.py:1365
 msgid "Online orders are back on"
 msgstr "Онлайн-замовлення знову працюють"
 
-#: admin_portal/views.py:1371
+#: admin_portal/views.py:1392
 msgid ""
 "Stations saved. Order marking screens pick up the changes on their next "
 "refresh."
@@ -17762,82 +18047,86 @@ msgstr ""
 "Станції збережено. Екрани позначення замовлень підхоплять зміни під час "
 "наступного оновлення."
 
-#: admin_portal/views.py:1391
+#: admin_portal/views.py:1412
 msgid "Fix the events marked in red first."
 msgstr "Спершу виправте події, позначені червоним."
 
-#: admin_portal/views.py:1397
+#: admin_portal/views.py:1418
 msgid ""
 "Events saved. Store hours, the online store and the register are updated."
 msgstr "Події збережено. Години роботи, онлайн-магазин і касу оновлено."
 
-#: admin_portal/views.py:1399
+#: admin_portal/views.py:1420
 #, python-format
 msgid "Emailing customers about %(names)s."
 msgstr "Надсилаємо клієнтам лист про %(names)s."
 
-#: admin_portal/views.py:1442
+#: admin_portal/views.py:1463
 msgid "Left without saving. Changes were discarded."
 msgstr "Вийшли без збереження. Зміни скасовано."
 
-#: admin_portal/views.py:1451
+#: admin_portal/views.py:1472
 #, python-format
 msgid "%(name)s removed. Its display goes back to the session list."
 msgstr "%(name)s видалено. Його дисплей повертається до списку сеансів."
 
-#: admin_portal/views.py:1460
+#: admin_portal/views.py:1481
 msgid "Saved. Open screens update within a few seconds."
 msgstr "Збережено. Відкриті екрани оновляться за кілька секунд."
 
-#: admin_portal/views.py:1502
+#: admin_portal/views.py:1523
 msgid "Channels saved. Screens pick up the changes on their next refresh."
 msgstr ""
 "Канали збережено. Екрани підхоплять зміни під час наступного оновлення."
 
-#: admin_portal/views.py:1573
+#: admin_portal/views.py:1594
 msgid "Type the 4-digit PIN first."
 msgstr "Спершу введіть 4-значний PIN."
 
-#: admin_portal/views.py:1575
+#: admin_portal/views.py:1596
 #, python-format
 msgid "%(name)s’s register PIN is set."
 msgstr "PIN для каси (%(name)s) задано."
 
-#: admin_portal/views.py:1575
+#: admin_portal/views.py:1596
 #, python-format
 msgid "%(name)s’s register PIN is removed."
 msgstr "PIN для каси (%(name)s) видалено."
 
-#: admin_portal/views.py:1584
+#: admin_portal/views.py:1605
 #, python-format
 msgid "%(name)s’s password is changed."
 msgstr "Пароль (%(name)s) змінено."
 
-#: admin_portal/views.py:1588
+#: admin_portal/views.py:1608
+msgid "They already have a password. Email them a reset link instead."
+msgstr ""
+"У них уже є пароль. Натомість надішліть їм посилання для скидання на пошту."
+
+#: admin_portal/views.py:1614
 msgid "They have no email to send a link to. Set a password here instead."
 msgstr "У них немає ел. пошти, щоб надіслати посилання. Задайте пароль тут."
 
-#: admin_portal/views.py:1592
+#: admin_portal/views.py:1618
 #, python-format
 msgid "A link to set a new password was sent to %(email)s."
 msgstr "Посилання для встановлення нового пароля надіслано на %(email)s."
 
-#: admin_portal/views.py:1594
+#: admin_portal/views.py:1620
 msgid ""
 "The email couldn’t be sent. Check listmonk, or set a password here instead."
 msgstr "Не вдалося надіслати лист. Перевірте listmonk або задайте пароль тут."
 
-#: admin_portal/views.py:1605
+#: admin_portal/views.py:1631
 msgid "Staff saved."
 msgstr "Персонал збережено."
 
-#: admin_portal/views.py:1621 admin_portal/views.py:1636
-#: admin_portal/views.py:1896
+#: admin_portal/views.py:1649 admin_portal/views.py:1927
 #, python-format
 msgid "%(name)s added to staff. Pick their roles and groups."
 msgstr "%(name)s додано до персоналу. Виберіть ролі та групи."
 
-#: admin_portal/views.py:1633
+#: admin_portal/views.py:1661
 msgid ""
 "The invite email couldn’t be sent. Check listmonk, then try again from their "
 "profile."
@@ -17845,7 +18134,7 @@ msgstr ""
 "Не вдалося надіслати запрошення. Перевірте listmonk, а потім спробуйте ще "
 "раз із профілю."
 
-#: admin_portal/views.py:1635
+#: admin_portal/views.py:1664
 #, python-format
 msgid ""
 "%(name)s added to staff, invite sent to %(email)s. Pick their roles and "
@@ -17854,7 +18143,7 @@ msgstr ""
 "%(name)s додано до персоналу, запрошення надіслано на %(email)s. Виберіть "
 "ролі та групи."
 
-#: admin_portal/views.py:1677
+#: admin_portal/views.py:1708
 #, python-format
 msgid "Schedule published. %(n)d staff member told about their changes."
 msgid_plural "Schedule published. %(n)d staff told about their changes."
@@ -17863,20 +18152,20 @@ msgstr[1] "Розклад опубліковано. %(n)d працівників
 msgstr[2] "Розклад опубліковано. %(n)d працівників повідомлено про зміни."
 msgstr[3] "Розклад опубліковано. %(n)d працівника повідомлено про зміни."
 
-#: admin_portal/views.py:1700
+#: admin_portal/views.py:1731
 msgid "Pars saved. The coverage strip on Shifts uses them now."
 msgstr ""
 "Норми збережено. Смуга покриття на сторінці «Зміни» тепер їх використовує."
 
-#: admin_portal/views.py:1724
+#: admin_portal/views.py:1755
 msgid "Approved. The shifts moved and both of them get a notification."
 msgstr "Схвалено. Зміни переміщено, обоє отримають сповіщення."
 
-#: admin_portal/views.py:1725
+#: admin_portal/views.py:1756
 msgid "Declined. Both of them get a notification."
 msgstr "Відхилено. Обоє отримають сповіщення."
 
-#: admin_portal/views.py:1734
+#: admin_portal/views.py:1765
 #, python-format
 msgid ""
 "Approved. %(name)s gets a notification and %(n)d shift moved to open shifts."
@@ -17895,74 +18184,74 @@ msgstr[3] ""
 "Схвалено. %(name)s отримає сповіщення, а %(n)d зміни переміщено до відкритих "
 "змін."
 
-#: admin_portal/views.py:1736
+#: admin_portal/views.py:1767
 #, python-format
 msgid "Approved. %(name)s gets a notification."
 msgstr "Схвалено. %(name)s отримає сповіщення."
 
-#: admin_portal/views.py:1738
+#: admin_portal/views.py:1769
 #, python-format
 msgid "Declined. %(name)s gets a notification with your message."
 msgstr "Відхилено. %(name)s отримає сповіщення з вашим повідомленням."
 
-#: admin_portal/views.py:1739 online_store/work.py:350
+#: admin_portal/views.py:1770 online_store/work.py:350
 #, python-format
 msgid "Declined. %(name)s gets a notification."
 msgstr "Відхилено. %(name)s отримає сповіщення."
 
-#: admin_portal/views.py:1762
+#: admin_portal/views.py:1793
 msgid "Roles saved. Staff profiles show the changes."
 msgstr "Ролі збережено. Профілі персоналу показують зміни."
 
-#: admin_portal/views.py:1787
+#: admin_portal/views.py:1818
 msgid "Groups saved. Everyone in them has the new permissions straight away."
 msgstr "Групи збережено. Усі учасники одразу отримують нові дозволи."
 
-#: admin_portal/views.py:1813
+#: admin_portal/views.py:1844
 msgid "Staff cards saved. Registers use the new rules on the next scan."
 msgstr ""
 "Картки працівників збережено. Каси застосують нові правила під час "
 "наступного сканування."
 
-#: admin_portal/views.py:1868
+#: admin_portal/views.py:1899
 msgid "Customer changes saved."
 msgstr "Зміни клієнта збережено."
 
-#: admin_portal/views.py:1872
+#: admin_portal/views.py:1903
 #, python-format
 msgid "Password reset link sent to %(email)s."
 msgstr "Посилання для скидання пароля надіслано на %(email)s."
 
-#: admin_portal/views.py:1877
+#: admin_portal/views.py:1908
 #, python-format
 msgid "Verification email sent to %(email)s."
 msgstr "Лист для підтвердження надіслано на %(email)s."
 
-#: admin_portal/views.py:1890
+#: admin_portal/views.py:1921
 msgid "Your groups don’t let you change staff."
 msgstr "Ваші групи не дозволяють змінювати персонал."
 
-#: admin_portal/views.py:1901
+#: admin_portal/views.py:1932
 msgid "The email couldn’t be sent. Check listmonk, then try again."
 msgstr "Не вдалося надіслати лист. Перевірте listmonk і спробуйте ще раз."
 
-#: admin_portal/views.py:1924
+#: admin_portal/views.py:1955
 msgid "Coupons saved. Codes work at checkout right away."
 msgstr "Купони збережено. Коди одразу діють під час оформлення замовлення."
 
-#: admin_portal/views.py:1950
+#: admin_portal/views.py:1981
 msgid "Discounts saved. The register and online store pick them up right away."
 msgstr "Знижки збережено. Каса й онлайн-магазин одразу їх підхоплять."
 
-#: admin_portal/views.py:1997
+#: admin_portal/views.py:2028
 msgid "Designs saved. The online store and register show them right away."
 msgstr "Дизайни збережено. Онлайн-магазин і каса одразу їх покажуть."
 
-#: admin_portal/views.py:2032
+#: admin_portal/views.py:2063
 msgid "Give the store a name first."
 msgstr "Спершу дайте закладу назву."
 
-#: admin_portal/views.py:2037
+#: admin_portal/views.py:2068
 #, python-format
 msgid "%(name)s is live on your online store"
 msgstr "%(name)s тепер працює у вашому онлайн-магазині"
@@ -17977,11 +18266,11 @@ msgstr "Завантаження"
 msgid "Back to the apps"
 msgstr "Назад до застосунків"
 
-#: app_switcher/templates/app_switcher/downloads.html:28
+#: app_switcher/templates/app_switcher/downloads.html:29
 msgid "Pavilion POS for Android"
 msgstr "Pavilion POS для Android"
 
-#: app_switcher/templates/app_switcher/downloads.html:29
+#: app_switcher/templates/app_switcher/downloads.html:30
 msgid ""
 "The register as a phone app that takes cards itself with Square Tap to Pay. "
 "For staff phones."
@@ -17989,20 +18278,20 @@ msgstr ""
 "Каса як застосунок на телефоні, що сам приймає картки через Square Tap to "
 "Pay. Для телефонів працівників."
 
-#: app_switcher/templates/app_switcher/downloads.html:36
+#: app_switcher/templates/app_switcher/downloads.html:37
 #, python-format
 msgid "Version %(version)s"
 msgstr "Версія %(version)s"
 
-#: app_switcher/templates/app_switcher/downloads.html:42
+#: app_switcher/templates/app_switcher/downloads.html:43
 msgid "Download the APK"
 msgstr "Завантажити APK"
 
-#: app_switcher/templates/app_switcher/downloads.html:44
+#: app_switcher/templates/app_switcher/downloads.html:45
 msgid "Install it"
 msgstr "Як встановити"
 
-#: app_switcher/templates/app_switcher/downloads.html:46
+#: app_switcher/templates/app_switcher/downloads.html:47
 msgid ""
 "Open this page on the phone and tap Download the APK (or scan the code with "
 "the phone's camera)."
@@ -18010,7 +18299,7 @@ msgstr ""
 "Відкрийте цю сторінку на телефоні й натисніть «Завантажити APK» (або "
 "відскануйте код камерою телефона)."
 
-#: app_switcher/templates/app_switcher/downloads.html:47
+#: app_switcher/templates/app_switcher/downloads.html:48
 msgid ""
 "Open the downloaded file. Android asks to allow installing apps from your "
 "browser: tap Settings, turn on Allow from this source, then go back and tap "
@@ -18020,7 +18309,7 @@ msgstr ""
 "застосунків із браузера: натисніть «Налаштування», увімкніть «Дозволити з "
 "цього джерела», поверніться й натисніть «Встановити»."
 
-#: app_switcher/templates/app_switcher/downloads.html:48
+#: app_switcher/templates/app_switcher/downloads.html:49
 msgid ""
 "If Play Protect warns about an unknown app, tap More details, then Install "
 "anyway."
@@ -18028,7 +18317,7 @@ msgstr ""
 "Якщо Play Protect попереджає про невідомий застосунок, натисніть "
 "«Докладніше», потім «Усе одно встановити»."
 
-#: app_switcher/templates/app_switcher/downloads.html:49
+#: app_switcher/templates/app_switcher/downloads.html:50
 #, python-format
 msgid ""
 "Open Pavilion POS and type this server's address: <strong>%(server)s</strong>"
@@ -18036,7 +18325,7 @@ msgstr ""
 "Відкрийте Pavilion POS і введіть адресу цього сервера: <strong>%(server)s</"
 "strong>"
 
-#: app_switcher/templates/app_switcher/downloads.html:50
+#: app_switcher/templates/app_switcher/downloads.html:51
 msgid ""
 "Set the phone up as a device when Pavilion asks, sign in, and allow the "
 "permissions it asks for."
@@ -18044,7 +18333,7 @@ msgstr ""
 "Налаштуйте телефон як пристрій, коли Pavilion попросить, увійдіть і надайте "
 "дозволи, які він запитує."
 
-#: app_switcher/templates/app_switcher/downloads.html:52
+#: app_switcher/templates/app_switcher/downloads.html:53
 msgid ""
 "Needs Android 9 or newer. To take cards with Tap to Pay, the phone needs NFC "
 "turned on and Developer options turned off. The app checks for updates by "
@@ -18054,20 +18343,20 @@ msgstr ""
 "телефоні має бути увімкнено NFC і вимкнено параметри розробника. Застосунок "
 "сам перевіряє оновлення."
 
-#: app_switcher/templates/app_switcher/downloads.html:53
+#: app_switcher/templates/app_switcher/downloads.html:54
 msgid "What's new in this version"
 msgstr "Що нового в цій версії"
 
-#: app_switcher/templates/app_switcher/downloads.html:56
+#: app_switcher/templates/app_switcher/downloads.html:57
 msgid "QR code for the APK download"
 msgstr "QR-код для завантаження APK"
 
-#: app_switcher/templates/app_switcher/downloads.html:57
-#: app_switcher/templates/app_switcher/downloads.html:100
+#: app_switcher/templates/app_switcher/downloads.html:58
+#: app_switcher/templates/app_switcher/downloads.html:101
 msgid "Scan with the phone"
 msgstr "Відскануйте телефоном"
 
-#: app_switcher/templates/app_switcher/downloads.html:61
+#: app_switcher/templates/app_switcher/downloads.html:62
 msgid ""
 "No version has been released yet. Once one is published on GitHub, it shows "
 "up here."
@@ -18075,11 +18364,11 @@ msgstr ""
 "Ще не випущено жодної версії. Щойно її опублікують на GitHub, вона з’явиться "
 "тут."
 
-#: app_switcher/templates/app_switcher/downloads.html:72
+#: app_switcher/templates/app_switcher/downloads.html:73
 msgid "Courier app"
 msgstr "Застосунок кур'єра"
 
-#: app_switcher/templates/app_switcher/downloads.html:73
+#: app_switcher/templates/app_switcher/downloads.html:74
 msgid ""
 "For couriers: take delivery orders to the door, with directions and "
 "notifications. Installs from the browser, nothing to download."
@@ -18087,41 +18376,41 @@ msgstr ""
 "Для кур'єрів: доставка замовлень до дверей, з маршрутами й сповіщеннями. "
 "Встановлюється з браузера, нічого не треба завантажувати."
 
-#: app_switcher/templates/app_switcher/downloads.html:78
+#: app_switcher/templates/app_switcher/downloads.html:79
 msgid "Open the courier app"
 msgstr "Відкрити застосунок кур'єра"
 
-#: app_switcher/templates/app_switcher/downloads.html:81
+#: app_switcher/templates/app_switcher/downloads.html:82
 msgid "Android (Chrome)"
 msgstr "Android (Chrome)"
 
-#: app_switcher/templates/app_switcher/downloads.html:83
+#: app_switcher/templates/app_switcher/downloads.html:84
 msgid "Open the courier app in Chrome and sign in."
 msgstr "Відкрийте застосунок кур'єра в Chrome і увійдіть."
 
-#: app_switcher/templates/app_switcher/downloads.html:84
+#: app_switcher/templates/app_switcher/downloads.html:85
 msgid "Tap the ⋮ menu, then Install app (or Add to Home screen)."
 msgstr ""
 "Натисніть меню ⋮, потім «Установити застосунок» (або «Додати на головний "
 "екран»)."
 
-#: app_switcher/templates/app_switcher/downloads.html:85
+#: app_switcher/templates/app_switcher/downloads.html:86
 msgid "Open it from the home screen and allow notifications."
 msgstr "Відкрийте його з головного екрана й дозвольте сповіщення."
 
-#: app_switcher/templates/app_switcher/downloads.html:89
+#: app_switcher/templates/app_switcher/downloads.html:90
 msgid "iPhone (Safari)"
 msgstr "iPhone (Safari)"
 
-#: app_switcher/templates/app_switcher/downloads.html:91
+#: app_switcher/templates/app_switcher/downloads.html:92
 msgid "Open the courier app in Safari and sign in."
 msgstr "Відкрийте застосунок кур'єра в Safari і увійдіть."
 
-#: app_switcher/templates/app_switcher/downloads.html:92
+#: app_switcher/templates/app_switcher/downloads.html:93
 msgid "Tap Share, then Add to Home Screen."
 msgstr "Натисніть «Поширити», потім «На початковий екран»."
 
-#: app_switcher/templates/app_switcher/downloads.html:93
+#: app_switcher/templates/app_switcher/downloads.html:94
 msgid ""
 "Open it from the home screen (notifications only work from there) and allow "
 "notifications."
@@ -18129,15 +18418,15 @@ msgstr ""
 "Відкрийте його з головного екрана (сповіщення працюють лише звідти) і "
 "дозвольте сповіщення."
 
-#: app_switcher/templates/app_switcher/downloads.html:99
+#: app_switcher/templates/app_switcher/downloads.html:100
 msgid "QR code for the courier app"
 msgstr "QR-код застосунку кур'єра"
 
-#: app_switcher/templates/app_switcher/downloads.html:112
+#: app_switcher/templates/app_switcher/downloads.html:113
 msgid "Store app"
 msgstr "Застосунок закладу"
 
-#: app_switcher/templates/app_switcher/downloads.html:113
+#: app_switcher/templates/app_switcher/downloads.html:114
 msgid ""
 "For customers: the online store on their home screen, with order "
 "notifications. Share this link or code with them."
@@ -18145,21 +18434,21 @@ msgstr ""
 "Для клієнтів: онлайн-магазин на їхньому головному екрані зі сповіщеннями про "
 "замовлення. Поділіться з ними цим посиланням або кодом."
 
-#: app_switcher/templates/app_switcher/downloads.html:118
+#: app_switcher/templates/app_switcher/downloads.html:119
 msgid "Open the store's install page"
 msgstr "Відкрити сторінку встановлення"
 
-#: app_switcher/templates/app_switcher/downloads.html:119
+#: app_switcher/templates/app_switcher/downloads.html:120
 msgid "That page walks customers through installing on Android and iPhone."
 msgstr ""
 "Ця сторінка покроково пояснює клієнтам, як встановити застосунок на Android "
 "та iPhone."
 
-#: app_switcher/templates/app_switcher/downloads.html:123
+#: app_switcher/templates/app_switcher/downloads.html:124
 msgid "QR code for the store app"
 msgstr "QR-код застосунку закладу"
 
-#: app_switcher/templates/app_switcher/downloads.html:124
+#: app_switcher/templates/app_switcher/downloads.html:125
 msgid "For customers to scan"
 msgstr "Для клієнтів, щоб відсканувати"
 
@@ -18844,119 +19133,119 @@ msgstr "Поза зоною доставки"
 msgid "Can’t make some items"
 msgstr "Деякі позиції не можемо приготувати"
 
-#: catering/flow.py:109
+#: catering/flow.py:115
 #, python-format
 msgid "Sent as a request: %(n)s days’ notice is under your %(m)s-day minimum."
 msgstr ""
 "Надіслано як запит: %(n)s дн. попередження менше за ваш мінімум у %(m)s дн."
 
-#: catering/flow.py:112
+#: catering/flow.py:118
 #, python-format
 msgid "Auto-reply sent: “%(text)s”"
 msgstr "Надіслано автовідповідь: «%(text)s»"
 
-#: catering/flow.py:169
+#: catering/flow.py:176
 #, python-format
 msgid "Charged %(total)s to %(card)s."
 msgstr "Списано %(total)s з %(card)s."
 
-#: catering/flow.py:174
+#: catering/flow.py:181
 #, python-format
 msgid "%(dep)s deposit held on the card."
 msgstr "На картці заблоковано депозит %(dep)s."
 
-#: catering/flow.py:176
+#: catering/flow.py:183
 #, python-format
 msgid "The %(dep)s deposit hold didn’t go through; it’s tried again daily."
 msgstr "Не вдалося заблокувати депозит %(dep)s; спроба повторюється щодня."
 
-#: catering/flow.py:179
+#: catering/flow.py:186
 #, python-format
 msgid "%(dep)s deposit hold scheduled for %(day)s."
 msgstr "Блокування депозиту %(dep)s заплановано на %(day)s."
 
-#: catering/flow.py:188
+#: catering/flow.py:196
 msgid "Only new orders can be accepted."
 msgstr "Прийняти можна лише нові замовлення."
 
-#: catering/flow.py:199
+#: catering/flow.py:207
 msgid "This order is already closed."
 msgstr "Це замовлення вже закрите."
 
-#: catering/flow.py:201
+#: catering/flow.py:209
 #, python-format
 msgid "Pick a reason and write to %(name)s."
 msgstr "Виберіть причину й напишіть %(name)s."
 
-#: catering/flow.py:211
+#: catering/flow.py:219
 #, python-format
 msgid "Refunded %(amount)s to %(card)s."
 msgstr "Повернено %(amount)s на %(card)s."
 
-#: catering/flow.py:222
+#: catering/flow.py:234
 msgid "Only orders that aren’t confirmed yet can be changed."
 msgstr "Змінювати можна лише ще не підтверджені замовлення."
 
-#: catering/flow.py:229
+#: catering/flow.py:241
 msgid "Nothing has changed yet."
 msgstr "Поки нічого не змінено."
 
-#: catering/flow.py:231
+#: catering/flow.py:243
 msgid "Add a reason for the changes."
 msgstr "Додайте причину змін."
 
-#: catering/flow.py:250 catering/flow.py:291
+#: catering/flow.py:263 catering/flow.py:306
 msgid "There are no changes waiting for you."
 msgstr "Немає змін, що чекають на вас."
 
-#: catering/flow.py:261
+#: catering/flow.py:274
 msgid "This request can’t be changed any more."
 msgstr "Цей запит більше не можна змінити."
 
-#: catering/flow.py:266
+#: catering/flow.py:279
 msgid "Make a change first."
 msgstr "Спершу внесіть зміну."
 
-#: catering/flow.py:282
+#: catering/flow.py:296
 msgid "Confirmed orders are cancelled by the store. Send them a message."
 msgstr "Підтверджені замовлення скасовує заклад. Напишіть їм повідомлення."
 
-#: catering/flow.py:283 catering/flow.py:285
+#: catering/flow.py:297 catering/flow.py:299
 msgid "Cancelled by the customer"
 msgstr "Скасовано клієнтом"
 
-#: catering/flow.py:292 catering/models.py:184
+#: catering/flow.py:307 catering/models.py:184
 msgid "Declined the changes"
 msgstr "Зміни відхилено"
 
-#: catering/flow.py:300
+#: catering/flow.py:316
 msgid "Write something first."
 msgstr "Спершу щось напишіть."
 
-#: catering/flow.py:310
+#: catering/flow.py:328
 msgid "This order isn’t waiting on the customer."
 msgstr "Це замовлення не чекає на клієнта."
 
-#: catering/flow.py:311
+#: catering/flow.py:329
 #, python-format
 msgid "Reminder sent to %(name)s to review the changes."
 msgstr "%(name)s отримав нагадування переглянути зміни."
 
-#: catering/flow.py:319
+#: catering/flow.py:337
 msgid "Only confirmed orders can be completed."
 msgstr "Завершити можна лише підтверджені замовлення."
 
-#: catering/flow.py:323
+#: catering/flow.py:341
 #, python-format
 msgid "Deposit of %(amount)s kept."
 msgstr "Депозит %(amount)s утримано."
 
-#: catering/flow.py:326
+#: catering/flow.py:344
 #, python-format
 msgid "Equipment returned. Deposit hold of %(amount)s released."
 msgstr "Обладнання повернено. Блокування депозиту %(amount)s знято."
 
-#: catering/flow.py:347
+#: catering/flow.py:366
 #, python-format
 msgid "%(dep)s deposit held on %(card)s."
 msgstr "Депозит %(dep)s заблоковано на %(card)s."
@@ -19010,7 +19299,7 @@ msgstr "Немає збереженої картки"
 msgid "Proposed changes"
 msgstr "Запропоновані зміни"
 
-#: catering/models.py:182 catering/views.py:230 deliveries/views.py:258
+#: catering/models.py:182 catering/views.py:230 deliveries/views.py:260
 msgid "Accepted"
 msgstr "Прийнято"
 
@@ -19500,7 +19789,7 @@ msgid "Auto-reply sent"
 msgstr "Автовідповідь надіслано"
 
 #: catering/views.py:263 inventory/cookery_views.py:61
-#: online_store/account.py:222
+#: online_store/account.py:224
 #: online_store/templates/online_store/account/base.html:29
 msgid "You"
 msgstr "Ви"
@@ -19587,12 +19876,12 @@ msgid "The restaurant declined order #%(n)s. Nothing to pick up."
 msgstr "Ресторан відхилив замовлення №%(n)s. Забирати нічого."
 
 #: deliveries/templates/deliveries/base.html:9
-#: deliveries/templates/deliveries/base.html:23 deliveries/views.py:381
+#: deliveries/templates/deliveries/base.html:23 deliveries/views.py:388
 msgid "Courier"
 msgstr "Кур'єр"
 
-#: deliveries/templates/deliveries/base.html:24 deliveries/views.py:381
-#: deliveries/views.py:395
+#: deliveries/templates/deliveries/base.html:24 deliveries/views.py:388
+#: deliveries/views.py:402
 msgid "Pavilion Courier"
 msgstr "Pavilion Кур'єр"
 
@@ -19641,7 +19930,7 @@ msgstr "Кухня готує"
 msgid "Ready in about"
 msgstr "Буде готово приблизно за"
 
-#: deliveries/templates/deliveries/current.html:40 deliveries/views.py:272
+#: deliveries/templates/deliveries/current.html:40 deliveries/views.py:274
 msgid "a moment"
 msgstr "мить"
 
@@ -19962,7 +20251,7 @@ msgstr "Швидко в заторах, приблизно до 5 км"
 msgid "Longer trips and big orders"
 msgstr "Довші поїздки й великі замовлення"
 
-#: deliveries/views.py:126 deliveries/views.py:352
+#: deliveries/views.py:126 deliveries/views.py:359
 #, python-format
 msgid "%(km)s km"
 msgstr "%(km)s км"
@@ -19976,7 +20265,7 @@ msgstr "Велике замовлення"
 msgid "For %(time)s"
 msgstr "На %(time)s"
 
-#: deliveries/views.py:132 deliveries/views.py:230
+#: deliveries/views.py:132 deliveries/views.py:232
 msgid "Just in"
 msgstr "Щойно"
 
@@ -20049,70 +20338,70 @@ msgstr "Спершу завершіть замовлення №%(n)s."
 msgid "Someone else just took order #%(n)s."
 msgstr "Хтось щойно взяв замовлення №%(n)s."
 
-#: deliveries/views.py:230
+#: deliveries/views.py:232
 #, python-format
 msgid "Placed %(m)s min ago"
 msgstr "Оформлено %(m)s хв тому"
 
-#: deliveries/views.py:231
+#: deliveries/views.py:233
 #, python-format
 msgid "%(km)s km away"
 msgstr "За %(km)s км"
 
-#: deliveries/views.py:258 online_store/account.py:154
+#: deliveries/views.py:260 online_store/account.py:156
 #: online_store/storefront.py:391 online_store/work.py:156
 msgid "Picked up"
 msgstr "Забрано"
 
-#: deliveries/views.py:297
+#: deliveries/views.py:302
 msgid "Say how you handed it over."
 msgstr "Вкажіть, як ви передали замовлення."
 
-#: deliveries/views.py:308
+#: deliveries/views.py:313
 msgid "Take a photo of where you left it."
 msgstr "Сфотографуйте, де ви його залишили."
 
-#: deliveries/views.py:315
+#: deliveries/views.py:322
 msgid "That step is already done."
 msgstr "Цей крок уже виконано."
 
-#: deliveries/views.py:324
+#: deliveries/views.py:331
 msgid "That photo is too big. Try again."
 msgstr "Фото завелике. Спробуйте ще раз."
 
-#: deliveries/views.py:328
+#: deliveries/views.py:335
 msgid "That file isn't a photo."
 msgstr "Цей файл не є фотографією."
 
-#: deliveries/views.py:351
+#: deliveries/views.py:358
 msgid "Pickup to door"
 msgstr "Від самовивозу до дверей"
 
-#: deliveries/views.py:352
+#: deliveries/views.py:359
 msgid "Distance"
 msgstr "Відстань"
 
-#: deliveries/views.py:353
+#: deliveries/views.py:360
 msgid "Delivered today"
 msgstr "Доставлено сьогодні"
 
-#: deliveries/views.py:364
+#: deliveries/views.py:371
 msgid "Orders looking for a courier"
 msgstr "Замовлення, що шукають кур'єра"
 
-#: deliveries/views.py:365
+#: deliveries/views.py:372
 msgid "An order: travel times, address and what's in the bag"
 msgstr "Замовлення: час у дорозі, адреса і що в пакеті"
 
-#: deliveries/views.py:366
+#: deliveries/views.py:373
 msgid "Your delivery, step by step"
 msgstr "Ваша доставка крок за кроком"
 
-#: deliveries/views.py:368
+#: deliveries/views.py:375
 msgid "Orders on a bigger screen"
 msgstr "Замовлення на більшому екрані"
 
-#: deliveries/views.py:382
+#: deliveries/views.py:389
 msgid ""
 "Take delivery orders on your shift: accept one, follow it from the kitchen "
 "to the door, and get notified when new ones come in."
@@ -20227,107 +20516,107 @@ msgstr "0 хв"
 msgid "store hours"
 msgstr "години роботи"
 
-#: gift_cards/giftcards.py:54
+#: gift_cards/giftcards.py:56
 #, python-format
 msgid "Issued by %(name)s"
 msgstr "Видано: %(name)s"
 
-#: gift_cards/giftcards.py:76
+#: gift_cards/giftcards.py:83
 msgid "there"
 msgstr "друже"
 
-#: gift_cards/giftcards.py:111
+#: gift_cards/giftcards.py:119
 #, python-format
 msgid "Frozen by %(name)s"
 msgstr "Заморожено: %(name)s"
 
-#: gift_cards/giftcards.py:111
+#: gift_cards/giftcards.py:119
 #, python-format
 msgid "Unfrozen by %(name)s"
 msgstr "Розморожено: %(name)s"
 
-#: gift_cards/giftcards.py:116
+#: gift_cards/giftcards.py:124
 #, python-format
 msgid "Can’t remove more than the $%(left)s left."
 msgstr "Не можна списати більше, ніж залишок $%(left)s."
 
-#: gift_cards/staff_cards.py:123
+#: gift_cards/staff_cards.py:127
 msgid "every shift"
 msgstr "кожної зміни"
 
-#: gift_cards/staff_cards.py:127
+#: gift_cards/staff_cards.py:131
 #, python-format
 msgid "every %(day)s"
 msgstr "щотижня (%(day)s)"
 
-#: gift_cards/staff_cards.py:129
+#: gift_cards/staff_cards.py:133
 msgid "on the last day of each month"
 msgstr "в останній день кожного місяця"
 
-#: gift_cards/staff_cards.py:129
+#: gift_cards/staff_cards.py:133
 #, python-format
 msgid "on the %(nth)s of each month"
 msgstr "%(nth)s числа кожного місяця"
 
-#: gift_cards/staff_cards.py:149
+#: gift_cards/staff_cards.py:153
 msgid "This staff card was revoked."
 msgstr "Цю картку працівника відкликано."
 
-#: gift_cards/staff_cards.py:151
+#: gift_cards/staff_cards.py:155
 #, python-format
 msgid "%(name)s can’t sign in any more, so their card doesn’t work."
 msgstr "%(name)s більше не може входити, тому картка не діє."
 
-#: gift_cards/staff_cards.py:153
+#: gift_cards/staff_cards.py:157
 #, python-format
 msgid "%(card)s cards are turned off."
 msgstr "Картки «%(card)s» вимкнено."
 
-#: gift_cards/staff_cards.py:155
+#: gift_cards/staff_cards.py:159
 #, python-format
 msgid "%(card)s works only while %(name)s is clocked in."
 msgstr "%(card)s діє, лише поки %(name)s на зміні."
 
-#: gift_cards/staff_cards.py:157
+#: gift_cards/staff_cards.py:161
 #, python-format
 msgid "%(card)s doesn’t work on %(where)s orders."
 msgstr "%(card)s не діє для замовлень типу «%(where)s»."
 
-#: gift_cards/staff_cards.py:162
+#: gift_cards/staff_cards.py:166
 #, python-format
 msgid "%(name)s already used %(card)s today."
 msgstr "%(name)s уже використав %(card)s сьогодні."
 
-#: gift_cards/staff_cards.py:163
+#: gift_cards/staff_cards.py:167
 #, python-format
 msgid "%(name)s already used %(card)s this week."
 msgstr "%(name)s уже використав %(card)s цього тижня."
 
-#: gift_cards/staff_cards.py:166
+#: gift_cards/staff_cards.py:170
 #, python-format
 msgid "Nothing left on this card until it refills on %(day)s."
 msgstr "На картці нічого не залишилося до поповнення %(day)s."
 
-#: gift_cards/staff_cards.py:167
+#: gift_cards/staff_cards.py:171
 msgid "This card is used up."
 msgstr "Картку використано повністю."
 
-#: gift_cards/staff_cards.py:200
+#: gift_cards/staff_cards.py:204
 msgid "Use one staff card of each kind per order."
 msgstr ""
 "У замовленні можна використати лише одну картку працівника кожного типу."
 
-#: gift_cards/staff_cards.py:211
+#: gift_cards/staff_cards.py:215
 #, python-format
 msgid "Nothing on this order is covered by %(card)s."
 msgstr "%(card)s не покриває жодної позиції цього замовлення."
 
-#: gift_cards/staff_cards.py:224
+#: gift_cards/staff_cards.py:228
 #, python-format
 msgid "The other discounts take more off, so %(card)s isn’t used."
 msgstr "Інші знижки вигідніші, тому %(card)s не застосовано."
 
-#: gift_cards/staff_cards.py:226
+#: gift_cards/staff_cards.py:230
 #, python-format
 msgid "%(card)s takes more off, so it’s used instead."
 msgstr "%(card)s вигідніша, тому застосовано її."
@@ -20597,7 +20886,7 @@ msgstr "Особливі картки"
 msgid "Cards"
 msgstr "Картки"
 
-#: gift_cards/views.py:102 pos_server/orders.py:239
+#: gift_cards/views.py:102 pos_server/orders.py:243
 msgid "Bought online"
 msgstr "Куплено онлайн"
 
@@ -20699,11 +20988,11 @@ msgstr "Невідома дія таймера."
 msgid "Count what you made first."
 msgstr "Спершу порахуйте, скільки приготували."
 
-#: inventory/cookery.py:218
+#: inventory/cookery.py:220
 msgid "Unknown transform."
 msgstr "Невідоме перетворення."
 
-#: inventory/cookery.py:222
+#: inventory/cookery.py:224
 #, python-format
 msgid "Only %(qty)s on hand."
 msgstr "В наявності лише %(qty)s."
@@ -20716,7 +21005,7 @@ msgstr "Варіння"
 msgid "Simmering"
 msgstr "Томління"
 
-#: inventory/cookery_views.py:26 online_store/account.py:150
+#: inventory/cookery_views.py:26 online_store/account.py:152
 #: online_store/storefront.py:389 online_store/storefront.py:398
 msgid "Cooking"
 msgstr "Готування"
@@ -22568,117 +22857,117 @@ msgstr "Пароль має містити щонайменше 8 символі
 msgid "There’s already an account with that email. Sign in instead."
 msgstr "Обліковий запис із цією адресою вже існує. Увійдіть."
 
-#: online_store/account.py:101
+#: online_store/account.py:103
 msgid "Welcome! Your account is ready."
 msgstr "Ласкаво просимо! Ваш обліковий запис готовий."
 
-#: online_store/account.py:144
+#: online_store/account.py:146
 #, python-format
 msgid "and %(n)d more"
 msgstr "і ще %(n)d"
 
-#: online_store/account.py:148
+#: online_store/account.py:150
 #, python-format
 msgid "Refunded %(a)s"
 msgstr "Повернуто %(a)s"
 
-#: online_store/account.py:169
+#: online_store/account.py:171
 #, python-format
 msgid "Paid with %(card)s"
 msgstr "Оплачено карткою %(card)s"
 
-#: online_store/account.py:198
+#: online_store/account.py:200
 #, python-format
 msgid "%(n)d items added to your cart."
 msgstr "Додано до кошика позицій: %(n)d."
 
-#: online_store/account.py:200
+#: online_store/account.py:202
 msgid "Those items aren’t on the menu right now."
 msgstr "Цих позицій зараз немає в меню."
 
-#: online_store/account.py:223
+#: online_store/account.py:225
 msgid "Not charged"
 msgstr "Не списано"
 
-#: online_store/account.py:224
+#: online_store/account.py:226
 msgid "Review changes"
 msgstr "Переглянути зміни"
 
-#: online_store/account.py:246
+#: online_store/account.py:248
 msgid "That device won’t get notifications any more."
 msgstr "Цей пристрій більше не отримуватиме сповіщень."
 
-#: online_store/account.py:253
+#: online_store/account.py:255
 msgid "A browser"
 msgstr "Браузер"
 
-#: online_store/account.py:275
+#: online_store/account.py:277
 msgid "That email can’t be used."
 msgstr "Цю адресу ел. пошти не можна використати."
 
-#: online_store/account.py:292
+#: online_store/account.py:294
 msgid ""
 "That file isn’t a photo we can use. Try a JPEG, PNG or WebP under 10 MB."
 msgstr "Цей файл не підходить як фото. Спробуйте JPEG, PNG або WebP до 10 МБ."
 
-#: online_store/account.py:294
+#: online_store/account.py:296
 msgid "Profile saved."
 msgstr "Профіль збережено."
 
-#: online_store/account.py:297
+#: online_store/account.py:299
 msgid "Photo removed."
 msgstr "Фото видалено."
 
-#: online_store/account.py:312
+#: online_store/account.py:314
 msgid "Card removed."
 msgstr "Картку видалено."
 
-#: online_store/account.py:320
+#: online_store/account.py:322
 msgid "Add the street address."
 msgstr "Додайте адресу (вулицю й будинок)."
 
-#: online_store/account.py:326
+#: online_store/account.py:328
 msgid "Address saved."
 msgstr "Адресу збережено."
 
-#: online_store/account.py:340
+#: online_store/account.py:342
 msgid "Order texts"
 msgstr "Повідомлення про замовлення"
 
-#: online_store/account.py:340
+#: online_store/account.py:342
 msgid "When your order is ready or on the way"
 msgstr "Коли замовлення готове або в дорозі"
 
-#: online_store/account.py:341
+#: online_store/account.py:343
 msgid "Catering updates by email"
 msgstr "Новини кейтерингу ел. поштою"
 
-#: online_store/account.py:341
+#: online_store/account.py:343
 msgid "New messages and proposed changes"
 msgstr "Нові повідомлення й запропоновані зміни"
 
-#: online_store/account.py:342
+#: online_store/account.py:344
 msgid "Monthly menu email"
 msgstr "Щомісячний лист із меню"
 
-#: online_store/account.py:342
+#: online_store/account.py:344
 msgid "New dishes and seasonal menus"
 msgstr "Нові страви та сезонні меню"
 
-#: online_store/account.py:376
+#: online_store/account.py:378
 #, python-format
 msgid "%(amount)s %(when)s"
 msgstr "%(amount)s %(when)s"
 
-#: online_store/account.py:378
+#: online_store/account.py:380
 msgid "resets when you clock in"
 msgstr "оновлюється, коли ви починаєте зміну"
 
-#: online_store/account.py:381
+#: online_store/account.py:383
 msgid "off"
 msgstr "знижки"
 
-#: online_store/account.py:382
+#: online_store/account.py:384
 msgid "Comes off automatically when you order"
 msgstr "Застосовується автоматично під час замовлення"
 
@@ -25340,7 +25629,7 @@ msgstr "Це не ваша зміна."
 msgid "It’s up for grabs. You’re still on it until someone takes it."
 msgstr "Зміну віддано охочим. Вона за вами, доки хтось її не візьме."
 
-#: online_store/work.py:262 team/swaps.py:122
+#: online_store/work.py:262 team/swaps.py:127
 msgid "That shift isn’t theirs to swap."
 msgstr "Цю зміну не можна обміняти: вона не їхня."
 
@@ -25353,7 +25642,7 @@ msgstr "Виберіть одну з їхніх змін або просто п�
 msgid "Sent to %(name)s. A manager approves once they say yes."
 msgstr "Надіслано %(name)s. Менеджер схвалить, коли вони погодяться."
 
-#: online_store/work.py:270 team/swaps.py:153
+#: online_store/work.py:270 team/swaps.py:158
 msgid "That can’t be cancelled any more."
 msgstr "Це вже не можна скасувати."
 
@@ -25429,7 +25718,7 @@ msgstr "%(name)s просить вас узяти їхню зміну"
 msgid "Take it"
 msgstr "Взяти"
 
-#: online_store/work.py:341 team/swaps.py:100
+#: online_store/work.py:341 team/swaps.py:103
 msgid "Someone else took that shift."
 msgstr "Цю зміну вже взяв хтось інший."
 
@@ -25438,7 +25727,7 @@ msgstr "Цю зміну вже взяв хтось інший."
 msgid "%(when)s is yours. It’s on your schedule."
 msgstr "%(when)s — ваша. Зміна вже у вашому розкладі."
 
-#: online_store/work.py:347 team/swaps.py:138
+#: online_store/work.py:347 team/swaps.py:143
 msgid "That request isn’t waiting on you."
 msgstr "Цей запит не чекає на вас."
 
@@ -25505,7 +25794,7 @@ msgstr "Перевірте час на %(day)s."
 msgid "Sent to your manager."
 msgstr "Надіслано вашому менеджеру."
 
-#: online_store/work.py:472 team/requests.py:191
+#: online_store/work.py:472 team/requests.py:199
 msgid "Only requests still waiting can be withdrawn."
 msgstr "Відкликати можна лише запити, що ще очікують."
 
@@ -25513,19 +25802,19 @@ msgstr "Відкликати можна лише запити, що ще очі�
 msgid "Request withdrawn."
 msgstr "Запит відкликано."
 
-#: pavilion/settings.py:344
+#: pavilion/settings.py:345
 msgid "English"
 msgstr "Англійська"
 
-#: pavilion/settings.py:345
+#: pavilion/settings.py:346
 msgid "Ukrainian"
 msgstr "Українська"
 
-#: pavilion/settings.py:346
+#: pavilion/settings.py:347
 msgid "Cantonese (Hong Kong)"
 msgstr "Кантонська (Гонконг)"
 
-#: pavilion/throttle.py:80
+#: pavilion/throttle.py:81
 msgid "Too many requests. Wait a few seconds and try again."
 msgstr "Забагато запитів. Зачекайте кілька секунд і спробуйте ще раз."
 
@@ -25839,31 +26128,31 @@ msgstr "Жодного дня"
 msgid "Daily"
 msgstr "Щодня"
 
-#: pos_server/models.py:197
+#: pos_server/models.py:216
 msgid "dish"
 msgstr "страва"
 
-#: pos_server/models.py:201
+#: pos_server/models.py:220
 #, python-format
 msgid "optional %(dish)s"
 msgstr "%(dish)s за бажанням"
 
-#: pos_server/models.py:204
+#: pos_server/models.py:223
 #, python-format
 msgid "choice of %(n)d %(slot)s"
 msgstr "на вибір %(n)d: %(slot)s"
 
-#: pos_server/models.py:206
+#: pos_server/models.py:225
 #, python-format
 msgid "choice of %(slot)s"
 msgstr "на вибір: %(slot)s"
 
-#: pos_server/models.py:208
+#: pos_server/models.py:227
 #, python-format
 msgid "optional %(slot)s"
 msgstr "%(slot)s за бажанням"
 
-#: pos_server/models.py:212
+#: pos_server/models.py:231
 #, python-format
 msgid "%(list)s and %(last)s"
 msgstr "%(list)s і %(last)s"
@@ -25880,66 +26169,66 @@ msgstr "вашу подарункову картку"
 msgid "your staff card"
 msgstr "вашу картку працівника"
 
-#: pos_server/orders.py:53 pos_server/pricing.py:581
+#: pos_server/orders.py:55 pos_server/pricing.py:581
 #, python-format
 msgid "%(name)s has been used up."
 msgstr "%(name)s вичерпано."
 
-#: pos_server/orders.py:100
+#: pos_server/orders.py:102
 msgid "The cart is empty."
 msgstr "Кошик порожній."
 
-#: pos_server/orders.py:104 pos_server/register.py:484
+#: pos_server/orders.py:106 pos_server/register.py:484
 #, python-format
 msgid "The total changed to $%(total)s. Please check the order and try again."
 msgstr "Сума змінилася на $%(total)s. Перевірте замовлення й спробуйте ще раз."
 
-#: pos_server/orders.py:116
+#: pos_server/orders.py:118
 #, python-format
 msgid "Gift card x%(last4)s was not found."
 msgstr "Подарункову картку x%(last4)s не знайдено."
 
-#: pos_server/orders.py:118
+#: pos_server/orders.py:120
 #, python-format
 msgid "Gift card x%(last4)s is frozen. Ask the store about it."
 msgstr "Подарункову картку x%(last4)s заморожено. Зверніться до закладу."
 
-#: pos_server/orders.py:120
+#: pos_server/orders.py:122
 #, python-format
 msgid "Gift card x%(last4)s no longer has $%(amount)s available."
 msgstr "На подарунковій картці x%(last4)s уже немає $%(amount)s."
 
-#: pos_server/orders.py:124
+#: pos_server/orders.py:126
 msgid "Gift card payments are more than the order total."
 msgstr "Оплата подарунковими картками перевищує суму замовлення."
 
-#: pos_server/orders.py:126
+#: pos_server/orders.py:128
 msgid "Gift cards can’t pay for new gift cards."
 msgstr "Подарунковими картками не можна оплатити нові подарункові картки."
 
-#: pos_server/orders.py:136
+#: pos_server/orders.py:138
 #, python-format
 msgid "%(card)s can pay at most $%(amount)s of this order."
 msgstr "%(card)s може оплатити щонайбільше $%(amount)s цього замовлення."
 
-#: pos_server/orders.py:145
+#: pos_server/orders.py:147
 msgid "Unknown payment method."
 msgstr "Невідомий спосіб оплати."
 
-#: pos_server/orders.py:150
+#: pos_server/orders.py:152
 msgid "Open the cash drawer before taking cash."
 msgstr "Відкрийте касову шухляду, перш ніж приймати готівку."
 
-#: pos_server/orders.py:153
+#: pos_server/orders.py:155
 msgid "Not enough cash was handed over."
 msgstr "Передано недостатньо готівки."
 
-#: pos_server/orders.py:157
+#: pos_server/orders.py:159
 #, python-format
 msgid "The payments don't add up to the total of $%(total)s."
 msgstr "Платежі не дорівнюють сумі $%(total)s."
 
-#: pos_server/orders.py:239
+#: pos_server/orders.py:243
 msgid "Sold at the register"
 msgstr "Продано на касі"
 
@@ -26342,25 +26631,25 @@ msgstr "Некоректний запит"
 msgid "The drawer is already open."
 msgstr "Шухляда вже відкрита."
 
-#: pos_server/register.py:729
+#: pos_server/register.py:731
 msgid "The drawer isn't open."
 msgstr "Шухляда не відкрита."
 
-#: pos_server/register.py:732
+#: pos_server/register.py:734
 msgid "Paying cash in or out isn’t in your groups. Ask a manager."
 msgstr ""
 "Ваші групи не дозволяють вносити чи видавати готівку. Зверніться до "
 "менеджера."
 
-#: pos_server/register.py:736
+#: pos_server/register.py:738
 msgid "Enter an amount."
 msgstr "Введіть суму."
 
-#: pos_server/register.py:750
+#: pos_server/register.py:754
 msgid "Enter a valid amount."
 msgstr "Введіть правильну суму."
 
-#: pos_server/register.py:751
+#: pos_server/register.py:755
 msgid "Unknown action"
 msgstr "Невідома дія"
 
@@ -27371,50 +27660,50 @@ msgstr "Замовлення ще не готове на всіх станція
 msgid "The courier picks up delivery orders."
 msgstr "Замовлення на доставку забирає кур'єр."
 
-#: pos_server/views.py:148
+#: pos_server/views.py:152
 msgid "Rejecting orders isn’t in your groups. Ask a manager."
 msgstr "Відхилення замовлень не входить у ваші групи. Зверніться до менеджера."
 
-#: pos_server/views.py:157
+#: pos_server/views.py:161
 msgid "Pick a reason or write one."
 msgstr "Виберіть причину або напишіть свою."
 
-#: pos_server/views.py:163
+#: pos_server/views.py:167
 #, python-format
 msgid "Couldn't refund the card payment, so the order was kept: %(error)s"
 msgstr ""
 "Не вдалося повернути кошти за оплату карткою, тому замовлення залишено: "
 "%(error)s"
 
-#: pos_server/views.py:217
+#: pos_server/views.py:223
 msgid "That device code isn’t one of this store’s devices."
 msgstr "Цей код пристрою не належить жодному пристрою закладу."
 
-#: pos_server/views.py:230
+#: pos_server/views.py:236
 msgid "That email or username and password don’t match."
 msgstr "Ел. пошта або ім'я користувача та пароль не збігаються."
 
-#: pos_server/views.py:232
+#: pos_server/views.py:238
 msgid "Your groups don’t let you add devices. Ask an owner."
 msgstr "Ваші групи не дозволяють додавати пристрої. Зверніться до власника."
 
-#: pos_server/views.py:234
+#: pos_server/views.py:240
 msgid "Name this device, e.g. Front register."
 msgstr "Назвіть цей пристрій, напр. Головна каса."
 
-#: pos_server/views.py:297
+#: pos_server/views.py:303
 msgid "a bowl of "
 msgstr "миска "
 
-#: pos_server/views.py:304
+#: pos_server/views.py:310
 msgid "a piece of "
 msgstr "шматок "
 
-#: pos_server/views.py:309
+#: pos_server/views.py:315
 msgid "a cup of "
 msgstr "горнятко "
 
-#: pos_server/views.py:311
+#: pos_server/views.py:317
 #, python-format
 msgid "%(count)s cups of "
 msgstr "%(count)s чашок "
@@ -27564,11 +27853,11 @@ msgstr "спливні вікна"
 
 #: screens/models.py:32
 msgid ""
-"Pop-up widgets shown over the screen: [{\"widget\": \"order_ready\", "
-"\"params\": {...}}]"
+"Pop-up widgets shown over the screen: [{\"widget\": \"order_ready\", \"params"
+"\": {...}}]"
 msgstr ""
-"Віджети спливних вікон поверх екрана: [{\"widget\": \"order_ready\", "
-"\"params\": {...}}]"
+"Віджети спливних вікон поверх екрана: [{\"widget\": \"order_ready\", \"params"
+"\": {...}}]"
 
 #: screens/models.py:33
 msgid "audio channels"
@@ -27863,6 +28152,71 @@ msgstr[3] "%(n)d гостя"
 msgid "At the counter"
 msgstr "На касі"
 
+#: switchboard/actions.py:305
+msgid "Added through Switchboard"
+msgstr "Додано через Switchboard"
+
+#: switchboard/templates/switchboard/authorize.html:8
+msgid "Connect Switchboard"
+msgstr "Підключити Switchboard"
+
+#: switchboard/templates/switchboard/authorize.html:21
+msgid "This link can’t connect Switchboard"
+msgstr "Це посилання не може підключити Switchboard"
+
+#: switchboard/templates/switchboard/authorize.html:22
+msgid ""
+"It’s missing the address to go back to. Start again from Switchboard: add "
+"Pavilion there and it sends you here."
+msgstr ""
+"У ньому немає адреси для повернення. Почніть знову зі Switchboard: додайте "
+"там Pavilion, і він спрямує вас сюди."
+
+#: switchboard/templates/switchboard/authorize.html:23
+msgid "Open the Switchboard page"
+msgstr "Відкрити сторінку Switchboard"
+
+#: switchboard/templates/switchboard/authorize.html:25
+#, python-format
+msgid "Connect %(name)s’s Switchboard to %(store)s?"
+msgstr "Підключити Switchboard організації «%(name)s» до %(store)s?"
+
+#: switchboard/templates/switchboard/authorize.html:25
+#, python-format
+msgid "Connect a Switchboard to %(store)s?"
+msgstr "Підключити Switchboard до %(store)s?"
+
+#: switchboard/templates/switchboard/authorize.html:26
+msgid "The Switchboard asking is at"
+msgstr "Switchboard, що просить доступ, розміщено на"
+
+#: switchboard/templates/switchboard/authorize.html:27
+msgid ""
+"Approve only if this is your organization’s Switchboard and you just started "
+"connecting there."
+msgstr ""
+"Схвалюйте, лише якщо це Switchboard вашої організації і ви щойно почали "
+"підключення там."
+
+#: switchboard/templates/switchboard/authorize.html:28
+msgid "Once connected, it can:"
+msgstr "Після підключення він зможе:"
+
+#: switchboard/templates/switchboard/authorize.html:30
+msgid ""
+"It never sees passwords, card details or gift card numbers, and it can’t "
+"charge or refund anyone or change an order. You can disconnect it any time "
+"on the Switchboard page in Settings."
+msgstr ""
+"Він ніколи не бачить паролів, даних платіжних карток чи номерів подарункових "
+"карток і не може ні з кого списати кошти, повернути їх чи змінити "
+"замовлення. Від'єднати його можна будь-коли на сторінці Switchboard у "
+"налаштуваннях."
+
+#: switchboard/templates/switchboard/authorize.html:34
+msgid "Approve"
+msgstr "Схвалити"
+
 #: team/clock.py:69
 #, python-format
 msgid ""
@@ -27884,23 +28238,23 @@ msgstr ""
 msgid "You’re already clocked in."
 msgstr "Ви вже на зміні."
 
-#: team/clock.py:108
+#: team/clock.py:110
 msgid "Clock in first."
 msgstr "Спершу почніть зміну."
 
-#: team/clock.py:110
+#: team/clock.py:112
 msgid "You’re already on a break."
 msgstr "Ви вже на перерві."
 
-#: team/clock.py:118
+#: team/clock.py:123
 msgid "You’re not on a break."
 msgstr "Ви не на перерві."
 
-#: team/clock.py:126
+#: team/clock.py:133
 msgid "You’re not clocked in."
 msgstr "Ви не на зміні."
 
-#: team/clock.py:153
+#: team/clock.py:162
 msgid "Break"
 msgstr "Перерва"
 
@@ -28075,41 +28429,41 @@ msgstr "Суботи"
 msgid "Sundays"
 msgstr "Неділі"
 
-#: team/requests.py:122
+#: team/requests.py:124
 #, python-format
 msgid "Time off: %(when)s"
 msgstr "Відгул: %(when)s"
 
-#: team/requests.py:123
+#: team/requests.py:125
 #, python-format
 msgid "Availability from %(when)s"
 msgstr "Доступність з %(when)s"
 
-#: team/requests.py:124 team/swaps.py:215
+#: team/requests.py:126 team/swaps.py:223
 msgid "declined"
 msgstr "відхилено"
 
-#: team/requests.py:133
+#: team/requests.py:135
 msgid "Unavailable"
 msgstr "Недоступно"
 
-#: team/requests.py:161
+#: team/requests.py:163
 msgid "Pick the days."
 msgstr "Виберіть дні."
 
-#: team/requests.py:163
+#: team/requests.py:165
 msgid "Pick a date after today."
 msgstr "Виберіть дату після сьогодні."
 
-#: team/requests.py:176
+#: team/requests.py:181
 msgid "Pick a start date after today."
 msgstr "Виберіть дату початку після сьогодні."
 
-#: team/requests.py:178
+#: team/requests.py:183
 msgid "The end date has to be after the start date."
 msgstr "Дата завершення має бути пізніше за дату початку."
 
-#: team/requests.py:184
+#: team/requests.py:189
 msgid "Change a day to send it."
 msgstr "Змініть хоча б один день, щоб надіслати."
 
@@ -28157,29 +28511,29 @@ msgstr "Ця зміна вже почалася."
 msgid "You’re already passing that shift on."
 msgstr "Ви вже передаєте цю зміну."
 
-#: team/swaps.py:102
+#: team/swaps.py:105
 msgid "That’s already your shift."
 msgstr "Це вже ваша зміна."
 
-#: team/swaps.py:120
+#: team/swaps.py:125
 msgid "Pick who to ask."
 msgstr "Виберіть, кого запитати."
 
-#: team/swaps.py:125
+#: team/swaps.py:130
 #, python-format
 msgid "%(name)s can’t take it: %(why)s"
 msgstr "%(name)s не може її взяти: %(why)s"
 
-#: team/swaps.py:129
+#: team/swaps.py:134
 #, python-format
 msgid "You can’t take theirs: %(why)s"
 msgstr "Ви не можете взяти їхню: %(why)s"
 
-#: team/swaps.py:164
+#: team/swaps.py:169
 msgid "That request isn’t waiting for a manager."
 msgstr "Цей запит не очікує рішення менеджера."
 
-#: team/swaps.py:167
+#: team/swaps.py:172
 msgid "The shifts changed since they asked. Decline it and they can ask again."
 msgstr ""
 "Зміни змінилися після запиту. Відхиліть його, і можна буде запитати знову."
@@ -28672,11 +29026,11 @@ msgstr ""
 msgid "Go to sign in"
 msgstr "Перейти до входу"
 
-#: users/views.py:91 users/views.py:207
+#: users/views.py:93 users/views.py:209
 msgid "The two passwords don’t match."
 msgstr "Паролі не збігаються."
 
-#: users/views.py:171
+#: users/views.py:173
 msgid ""
 "That’s not the setup code. It’s in the server’s log (or run manage.py "
 "setup_code)."
@@ -28684,22 +29038,60 @@ msgstr ""
 "Це не код налаштування. Він є в журналі сервера (або виконайте manage.py "
 "setup_code)."
 
-#: users/views.py:182
+#: users/views.py:184
 msgid "Pavilion is set up. Restart it to use your time zone."
 msgstr ""
 "Pavilion налаштовано. Перезапустіть його, щоб застосувати ваш часовий пояс."
 
-#: users/views.py:184
+#: users/views.py:186
 msgid "Pavilion is set up. Welcome!"
 msgstr "Pavilion налаштовано. Ласкаво просимо!"
 
-#: users/views.py:199
+#: users/views.py:201
 msgid "Your first name, please."
 msgstr "Вкажіть, будь ласка, своє ім'я."
 
-#: users/views.py:205
+#: users/views.py:207
 msgid "Choose a password."
 msgstr "Виберіть пароль."
+
+#~ msgid "They set their own password from the link"
+#~ msgstr "Вони самі задають пароль за посиланням"
+
+#~ msgid ""
+#~ "Plays its queue in step on every screen. Staff pick what plays in the "
+#~ "Audio app."
+#~ msgstr ""
+#~ "Грає свою чергу синхронно на всіх екранах. Що грати, персонал обирає в "
+#~ "застосунку «Аудіо»."
+
+#~ msgid "No channels yet: add one in Store › Audio channels"
+#~ msgstr "Каналів ще немає: додайте в «Заклад › Аудіоканали»"
+
+#~ msgid ""
+#~ "Channels don’t play yet: playback comes with Audio channels and the "
+#~ "Library."
+#~ msgstr ""
+#~ "Канали ще не відтворюються: це з'явиться разом з аудіоканалами та "
+#~ "бібліотекою."
+
+#~ msgid ""
+#~ "Audio channels saved. Screens pick up the changes on their next refresh."
+#~ msgstr ""
+#~ "Аудіоканали збережено. Екрани підхоплять зміни під час наступного "
+#~ "оновлення."
+
+#~ msgid "No channels yet. Add them in Admin › Store › Audio channels."
+#~ msgstr "Каналів ще немає. Додайте їх в Адмінпанель › Заклад › Аудіоканали."
+
+#~ msgid "Announcement"
+#~ msgstr "Оголошення"
+
+#~ msgid "Show on screens"
+#~ msgstr "Показати на екранах"
+
+#~ msgid "Screens with the staff announcement pop-up show it."
+#~ msgstr "Його покажуть екрани зі спливним вікном оголошень для персоналу."
 
 #~ msgid "Open in Audio"
 #~ msgstr "Відкрити в Аудіо"
@@ -28707,15 +29099,12 @@ msgstr "Виберіть пароль."
 #~ msgid "Play music and talk on the speakers"
 #~ msgstr "Вмикати музику й говорити через динаміки"
 
-#, python-format
 #~ msgid "%(text)s: shown only (it isn’t read out loud)."
 #~ msgstr "%(text)s: лише показується (не читається вголос)."
 
-#, python-format
 #~ msgid "%(text)s: shown and read out here (on %(voice)s)."
 #~ msgstr "%(text)s: показується й читається тут (у %(voice)s)."
 
-#, python-format
 #~ msgid ""
 #~ "%(text)s: shown only. It’s read out on %(voice)s, which this screen "
 #~ "doesn’t play: add it in the Audio tab to hear it here."
@@ -28783,7 +29172,7 @@ msgstr "Виберіть пароль."
 #~ msgid "Don\\"
 #~ msgstr "Don\\"
 
-#, fuzzy, python-format
+#, fuzzy
 #~ msgid "%(n)d transactional"
 #~ msgstr "Надіслати тестову транзакцію"
 
@@ -28817,7 +29206,6 @@ msgstr "Виберіть пароль."
 #~ msgid "Payment processing"
 #~ msgstr "Платіж обчислюється"
 
-#, python-format
 #~ msgid "Pay $%(amount|div:100|floatformat:2)s"
 #~ msgstr "Заплатити $%(amount|div:100|floatformat:2)s"
 
@@ -28846,7 +29234,7 @@ msgstr "Виберіть пароль."
 #~ msgid "Generate new code"
 #~ msgstr "Згенерувати новий код"
 
-#, fuzzy, python-brace-format
+#, fuzzy
 #~ msgid "{editor}: Editing failed"
 #~ msgstr "Авторизація не вдалася"
 
@@ -28939,7 +29327,6 @@ msgstr "Виберіть пароль."
 #~ msgid "Job"
 #~ msgstr "Робота"
 
-#, python-format
 #~ msgid ""
 #~ "\n"
 #~ "            %(items_count)s item\n"
@@ -28981,7 +29368,6 @@ msgstr "Виберіть пароль."
 #~ "Ви впевнені що ви виконали всі вказівки та доставили замовлення до "
 #~ "правильної адреси?"
 
-#, python-format
 #~ msgid ""
 #~ "\n"
 #~ "                    %(items_count)s item\n"
@@ -29019,7 +29405,6 @@ msgstr "Виберіть пароль."
 #~ msgid "Components:"
 #~ msgstr "Компоненти:"
 
-#, python-format
 #~ msgid ""
 #~ "Available: %(component.inventory)s %(component.unit_of_measurement|title)s"
 #~ msgstr ""
@@ -29031,7 +29416,6 @@ msgstr "Виберіть пароль."
 #~ msgid "Craft single items"
 #~ msgstr "Виготовити по одному"
 
-#, python-format
 #~ msgid ""
 #~ "\n"
 #~ "            Unlimited %(ingredient.title)s\n"
@@ -29044,12 +29428,10 @@ msgstr "Виберіть пароль."
 #~ msgid "Craft multiple items"
 #~ msgstr "Виготовити кілька"
 
-#, python-format
 #~ msgid ""
 #~ "\n"
-#~ "                    Currently in inventory: "
-#~ "<span>%(component.inventory)s</span> "
-#~ "%(component.unit_of_measurement|title)s\n"
+#~ "                    Currently in inventory: <span>%(component."
+#~ "inventory)s</span> %(component.unit_of_measurement|title)s\n"
 #~ "                    "
 #~ msgstr ""
 #~ "\n"
@@ -29057,7 +29439,6 @@ msgstr "Виберіть пароль."
 #~ "span> %(component.unit_of_measurement|title)s\n"
 #~ "                    "
 
-#, python-format
 #~ msgid ""
 #~ "\n"
 #~ "                                %(ingredient.title)s\n"
@@ -29083,7 +29464,6 @@ msgstr "Виберіть пароль."
 #~ "                                %(ingredient.title)sів\n"
 #~ "                            "
 
-#, python-format
 #~ msgid ""
 #~ "\n"
 #~ "                            %(ingredient.title)s\n"
@@ -29115,7 +29495,6 @@ msgstr "Виберіть пароль."
 #~ msgid "Method:"
 #~ msgstr "Метод:"
 
-#, python-format
 #~ msgid ""
 #~ "\n"
 #~ "            Not linked recipe #%(recipe.id)s\n"
@@ -29143,7 +29522,6 @@ msgstr "Виберіть пароль."
 #~ msgid "THANK YOU!"
 #~ msgstr "ДЯКУЄМО!"
 
-#, python-format
 #~ msgid ""
 #~ "\n"
 #~ "                Order #%(order.order_id)s\n"
@@ -29171,7 +29549,6 @@ msgstr "Виберіть пароль."
 #~ msgid "Try creating one now"
 #~ msgstr "Створіть нову зараз"
 
-#, python-format
 #~ msgid ""
 #~ "\n"
 #~ "            Editing %(content.title)s\n"
@@ -29202,7 +29579,6 @@ msgstr "Виберіть пароль."
 #~ msgid "Consists of:"
 #~ msgstr "Складники:"
 
-#, python-format
 #~ msgid ""
 #~ "\n"
 #~ "            Order# %(order.id)s\n"
@@ -29311,15 +29687,14 @@ msgstr "Виберіть пароль."
 #~ "будутьоднозначно оцінять готівкові чайові, коли привезуть ваше замовлення "
 #~ "😉"
 
-#, python-format
 #~ msgid ""
 #~ "\n"
 #~ "        We could not complete your order #%(rejected_order.order_id)s\n"
 #~ "        "
 #~ msgstr ""
 #~ "\n"
-#~ "        Ми не змогли приготувати ваше замовлення №"
-#~ "%(rejected_order.order_id)s\n"
+#~ "        Ми не змогли приготувати ваше замовлення №%(rejected_order."
+#~ "order_id)s\n"
 #~ "        "
 
 #~ msgid "Leave the package at the door. "
@@ -29328,7 +29703,6 @@ msgstr "Виберіть пароль."
 #~ msgid "Meet the customer at the door. "
 #~ msgstr "Зустріти клієнта біля дверей. "
 
-#, python-format
 #~ msgid "Select one for %(component.parent.title)s"
 #~ msgstr "Виберіть для %(component.parent.title)s"
 
@@ -29341,7 +29715,6 @@ msgstr "Виберіть пароль."
 #~ msgid "Log in"
 #~ msgstr "Увійти"
 
-#, python-format
 #~ msgid "Order #%(order.order_id)s"
 #~ msgstr "Замовлення №%(order.order_id)s"
 
@@ -29413,3 +29786,17 @@ msgstr "Виберіть пароль."
 
 #~ msgid "Приміщення"
 #~ msgstr "На касі"
+
+#~ msgid ""
+#~ "Start workflows when an order is placed or ready, and when staff clock in "
+#~ "or out"
+#~ msgstr ""
+#~ "Запускати сценарії, коли замовлення оформлено чи готове та коли "
+#~ "працівники починають або закінчують зміну"
+
+#~ msgid "Look up staff by email and add staff accounts"
+#~ msgstr ""
+#~ "Шукати працівників за електронною поштою та додавати акаунти працівників"
+
+#~ msgid "Issue staff cards and add shifts to the schedule"
+#~ msgstr "Видавати картки працівників і додавати зміни до розкладу"

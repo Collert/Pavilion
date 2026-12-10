@@ -1107,6 +1107,27 @@ def _dongle_shows(request, dongle, Screen, pairing) -> bool:
     return True
 
 
+@admin_page("switchboard", edit={"disconnect"})
+def switchboard(request):
+    """Switchboard: the Switchboards connected to this Pavilion and the events sent to them (admin_portal/switchboard.py)."""
+    from switchboard import connections
+    from switchboard.models import SwitchboardConnection
+
+    from . import switchboard as switchboard_data
+    if request.method == "POST":
+        op, _sep, arg = request.POST.get("op", "").partition(":")
+        connection = SwitchboardConnection.objects.filter(pk=arg if arg.isdigit() else 0).first()
+        request.session.pop(switchboard_data.ASK_KEY, None)
+        if op == "ask" and connection:  # opens the "Disconnect?" question
+            request.session[switchboard_data.ASK_KEY] = connection.pk
+        elif op == "disconnect" and connection:
+            name = connection.name
+            connections.disconnect(connection)
+            messages.success(request, _("%(name)s is disconnected. Its workflows no longer reach this Pavilion.") % {"name": name})
+        return redirect("admin_switchboard")
+    return page(request, "admin_portal/switchboard.html", "switchboard", {"x": switchboard_data.page(request)})
+
+
 def _dongle_op(request, op, dongle_id, pairing, Dongle, Screen, devices_data):
     """The visual dongles' buttons on the Devices page."""
     session = request.session
@@ -1538,7 +1559,7 @@ def library_upload(request):
 
 # ---------- team ----------
 
-@admin_page("staff", edit={"create", "photoclear", "pin", "pinclear", "promote", "pwreset", "pwset", "save"}, delete={"remove"})
+@admin_page("staff", edit={"create", "photoclear", "pin", "pinclear", "promote", "pwlink", "pwreset", "pwset", "save"}, delete={"remove"})
 def staff(request):
     """Staff: the list and the selected profile, one form with Save (admin_portal/staff.py). Adding someone and their
     photo take effect straight away."""
@@ -1582,6 +1603,11 @@ def staff(request):
                     if person == request.user:
                         update_session_auth_hash(request, person)  # changing your own password keeps you signed in
                     messages.success(request, _("%(name)s’s password is changed.") % {"name": person.first_name or person.username})
+            elif person and op == "pwlink":
+                if person.has_usable_password():
+                    messages.error(request, _("They already have a password. Email them a reset link instead."))
+                else:
+                    st["link"] = staff_data.link_sheet(request, person)
             elif person and op == "pwreset":
                 from users.accounts import send_password_reset
                 if not person.email:
@@ -1613,6 +1639,8 @@ def staff(request):
             st["add"]["pick"] = None if st["add"].get("pick") == uid else uid
         elif op == "closeadd":
             st["add"] = None
+        elif op == "closelink":
+            st["link"] = None
         elif op == "promote" and st.get("add"):
             person = User.objects.filter(pk=st["add"].get("pick"), is_staff=False).first()
             if person:
@@ -1632,8 +1660,11 @@ def staff(request):
                         sent = False
                         messages.error(request, _("The invite email couldn’t be sent. Check listmonk, then try again from their profile."))
                 st.update(add=None, sel=person.id, q="", role="all")
-                messages.success(request, (_("%(name)s added to staff, invite sent to %(email)s. Pick their roles and groups.") if sent
-                                           else _("%(name)s added to staff. Pick their roles and groups.")) % {"name": person.first_name, "email": person.email})
+                if sent:
+                    messages.success(request, _("%(name)s added to staff, invite sent to %(email)s. Pick their roles and groups.")
+                                     % {"name": person.first_name, "email": person.email})
+                else:  # no email: the link they set their password with, to send some other way
+                    st["link"] = staff_data.link_sheet(request, person)
         else:
             toast = staff_data.apply_op(st, op, users, request.user)
             msg = msg or toast
@@ -1642,7 +1673,7 @@ def staff(request):
         staff_data.store(request.session, st)
         users = staff_data.staff_users()
     else:
-        st["add"] = st["confirm"] = None  # a fresh visit: the draft stays, the dialog and the "are you sure" don't
+        st["add"] = st["confirm"] = st["link"] = None  # a fresh visit: the draft stays, the dialogs and the "are you sure" don't
         staff_data.store(request.session, st)
     return page(request, "admin_portal/staff.html", "staff", {"s": staff_data.page(st, users, request.user)})
 

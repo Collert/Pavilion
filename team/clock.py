@@ -98,6 +98,8 @@ def clock_in(user, now=None, approver=None) -> TimeEntry:
     entry = TimeEntry.objects.create(user=user, shift=shift, clock_in=now, approved_by=approver, added_shift=added)
     from gift_cards import staff_cards  # their "every shift" staff cards refill
     staff_cards.clocked_in(user, now)
+    from switchboard import events as switchboard  # "staff.clocked_in" to connected Switchboards: after commit, never raises
+    switchboard.clocked_in(entry)
     return entry
 
 
@@ -108,7 +110,10 @@ def start_break(user, now=None) -> TimeBreak:
         raise ClockError(_("Clock in first."))
     if any(b.end is None for b in entry.breaks.all()):
         raise ClockError(_("You’re already on a break."))
-    return TimeBreak.objects.create(entry=entry, start=now)
+    started = TimeBreak.objects.create(entry=entry, start=now)
+    from switchboard import events as switchboard  # "staff.break_started": after commit, never raises
+    switchboard.break_started(entry, now)
+    return started
 
 
 def end_break(user, now=None):
@@ -116,6 +121,8 @@ def end_break(user, now=None):
     entry = open_entry(user)
     if entry is None or not entry.breaks.filter(end__isnull=True).update(end=now):
         raise ClockError(_("You’re not on a break."))
+    from switchboard import events as switchboard
+    switchboard.break_ended(entry, now)
 
 
 @transaction.atomic
@@ -139,6 +146,8 @@ def clock_out(user, now=None) -> TimeEntry:
     profile.minutes_worked = (profile.minutes_worked or 0) + int(entry.worked_seconds(now) // 60)
     profile.last_worked = now
     profile.save(update_fields=["minutes_worked", "last_worked"])
+    from switchboard import events as switchboard
+    switchboard.clocked_out(entry, now)
     return entry
 
 
