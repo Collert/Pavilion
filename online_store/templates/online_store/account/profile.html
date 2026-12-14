@@ -32,6 +32,8 @@ added through Square's form (payments/save-card in an iframe, ?card=1) and addre
                 <input type="checkbox" name="{{ key }}" value="1" class="visually-hidden" {% if on %}checked{% endif %}><span class="acct-switch"><span></span></span></label>
             {% endfor %}
         </div>
+        {% if email_prefs %}<a class="acct-prefs-link" href="{% url 'account_email_preferences' %}">{% trans "All email preferences" %} <span aria-hidden="true">→</span></a>
+        <div class="acct-meta small">{% trans "Choose which emails you get, all in one place. Password resets and receipts you ask for still come." %}</div>{% endif %}
     </form>
     <div class="acct-stack">
         {% if work %}

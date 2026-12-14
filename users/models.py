@@ -1,4 +1,4 @@
-from django.db.models.signals import post_save
+from django.db.models.signals import post_delete, post_save, pre_save
 from django.dispatch import receiver
 from django.db import models
 from django.utils import timezone
@@ -139,6 +139,7 @@ class Customer(models.Model):
     order_texts = models.BooleanField(default=True, help_text="Texts when an order is ready or on the way")
     catering_emails = models.BooleanField(default=True, help_text="Emails about catering messages and proposed changes")
     newsletter = models.BooleanField(default=False, help_text="The monthly menu email")
+    newsletter_at = models.DateTimeField(null=True, blank=True, help_text="When they last ticked the monthly menu email")
     square_customer_id = models.CharField(max_length=64, blank=True, help_text="Where their saved cards live in Square")
     staff_notes = models.CharField(max_length=200, blank=True, help_text="Only staff see this")
     email_verified = models.BooleanField(default=False)
@@ -221,3 +222,39 @@ def listmonk_account(sender, instance, created, update_fields=None, **kwargs):
         return
     from misc_tools.listmonk import sync_later
     sync_later(instance)
+
+
+@receiver(pre_save, sender=Customer)
+def menu_email_ticked(sender, instance, **kwargs):
+    """When someone ticks the monthly menu email, keep when (their consent, for Post Office); remember a change for
+    post_office_customer."""
+    before = sender.objects.filter(pk=instance.pk).values_list("newsletter", flat=True).first() if instance.pk else False
+    instance._newsletter_changed = bool(before) != bool(instance.newsletter)
+    if instance.newsletter and instance._newsletter_changed:
+        from django.utils import timezone
+        instance.newsletter_at = timezone.now()
+
+
+@receiver(post_save, sender=Customer)
+@receiver(post_save, sender=Preference)
+def post_office_customer(sender, instance, **kwargs):
+    """Their lists in Post Office (post_office/people.py): a new language, or the menu email ticked or unticked."""
+    from post_office import people
+    if getattr(instance, "_newsletter_changed", False) and not instance.newsletter:
+        people.later(people.leave_news, instance.user)
+    people.later(people.sync_user, instance.user)
+
+
+@receiver(post_save, sender=User)
+def post_office_account(sender, instance, created, update_fields=None, **kwargs):
+    """A new account, or a changed name, email, staff status or switched-off account, in Post Office too."""
+    if update_fields and set(update_fields) <= {"last_login", "password"}:
+        return
+    from post_office import people
+    people.later(people.sync_user, instance)
+
+
+@receiver(post_delete, sender=User)
+def post_office_account_gone(sender, instance, **kwargs):
+    from post_office import people
+    people.later(people.forget, instance.pk)

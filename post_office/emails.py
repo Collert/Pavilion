@@ -11,7 +11,10 @@ default" there.
 
 The definitions are registered (PUT /templates) before sending whenever they changed since the last time (a hash in
 the cache, so a deploy re-registers), and again if Post Office says it doesn't know a template.
-Marketing emails (campaigns) stay with listmonk: Post Office's newsletters are written there by staff.
+Each email goes to one of Pavilion's app lists (post_office/people.py): the Team emails and staff invites to the staff
+list, the rest to the customers list. Emails people can't turn off (`Kind.always`: confirming an email, password
+resets, staff invites) are "essential", so they come even to someone who turned that list's emails off in Post Office.
+Marketing emails go out as Post Office campaigns (post_office/campaigns.py).
 """
 import hashlib
 import json
@@ -25,7 +28,7 @@ from django.core.cache import cache
 from django.template.loader import render_to_string
 from django.utils import translation
 
-from misc_tools.emails import KINDS
+from misc_tools.emails import BY_KEY, KINDS
 from misc_tools.listmonk import ListmonkError
 from misc_tools.templatetags.listmonk import BraceMapping, JinjaData
 
@@ -123,7 +126,7 @@ def definitions() -> list:
         with translation.override(settings.LANGUAGE_CODE):
             name, fires = str(kind.label), str(kind.when)
         out.append({"key": PREFIX + kind.key, "name": name, "fires": fires, "variables": _variables(kind),
-                    "content": {lang: {"email": render(kind.key, lang)} for lang in langs}})
+                    "essential": kind.always, "content": {lang: {"email": render(kind.key, lang)} for lang in langs}})
     return out
 
 
@@ -166,19 +169,31 @@ def register(force=False) -> dict | None:
     return answer
 
 
+def list_for(kind) -> str:
+    """The app list an email belongs to: the team's emails go to the staff list, the rest to the customers list."""
+    from .people import CUSTOMERS, STAFF
+    return STAFF if kind == "staff_invite" or BY_KEY[kind].group == "team" else CUSTOMERS
+
+
 def send(kind, to, data, language, user=None) -> dict:
     """Send email `kind` to `to` through Post Office. Raises PostOfficeError."""
+    from .people import ensure_lists
     register()
+    ensure_lists()
     recipient = {"email": to, "language": language}
     if user is not None:
         recipient["external_id"] = f"user_{user.pk}"
         if user.first_name:
             recipient["first_name"] = user.first_name
-    payload = {"template": PREFIX + kind, "to": recipient, "data": data, "idempotency_key": uuid.uuid4().hex}
+    payload = {"template": PREFIX + kind, "list": list_for(kind), "to": recipient, "data": data,
+               "idempotency_key": uuid.uuid4().hex}
     try:
         return call("POST", "messages", payload)
     except PostOfficeError as e:
-        if e.code != "unknown_template":
+        if e.code == "unknown_template":
+            register(force=True)  # someone removed it in Post Office, or the cache was wrong
+        elif e.code == "unknown_list":
+            ensure_lists(force=True)
+        else:
             raise
-        register(force=True)  # someone removed it in Post Office, or the cache was wrong
         return call("POST", "messages", payload)

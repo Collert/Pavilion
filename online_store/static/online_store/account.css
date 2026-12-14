@@ -116,6 +116,7 @@ a { color: inherit; }
 .acct-field { height: 44px; width: 100%; padding: 0 14px; border: none; border-radius: 14px; background: var(--soft); font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); }
 .acct-field:focus { outline: 2px solid var(--brand); background: #FFFFFF; }
 .acct-toggles { display: flex; flex-direction: column; margin-top: 16px; }
+.acct-prefs-link { display: inline-block; margin-top: 14px; font-weight: 800; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .acct-toggle { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--soft); font-size: 14px; cursor: pointer; }
 .acct-switch { width: 44px; height: 26px; border-radius: 13px; padding: 3px; flex: none; display: flex; background: #C9D3CD; transition: background-color .2s ease; }
 .acct-switch > span { width: 20px; height: 20px; border-radius: 10px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(20, 38, 31, .3); transition: transform .2s ease; }

@@ -331,6 +331,7 @@ def profile(request):
             user.saved_addresses.filter(pk=op[15:]).delete()
             return redirect("account_profile")
         return redirect("account_profile")
+    email_prefs = _menu_email_from_post_office(user, prof)
     edit = request.GET.get("address")
     editing = user.saved_addresses.filter(pk=edit).first() if edit and edit != "new" else (SavedAddress(user=user, label="") if edit == "new" else None)
     gift_cards = list(GiftCard.objects.filter(email__iexact=user.email, available_balance__gt=0)) if user.email else []
@@ -338,10 +339,51 @@ def profile(request):
     return _page(request, "profile.html", "profile", {
         "phone": work["profile"].phone if work and work["profile"] else prof.phone_text,
         "prof": prof, "cards": list(user.saved_cards.all()), "addresses": list(user.saved_addresses.all()), "editing": editing,
-        "adding_card": request.GET.get("card") == "1", "gift_cards": gift_cards, "work": work,
+        "adding_card": request.GET.get("card") == "1", "gift_cards": gift_cards, "work": work, "email_prefs": email_prefs,
         "toggles": [("order_texts", _("Order texts"), _("When your order is ready or on the way"), prof.order_texts),
                     ("catering_emails", _("Catering updates by email"), _("New messages and proposed changes"), prof.catering_emails),
                     ("newsletter", _("Monthly menu email"), _("New dishes and seasonal menus"), prof.newsletter)]})
+
+
+def _menu_email_from_post_office(user, prof) -> bool:
+    """While Post Office sends the store's email, people may unsubscribe (or sign up) there: show its answer on the
+    menu-email switch. Returns whether Post Office's preferences page is there to link to."""
+    from misc_tools.email import service
+    if service() != "post_office":
+        return False
+    from post_office import people
+    state = people.news_state(user)
+    if state is not None and (state == "on") != prof.newsletter:
+        type(prof).objects.filter(pk=prof.pk).update(newsletter=state == "on")  # no signal: Post Office already knows
+        prof.newsletter = state == "on"
+    return True
+
+
+@_required
+def email_preferences(request):
+    """Off to Post Office's preferences page, where people pick every email they get (the store's, and other lists
+    there)."""
+    from misc_tools.email import service
+    from post_office import people
+    from post_office.emails import PostOfficeError, call
+    if service() != "post_office" or not request.user.email:
+        return redirect("account_profile")
+    path = f"people/{people.external_id(request.user)}/preferences-link"
+    try:
+        try:
+            url = call("GET", path).get("url")
+        except PostOfficeError as e:
+            if e.code != "unknown_person":
+                raise
+            people.sync_user(request.user)  # not in Post Office yet
+            url = call("GET", path).get("url")
+    except PostOfficeError:
+        logger.warning("Couldn't get %s's preferences link", request.user.pk, exc_info=True)
+        messages.error(request, _("Your email preferences can’t be opened right now. Try again in a minute."))
+        return redirect("account_profile")
+    if not url or not url.startswith(("https://", "http://")):
+        return redirect("account_profile")
+    return redirect(url)
 
 
 PHOTO_TYPES = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}

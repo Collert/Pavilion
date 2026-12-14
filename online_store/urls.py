@@ -14,6 +14,7 @@ urlpatterns = [
     path("account", account.orders, name="account"),
     path("account/catering", account.catering, name="account_catering"),
     path("account/profile", account.profile, name="account_profile"),
+    path("account/email-preferences", account.email_preferences, name="account_email_preferences"),
     path("account/notifications", account.notifications, name="account_notifications"),
     path("account/shifts", work.shifts, name="account_shifts"),
     path("account/up-for-grabs", work.market, name="account_market"),

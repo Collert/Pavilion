@@ -1479,7 +1479,7 @@ templates again (op `post_office_sync`) and Disconnect (op `post_office_disconne
 here). With listmonk connected too, "Send emails through" picks one (`StoreSettings.email_service`, Post Office by
 default; ops `service:post_office`/`service:listmonk`); `misc_tools.email.service()` answers the one picked if it's
 connected, else whichever is. While Post Office sends, the email list only switches emails on and off (no listmonk
-template pickers), except marketing emails, which stay listmonk campaigns.
+template pickers), and marketing emails are Post Office campaigns too.
 
 **Sending** (`post_office/emails.py`): `misc_tools.email.send` hands over to `emails.send(kind, to, data, language,
 user)`, which posts `messages` with `template: "pavilion.<kind>"`, the recipient (`external_id` `user_<pk>` when
@@ -1492,8 +1492,38 @@ listmonk templates rendered a second way: `render()` gives the context a `go_sta
 part between `_layout.html`'s `<!--pv:content-->` markers is kept (Post Office adds its own layout) and the layout's
 classes become inline styles (`_inline`). Variables carry samples (`SAMPLES`) and list fields their item fields
 (`LIST_FIELDS`), so Post Office's editor shows a real-looking preview. Post Office keeps a template staff restyled
-and only updates its default. `seed_demo` makes no connection, since a made-up one would point at a Post Office
-that isn't there.
+and only updates its default. Definitions of `Kind.always` emails (confirming an email, password resets, staff
+invites, the test) carry `"essential": true`: Post Office emails them even to someone who turned the store's emails
+off. Each message names its app list (`list_for`: the Team emails and staff invites `pavilion-staff`, the rest
+`pavilion-customers`); an `unknown_list` answer makes the lists again and retries. `seed_demo` makes no connection,
+since a made-up one would point at a Post Office that isn't there.
+
+**People and lists** (`post_office/people.py`, what listmonk's users and customers lists were for): Pavilion keeps
+two app lists in Post Office, `pavilion-customers` (everyone with an account) and `pavilion-staff` (staff), named
+after the store and made once per connection (`ensure_lists`). Each person is `user_<pk>` with their email, name and
+language. The menu email's list is a Post Office **campaign** list picked on the Email page's Post Office card
+(`StoreSettings.post_office_news_list`; ops `post_office_news:<slug>` for one Post Office offers, `GET lists`, cached
+a minute, or `post_office_news_new` to make one, `PUT lists/<slug>` kind campaign). Customers who ticked "Monthly
+menu email" go on it with their consent: the wording and `Customer.newsletter_at` (set when they tick it; migration
+`users/0015` filled it with `date_joined` for those who ticked it before). Post Office keeps an unsubscribe made there
+over an older tick, so syncing never brings anyone back; unticking in Pavilion unsubscribes (`leave_news`), ticking
+again re-subscribes. Signals in `users/models.py` sync one person after commit in the background (a new account, a
+changed name, email, staff status, language or menu-email choice; a switched-off or deleted account leaves every
+list: `forget`); everyone is synced after connecting (`connections.redeem`), after picking the list and from the
+card's people button (op `post_office_people`; progress in the cache, `SYNC`). Nothing is sent while Post Office
+isn't connected, and a failure is only logged.
+
+The store's profile page shows Post Office's answer on the menu-email switch (`GET lists/<slug>/members/user_<pk>`:
+someone who unsubscribed in Post Office sees it off; the local flag is updated without a signal) and links to "All
+email preferences" (`account_email_preferences`: `GET people/user_<pk>/preferences-link`, syncing them first if Post
+Office doesn't know them, then a redirect), Post Office's one page for every list.
+
+**Marketing emails** (`post_office/campaigns.py`): while Post Office sends, saving a new event
+(`events/announce.py: announce_later`) starts a Post Office campaign (`POST campaigns`, `send: "now"`, idempotency key
+per event and start date) to the newsletter list, with Pavilion's content written once per language that's on from
+`event_content.html` (no `@TrackLink`; braces in customer text become entities so Post Office never reads them as
+its code). Post Office adds its layout, the unsubscribe footer and click counts. With no list picked, no event email
+is sent and the Email page says so.
 
 ## 7. Real-time: history and current design
 

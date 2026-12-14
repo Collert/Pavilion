@@ -29946,3 +29946,88 @@ msgstr "Тепер листи надсилаються через listmonk."
 #, python-format
 msgid "Pavilion’s emails are up to date in Post Office (%(made)s new, %(updated)s updated, %(kept)s restyled there and left alone)."
 msgstr "Листи Pavilion у Post Office оновлено (нових: %(made)s, оновлених: %(updated)s, змінених там і залишених як є: %(kept)s)."
+
+msgid "Post Office is connected. Pavilion’s emails go out through it now. Pick where the monthly menu email goes."
+msgstr "Post Office підключено. Тепер листи Pavilion надсилаються через нього. Виберіть, куди йде щомісячна розсилка меню."
+
+msgid "The monthly menu email and event emails go to this list now. Adding the customers who ticked it."
+msgstr "Тепер щомісячна розсилка меню й листи про події йдуть до цього списку. Додаємо клієнтів, які її обрали."
+
+msgid "Name the new list."
+msgstr "Назвіть новий список."
+
+#, python-format
+msgid "“%(name)s” is made in Post Office. Adding the customers who ticked the monthly menu email."
+msgstr "Список «%(name)s» створено в Post Office. Додаємо клієнтів, які обрали щомісячну розсилку меню."
+
+msgid "Updating everyone in Post Office. This page shows when it’s done."
+msgstr "Оновлюємо всіх у Post Office. На цій сторінці буде видно, коли закінчимо."
+
+msgid "Your email preferences can’t be opened right now. Try again in a minute."
+msgstr "Налаштування листів зараз не відкриваються. Спробуйте за хвилину."
+
+msgid "Where the monthly menu email goes"
+msgstr "Куди йде щомісячна розсилка меню"
+
+msgid "Menu email and event news go to"
+msgstr "Розсилка меню й новини про події йдуть до"
+
+msgid "Made in Post Office"
+msgstr "Створено в Post Office"
+
+msgid "No newsletter lists in Post Office yet. Make one here, or in Post Office under Lists."
+msgstr "У Post Office ще немає списків розсилки. Створіть список тут або в Post Office у розділі «Списки»."
+
+msgid "The list you picked isn’t in Post Office any more. Pick another."
+msgstr "Вибраного списку вже немає в Post Office. Виберіть інший."
+
+msgid "Pick a list. Until then, customers who tick “Monthly menu email” aren’t added anywhere and event emails aren’t sent."
+msgstr "Виберіть список. Доти клієнти, які обрали «Щомісячна розсилка меню», нікуди не додаються, а листи про події не надсилаються."
+
+msgid "New list, e.g. Menu and events"
+msgstr "Новий список, напр. Меню й події"
+
+msgid "Name of a new list"
+msgstr "Назва нового списку"
+
+msgid "Make it"
+msgstr "Створити"
+
+msgid "Everyone with an account is on the store’s customers list, and staff on its staff list, for receipts, orders and schedules. People choose what they get on Post Office’s preferences page; password resets always come."
+msgstr "Усі, хто має обліковий запис, є у списку клієнтів закладу, а працівники — ще й у списку працівників: для чеків, замовлень і графіків. Люди самі вибирають, що отримувати, на сторінці налаштувань Post Office; листи для скидання пароля приходять завжди."
+
+msgid "Adding everyone to Post Office…"
+msgstr "Додаємо всіх до Post Office…"
+
+#, python-format
+msgid "%(n)s person is up to date in Post Office."
+msgid_plural "%(n)s people are up to date in Post Office."
+msgstr[0] "%(n)s особа актуальна в Post Office."
+msgstr[1] "%(n)s особи актуальні в Post Office."
+msgstr[2] "%(n)s осіб актуальні в Post Office."
+msgstr[3] "%(n)s особи актуальні в Post Office."
+
+msgid "Update everyone’s lists in Post Office"
+msgstr "Оновити списки всіх людей у Post Office"
+
+msgid "Update everyone in Post Office"
+msgstr "Оновити всіх у Post Office"
+
+msgid "Not used while Post Office sends. Switch back any time."
+msgstr "Не використовується, поки листи надсилає Post Office. Повернутися можна будь-коли."
+
+#, python-format
+msgid "Marketing emails, sent from Post Office to “%(list)s” when you save a new event on the Events page, in each reader’s language. Every one has an unsubscribe link."
+msgstr "Маркетингові листи, які Post Office надсилає до списку «%(list)s», коли ви зберігаєте нову подію на сторінці «Події», мовою кожного читача. У кожному є посилання для відписки."
+
+msgid "Marketing emails, sent from Post Office when you save a new event. Pick the list they go to on the Post Office card first."
+msgstr "Маркетингові листи, які Post Office надсилає, коли ви зберігаєте нову подію. Спершу виберіть список у картці Post Office."
+
+msgid "Written in every language you’ve turned on and sent from Post Office, where you see who opened it."
+msgstr "Написано всіма увімкненими мовами й надсилається з Post Office, де видно, хто відкрив лист."
+
+msgid "All email preferences"
+msgstr "Усі налаштування листів"
+
+msgid "Choose which emails you get, all in one place. Password resets and receipts you ask for still come."
+msgstr "Виберіть, які листи отримувати, — усе в одному місці. Листи для скидання пароля й чеки, які ви просите, приходять і далі."

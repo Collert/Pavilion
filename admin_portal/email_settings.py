@@ -4,7 +4,8 @@ email Pavilion sends (misc_tools/emails.py) by group: on or off, and the listmon
 that's on. Pavilion's own templates are put in listmonk with "Add Pavilion’s templates" (one per email and
 language, plus a newsletter campaign template and the customers list); "Reset to default" writes one email's again.
 Marketing emails (the Events group) are listmonk campaigns: one campaign template for every language, and a checklist of
-the other listmonk lists they go to besides the customers list (the users list is never offered).
+the other listmonk lists they go to besides the customers list (the users list is never offered). When Post Office
+sends, they're Post Office campaigns to the newsletter list picked on its card (post_office/campaigns.py).
 Connecting, disconnecting, installing, resetting, syncing and test emails happen straight away; the switches,
 template picks and lists are a draft saved with Save changes.
 
@@ -241,8 +242,8 @@ def page(st, store) -> dict:
 
 
 def _through_listmonk(kind, sends) -> bool:
-    """Whether this email goes out through listmonk: marketing emails always do (they're listmonk campaigns)."""
-    return kind.campaign or sends == "listmonk"
+    """Whether this email goes out through listmonk (else Post Office sends it, marketing emails too)."""
+    return sends == "listmonk"
 
 
 def campaign_lists(k, st, store) -> dict:

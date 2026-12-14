@@ -1,6 +1,7 @@
 """
 Telling customers about a new event by email (the Email page's Events group, misc_tools/emails.py): saving a new event
-on the admin's Events page that hasn't ended sends a listmonk campaign, event_open for extra hours and event_closed
+on the admin's Events page that hasn't ended sends a Post Office campaign to the newsletter list (post_office/
+campaigns.py) when Post Office sends Pavilion's email, else a listmonk campaign, event_open for extra hours and event_closed
 for a closure, to the customers list and the lists picked for that email (misc_tools.email.send_campaign). Pavilion
 writes the campaign's content and subject in every language that's on (listmonk picks each subscriber's), from
 misc_tools/templates/emails/listmonk/event_content.html. It's sent after the save commits, in the background.
@@ -58,23 +59,41 @@ def campaign(event, base) -> dict:
         with translation.override(lang):
             return str(BY_KEY[kind].subject) % {"title": e["title"], "store": store}
     with translation.override(langs[-1]):
-        name = gettext("Event: %(title)s (%(day)s)") % {"title": e["title"], "day": event.start_date.isoformat()}
+        name = name_of(event)
     return {"kind": kind, "title": e["title"], "name": name, "subject": by_language(subject, langs), "body": body}
 
 
+def name_of(event) -> str:
+    """The campaign's name, as the team sees it in listmonk or Post Office."""
+    return gettext("Event: %(title)s (%(day)s)") % {"title": plain(event.title), "day": event.start_date.isoformat()}
+
+
 def announce_later(events, request):
-    """After this transaction, in the background: a campaign for each new event that hasn't ended."""
-    if not listmonk.is_configured():
+    """After this transaction, in the background: a campaign for each new event that hasn't ended, through whichever
+    service sends Pavilion's email (Post Office: post_office/campaigns.py; listmonk: send_campaign)."""
+    via = email.service()
+    if via is None:
         return []
     today = timezone.localdate()
     base = request.build_absolute_uri("/").rstrip("/")
-    jobs = [campaign(e, base) for e in events if e.end_date >= today and email.enabled(kind_of(e))]
+    fresh = [e for e in events if e.end_date >= today and email.enabled(kind_of(e))]
+    if via == "post_office":
+        from post_office.people import news_list
+        if not news_list():
+            return []  # no newsletter list picked on the Email page yet
+        jobs = [{"event": e, "name": name_of(e), "title": plain(e.title)} for e in fresh]
+    else:
+        jobs = [campaign(e, base) for e in fresh]
 
     def job():
+        from post_office import campaigns as post_office
         for c in jobs:
             try:
-                email.send_campaign(c["kind"], c["name"], c["subject"], c["body"])
-            except listmonk.ListmonkError:
+                if via == "post_office":
+                    post_office.announce(c["event"], base, c["name"])
+                else:
+                    email.send_campaign(c["kind"], c["name"], c["subject"], c["body"])
+            except listmonk.ListmonkError:  # PostOfficeError is one too
                 logger.warning("Couldn't send the email about %s", c["name"], exc_info=True)
 
     if jobs:

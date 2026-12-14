@@ -26,6 +26,9 @@ class StoreSettings(models.Model):
     # Which service sends Pavilion's email when both are connected (the admin's Email page; misc_tools/email.py: service)
     email_service = models.CharField(max_length=20, default="post_office",
                                      choices=[("post_office", "Post Office"), ("listmonk", "listmonk")])
+    # The Post Office campaign list the monthly menu email and event announcements go to (the Email page's Post Office
+    # card: one staff made in Post Office, or one Pavilion made there; post_office/people.py)
+    post_office_news_list = models.CharField(max_length=80, blank=True)
     # Email through listmonk (the admin's Email page; misc_tools/listmonk.py). Empty: the LISTMONK_* settings, if any.
     listmonk_url = models.URLField(blank=True)
     listmonk_user = models.CharField(max_length=80, blank=True, help_text="An API user in listmonk")

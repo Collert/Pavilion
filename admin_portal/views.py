@@ -1253,7 +1253,8 @@ def square_oauth_callback(request):
 
 
 @admin_page("email", edit={"save", "connect", "disconnect", "install", "reset", "test", "sync", "post_office_disconnect",
-                            "post_office_connect", "post_office_sync", "service:post_office", "service:listmonk"})
+                            "post_office_connect", "post_office_sync", "post_office_news", "post_office_news_new",
+                            "post_office_people", "service"})
 def email(request):
     """Email: the listmonk connection and every email Pavilion sends, with its template per language
     (admin_portal/email_settings.py)."""
@@ -1280,10 +1281,31 @@ def email(request):
     from post_office import connections as post_office
     back = request.GET.get("post_office")  # Post Office sends people back here after connecting from this page
     if back == "connected" and post_office.connection():
-        messages.success(request, _("Post Office is connected. Pavilion’s emails go out through it now."))
+        messages.success(request, _("Post Office is connected. Pavilion’s emails go out through it now. Pick where the "
+                                    "monthly menu email goes."))
     elif back == "failed":
         messages.error(request, _("Post Office couldn’t connect. Try again, or start from Post Office’s Settings."))
-    return page(request, "admin_portal/email.html", "email", {"x": email_data.page(st, store), "post_office": post_office.connection()})
+    return page(request, "admin_portal/email.html", "email", {"x": email_data.page(st, store),
+                                                               "post_office": post_office_card(store)})
+
+
+def post_office_card(store):
+    """The Email page's Post Office card: the connection, and the newsletter lists it offers (a minute old at most)."""
+    from django.core.cache import cache
+
+    from post_office import connections as post_office, people
+    from post_office.emails import PostOfficeError
+    found = post_office.connection()
+    if found is None:
+        return None
+    try:
+        lists, err = people.offered(), ""
+    except PostOfficeError as e:
+        lists, err = [], str(e)
+    news = store.post_office_news_list
+    return {"c": found, "lists": lists, "lists_err": err, "news": news,
+            "news_name": next((row["name"] for row in lists if row["slug"] == news), news),
+            "news_gone": bool(news) and not err and news not in {row["slug"] for row in lists}, "sync": cache.get(people.SYNC)}
 
 
 def email_post_office(request, op, store):
@@ -1310,6 +1332,35 @@ def email_post_office(request, op, store):
                 "made": done.get("created", 0), "updated": done.get("updated", 0), "kept": done.get("kept", 0)})
         except post_office_emails.PostOfficeError as e:
             messages.error(request, str(e))
+    elif op.startswith("post_office_news:"):
+        from post_office import people
+        slug = op.split(":", 1)[1]
+        if slug == store.post_office_news_list:
+            return redirect("admin_email")
+        store.post_office_news_list = slug[:80]
+        store.save()
+        people.sync_all_later()  # everyone who ticked the menu email onto that list
+        messages.success(request, _("The monthly menu email and event emails go to this list now. Adding the customers "
+                                    "who ticked it."))
+    elif op == "post_office_news_new":
+        from post_office import people
+        name = request.POST.get("po_news_name", "").strip()[:120]
+        if not name:
+            messages.error(request, _("Name the new list."))
+            return redirect("admin_email")
+        try:
+            store.post_office_news_list = people.make_news_list(name)
+        except post_office_emails.PostOfficeError as e:
+            messages.error(request, str(e))
+            return redirect("admin_email")
+        store.save()
+        people.sync_all_later()
+        messages.success(request, _("“%(name)s” is made in Post Office. Adding the customers who ticked the monthly menu "
+                                    "email.") % {"name": name})
+    elif op == "post_office_people":
+        from post_office import people
+        people.sync_all_later()
+        messages.success(request, _("Updating everyone in Post Office. This page shows when it’s done."))
     elif op == "post_office_disconnect":
         post_office.disconnect()
         messages.success(request, _("Post Office is disconnected. Disconnect Pavilion in Post Office’s Settings too."))

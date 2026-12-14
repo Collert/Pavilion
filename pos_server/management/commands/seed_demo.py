@@ -1075,6 +1075,8 @@ class Command(BaseCommand):
             profile.phone, profile.staff_notes, profile.email_verified, profile.newsletter = phone, notes, verified, news
             profile.square_customer_id = f"demo:cust-{first.lower()}" if cards else ""
             profile.save()
+            if news:  # they ticked the menu email when they joined (their consent, for Post Office)
+                Customer.objects.filter(pk=profile.pk).update(newsletter_at=user.date_joined + datetime.timedelta(minutes=4))
             for label, line, unit, note, default in addrs:
                 SavedAddress.objects.create(user=user, label=label, line=line, unit=unit, city="Vancouver", note=note, is_default=default)
             for brand, last4, month, year, default in cards:

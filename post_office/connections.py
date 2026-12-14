@@ -58,6 +58,8 @@ def redeem(code, api_key, api_url, name="", base_url="") -> PostOfficeConnection
         raise InvalidCode()
     PostOfficeConnection.objects.all().delete()
     parts = urlsplit(api_url)
+    from .people import sync_all_later
+    sync_all_later()  # everyone with an account onto Pavilion's lists, after this commits
     return PostOfficeConnection.objects.create(
         name=(str(name or "").strip() or row.name or "Post Office")[:120],
         base_url=(http_url(base_url, 300) or f"{parts.scheme}://{parts.netloc}")[:300], api_url=api_url[:300],
