@@ -1520,10 +1520,12 @@ Office doesn't know them, then a redirect), Post Office's one page for every lis
 
 **Marketing emails** (`post_office/campaigns.py`): the two event emails are registered as Post Office **campaign
 templates** with the rest (`pavilion.event_open`, `pavilion.event_closed`, `kind: campaign`, written as blocks in every
-language that's on, so staff restyle them in Post Office's visual editor). While Post Office sends, saving a new event
+language that's on, so staff restyle them in Post Office's visual editor: a banner, the title, a date tile, the
+channels as chips, the place and a button, in the colours of listmonk's event emails, `email_templates.LOOKS`). While Post Office sends, saving a new event
 (`events/announce.py: announce_later`) starts a campaign from the right one (`POST campaigns`, `template`, `send:
 "now"`, idempotency key per event and start date) to the newsletter list, with the event as `data`: title, description,
-place and link as they are, and the date, hours, channels and closing note in each language under `by_language`
+place and link as they are, and the date, month, hours, channels (also one a line for the chips) and closing note in each language under
+`by_language`
 (the same sentences as listmonk's `event_content.html`). Post Office adds its layout, the unsubscribe footer and click
 counts. With no list picked, no event email is sent and the Email page says so. The transactional emails go to Post
 Office as HTML (`emails/listmonk/<key>.html`), which it turns into visual blocks on its side.

@@ -30051,3 +30051,15 @@ msgstr "Вечір хору"
 #: post_office/campaigns.py
 msgid "Carols, tea and the bakery's poppy seed roll."
 msgstr "Колядки, чай і маковий рулет з нашої пекарні."
+
+#: post_office/campaigns.py
+msgid "Month"
+msgstr "Місяць"
+
+#: post_office/campaigns.py
+msgid "Day of the month"
+msgstr "День місяця"
+
+#: post_office/campaigns.py
+msgid "Dine-in, pickup or delivery, one a line"
+msgstr "У закладі, самовивіз чи доставка, по одному в рядку"

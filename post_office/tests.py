@@ -188,7 +188,9 @@ class SendingTests(TestCase):
         for d in events:  # blocks, so they open in Post Office's visual editor
             self.assertEqual(set(d["content"]), {"en", "uk"})
             blocks = d["content"]["uk"]["email"]["blocks"]
-            self.assertEqual(blocks[0], {"type": "heading", "text": "{title}"})
+            self.assertEqual([b["type"] for b in blocks[:3]], ["banner", "heading", "date"])  # the old email's look
+            self.assertEqual(blocks[1], {"type": "heading", "text": "{title}", "font": "serif"})
+            self.assertTrue(all(b.get("color", "#000000").startswith("#") for b in blocks))
             self.assertTrue(all(b["type"] != "html" for b in blocks))
             self.assertIn("{title}", d["content"]["en"]["email"]["subject"])
         for d in (d for d in defs if d.get("kind") != "campaign"):
@@ -449,7 +451,8 @@ class ListTests(TestCase):
         self.assertTrue(data["link"].startswith("http://testserver/"))
         self.assertEqual(set(data["by_language"]), {"en", "uk"})
         self.assertEqual(data["by_language"]["en"]["times"], "5 PM – 9 PM")
-        self.assertEqual(set(data["by_language"]["uk"]), {"date", "times", "channels"})
+        self.assertEqual(set(data["by_language"]["uk"]), {"date", "times", "month", "channels", "chips"})
+        self.assertEqual(data["by_language"]["en"]["chips"], "✓ Dine-in\n✓ Pickup")
         self.assertTrue(body["idempotency_key"].startswith(f"pavilion-event-{event.pk}-"))
 
     def test_a_closure_says_what_is_closed_in_each_language(self):
