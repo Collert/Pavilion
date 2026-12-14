@@ -27,7 +27,7 @@ logger = logging.getLogger(__name__)
 
 CUSTOMERS, STAFF = "pavilion-customers", "pavilion-staff"
 SYNC = "post_office:sync"  # cache: {"state": running|done|failed, "count", "error"} for the Email page
-LISTS = "post_office:lists"  # cache: the lists Post Office offers (GET /lists), a minute
+LISTS = "post_office:lists"  # cache: the lists Post Office offers (GET /lists), ten seconds
 NEWS_WORDING = "Send me the monthly menu email (new dishes, seasonal menus and events)."
 
 
@@ -140,7 +140,7 @@ def offered(force=False) -> list:
             names = row.get("name") if isinstance(row.get("name"), dict) else {}
             name = names.get(lang) or names.get("en") or next(iter(names.values()), "") or row.get("slug")
             found.append({"slug": row.get("slug"), "name": name, "owner": row.get("owner"), "members": row.get("members")})
-        cache.set(LISTS, found, 60)
+        cache.set(LISTS, found, 10)  # short: a list just made in Post Office shows up almost straight away
     return found
 
 

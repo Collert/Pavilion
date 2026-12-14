@@ -98,6 +98,7 @@ button.em-list:hover { box-shadow: inset 0 0 0 1.5px var(--brand); }
 .em-list.fixed .em-check.on { opacity: .6; }
 .em-count { font-size: 12px; font-weight: 700; color: #7C8A83; white-space: nowrap; }
 .em-po .em-lists { margin-top: 14px; }
+.em-po .em-lang-warn { margin: 0; }  /* not under a language name, as in the template rows */
 .em-list[role="radio"] .em-check { border-radius: 50%; }
 .em-new-list { display: flex; gap: 8px; margin-top: 4px; }
 .em-new-list .field { flex: 1; min-width: 0; height: 40px; }

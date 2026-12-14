@@ -1503,7 +1503,7 @@ two app lists in Post Office, `pavilion-customers` (everyone with an account) an
 after the store and made once per connection (`ensure_lists`). Each person is `user_<pk>` with their email, name and
 language. The menu email's list is a Post Office **campaign** list picked on the Email page's Post Office card
 (`StoreSettings.post_office_news_list`; ops `post_office_news:<slug>` for one Post Office offers, `GET lists`, cached
-a minute, or `post_office_news_new` to make one, `PUT lists/<slug>` kind campaign). Customers who ticked "Monthly
+ten seconds, or `post_office_news_new` to make one, `PUT lists/<slug>` kind campaign). Customers who ticked "Monthly
 menu email" go on it with their consent: the wording and `Customer.newsletter_at` (set when they tick it; migration
 `users/0015` filled it with `date_joined` for those who ticked it before). Post Office keeps an unsubscribe made there
 over an older tick, so syncing never brings anyone back; unticking in Pavilion unsubscribes (`leave_news`), ticking
