@@ -28,6 +28,14 @@
 .em-soft { height: 40px; padding: 0 14px; border: none; border-radius: 20px; background: var(--soft); color: var(--ink); font-size: 13px; font-weight: 800; }
 .em-soft.red { background: #FBE9E5; color: #8E2914; }
 .em-ico { width: 40px; padding: 0; display: flex; align-items: center; justify-content: center; }
+/* Post Office: first in the column, its Connect button the amber one */
+.em-po .em-connect { background: var(--amber); color: var(--ink); }
+.em-po.em-sending { box-shadow: inset 0 0 0 2px var(--mint); }
+a.em-soft { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.em-via { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.em-seg { display: flex; padding: 4px; gap: 4px; border-radius: 16px; background: var(--soft); }
+.em-seg button { flex: 1; height: 36px; border: none; border-radius: 12px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 800; }
+.em-seg button[aria-pressed="true"] { background: #FFFFFF; color: var(--ink); box-shadow: 0 1px 2px rgba(20, 38, 31, .12); }
 .em-install { padding: 16px 18px; border-radius: 20px; background: #FFF3DD; color: #8A4B00; display: flex; flex-direction: column; gap: 6px; line-height: 1.45; }
 .em-install .strong { font-size: 15px; color: var(--ink); }
 .em-install button { margin-top: 6px; height: 42px; border: none; border-radius: 21px; background: var(--ink); color: #FFFFFF; font-size: 14px; font-weight: 800; }

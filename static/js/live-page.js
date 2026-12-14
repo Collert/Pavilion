@@ -17,7 +17,8 @@
 // An element with data-appear="<name>" (a sheet that animates in) that was already in the region it's swapped into
 // gets data-appeared, so its CSS can skip the entrance animation.
 // Regions marked data-transient (toasts) are only taken from responses to your own actions. A form with
-// data-navigate is left to the browser (a full page load), for answers that go to another site.
+// data-navigate (on a form, or on the button pressed) is left to the browser (a full page load), for answers that go
+// to another site.
 // Without JavaScript, everything still works as plain forms and links.
 
 import { onLiveUpdate } from "./live.js";
@@ -260,7 +261,8 @@ export function livePage({ topics = [] } = {}) {
         const submitter = event.submitter;
         const target = submitter?.getAttribute("formtarget") || form.getAttribute("target");
         if (target && target !== "_self") return;  // e.g. a printable page in a new tab: let the browser do it
-        if (form.hasAttribute("data-navigate")) return;  // e.g. off to another site (Square's sign-in): a real page load
+        // e.g. off to another site (Square's sign-in, Post Office's Connect): a real page load. On a button, just that one.
+        if (form.hasAttribute("data-navigate") || submitter?.hasAttribute("data-navigate")) return;
         event.preventDefault();
         const data = new FormData(form, submitter);
         // A button's formaction / formmethod win, so one form can preview with GET and confirm with POST

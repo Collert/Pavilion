@@ -23,9 +23,67 @@ from django.utils.translation import gettext
 register = template.Library()
 
 
-@register.simple_tag
-def go(code):
+@register.simple_tag(takes_context=True)
+def go(context, code):
+    stack = context.get("go_stack")
+    if stack is not None:  # rendering for Post Office: Jinja instead (post_office/emails.py)
+        return mark_safe(go_to_jinja(stack, code))
     return mark_safe("{{ " + code + " }}")
+
+
+def _jinja_expr(code, stack):
+    """A Go data expression as Jinja: .Tx.Data.x -> x; inside a range, . -> item and .x -> item.x."""
+    loop = next((var for kind, var in reversed(stack) if kind == "for"), "item")
+    code = code.strip()
+    if code.startswith(".Tx.Data."):
+        return code[len(".Tx.Data."):]
+    if code == ".":
+        return loop
+    if code.startswith("."):
+        return f"{loop}.{code[1:]}"
+    return ""  # listmonk's own (MessageURL, TrackView…): campaigns only, nothing in Post Office
+
+
+def go_to_jinja(stack, code) -> str:
+    """The Go template code the emails use (output, if/else/end, range) as Post Office's Jinja. `stack` keeps the open
+    blocks across calls within one render."""
+    code = code.strip()
+    if code == "end":
+        kind, _var = stack.pop() if stack else ("if", "")
+        return "{% end" + kind + " %}"
+    if code == "else":
+        return "{% else %}"
+    if code.startswith("if "):
+        stack.append(("if", ""))
+        return "{% if " + (_jinja_expr(code[3:], stack) or "false") + " %}"
+    if code.startswith("range "):
+        var = "item" if not any(kind == "for" for kind, _var in stack) else f"item{len(stack)}"
+        target = _jinja_expr(code[6:], stack)
+        stack.append(("for", var))
+        return "{% for " + var + " in " + target + " %}"
+    expr = _jinja_expr(code, stack)
+    return "{{ " + expr + " }}" if expr else ""
+
+
+class JinjaData:
+    """`tx` when rendering for Post Office: any key is the Jinja variable."""
+
+    def __getitem__(self, key):
+        return mark_safe("{{ %s }}" % key)
+
+    def __contains__(self, key):
+        return True
+
+
+class BraceMapping(dict):
+    """For Post Office subjects: any key is a {placeholder}, %(store)s the store's name."""
+
+    def __init__(self, store):
+        super().__init__()
+        self.store = store
+
+    def __missing__(self, key):
+        return self.store if key == "store" else "{%s}" % key
 
 
 class GoData:

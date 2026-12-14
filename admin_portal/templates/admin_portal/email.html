@@ -18,15 +18,45 @@ away; the switches and template picks are a draft (editor.js posts them back) sa
         <div class="page-kicker">{% trans "Settings" %}</div>
         <h1 class="disp page-title">{% trans "Email" %}</h1>
     </div>
-    <span class="em-status{% if x.connected and not x.err %} on{% endif %}"><span></span>{% if x.connected and not x.err %}{% trans "Connected" %}{% elif x.connected %}{% trans "Can’t reach listmonk" %}{% else %}{% trans "Not connected" %}{% endif %}</span>
+    <span class="em-status{% if x.service == "post_office" or x.connected and not x.err %} on{% endif %}"><span></span>{% if x.service == "post_office" %}{% trans "Sending through Post Office" %}{% elif x.connected and not x.err %}{% trans "Sending through listmonk" %}{% elif x.connected %}{% trans "Can’t reach listmonk" %}{% else %}{% trans "Not connected" %}{% endif %}</span>
     <button class="btn-amber" name="op" value="save"{% if not x.dirty %} disabled{% endif %}>{% trans "Save changes" %}</button>
 </header>
 
 <div class="tm-body">
     <aside class="em-side" id="em-side" data-region>
+        <section class="card tm-card em-po{% if x.service == "post_office" %} em-sending{% endif %}" aria-label="{% trans 'Post Office' %}">
+            <div class="em-brand"><span class="em-brand-ic">{% icon "M4 20V9l8-5 8 5v11z M9 20v-6h6v6" 22 2.2 %}</span>
+                <div class="grow"><h2 class="disp tm-h2">{% trans "Post Office" %}</h2><div class="small muted strong">{% trans "Hamlet’s messaging app. Your team restyles every email there, and sees whether each one went out." %}</div></div></div>
+            {% if post_office %}
+            <div class="em-facts">
+                <div><span>{% trans "Organization" %}</span><span class="ellipsis">{{ post_office.name }}</span></div>
+                <div><span>{% trans "Address" %}</span><span class="num ellipsis">{{ post_office.host }}</span></div>
+                <div><span>{% trans "Connected" %}</span><span class="num ellipsis">{{ post_office.connected_at|date:"M j, Y" }}{% if post_office.connected_by %} · {{ post_office.connected_by.get_full_name|default:post_office.connected_by.username }}{% endif %}</span></div>
+            </div>
+            {% if x.connected %}
+            <div class="em-via" role="group" aria-label="{% trans 'Send emails through' %}">
+                <span class="lbl">{% trans "Send emails through" %}</span>
+                <div class="em-seg">
+                    <button name="op" value="service:post_office" aria-pressed="{% if x.service == 'post_office' %}true{% else %}false{% endif %}">{% trans "Post Office" %}</button>
+                    <button name="op" value="service:listmonk" aria-pressed="{% if x.service == 'listmonk' %}true{% else %}false{% endif %}">listmonk</button>
+                </div>
+            </div>
+            {% endif %}
+            <div class="em-btns">
+                <a class="em-soft grow" href="{{ post_office.base_url }}/templates/" target="_blank" rel="noopener">{% trans "Restyle in Post Office" %}</a>
+                <button class="em-soft em-ico" name="op" value="post_office_sync" aria-label="{% trans 'Send Pavilion’s emails to Post Office again' %}" title="{% trans 'Update the emails in Post Office' %}">{% icon "M20 12a8 8 0 1 1-2.3-5.7 M20 4v4h-4" 16 2.4 %}</button>
+                <button class="em-soft red" name="op" value="post_office_disconnect">{% trans "Disconnect" %}</button>
+            </div>
+            {% else %}
+            <label class="block top12"><span class="lbl">{% trans "Post Office address" %}</span><input class="field" type="url" name="po_address" placeholder="https://post.example.org" autocomplete="off" data-no-preview></label>
+            <button class="em-connect" name="op" value="post_office_connect" data-navigate>{% trans "Connect to Post Office" %}</button>
+            <div class="em-hint">{% blocktrans with address=request.get_host %}You approve it in Post Office and come back here. You can also start there: Settings › Connected buildings, then type {{ address }}.{% endblocktrans %}</div>
+            {% endif %}
+        </section>
+
         <section class="card tm-card" aria-label="listmonk">
             <div class="em-brand"><span class="em-brand-ic">{% icon "M3 6h18v12H3z M3 7l9 6 9-6" 22 2.2 %}</span>
-                <div class="grow"><h2 class="disp tm-h2">listmonk</h2><div class="small muted strong">{% trans "Pavilion sends email through your own listmonk." %}</div></div></div>
+                <div class="grow"><h2 class="disp tm-h2">listmonk</h2><div class="small muted strong">{% if x.service == "post_office" %}{% trans "Marketing emails go out as listmonk campaigns. Everything else goes through Post Office." %}{% else %}{% trans "Pavilion sends email through your own listmonk." %}{% endif %}</div></div></div>
             {% if x.connected %}
             <div class="em-facts">{% for k, v in x.facts %}<div><span>{{ k }}</span><span class="num ellipsis">{{ v }}</span></div>{% endfor %}</div>
             {% if x.err %}<div class="em-err">{{ x.err }}</div>{% endif %}
@@ -81,11 +111,11 @@ away; the switches and template picks are a draft (editor.js posts them back) sa
     </aside>
 
     <section class="card em-main" id="em-main" data-region aria-label="{% trans 'Emails' %}">
-        {% if not x.connected %}
+        {% if not x.service %}
         <div class="em-empty">
             <span class="em-empty-ic">{% icon "M3 6h18v12H3z M3 7l9 6 9-6" 40 1.8 %}</span>
             <h2 class="disp">{% trans "No email is going out yet" %}</h2>
-            <p>{% trans "Connect listmonk to send receipts, catering updates, gift cards and staff notices. Until then, customers still get on-screen updates." %}</p>
+            <p>{% trans "Connect Post Office to send receipts, catering updates, gift cards and staff notices, or use your own listmonk. Until then, customers still get on-screen updates." %}</p>
             <div class="em-teaser">{% for t in x.teaser %}<span>{{ t }}</span>{% endfor %}</div>
         </div>
         {% else %}
@@ -93,7 +123,11 @@ away; the switches and template picks are a draft (editor.js posts them back) sa
         {% if x.campaigns %}
         <div class="small muted strong">{% trans "Marketing emails, sent as listmonk campaigns when you save a new event on the Events page. One template holds every language; people with an account get theirs, everyone else the store’s default." %}</div>
         {% else %}
+        {% if x.service == "post_office" %}
+        <div class="small muted strong">{% trans "Sent through Post Office in each person’s language. Turn them on or off here; change how they look in Post Office." %}</div>
+        {% else %}
         <div class="small muted strong">{% trans "One template per language you’ve turned on in Languages. People get the one in their language." %}</div>
+        {% endif %}
         {% endif %}
         {% for e in x.emails %}
         <article class="em-card{% if e.on %} on{% endif %}">
@@ -107,7 +141,9 @@ away; the switches and template picks are a draft (editor.js posts them back) sa
                 <button class="lg-sw" role="switch" aria-checked="{{ e.on|yesno:'true,false' }}" name="op" value="flip:{{ e.k.key }}"{% if e.k.always %} disabled{% endif %}
                         aria-label="{% if e.on %}{% blocktrans with name=e.k.label %}Stop sending {{ name }}{% endblocktrans %}{% else %}{% blocktrans with name=e.k.label %}Send {{ name }}{% endblocktrans %}{% endif %}"><span></span></button>
             </div>
-            {% if e.on %}
+            {% if e.on and not e.listmonk and x.service == "post_office" %}
+            <div class="em-langs"><div class="em-list-sub">{% if e.k.campaign %}{% trans "Marketing emails go out as listmonk campaigns. Connect listmonk to send this one." %}{% else %}{% trans "Written in every language you’ve turned on. Change how it looks in Post Office, under Templates." %}{% endif %}</div></div>
+            {% elif e.on %}
             <div class="em-langs">
                 {% for r in e.rows %}
                 <div class="em-lang">

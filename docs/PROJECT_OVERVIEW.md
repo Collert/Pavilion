@@ -1449,6 +1449,52 @@ people's workflows: add to them, never rename or remove.** People are matched be
   `setUpModule` replaces the three seams (`events.post`, `background`, `wait`) so nothing leaves the test, and whose
   `Events.sending()` and `Api.call` hold whatever is sent or answered to the manifest.
 
+### 6.16 Post Office (`post_office/`, December 2026)
+
+Post Office is Hamlet's messaging app (newsletters, and the email and Telegram messages other apps trigger). It is
+the first of the two ways Pavilion sends email on the Email page, listmonk the second. Connecting is a button on both
+sides, so nobody copies a key:
+
+1. Either the Email page's Post Office card (type its address, Connect: op `post_office_connect` sends the browser to
+   Post Office's `/settings/buildings/connect/?address=<this Pavilion>&return_to=<the Email page>`, Post Office's
+   INTEGRATION.md §0d; the button has `data-navigate` so live-page.js lets the browser leave), or in Post Office an
+   owner opens Settings › Connected buildings, presses Connect a building and types Pavilion's address. Post Office
+   reads `GET /.well-known/post-office` (`views.discovery`: name, `kind: pavilion`, the two
+   addresses below).
+2. Their browser comes to `/post-office/authorize` (`views.authorize`, `post_office/authorize.html`, built like
+   Switchboard's consent page): sign in first if needed; it needs `app.admin` and the Email page's edit level. It
+   names the Post Office asking (its callback's host) and what the connection does. Approve sends the browser back
+   with a one-time code (`connections.new_code`, a `ConnectCode` kept as a hash with that host, 10 minutes); Cancel
+   with `error=access_denied`.
+3. Post Office's server posts `{code, api_key, api_url, name, post_office}` to `/post-office/v1/token`
+   (`views.token`, no CSRF; users/setup.py lets it through before first-time setup). `connections.redeem` claims the
+   code once, requires `api_url` on the approved host and keeps the key encrypted in `PostOfficeConnection`
+   (`payments/secrets.py`), replacing any earlier connection.
+
+4. Started from the Email page, Post Office sends the browser back to it with `?post_office=connected` (or `failed`),
+   which shows a message.
+
+The Email page shows the connection with Restyle in Post Office (its Templates page), a button that sends the
+templates again (op `post_office_sync`) and Disconnect (op `post_office_disconnect`, which only forgets the key
+here). With listmonk connected too, "Send emails through" picks one (`StoreSettings.email_service`, Post Office by
+default; ops `service:post_office`/`service:listmonk`); `misc_tools.email.service()` answers the one picked if it's
+connected, else whichever is. While Post Office sends, the email list only switches emails on and off (no listmonk
+template pickers), except marketing emails, which stay listmonk campaigns.
+
+**Sending** (`post_office/emails.py`): `misc_tools.email.send` hands over to `emails.send(kind, to, data, language,
+user)`, which posts `messages` with `template: "pavilion.<kind>"`, the recipient (`external_id` `user_<pk>` when
+there's an account, email, first name, language), the data and a fresh `idempotency_key`. Before that, `register()`
+puts every transactional email in Post Office (`PUT templates`) if the definitions changed since last time (a hash in
+the cache per connection), and an `unknown_template` answer registers again and retries once. Definitions are the
+listmonk templates rendered a second way: `render()` gives the context a `go_stack`, so the `{% go %}` tag
+(`templatetags/listmonk.py: go_to_jinja`) writes Post Office's Jinja (`.Tx.Data.x` → `x`, `range` → `for item in`,
+`.field` → `item.field`, `if`/`else`/`end`), `tx` is `JinjaData`, subjects use `{field}` (`BraceMapping`), only the
+part between `_layout.html`'s `<!--pv:content-->` markers is kept (Post Office adds its own layout) and the layout's
+classes become inline styles (`_inline`). Variables carry samples (`SAMPLES`) and list fields their item fields
+(`LIST_FIELDS`), so Post Office's editor shows a real-looking preview. Post Office keeps a template staff restyled
+and only updates its default. `seed_demo` makes no connection, since a made-up one would point at a Post Office
+that isn't there.
+
 ## 7. Real-time: history and current design
 
 **What existed before June 2024:** `pos_server/signals.py` appended orders to module-level Python lists, and views

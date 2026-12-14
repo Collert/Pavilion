@@ -7,8 +7,10 @@ in the recipient's language: the one given, else their account's (users.Preferen
 page that sent it, falling back to the store's default and then any. Data is available in templates as
 {{ .Tx.Data.<key> }}; "store" (the store's name) is always there.
 
-Without listmonk connected nothing is sent and the email is logged, so local development works offline. An email
-turned off on the Email page isn't sent either.
+Post Office (Hamlet's messaging app, post_office/emails.py) sends them instead when it's connected and picked on the
+Email page (StoreSettings.email_service, Post Office by default); `service()` says which one sends. Without either
+connected nothing is sent and the email is logged, so local development works offline. An email turned off on the
+Email page isn't sent either.
 
 Marketing emails (misc_tools/emails.py: `campaign`) go out with `send_campaign` instead: a listmonk campaign to the
 customers list and the lists picked on the Email page, never the users list.
@@ -56,23 +58,46 @@ def template_for(kind, lang):
     return rows.get(lang) or rows.get(settings.LANGUAGE_CODE) or next(iter(rows.values()), None)
 
 
+def service(store=None) -> str | None:
+    """Which service sends Pavilion's email: "post_office" or "listmonk", the one picked on the Email page if it's
+    connected, else whichever is; None when neither is."""
+    from admin_portal.models import StoreSettings
+    from post_office import connections as post_office
+    store = store or StoreSettings.load()
+    connected = [name for name, ok in (("post_office", post_office.connection() is not None),
+                                       ("listmonk", listmonk.is_configured())) if ok]
+    if store.email_service in connected:
+        return store.email_service
+    return connected[0] if connected else None
+
+
 def send(kind, to, data, language=None, user=None, fallback=None):
     """
-    Send one email of `kind` to the address `to`. Returns True when listmonk took it, False when it wasn't sent
-    (listmonk isn't connected, or the email is turned off). Raises EmailError when listmonk refuses or can't be
-    reached. `language` or `user` say who it's for (see language_for).
+    Send one email of `kind` to the address `to`. Returns True when Post Office or listmonk took it, False when it
+    wasn't sent (neither is connected, or the email is turned off). Raises EmailError when the service refuses or
+    can't be reached. `language` or `user` say who it's for (see language_for).
     """
     if kind not in BY_KEY:
         raise ValueError(f"Unknown email kind: {kind}")
     from admin_portal.models import StoreSettings
-    data = {"store": StoreSettings.load().name, **data}
-    if not listmonk.is_configured():
-        logger.info("Email not sent (listmonk isn't connected): %s to %s with %s", kind, to, data)
+    store = StoreSettings.load()
+    data = {"store": store.name, **data}
+    via = service(store)
+    if via is None:
+        logger.info("Email not sent (neither Post Office nor listmonk is connected): %s to %s with %s", kind, to, data)
         return False
     if not enabled(kind):
         logger.info("Email not sent (turned off on the Email page): %s to %s", kind, to)
         return False
     lang = language_for(to, language, user, fallback)
+    if via == "post_office":
+        from django.contrib.auth.models import User
+
+        from post_office import emails as post_office
+        if user is None and to:
+            user = User.objects.filter(email__iexact=to).first()
+        post_office.send(kind, to, data, lang, user)
+        return True
     template = template_for(kind, lang)
     if template is None:
         listmonk.install(keys=[kind])  # its templates aren't in listmonk yet

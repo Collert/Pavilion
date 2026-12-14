@@ -29800,3 +29800,149 @@ msgstr "Виберіть пароль."
 
 #~ msgid "Issue staff cards and add shifts to the schedule"
 #~ msgstr "Видавати картки працівників і додавати зміни до розкладу"
+
+#: post_office
+msgid "Connect Post Office"
+msgstr "Підключити Post Office"
+
+#: post_office
+msgid "Post Office"
+msgstr "Post Office"
+
+#: post_office
+msgid "This link can’t connect Post Office"
+msgstr "Це посилання не може підключити Post Office"
+
+#: post_office
+msgid "It’s missing the address to go back to. Start again from Post Office: in its Settings, connect a building and type this Pavilion’s address."
+msgstr "У ньому немає адреси, куди повернутися. Почніть знову з Post Office: у його налаштуваннях підключіть будівлю й введіть адресу цього Pavilion."
+
+#: post_office
+msgid "Open the Email page"
+msgstr "Відкрити сторінку «Ел. пошта»"
+
+#: post_office
+msgid "Connect %(name)s’s Post Office to %(store)s?"
+msgstr "Підключити Post Office організації %(name)s до %(store)s?"
+
+#: post_office
+msgid "Connect a Post Office to %(store)s?"
+msgstr "Підключити Post Office до %(store)s?"
+
+#: post_office
+msgid "The Post Office asking is at"
+msgstr "Post Office, що надсилає запит, розташований за адресою"
+
+#: post_office
+msgid "Approve only if this is your organization’s Post Office and you just pressed Connect there."
+msgstr "Схвалюйте, лише якщо це Post Office вашої організації і ви щойно натиснули там «Підключити»."
+
+#: post_office
+msgid "Once connected:"
+msgstr "Після підключення:"
+
+#: post_office
+msgid "This replaces the Post Office at %(old)s, which Pavilion is connected to now."
+msgstr "Це замінить Post Office за адресою %(old)s, до якого Pavilion підключено зараз."
+
+#: post_office
+msgid "Post Office is disconnected. Disconnect Pavilion in Post Office’s Settings too."
+msgstr "Post Office відключено. Відключіть Pavilion і в налаштуваннях Post Office."
+
+#: post_office
+msgid "Pavilion sends its emails (receipts, catering, gift cards, staff notices) through Post Office, where your team can restyle them"
+msgstr "Pavilion надсилає свої листи (чеки, кейтеринг, подарункові картки, повідомлення для працівників) через Post Office, де ваша команда може змінити їхній вигляд"
+
+#: post_office
+msgid "Post Office learns the name, email address and language of each person Pavilion writes to"
+msgstr "Post Office дізнається ім’я, адресу ел. пошти й мову кожної людини, якій пише Pavilion"
+
+#: post_office
+msgid "Post Office never sees passwords or card details. You can disconnect it any time on the Email page in Settings."
+msgstr "Post Office ніколи не бачить паролів чи даних карток. Відключити його можна будь-коли на сторінці «Ел. пошта» в налаштуваннях."
+
+#: post_office
+msgid "Sending through Post Office"
+msgstr "Надсилає Post Office"
+
+#: post_office
+msgid "Sending through listmonk"
+msgstr "Надсилає listmonk"
+
+#: post_office
+msgid "Hamlet’s messaging app. Your team restyles every email there, and sees whether each one went out."
+msgstr "Застосунок повідомлень Hamlet. Там ваша команда змінює вигляд кожного листа й бачить, чи його надіслано."
+
+#: post_office
+msgid "Send emails through"
+msgstr "Надсилати листи через"
+
+#: post_office
+msgid "Restyle in Post Office"
+msgstr "Змінити вигляд у Post Office"
+
+#: post_office
+msgid "Send Pavilion’s emails to Post Office again"
+msgstr "Знову надіслати листи Pavilion до Post Office"
+
+#: post_office
+msgid "Update the emails in Post Office"
+msgstr "Оновити листи в Post Office"
+
+#: post_office
+msgid "Post Office address"
+msgstr "Адреса Post Office"
+
+#: post_office
+msgid "Connect to Post Office"
+msgstr "Підключитися до Post Office"
+
+#: post_office
+#, python-format
+msgid "You approve it in Post Office and come back here. You can also start there: Settings › Connected buildings, then type %(address)s."
+msgstr "Ви схвалите це в Post Office і повернетеся сюди. Можна почати й там: Налаштування › Підключені будівлі, потім введіть %(address)s."
+
+#: post_office
+msgid "Marketing emails go out as listmonk campaigns. Everything else goes through Post Office."
+msgstr "Маркетингові листи надсилаються як кампанії listmonk. Усе інше йде через Post Office."
+
+#: post_office
+msgid "Connect Post Office to send receipts, catering updates, gift cards and staff notices, or use your own listmonk. Until then, customers still get on-screen updates."
+msgstr "Підключіть Post Office, щоб надсилати чеки, новини про кейтеринг, подарункові картки й повідомлення для працівників, або скористайтеся власним listmonk. Доти клієнти й далі бачать оновлення на екрані."
+
+#: post_office
+msgid "Sent through Post Office in each person’s language. Turn them on or off here; change how they look in Post Office."
+msgstr "Надсилаються через Post Office мовою кожної людини. Вмикайте й вимикайте їх тут, а вигляд змінюйте в Post Office."
+
+#: post_office
+msgid "Marketing emails go out as listmonk campaigns. Connect listmonk to send this one."
+msgstr "Маркетингові листи надсилаються як кампанії listmonk. Підключіть listmonk, щоб надіслати цей."
+
+#: post_office
+msgid "Written in every language you’ve turned on. Change how it looks in Post Office, under Templates."
+msgstr "Написано всіма мовами, які ви ввімкнули. Змінити вигляд можна в Post Office, у розділі «Шаблони»."
+
+#: post_office
+msgid "Post Office is connected. Pavilion’s emails go out through it now."
+msgstr "Post Office підключено. Тепер листи Pavilion надсилаються через нього."
+
+#: post_office
+msgid "Post Office couldn’t connect. Try again, or start from Post Office’s Settings."
+msgstr "Не вдалося підключити Post Office. Спробуйте ще раз або почніть із налаштувань Post Office."
+
+#: post_office
+msgid "Type Post Office’s address, like https://post.example.org."
+msgstr "Введіть адресу Post Office, наприклад https://post.example.org."
+
+#: post_office
+msgid "Emails go out through Post Office now."
+msgstr "Тепер листи надсилаються через Post Office."
+
+#: post_office
+msgid "Emails go out through listmonk now."
+msgstr "Тепер листи надсилаються через listmonk."
+
+#: post_office
+#, python-format
+msgid "Pavilion’s emails are up to date in Post Office (%(made)s new, %(updated)s updated, %(kept)s restyled there and left alone)."
+msgstr "Листи Pavilion у Post Office оновлено (нових: %(made)s, оновлених: %(updated)s, змінених там і залишених як є: %(kept)s)."

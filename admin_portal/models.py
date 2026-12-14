@@ -23,6 +23,9 @@ class StoreSettings(models.Model):
     languages = models.JSONField(default=list, blank=True, help_text="Language codes turned on; empty means all of them")
     default_language = models.CharField(max_length=10, default="en")
     match_device = models.BooleanField(default=True, help_text="Start people in their device's language when it's on")
+    # Which service sends Pavilion's email when both are connected (the admin's Email page; misc_tools/email.py: service)
+    email_service = models.CharField(max_length=20, default="post_office",
+                                     choices=[("post_office", "Post Office"), ("listmonk", "listmonk")])
     # Email through listmonk (the admin's Email page; misc_tools/listmonk.py). Empty: the LISTMONK_* settings, if any.
     listmonk_url = models.URLField(blank=True)
     listmonk_user = models.CharField(max_length=80, blank=True, help_text="An API user in listmonk")

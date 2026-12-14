@@ -184,8 +184,10 @@ def save(st):
 # ---------- the page ----------
 
 def page(st, store) -> dict:
+    from misc_tools.email import service
     cfg = listmonk.config(store)
     connected = listmonk.is_configured(cfg)
+    sends = service(store)  # "post_office", "listmonk" or None: Post Office's emails are styled there, not picked here
     found, err = listmonk_templates()
     dirty = {"on": st["on"], "tpl": st["tpl"], "lists": st["lists"]} != saved()
     langs = listmonk.languages()
@@ -195,12 +197,14 @@ def page(st, store) -> dict:
     for key, label, icon in GROUPS:
         kinds = [k for k in listed() if k.group == key]
         on = sum(1 for k in kinds if st["on"].get(k.key))
-        warn = any(st["on"].get(k.key) and not st["tpl"].get(f"{k.key}:{lang}") for k in kinds for lang in listmonk.template_languages(k))
+        warn = any(st["on"].get(k.key) and not st["tpl"].get(f"{k.key}:{lang}") for k in kinds for lang in listmonk.template_languages(k)
+                   if _through_listmonk(k, sends))
         groups.append({"key": key, "label": label, "icon": icon, "count": _("%(on)d of %(n)d on") % {"on": on, "n": len(kinds)},
                        "warn": warn, "on": st["cat"] == key})
     emails, campaigns = [], False
     for k in listed():
-        missing_total += sum(1 for lang in listmonk.template_languages(k) if st["on"].get(k.key) and not st["tpl"].get(f"{k.key}:{lang}"))
+        missing_total += sum(1 for lang in listmonk.template_languages(k) if st["on"].get(k.key) and not st["tpl"].get(f"{k.key}:{lang}")
+                             and _through_listmonk(k, sends))
         if k.group != st["cat"]:
             continue
         rows = []
@@ -214,16 +218,18 @@ def page(st, store) -> dict:
             rows.append({"lang": lang, "name": lang_names.get(lang, lang), "field": f"tpl_{k.key}_{lang}", "pick": pick, "options": options,
                          "missing": not pick, "gone": bool(pick) and bool(names) and pick not in names})
         entry = {"k": k, "on": st["on"].get(k.key, True), "rows": rows, "open": k.key in st["open"],
+                 "listmonk": _through_listmonk(k, sends) and connected,
                  "vars": [("{{ .Tx.Data.%s }}" % f, str(d)) for f, d in k.fields],
                  "example": "Hi {{ .Tx.Data.%s }}," % (k.fields[0][0] if k.fields else "name")}
         if k.campaign:
             campaigns = True
-            entry.update(vars=[(v, str(d)) for v, d in CAMPAIGN_VARS], example='{{ template "content" . }}', lists=campaign_lists(k, st, store))
+            entry.update(vars=[(v, str(d)) for v, d in CAMPAIGN_VARS], example='{{ template "content" . }}',
+                         lists=campaign_lists(k, st, store) if connected else None)
         emails.append(entry)
     group = next(g for g in groups if g["on"])
     return {
         "campaigns": campaigns,
-        "st": st, "connected": connected, "err": err, "dirty": dirty and connected, "groups": groups, "group": group, "emails": emails,
+        "st": st, "connected": connected, "service": sends, "err": err, "dirty": dirty and bool(sends), "groups": groups, "group": group, "emails": emails,
         "langs": [lang_names.get(lang, lang) for lang in langs], "missing": listmonk.missing() if connected else 0, "missing_picks": missing_total,
         "url_ok": bool(URL.match(st["url"])), "has_token": bool(cfg["token"]),
         "facts": [(_("Server"), cfg["url"].split("://", 1)[-1]), (_("API user"), cfg["user"]),
@@ -232,6 +238,11 @@ def page(st, store) -> dict:
         "sync": cache.get(listmonk.SYNC),
         "teaser": [_("Order receipts"), _("Ready for pickup"), _("Catering updates"), _("Gift cards"), _("Password resets"), _("Schedules")],
     }
+
+
+def _through_listmonk(kind, sends) -> bool:
+    """Whether this email goes out through listmonk: marketing emails always do (they're listmonk campaigns)."""
+    return kind.campaign or sends == "listmonk"
 
 
 def campaign_lists(k, st, store) -> dict:

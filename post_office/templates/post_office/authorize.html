@@ -1,0 +1,43 @@
+{% extends "admin_portal/layout.html" %}
+{% load static i18n admin_tags %}
+{% comment %}
+The consent page Post Office sends an admin to (post_office/views.py: authorize; no mockup, built like Switchboard's):
+which Post Office is asking (the host its callback is on), what a connection does, and Approve or Cancel. Both send
+the browser back to Post Office. Needs Email edit (users/access.py).
+{% endcomment %}
+{% block title %}{% trans "Connect Post Office" %}{% endblock %}
+{% block main_class %}tm-main{% endblock %}
+{% block head %}<link href="{% static 'admin_portal/team.css' %}" rel="stylesheet">
+<link href="{% static 'admin_portal/email.css' %}" rel="stylesheet">
+<link href="{% static 'admin_portal/payments.css' %}" rel="stylesheet">
+<link href="{% static 'admin_portal/switchboard.css' %}" rel="stylesheet">{% endblock %}
+
+{% block content %}
+<div class="sb-consent">
+    <section class="card sb-consent-card">
+        <div class="em-brand"><span class="em-brand-ic" aria-hidden="true">{% icon "M3 6h18v12H3z M3 7l9 6 9-6" 22 2 %}</span>
+            <div class="grow"><div class="page-kicker">{% trans "Post Office" %}</div></div></div>
+        {% if bad %}
+        <h1 class="disp">{% trans "This link can’t connect Post Office" %}</h1>
+        <p class="pm-text">{% trans "It’s missing the address to go back to. Start again from Post Office: in its Settings, connect a building and type this Pavilion’s address." %}</p>
+        <div class="sb-consent-btns"><a class="em-soft sb-back" href="{% url 'admin_email' %}">{% trans "Open the Email page" %}</a></div>
+        {% else %}
+        <h1 class="disp">{% if name %}{% blocktrans with name=name store=instance %}Connect {{ name }}’s Post Office to {{ store }}?{% endblocktrans %}{% else %}{% blocktrans with store=instance %}Connect a Post Office to {{ store }}?{% endblocktrans %}{% endif %}</h1>
+        <div class="sb-host"><span class="lbl">{% trans "The Post Office asking is at" %}</span><code>{{ host }}</code></div>
+        <div class="em-hint">{% trans "Approve only if this is your organization’s Post Office and you just pressed Connect there." %}</div>
+        <p class="pm-text">{% trans "Once connected:" %}</p>
+        <ul class="pm-list small muted strong">
+            <li>{% trans "Pavilion sends its emails (receipts, catering, gift cards, staff notices) through Post Office, where your team can restyle them" %}</li>
+            <li>{% trans "Post Office learns the name, email address and language of each person Pavilion writes to" %}</li>
+        </ul>
+        {% if replaces %}<div class="em-hint bad">{% blocktrans with old=replaces.host %}This replaces the Post Office at {{ old }}, which Pavilion is connected to now.{% endblocktrans %}</div>{% endif %}
+        <div class="em-hint">{% trans "Post Office never sees passwords or card details. You can disconnect it any time on the Email page in Settings." %}</div>
+        <form method="post" class="sb-consent-btns" data-navigate>{% csrf_token %}
+            <input type="hidden" name="callback" value="{{ callback }}"><input type="hidden" name="state" value="{{ state }}"><input type="hidden" name="name" value="{{ name }}">
+            <button class="btn-soft" name="op" value="cancel">{% trans "Cancel" %}</button>
+            <button class="btn-amber" name="op" value="approve">{% trans "Approve" %}</button>
+        </form>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

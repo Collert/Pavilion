@@ -1252,7 +1252,8 @@ def square_oauth_callback(request):
     return redirect("admin_payments")
 
 
-@admin_page("email", edit={"save", "connect", "disconnect", "install", "reset", "test", "sync"})
+@admin_page("email", edit={"save", "connect", "disconnect", "install", "reset", "test", "sync", "post_office_disconnect",
+                            "post_office_connect", "post_office_sync", "service:post_office", "service:listmonk"})
 def email(request):
     """Email: the listmonk connection and every email Pavilion sends, with its template per language
     (admin_portal/email_settings.py)."""
@@ -1262,6 +1263,8 @@ def email(request):
     if request.method == "POST":
         email_data.take_post(st, request.POST)
         op = request.POST.get("op", "preview")
+        if op.startswith("post_office_") or op.startswith("service:"):
+            return email_post_office(request, op, store)
         if op == "save":
             email_data.save(st)
             request.session.pop(email_data.KEY, None)
@@ -1274,7 +1277,48 @@ def email(request):
             if error:
                 messages.error(request, error)
         request.session[email_data.KEY] = st
-    return page(request, "admin_portal/email.html", "email", {"x": email_data.page(st, store)})
+    from post_office import connections as post_office
+    back = request.GET.get("post_office")  # Post Office sends people back here after connecting from this page
+    if back == "connected" and post_office.connection():
+        messages.success(request, _("Post Office is connected. Pavilion’s emails go out through it now."))
+    elif back == "failed":
+        messages.error(request, _("Post Office couldn’t connect. Try again, or start from Post Office’s Settings."))
+    return page(request, "admin_portal/email.html", "email", {"x": email_data.page(st, store), "post_office": post_office.connection()})
+
+
+def email_post_office(request, op, store):
+    """The Email page's Post Office buttons: connect (off to Post Office, which sends the browser back here), pick the
+    service that sends, update the emails there, disconnect."""
+    from post_office import connections as post_office, emails as post_office_emails
+    if op == "post_office_connect":
+        address = post_office.http_url(_with_scheme(request.POST.get("po_address", "")), 300)
+        if not address:
+            messages.error(request, _("Type Post Office’s address, like https://post.example.org."))
+            return redirect("admin_email")
+        here = request.build_absolute_uri("/").rstrip("/")
+        return redirect(post_office.connect_url(address, here, request.build_absolute_uri(reverse("admin_email"))))
+    if op.startswith("service:"):
+        store.email_service = op.split(":", 1)[1]
+        store.save()
+        messages.success(request, _("Emails go out through Post Office now.") if store.email_service == "post_office"
+                         else _("Emails go out through listmonk now."))
+    elif op == "post_office_sync":
+        try:
+            done = post_office_emails.register(force=True)
+            messages.success(request, _("Pavilion’s emails are up to date in Post Office (%(made)s new, %(updated)s updated, "
+                                        "%(kept)s restyled there and left alone).") % {
+                "made": done.get("created", 0), "updated": done.get("updated", 0), "kept": done.get("kept", 0)})
+        except post_office_emails.PostOfficeError as e:
+            messages.error(request, str(e))
+    elif op == "post_office_disconnect":
+        post_office.disconnect()
+        messages.success(request, _("Post Office is disconnected. Disconnect Pavilion in Post Office’s Settings too."))
+    return redirect("admin_email")
+
+
+def _with_scheme(address) -> str:
+    address = (address or "").strip().rstrip("/")
+    return address if "://" in address or not address else "https://" + address
 
 
 @admin_page("notifications", edit={"save", "test", "messenger", "newpass", "showpass"})
