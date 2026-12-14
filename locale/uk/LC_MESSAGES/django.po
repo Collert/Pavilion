@@ -30031,3 +30031,23 @@ msgstr "Усі налаштування листів"
 
 msgid "Choose which emails you get, all in one place. Password resets and receipts you ask for still come."
 msgstr "Виберіть, які листи отримувати, — усе в одному місці. Листи для скидання пароля й чеки, які ви просите, приходять і далі."
+
+#: post_office/campaigns.py
+msgid "Event name"
+msgstr "Назва події"
+
+#: post_office/campaigns.py
+msgid "Dine-in, pickup or delivery"
+msgstr "У закладі, самовивіз чи доставка"
+
+#: post_office/campaigns.py
+msgid "Link to the store"
+msgstr "Посилання на онлайн-магазин"
+
+#: post_office/campaigns.py
+msgid "Choir night"
+msgstr "Вечір хору"
+
+#: post_office/campaigns.py
+msgid "Carols, tea and the bakery's poppy seed roll."
+msgstr "Колядки, чай і маковий рулет з нашої пекарні."

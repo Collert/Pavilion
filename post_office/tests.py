@@ -183,8 +183,15 @@ class SendingTests(TestCase):
         from post_office.emails import definitions
         defs = definitions()
         self.assertTrue(defs)
-        self.assertFalse(any(d["key"].endswith(("event_open", "event_closed")) for d in defs))  # campaigns: campaigns.py
-        for d in defs:
+        events = [d for d in defs if d.get("kind") == "campaign"]
+        self.assertEqual([d["key"] for d in events], ["pavilion.event_open", "pavilion.event_closed"])
+        for d in events:  # blocks, so they open in Post Office's visual editor
+            self.assertEqual(set(d["content"]), {"en", "uk"})
+            blocks = d["content"]["uk"]["email"]["blocks"]
+            self.assertEqual(blocks[0], {"type": "heading", "text": "{title}"})
+            self.assertTrue(all(b["type"] != "html" for b in blocks))
+            self.assertIn("{title}", d["content"]["en"]["email"]["subject"])
+        for d in (d for d in defs if d.get("kind") != "campaign"):
             self.assertTrue(d["key"].startswith("pavilion."))
             self.assertEqual(set(d["content"]), {"en", "uk"})
             for content in d["content"].values():
@@ -220,7 +227,7 @@ class SendingTests(TestCase):
         self.assertEqual(list_for("schedule_changed"), "pavilion-staff")
         self.assertEqual(list_for("staff_invite"), "pavilion-staff")
         self.assertEqual(list_for("receipt"), "pavilion-customers")
-        essential = {d["key"] for d in definitions() if d["essential"]}
+        essential = {d["key"] for d in definitions() if d.get("essential")}
         self.assertEqual(essential, {"pavilion.verify_email", "pavilion.email_change_confirm", "pavilion.email_change_notice",
                                      "pavilion.password_reset", "pavilion.staff_invite", "pavilion.test"})
 
@@ -435,16 +442,30 @@ class ListTests(TestCase):
             jobs = announce_later([event], RequestFactory().get("/"))
         self.assertEqual(len(jobs), 1)
         body = next(c["body"] for c in fake.calls if c["url"] == API + "campaigns")
-        self.assertEqual((body["lists"], body["send"]), (["menu-and-events"], "now"))
-        self.assertEqual(set(body["content"]), {"en", "uk"})
-        for lang, forms in body["content"].items():
-            html = forms["email"]["html"]
-            self.assertNotIn("{{", html)
-            self.assertNotIn("{%", html)
-            self.assertNotIn("@TrackLink", html)
-            self.assertIn("http://testserver/", html)
-            self.assertNotIn("{", forms["email"]["subject"])
+        self.assertEqual((body["template"], body["lists"], body["send"]), ("pavilion.event_open", ["menu-and-events"], "now"))
+        self.assertNotIn("content", body)  # the template registered in Post Office writes it, as staff styled it
+        data = body["data"]
+        self.assertEqual((data["title"], data["description"]), ("Choir { { night } }", "Bring {% friends %}"))
+        self.assertTrue(data["link"].startswith("http://testserver/"))
+        self.assertEqual(set(data["by_language"]), {"en", "uk"})
+        self.assertEqual(data["by_language"]["en"]["times"], "5 PM – 9 PM")
+        self.assertEqual(set(data["by_language"]["uk"]), {"date", "times", "channels"})
         self.assertTrue(body["idempotency_key"].startswith(f"pavilion-event-{event.pk}-"))
+
+    def test_a_closure_says_what_is_closed_in_each_language(self):
+        import datetime
+
+        from events.models import Event
+        from post_office import campaigns
+        day = datetime.date(2027, 1, 7)
+        event = Event.objects.create(kind=Event.CLOSED, title="Christmas", start_date=day, end_date=day, all_day=True,
+                                     dine_in=True, pickup=True, delivery=True)
+        data = campaigns.data(event, "https://cafe.example")
+        self.assertEqual(data["link"], "https://cafe.example/store/")
+        en = data["by_language"]["en"]
+        self.assertEqual((en["times"], en["affected"]), ("Closed all day", "What’s closed"))
+        self.assertIn("*Friday, January 8*", en["note"])
+        self.assertEqual(data["where"], "")
 
     def test_no_event_email_without_a_newsletter_list(self):
         from django.test import RequestFactory

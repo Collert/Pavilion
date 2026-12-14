@@ -1518,12 +1518,15 @@ someone who unsubscribed in Post Office sees it off; the local flag is updated w
 email preferences" (`account_email_preferences`: `GET people/user_<pk>/preferences-link`, syncing them first if Post
 Office doesn't know them, then a redirect), Post Office's one page for every list.
 
-**Marketing emails** (`post_office/campaigns.py`): while Post Office sends, saving a new event
-(`events/announce.py: announce_later`) starts a Post Office campaign (`POST campaigns`, `send: "now"`, idempotency key
-per event and start date) to the newsletter list, with Pavilion's content written once per language that's on from
-`event_content.html` (no `@TrackLink`; braces in customer text become entities so Post Office never reads them as
-its code). Post Office adds its layout, the unsubscribe footer and click counts. With no list picked, no event email
-is sent and the Email page says so.
+**Marketing emails** (`post_office/campaigns.py`): the two event emails are registered as Post Office **campaign
+templates** with the rest (`pavilion.event_open`, `pavilion.event_closed`, `kind: campaign`, written as blocks in every
+language that's on, so staff restyle them in Post Office's visual editor). While Post Office sends, saving a new event
+(`events/announce.py: announce_later`) starts a campaign from the right one (`POST campaigns`, `template`, `send:
+"now"`, idempotency key per event and start date) to the newsletter list, with the event as `data`: title, description,
+place and link as they are, and the date, hours, channels and closing note in each language under `by_language`
+(the same sentences as listmonk's `event_content.html`). Post Office adds its layout, the unsubscribe footer and click
+counts. With no list picked, no event email is sent and the Email page says so. The transactional emails go to Post
+Office as HTML (`emails/listmonk/<key>.html`), which it turns into visual blocks on its side.
 
 ## 7. Real-time: history and current design
 

@@ -117,7 +117,8 @@ def _variables(kind) -> dict:
 
 
 def definitions() -> list:
-    """Every transactional email as a Post Office template definition."""
+    """Every email as a Post Office template definition: the transactional ones, then the event campaigns
+    (campaigns.py)."""
     out = []
     langs = languages()
     for kind in KINDS:
@@ -127,7 +128,8 @@ def definitions() -> list:
             name, fires = str(kind.label), str(kind.when)
         out.append({"key": PREFIX + kind.key, "name": name, "fires": fires, "variables": _variables(kind),
                     "essential": kind.always, "content": {lang: {"email": render(kind.key, lang)} for lang in langs}})
-    return out
+    from . import campaigns
+    return out + campaigns.definitions()
 
 
 def call(method, path, payload=None):
