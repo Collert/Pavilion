@@ -58,6 +58,8 @@ def ensure_lists(force=False):
     _call("PUT", f"lists/{CUSTOMERS}", {"kind": "app", "name": f"{store} customers",
                                        "description": "Everyone with an account in the online store"})
     _call("PUT", f"lists/{STAFF}", {"kind": "app", "name": f"{store} staff", "description": "The team"})
+    from . import push
+    push.register()  # the News and offers push channel (push.py), once per connection
     cache.set(key, store, None)
 
 
@@ -94,6 +96,8 @@ def sync_user(user):
     news = news_list()
     if news and profile is not None and profile.newsletter:
         _call("PUT", f"lists/{news}/members/{ident}", {**member, "channels": ["email"], "consent": _consent(user)})
+    from . import push
+    push.sync_member(user)
 
 
 def forget(user_pk):
@@ -102,6 +106,10 @@ def forget(user_pk):
     for slug in (CUSTOMERS, STAFF, news_list()):
         if slug:
             _call("DELETE", f"lists/{slug}/members/{ident}")
+    found = connections.connection()
+    if found is not None and found.push_secret:
+        from .push import AUDIENCE
+        _call("DELETE", f"push-apps/{AUDIENCE}/members/{ident}")
 
 
 def leave_news(user):

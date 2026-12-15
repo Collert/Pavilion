@@ -67,10 +67,12 @@ def _sync_listmonk(sender, instance, **kwargs):
     elif not instance.news_updates:  # deleted, and it had no news to stop
         return
     instance._listmonk_was = (instance.user_id, instance.news_updates)
+    from post_office import people as post_office, push as post_office_push
     for user_id in {instance.user_id, was_user} - {None}:
         user = User.objects.filter(pk=user_id).first()
         if user:
             listmonk.sync_later(user)
+            post_office.later(post_office_push.sync_member, user)  # News and offers in Post Office (post_office/push.py)
 
 
 models.signals.post_init.connect(_remember, sender=PushSubscription, dispatch_uid="push-listmonk-init")

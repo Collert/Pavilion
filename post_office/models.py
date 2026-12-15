@@ -25,6 +25,7 @@ class PostOfficeConnection(models.Model):
     base_url = models.CharField(max_length=300, help_text="Post Office's address")
     api_url = models.CharField(max_length=300, help_text="Where Pavilion calls its API (…/api/v1/)")
     api_key = models.TextField(help_text="The building key, encrypted (payments/secrets.py)")
+    push_secret = models.TextField(blank=True, help_text="The secret Post Office signs push deliveries with, encrypted")
     connected_at = models.DateTimeField(default=timezone.now)
     connected_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
 

@@ -27751,16 +27751,18 @@ msgid "Friday, November 6 · 7 PM – 10 PM"
 msgstr "П'ятниця, 6 листопада · 19:00 – 22:00"
 
 #: push/kinds.py:39
-msgid "News from listmonk"
-msgstr "Новини з listmonk"
+msgid "News campaigns"
+msgstr "Новинні розсилки"
 
 #: push/kinds.py:40
 msgid ""
-"You send a listmonk campaign with the Pavilion push messenger: its subject "
-"is the title, its text the message, its first link where a tap goes."
+"You send a campaign with push from Post Office (to the store’s News and "
+"offers list), or a listmonk campaign with the Pavilion push messenger: its "
+"title, its text, and where a tap goes."
 msgstr ""
-"Ви надсилаєте кампанію listmonk через месенджер Pavilion push: її тема — "
-"заголовок, текст — повідомлення, а перше посилання — куди веде натискання."
+"Ви надсилаєте розсилку з push-сповіщеннями з Post Office (до списку «Новини "
+"та пропозиції» закладу) або кампанію listmonk через месенджер Pavilion push: "
+"її заголовок, текст і куди веде натискання."
 
 #: push/kinds.py:41
 msgid ""

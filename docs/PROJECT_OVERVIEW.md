@@ -1530,6 +1530,19 @@ place and link as they are, and the date, month, hours, channels (also one a lin
 counts. With no list picked, no event email is sent and the Email page says so. The transactional emails go to Post
 Office as HTML (`emails/listmonk/<key>.html`), which it turns into visual blocks on its side.
 
+**Push campaigns** (`post_office/push.py`, Post Office's INTEGRATION.md §4): Pavilion offers Post Office one push
+channel, "News and offers" (audience `news`). `register` sets it up with the building key (`PUT push-apps/news`,
+endpoint `/post-office/v1/push`) once per connection, from `ensure_lists`, and keeps the secret Post Office answers,
+encrypted on `PostOfficeConnection.push_secret`; Post Office makes a campaign list for it ("<store>: News and offers").
+A signed-in customer is a member while any of their store devices has News and offers on (`news_updates`):
+`sync_member` puts or deletes `push-apps/news/members/user_<pk>`, from `people.sync_user` and from the
+`PushSubscription` signals in `push/models.py` (guests' devices aren't anyone's, so they get no campaigns). A push
+campaign to that list posts signed batches to `receive` (`/post-office/v1/push`: HMAC of the raw body with that
+secret, `idempotency_key` remembered two days in the cache so a retry notifies nobody twice): each message goes to
+that person's devices with News and offers on, in the background, and the answer lists who was taken and who
+wasn't. The admin's "News campaigns" switch (`push/kinds.py` `campaigns`) turns both this and listmonk's messenger
+off. Order and event notifications never go through Post Office.
+
 ## 7. Real-time: history and current design
 
 **What existed before June 2024:** `pos_server/signals.py` appended orders to module-level Python lists, and views

@@ -151,6 +151,8 @@ class FakePostOffice:
             answer = {"url": self.link}
         elif method == "POST" and path == "campaigns":
             answer = {"id": "cmp_1", "state": "scheduled", "problems": []}
+        elif method == "PUT" and path.startswith("push-apps/") and "/members/" not in path:
+            answer = {"audience": "news", "label": json["label"], "secret": "s" * 43, "list": "corner-kitchen-news"}
         elif method == "PUT":
             answer = {"created": 26, "updated": 0, "kept": 0}
         elif method == "DELETE":
@@ -213,7 +215,7 @@ class SendingTests(TestCase):
         fake = FakePostOffice()
         self.assertTrue(self.send(fake))
         self.assertEqual(fake.paths(), [("PUT", "templates"), ("PUT", "lists/pavilion-customers"),
-                                         ("PUT", "lists/pavilion-staff"), ("POST", "messages")])
+                                         ("PUT", "lists/pavilion-staff"), ("PUT", "push-apps/news"), ("POST", "messages")])
         post = fake.calls[-1]
         self.assertEqual(post["headers"]["Authorization"], "Bearer po_bld_secret")
         body = post["body"]
@@ -222,7 +224,7 @@ class SendingTests(TestCase):
         self.assertEqual(body["data"]["number"], "0142")
         self.assertTrue(body["idempotency_key"])
         self.send(fake)
-        self.assertEqual(len(fake.calls), 5)  # templates and lists sent once while unchanged
+        self.assertEqual(len(fake.calls), 6)  # templates, lists and the push channel sent once while unchanged
 
     def test_team_emails_go_to_the_staff_list_and_account_emails_are_essential(self):
         from post_office.emails import definitions, list_for
@@ -237,7 +239,8 @@ class SendingTests(TestCase):
         fake = FakePostOffice(fail=[(404, "unknown_list")])
         self.assertTrue(self.send(fake))
         self.assertEqual([p for p in fake.paths() if p[1] != "templates"],
-                         [("PUT", "lists/pavilion-customers"), ("PUT", "lists/pavilion-staff"), ("POST", "messages"),
+                         [("PUT", "lists/pavilion-customers"), ("PUT", "lists/pavilion-staff"), ("PUT", "push-apps/news"),
+                          ("POST", "messages"),
                           ("PUT", "lists/pavilion-customers"), ("PUT", "lists/pavilion-staff"), ("POST", "messages")])
 
     def test_a_known_person_is_sent_with_their_id(self):
@@ -250,7 +253,7 @@ class SendingTests(TestCase):
     def test_an_unknown_template_is_registered_again_and_retried(self):
         fake = FakePostOffice(fail=[(404, "unknown_template")])
         self.assertTrue(self.send(fake))
-        self.assertEqual([p for p in fake.paths() if not p[1].startswith("lists/")],
+        self.assertEqual([p for p in fake.paths() if not p[1].startswith(("lists/", "push-apps/"))],
                          [("PUT", "templates"), ("POST", "messages"), ("PUT", "templates"), ("POST", "messages")])
 
     def test_other_refusals_reach_the_caller(self):
@@ -562,3 +565,74 @@ class ProfileTests(TestCase):
         self.assertEqual(response["Location"], "https://post.maplegrove.example/p/tok")
         self.assertEqual(fake.paths("GET"), [("GET", f"people/user_{self.user.pk}/preferences-link")])
 
+
+
+class PushTests(TestCase):
+    """Pavilion's News and offers channel in Post Office (post_office/push.py)."""
+
+    def setUp(self):
+        from django.core.cache import cache
+        cache.clear()
+        self.owner = User.objects.create_superuser("owner", "owner@example.org", "x", first_name="Olha")
+        connections.redeem(connections.new_code(self.owner, "Maple Grove", CALLBACK), "po_bld_secret", API)
+        self.user = User.objects.create_user("alex", "alex@example.org", "x", first_name="Alex")
+
+    def device(self, user=None, news=True, n=1):
+        from push.models import PushSubscription
+        return PushSubscription.objects.create(user=user, app=PushSubscription.STORE, endpoint=f"https://push.example/{n}",
+                                               p256dh="k", auth="a", news_updates=news)
+
+    def test_turning_news_on_registers_the_channel_and_makes_them_a_member(self):
+        from unittest import mock
+        fake = FakePostOffice()
+        with mock.patch("post_office.emails.requests.request", fake), inline(), self.captureOnCommitCallbacks(execute=True):
+            sub = self.device(self.user)
+        ident = f"user_{self.user.pk}"
+        register = next(c for c in fake.calls if c["url"].endswith("push-apps/news"))
+        self.assertEqual((register["method"], register["body"]["endpoint"]), ("PUT", "/post-office/v1/push"))
+        self.assertEqual(secrets.decrypt(connections.connection().push_secret), "s" * 43)
+        self.assertIn(("PUT", f"push-apps/news/members/{ident}"), fake.paths("PUT"))
+
+        fake = FakePostOffice()
+        with mock.patch("post_office.emails.requests.request", fake), inline(), self.captureOnCommitCallbacks(execute=True):
+            sub.news_updates = False
+            sub.save()
+        self.assertIn(("DELETE", f"push-apps/news/members/{ident}"), fake.paths("DELETE"))
+        self.assertNotIn(("PUT", "push-apps/news"), fake.paths("PUT"))  # set up once per connection
+
+    def post(self, body, secret="s" * 43):
+        import hashlib
+        import hmac
+        raw = json.dumps(body).encode()
+        signature = "sha256=" + hmac.new(secret.encode(), raw, hashlib.sha256).hexdigest()
+        return self.client.post(reverse("post_office_push"), raw, content_type="application/json",
+                                HTTP_X_POSTOFFICE_SIGNATURE=signature)
+
+    def test_a_signed_batch_goes_to_each_persons_devices_with_news_on(self):
+        from unittest import mock
+        PostOfficeConnection.objects.update(push_secret=secrets.encrypt("s" * 43))
+        mine = self.device(self.user)
+        self.device(self.user, news=False, n=2)  # switched off on this one
+        nobody = User.objects.create_user("dana", "dana@example.org", "x")
+        body = {"audience": "news", "idempotency_key": "cmp_9:push:1", "messages": [
+            {"external_id": f"user_{self.user.pk}", "title": "Corner Kitchen", "body": "Tacos tonight", "url": ""},
+            {"external_id": f"user_{nobody.pk}", "title": "Corner Kitchen", "body": "Tacos tonight", "url": ""},
+            {"external_id": "cust_5", "title": "x", "body": "y", "url": ""},
+        ]}
+        sent = []
+        with mock.patch("push.send.pooled", lambda job: job()), \
+                mock.patch("push.send.deliver", lambda sub, message, **kw: sent.append((sub.pk, message)) or True):
+            response = self.post(body)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json(), {"accepted": [f"user_{self.user.pk}"], "rejected": [f"user_{nobody.pk}", "cust_5"]})
+            self.assertEqual([pk for pk, _m in sent], [mine.pk])
+            self.assertEqual(sent[0][1]["body"], "Tacos tonight")
+            self.assertEqual(sent[0][1]["url"], reverse("store_home"))
+            # The same batch again (a retry): the same answer, nobody notified twice.
+            self.assertEqual(self.post(body).json()["accepted"], [f"user_{self.user.pk}"])
+            self.assertEqual(len(sent), 1)
+
+        self.assertEqual(self.post(body, secret="wrong").status_code, 401)
+
+    def test_nothing_is_taken_before_the_channel_is_set_up(self):
+        self.assertEqual(self.post({"audience": "news", "messages": []}).status_code, 403)
