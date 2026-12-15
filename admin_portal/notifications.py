@@ -91,7 +91,7 @@ def saved_url(request) -> str:
 def page(st, request) -> dict:
     from misc_tools import listmonk
     counts = PushSubscription.objects.aggregate(
-        news=Count("id", filter=Q(app=PushSubscription.STORE, news_updates=True, user__isnull=False)),
+        news=Count("id", filter=Q(app=PushSubscription.STORE, user__customer_profile__newsletter=True)),
         store=Count("id", filter=Q(app=PushSubscription.STORE)),
         accounts=Count("id", filter=Q(app=PushSubscription.STORE, user__isnull=False)),
         events=Count("id", filter=Q(app=PushSubscription.STORE, event_updates=True)),

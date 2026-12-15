@@ -1,18 +1,19 @@
 """
 Push notifications from Post Office campaigns (Post Office's INTEGRATION.md §4). Post Office never talks to phones:
 Pavilion offers it one push channel, "News and offers" (`AUDIENCE`), and delivers what Post Office sends to it.
-Push is a channel, not a list: it rides on the customers list (people.CUSTOMERS), next to email, so a campaign to
-that list reaches people's devices too.
+Push is a channel, not a list: it rides on the marketing list (people.news_list(), the one picked on the Email page),
+next to email, so a campaign to that list reaches people's devices too.
 
-- `register()` sets the channel up with the building key (`PUT push-apps/news` naming the customers list, once per
-  connection, with `ensure_lists`) and keeps the secret Post Office answers, encrypted on the connection.
-- A signed-in customer is a member while any of their store devices has News and offers on (`push.PushSubscription`
-  `news_updates`); `sync_member` tells Post Office (`PUT`/`DELETE push-apps/news/members/user_<pk>`), from
-  `people.sync_user` and when a device changes (push/models.py signals). Guests' devices aren't anyone's, so they
-  get no campaigns.
+- `register()` sets the channel up with the building key (`PUT push-apps/news` naming the marketing list, with
+  `ensure_lists` and again when the Email page picks another list, which moves its members there) and keeps the
+  secret Post Office answers, encrypted on the connection. Without a marketing list there's nothing to ride on.
+- A signed-in customer is a member while News and offers is on in their account (`Customer.newsletter`, the one
+  marketing switch) and they have a store device; `sync_member` tells Post Office (`PUT`/`DELETE
+  push-apps/news/members/user_<pk>`), from `people.sync_user` and when a device changes (push/models.py signals).
+  Guests' devices aren't anyone's, so they get no campaigns.
 - `receive` is the delivery endpoint (`POST /post-office/v1/push`): a signed batch of {external_id, title, body,
-  url}; each goes to that person's devices with News and offers on, in the background. The admin's "News
-  campaigns" switch (push/kinds.py `campaigns`) turns it off.
+  url}; each goes to that person's store devices, in the background. The admin's "News campaigns" switch
+  (push/kinds.py `campaigns`) turns it off.
 
 Order and event updates never go through Post Office: Pavilion sends them itself (push/send.py).
 """
@@ -42,11 +43,12 @@ def register(force=False):
     from payments import secrets
 
     from .emails import call
+    from .people import news_list
     found = connections.connection()
-    if found is None or (found.push_secret and not force):
+    news = news_list()
+    if found is None or not news or (found.push_secret and not force):
         return
-    from .people import CUSTOMERS
-    answer = call("PUT", f"push-apps/{AUDIENCE}", {"label": LABEL, "endpoint": ENDPOINT, "list": CUSTOMERS})
+    answer = call("PUT", f"push-apps/{AUDIENCE}", {"label": LABEL, "endpoint": ENDPOINT, "list": news})
     secret = str(answer.get("secret") or "")
     if secret:
         type(found).objects.filter(pk=found.pk).update(push_secret=secrets.encrypt(secret))
@@ -59,18 +61,22 @@ def _secret() -> str:
 
 
 def devices(user_id):
-    """A person's store devices with News and offers on."""
+    """A person's store devices, while News and offers is on in their account."""
     from push.models import PushSubscription
-    return PushSubscription.objects.filter(user_id=user_id, app=PushSubscription.STORE, news_updates=True)
+    return PushSubscription.objects.filter(user_id=user_id, app=PushSubscription.STORE, user__customer_profile__newsletter=True)
 
 
 def sync_member(user):
-    """Tell Post Office whether this person takes News and offers on any device. Raises PostOfficeError."""
+    """Tell Post Office whether this person takes News and offers on a device. Raises PostOfficeError."""
     from .emails import call
     from .people import _member, external_id
-    if connections.connection() is None:
+    found = connections.connection()
+    if found is None:
         return
     register()
+    found.refresh_from_db()
+    if not found.push_secret:  # no marketing list yet: no channel to be a member of
+        return
     ident = external_id(user)
     if user.is_active and user.email and devices(user.pk).exists():
         call("PUT", f"push-apps/{AUDIENCE}/members/{ident}", _member(user))

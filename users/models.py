@@ -138,8 +138,8 @@ class Customer(models.Model):
     organization = models.CharField(max_length=120, blank=True, help_text="Shows on catering requests and invoices")
     order_texts = models.BooleanField(default=True, help_text="Texts when an order is ready or on the way")
     catering_emails = models.BooleanField(default=True, help_text="Emails about catering messages and proposed changes")
-    newsletter = models.BooleanField(default=False, help_text="The monthly menu email")
-    newsletter_at = models.DateTimeField(null=True, blank=True, help_text="When they last ticked the monthly menu email")
+    newsletter = models.BooleanField(default=False, help_text="News and offers: marketing by email, and on their devices")
+    newsletter_at = models.DateTimeField(null=True, blank=True, help_text="When they last switched on news and offers")
     square_customer_id = models.CharField(max_length=64, blank=True, help_text="Where their saved cards live in Square")
     staff_notes = models.CharField(max_length=200, blank=True, help_text="Only staff see this")
     email_verified = models.BooleanField(default=False)
@@ -209,8 +209,8 @@ def create_customer_profile(sender, instance, created, **kwargs):
 @receiver(post_save, sender=Customer)
 @receiver(post_save, sender=Preference)
 def listmonk_subscriber(sender, instance, created, **kwargs):
-    """Keep someone's listmonk subscriber (the users list, and the customers list for "Monthly menu email") in step
-    with their menu-email choice and language (misc_tools/listmonk.py)."""
+    """Keep someone's listmonk subscriber (the users list, and the customers list for "News and offers") in step
+    with their News and offers choice and language (misc_tools/listmonk.py)."""
     from misc_tools.listmonk import sync_later
     sync_later(instance.user)
 
@@ -225,8 +225,8 @@ def listmonk_account(sender, instance, created, update_fields=None, **kwargs):
 
 
 @receiver(pre_save, sender=Customer)
-def menu_email_ticked(sender, instance, **kwargs):
-    """When someone ticks the monthly menu email, keep when (their consent, for Post Office); remember a change for
+def news_switched_on(sender, instance, **kwargs):
+    """When someone switches on news and offers, keep when (their consent, for Post Office); remember a change for
     post_office_customer."""
     before = sender.objects.filter(pk=instance.pk).values_list("newsletter", flat=True).first() if instance.pk else False
     instance._newsletter_changed = bool(before) != bool(instance.newsletter)
@@ -238,7 +238,7 @@ def menu_email_ticked(sender, instance, **kwargs):
 @receiver(post_save, sender=Customer)
 @receiver(post_save, sender=Preference)
 def post_office_customer(sender, instance, **kwargs):
-    """Their lists in Post Office (post_office/people.py): a new language, or the menu email ticked or unticked."""
+    """Their lists in Post Office (post_office/people.py): a new language, or news and offers switched on or off."""
     from post_office import people
     if getattr(instance, "_newsletter_changed", False) and not instance.newsletter:
         people.later(people.leave_news, instance.user)

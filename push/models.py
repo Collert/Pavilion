@@ -25,11 +25,11 @@ class PushSubscription(models.Model):
     device = models.CharField(max_length=80, blank=True, help_text="e.g. “Chrome on Android”, for the account page")
     language = models.CharField(max_length=10, blank=True, help_text="What its notifications are written in")
     # What a store subscription gets besides the orders it's linked to: every order of its account (for a guest, its
-    # later orders on that browser are linked when they're placed), new events, and campaigns from listmonk
-    # (push/listmonk.py). All on for an account; a guest's only follows orders (push/subscriptions.py) until it gets one.
+    # later orders on that browser are linked when they're placed) and new events. Both on for an account; a guest's
+    # only follows orders (push/subscriptions.py) until it gets one. Marketing (campaigns from Post Office or listmonk)
+    # reaches an account's devices while News and offers is on in the account (users.Customer.newsletter).
     order_updates = models.BooleanField(default=True)
     event_updates = models.BooleanField(default=True)
-    news_updates = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     seen_at = models.DateTimeField(default=timezone.now, help_text="When the browser last said it still has it")
     last_success_at = models.DateTimeField(null=True, blank=True)
@@ -47,26 +47,22 @@ class PushSubscription(models.Model):
 
 
 def _remember(sender, instance, **kwargs):
-    instance._listmonk_was = (instance.user_id, instance.news_updates)
+    instance._account_was = instance.user_id
 
 
 def _sync_listmonk(sender, instance, **kwargs):
-    """A device with news on was added, removed or switched: its account's subscriber gets the new `pavilion_push` list."""
+    """A store device was added to an account, moved to another or removed: the account's devices for marketing
+    changed (listmonk's `pavilion_push` list, Post Office's push channel)."""
     from django.contrib.auth.models import User
     from misc_tools import listmonk
     if instance.app != PushSubscription.STORE:
         return
-    was_user, was_news = getattr(instance, "_listmonk_was", (None, False))
+    was_user = getattr(instance, "_account_was", None)
     if kwargs.get("created"):
-        if not instance.news_updates:
-            return
         was_user = None
-    elif "created" in kwargs:  # saved
-        if (was_user, was_news) == (instance.user_id, instance.news_updates) or not (was_news or instance.news_updates):
-            return
-    elif not instance.news_updates:  # deleted, and it had no news to stop
+    elif "created" in kwargs and was_user == instance.user_id:  # saved, still the same account's
         return
-    instance._listmonk_was = (instance.user_id, instance.news_updates)
+    instance._account_was = instance.user_id
     from post_office import people as post_office, push as post_office_push
     for user_id in {instance.user_id, was_user} - {None}:
         user = User.objects.filter(pk=user_id).first()

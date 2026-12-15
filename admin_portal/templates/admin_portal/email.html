@@ -42,13 +42,10 @@ away; the switches and template picks are a draft (editor.js posts them back) sa
                 </div>
             </div>
             {% endif %}
-            <div class="em-lists" role="radiogroup" aria-label="{% trans 'Where news goes' %}">
-                <div class="em-lists-head">{% trans "Menu email and event news go to" %}</div>
-                <div class="em-list" aria-disabled="true">
-                    <span class="em-check on">{% icon "m5 12.5 4.5 4.5L19 7.5" 14 3 %}</span>
-                    <span class="grow"><span class="strong">{% blocktrans with store=post_office.store %}{{ store }} customers{% endblocktrans %}</span><span class="em-list-sub">{% trans "Customers who ticked “Monthly menu email” get it by email, and those with News and offers on get it on their phone" %}</span></span>
-                </div>
-                <div class="em-lists-head">{% trans "Also send it to" %}</div>
+            <div class="em-lists" role="radiogroup" aria-labelledby="em-po-news">
+                <div class="em-lists-head" id="em-po-news">{% trans "Marketing list" %}</div>
+                <div class="em-list-sub">{% trans "News and offers go to this Post Office list: event announcements, and the campaigns you send there. Customers who switch on News and offers join it by email, and get it on their phone if they allowed notifications. People who joined it another way, like a signup form, are on it too." %}</div>
+                {% if not post_office.news %}<div class="em-lang-warn">{% trans "Pick a list or make one. Until then event emails and notifications don’t go out." %}</div>{% endif %}
                 {% for l in post_office.lists %}
                 <button class="em-list" role="radio" aria-checked="{% if l.slug == post_office.news %}true{% else %}false{% endif %}" name="op" value="post_office_news:{{ l.slug }}">
                     <span class="em-check{% if l.slug == post_office.news %} on{% endif %}">{% if l.slug == post_office.news %}{% icon "m5 12.5 4.5 4.5L19 7.5" 14 3 %}{% endif %}</span>
@@ -56,15 +53,15 @@ away; the switches and template picks are a draft (editor.js posts them back) sa
                     {% if l.members is not None %}<span class="em-count num">{% blocktrans count n=l.members %}{{ n }} person{% plural %}{{ n }} people{% endblocktrans %}</span>{% endif %}
                 </button>
                 {% empty %}
-                {% if not post_office.lists_err %}<div class="em-list-sub">{% trans "No other lists in Post Office yet. Make one here, or in Post Office under Lists." %}</div>{% endif %}
+                {% if not post_office.lists_err %}<div class="em-list-sub">{% trans "No lists in Post Office yet. Make one here, or in Post Office under Lists." %}</div>{% endif %}
                 {% endfor %}
                 {% if post_office.news_gone %}<div class="em-lang-warn">{% trans "The list you picked isn’t in Post Office any more. Pick another." %}</div>{% endif %}
                 {% if post_office.lists_err %}<div class="em-err">{{ post_office.lists_err }}</div>{% endif %}
                 <div class="em-new-list">
-                    <input class="field" name="po_news_name" placeholder="{% trans 'New list, e.g. Menu and events' %}" aria-label="{% trans 'Name of a new list' %}" autocomplete="off" data-no-preview>
+                    <input class="field" name="po_news_name" placeholder="{% trans 'New list, e.g. News and offers' %}" aria-label="{% trans 'Name of a new list' %}" autocomplete="off" data-no-preview>
                     <button class="em-soft" name="op" value="post_office_news_new">{% trans "Make it" %}</button>
                 </div>
-                <div class="em-hint">{% trans "Everyone with an account is on the store’s customers list, and staff on its staff list, for receipts, orders and schedules. News sent to the customers list reaches only those who said yes to it. People choose what they get on Post Office’s preferences page; password resets always come." %}</div>
+                <div class="em-hint">{% blocktrans with store=post_office.store %}Receipts, order updates and account emails go to “{{ store }} orders and account”, which has everyone with an account; staff emails go to “{{ store }} staff”. Never send marketing to those two. People choose what they get on Post Office’s preferences page; password resets always come.{% endblocktrans %}</div>
                 {% if post_office.sync %}<div class="em-hint">{% if post_office.sync.state == "running" %}{% trans "Adding everyone to Post Office…" %}{% elif post_office.sync.state == "done" %}{% blocktrans count n=post_office.sync.count %}{{ n }} person is up to date in Post Office.{% plural %}{{ n }} people are up to date in Post Office.{% endblocktrans %}{% else %}{{ post_office.sync.error }}{% endif %}</div>{% endif %}
             </div>
             <div class="em-btns">
@@ -127,7 +124,7 @@ away; the switches and template picks are a draft (editor.js posts them back) sa
         </nav>
         <section class="card tm-card" id="em-people">
             <div class="ov muted">{% trans "People in listmonk" %}</div>
-            <div class="small muted strong top8">{% trans "Everyone with an account is in the users list, which only gets transactional email: never send it a campaign, so nobody can unsubscribe from receipts and password resets. Customers who ticked “Monthly menu email” are also in the customers list, for newsletters (they can leave that one)." %}</div>
+            <div class="small muted strong top8">{% trans "Everyone with an account is in the users list, which only gets transactional email: never send it a campaign, so nobody can unsubscribe from receipts and password resets. Customers who switched on “News and offers” are also in the customers list, for newsletters (they can leave that one)." %}</div>
             {% if x.sync.state == "running" %}<div class="em-sync">{% trans "Adding everyone’s accounts to listmonk…" %}</div>
             {% elif x.sync.state == "done" %}<div class="em-sync done">{% blocktrans count n=x.sync.count %}{{ n }} account is in listmonk.{% plural %}{{ n }} accounts are in listmonk.{% endblocktrans %}</div>
             {% elif x.sync.state == "failed" %}<div class="em-err">{{ x.sync.error }}</div>{% endif %}
@@ -191,7 +188,7 @@ away; the switches and template picks are a draft (editor.js posts them back) sa
                     <div class="em-list fixed">
                         <span class="em-check on">{% icon "m5 12.5 4.5 4.5L19 7.5" 14 3 %}</span>
                         <span class="grow"><span class="strong">{% if e.lists.customers %}{{ e.lists.customers.name }}{% else %}{% trans "Customers list" %}{% endif %}</span>
-                            <span class="em-list-sub">{% trans "Customers who ticked “Monthly menu email”" %}</span></span>
+                            <span class="em-list-sub">{% trans "Customers who switched on “News and offers”" %}</span></span>
                         {% if e.lists.customers.count is not None %}<span class="em-count num">{% blocktrans count n=e.lists.customers.count %}{{ n }} person{% plural %}{{ n }} people{% endblocktrans %}</span>{% endif %}
                     </div>
                     {% for l in e.lists.rows %}

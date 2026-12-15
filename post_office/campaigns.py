@@ -2,9 +2,9 @@
 Marketing emails through Post Office (its INTEGRATION.md §2b). Pavilion registers its two event emails as Post Office
 campaign templates, pavilion.event_open and pavilion.event_closed (definitions(): blocks in every language that's on,
 registered with the transactional emails by emails.register), so staff restyle them in Post Office's visual editor.
-Saving a new event on the admin's Events page starts a campaign from the right one (announce), to the newsletter list
-to the customers list and any extra list picked on the Email page (people.py), sent straight away by email and as a
-notification (the template has a short notification too). The event goes as the campaign's data: its title, description,
+Saving a new event on the admin's Events page starts a campaign from the right one (announce), to the marketing list
+picked on the Email page (people.py), sent straight away by email and as a notification (the template has a short
+notification too). The event goes as the campaign's data: its title, description,
 place and link as they are, and its dates and words in each language under "by_language", so each reader gets theirs.
 """
 import datetime
@@ -157,11 +157,15 @@ def data(event, base) -> dict:
 
 
 def announce(event, base, name):
-    """Start the campaign for `event`: to the customers list (those who said yes to news get it by email, those with
-    News and offers on as a notification) and the extra list picked on the Email page, if any. Returns Post Office's
-    answer. Raises PostOfficeError."""
+    """Start the campaign for `event` on the marketing list picked on the Email page: each person gets it by email,
+    as a notification on their devices, or both, as they chose. Returns Post Office's answer (None without a
+    marketing list). Raises PostOfficeError."""
     from events.announce import kind_of
-    lists = [people.CUSTOMERS] + [slug for slug in [people.news_list()] if slug]
+    news = people.news_list()
+    if not news:  # no marketing list picked on the Email page: nobody to send it to
+        logger.warning("No marketing list in Post Office, so %s wasn't sent", name)
+        return None
+    lists = [news]
     return call("POST", "campaigns", {"template": PREFIX + kind_of(event), "name": name[:200], "lists": lists,
                                       "channels": ["email", "push"],
                                       "data": data(event, base), "send": "now",

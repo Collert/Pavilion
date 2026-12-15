@@ -66,7 +66,7 @@ def join(request):
     nxt = _next(request)
     post = request.POST
     form = {"first": post.get("first", "").strip(), "last": post.get("last", "").strip(), "email": post.get("email", "").strip(),
-            "phone": post.get("phone", "").strip(), "news": post.get("news") == "1" if request.method == "POST" else True}
+            "phone": post.get("phone", "").strip(), "news": post.get("news") == "1"}  # marketing needs their own yes: never ticked for them
     problem = ""
     if request.method == "POST":
         password = post.get("password", "")
@@ -234,7 +234,7 @@ def store_name():
 @_required
 def notifications(request):
     """Notifications: each device this account turned them on for (push.PushSubscription), what it gets (order and
-    event updates, news: listmonk's push campaigns, push/listmonk.py), and removing it. "This device" and turning them on here are worked out in the browser
+    event updates; news and offers follow the account's one switch on the profile page), and removing it. "This device" and turning them on here are worked out in the browser
     (online_store/static/online_store/push.js), which knows its own subscription."""
     import hashlib
     from push import kinds
@@ -246,8 +246,8 @@ def notifications(request):
         if sub and op == "remove":
             sub.delete()
             messages.success(request, _("That device won’t get notifications any more."))
-        elif sub and op == "toggle" and rest.endswith((":orders", ":events", ":news")):
-            field = {"orders": "order_updates", "events": "event_updates", "news": "news_updates"}[rest.rsplit(":", 1)[1]]
+        elif sub and op == "toggle" and rest.endswith((":orders", ":events")):
+            field = {"orders": "order_updates", "events": "event_updates"}[rest.rsplit(":", 1)[1]]
             setattr(sub, field, not getattr(sub, field))
             sub.save(update_fields=[field])
         return redirect("account_notifications")
@@ -255,7 +255,7 @@ def notifications(request):
                 "name": s.device or _("A browser")} for s in mine.order_by("-seen_at")]
     return _page(request, "notifications.html", "notifications", {
         "devices": devices, "orders_on": kinds.enabled("order_updates"), "events_on": kinds.enabled("event_updates"),
-        "news_on": kinds.enabled("campaigns")})
+        "news_on": kinds.enabled("campaigns"), "news": _customer(request.user).newsletter})
 
 
 @_required
@@ -331,7 +331,7 @@ def profile(request):
             user.saved_addresses.filter(pk=op[15:]).delete()
             return redirect("account_profile")
         return redirect("account_profile")
-    email_prefs = _menu_email_from_post_office(user, prof)
+    email_prefs = _news_from_post_office(user, prof)
     edit = request.GET.get("address")
     editing = user.saved_addresses.filter(pk=edit).first() if edit and edit != "new" else (SavedAddress(user=user, label="") if edit == "new" else None)
     gift_cards = list(GiftCard.objects.filter(email__iexact=user.email, available_balance__gt=0)) if user.email else []
@@ -342,12 +342,12 @@ def profile(request):
         "adding_card": request.GET.get("card") == "1", "gift_cards": gift_cards, "work": work, "email_prefs": email_prefs,
         "toggles": [("order_texts", _("Order texts"), _("When your order is ready or on the way"), prof.order_texts),
                     ("catering_emails", _("Catering updates by email"), _("New messages and proposed changes"), prof.catering_emails),
-                    ("newsletter", _("Monthly menu email"), _("New dishes and seasonal menus"), prof.newsletter)]})
+                    ("newsletter", _("News and offers"), _("New menus, event announcements and specials, by email and on your devices with notifications on"), prof.newsletter)]})
 
 
-def _menu_email_from_post_office(user, prof) -> bool:
+def _news_from_post_office(user, prof) -> bool:
     """While Post Office sends the store's email, people may unsubscribe (or sign up) there: show its answer on the
-    menu-email switch. Returns whether Post Office's preferences page is there to link to."""
+    News and offers switch. Returns whether Post Office's preferences page is there to link to."""
     from misc_tools.email import service
     if service() != "post_office":
         return False

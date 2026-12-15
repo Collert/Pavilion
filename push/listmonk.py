@@ -1,11 +1,12 @@
 """
 Push campaigns from listmonk: Pavilion is a listmonk messenger (https://listmonk.app/docs/messengers/). A campaign set
 to the "pavilion-push" messenger is posted here one message at a time, and each goes out as a push notification to that
-person's store devices that turned on "News and offers" (PushSubscription.news_updates).
+person's store devices, while "News and offers" is on in their account (users.Customer.newsletter).
 
 How they hook up: every account is a listmonk subscriber (misc_tools/listmonk.py: sync_user), whose attributes carry
-`pavilion_id` and `pavilion_push`, the ids of their devices with news on (kept in step whenever one is added, removed or
-switched). The messenger reads both and sends only to devices of that account that still want news. Guests have no
+`pavilion_id` and `pavilion_push`, the ids of their devices while they want news and offers (kept in step whenever a
+device is added or removed, or the switch changes). The messenger reads both and sends only to devices of that account
+that still want it. Guests have no
 subscriber, so campaigns only reach people with an account.
 
 The message: the campaign's subject is the notification's title and its body the text (HTML is turned into plain text;
@@ -176,7 +177,8 @@ def message(subject, body, content_type, campaign) -> dict:
 
 
 def devices(recipient):
-    """The store devices one recipient's notification goes to: that account's, with news on, listed in its attributes."""
+    """The store devices one recipient's notification goes to: that account's, listed in its attributes, while News and
+    offers is on in it."""
     from .models import PushSubscription
     attribs = recipient.get("attribs") if isinstance(recipient, dict) else None
     attribs = attribs if isinstance(attribs, dict) else {}
@@ -184,7 +186,8 @@ def devices(recipient):
     if not isinstance(account, int) or not isinstance(listed, list):
         return PushSubscription.objects.none()
     ids = [i for i in listed if isinstance(i, int)][:50]
-    return PushSubscription.objects.filter(pk__in=ids, user_id=account, app=PushSubscription.STORE, news_updates=True)
+    return PushSubscription.objects.filter(pk__in=ids, user_id=account, app=PushSubscription.STORE,
+                                           user__customer_profile__newsletter=True)
 
 
 @csrf_exempt

@@ -6,7 +6,7 @@ misc_tools/templates/emails/listmonk/<key>.html, put in listmonk once per langua
 Subjects use %(field)s for data and %(store)s for the store's name.
 
 Marketing emails (`campaign`) aren't sent to one person: each is a listmonk campaign to the customers list (people who
-ticked "Monthly menu email") and the other listmonk lists picked for it on the Email page (EmailSwitch.lists), never
+switched on "News and offers") and the other listmonk lists picked for it on the Email page (EmailSwitch.lists), never
 the users list. One campaign template holds every language that's on (listmonk can't pick one per subscriber), and
 Pavilion writes the campaign's content (events/announce.py).
 """
@@ -137,9 +137,9 @@ KINDS = [
          (NAME, ("shift", _("The shift")), ("decision", _("approved or declined")), ("message", _("The manager’s note")), STORE)),
     # Events (marketing), sent when a new event is saved on the Events page
     Kind("event_open", "events", ICONS["spark"], _("Extra hours"), _("You add an event that opens the store (extra hours) on the Events page."),
-         _("Customers who get the menu email, and the lists you pick"), _("%(title)s at %(store)s"), campaign=True),
+         _("Customers who want news and offers, and the lists you pick"), _("%(title)s at %(store)s"), campaign=True),
     Kind("event_closed", "events", ICONS["closed"], _("We’re closed"), _("You add an event that closes the store on the Events page."),
-         _("Customers who get the menu email, and the lists you pick"), _("Heads up: %(title)s"), campaign=True),
+         _("Customers who want news and offers, and the lists you pick"), _("Heads up: %(title)s"), campaign=True),
     # The admin's "Send a test email"
     Kind("test", "", ICONS["mail"], _("Test email"), "", "", _("Test email from %(store)s"), (NAME, STORE), always=True, hidden=True),
 ]

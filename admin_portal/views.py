@@ -1281,7 +1281,7 @@ def email(request):
     from post_office import connections as post_office
     back = request.GET.get("post_office")  # Post Office sends people back here after connecting from this page
     if back == "connected" and post_office.connection():
-        messages.success(request, _("Post Office is connected. Pavilion’s emails, the menu email and event news go out "
+        messages.success(request, _("Post Office is connected. Pavilion’s emails, news and offers, and event news go out "
                                     "through it now."))
     elif back == "failed":
         messages.error(request, _("Post Office couldn’t connect. Try again, or start from Post Office’s Settings."))
@@ -1335,16 +1335,12 @@ def email_post_office(request, op, store):
     elif op.startswith("post_office_news:"):
         from post_office import people
         slug = op.split(":", 1)[1]
-        if slug == store.post_office_news_list:  # pressed again: no extra list
-            store.post_office_news_list = ""
-            store.save()
-            messages.success(request, _("News goes to the customers list only now."))
+        if slug == store.post_office_news_list:  # pressed again: it's already the one
             return redirect("admin_email")
         store.post_office_news_list = slug[:80]
         store.save()
-        people.sync_all_later()  # everyone who ticked the menu email onto that list
-        messages.success(request, _("Event emails go to this list too now. Adding the customers who ticked the monthly "
-                                    "menu email."))
+        people.sync_all_later()  # everyone who wants news and offers onto that list, and the push channel moved there
+        messages.success(request, _("News and offers go to this list now. Adding the customers who want them."))
     elif op == "post_office_news_new":
         from post_office import people
         name = request.POST.get("po_news_name", "").strip()[:120]
@@ -1358,8 +1354,8 @@ def email_post_office(request, op, store):
             return redirect("admin_email")
         store.save()
         people.sync_all_later()
-        messages.success(request, _("“%(name)s” is made in Post Office. Adding the customers who ticked the monthly menu "
-                                    "email.") % {"name": name})
+        messages.success(request, _("“%(name)s” is made in Post Office and gets news and offers now. Adding the "
+                                    "customers who want them.") % {"name": name})
     elif op == "post_office_people":
         from post_office import people
         people.sync_all_later()

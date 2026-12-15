@@ -10,7 +10,7 @@ campaign template per language for newsletters, and one campaign template (every
 rewrites the ones Pavilion made (Reset to default).
 
 People (below): everyone with an account is a subscriber in the users list; the customers list is the newsletter's.
-They're synced when listmonk is connected and whenever an account, its menu-email choice or its language changes, and
+They're synced when listmonk is connected and whenever an account, its News and offers choice or its language changes, and
 when one of their devices turns push news on or off (the `pavilion_push` attribute, push/listmonk.py).
 
 Marketing emails (events) are campaigns: `start_campaign` makes one and starts it.
@@ -182,7 +182,7 @@ def start_campaign(name, subject, body, template_id, list_ids) -> int:
 # Everyone with an account (staff and customers) is a listmonk subscriber in the "<store> users" list, so
 # transactional email always finds them. That list is private and never gets campaigns, so no unsubscribe link ever
 # reaches it (and listmonk sends transactional email even to someone who blocklisted themselves). People who ticked
-# "Monthly menu email" are also in "<store> customers", the list newsletters go to, which they can leave.
+# "News and offers" in their account are also in "<store> customers", the list newsletters go to, which they can leave.
 
 SYNC = "listmonk-sync"   # cache: {"state": "running"|"done"|"failed", "count", "error"}
 
@@ -191,7 +191,7 @@ LISTS = {
               "Everyone with an account at {store} (Pavilion keeps it up to date). For transactional email only: "
               "never send it a campaign, so nobody can unsubscribe from receipts and password resets."),
     "customers": ("listmonk_list", "{store} customers",
-                  "Customers who asked for the menu email in their account (Pavilion keeps it up to date)."),
+                  "Customers who switched on News and offers in their account (Pavilion keeps it up to date)."),
 }
 
 
@@ -240,7 +240,7 @@ def _listed(found, list_id) -> bool:
 
 
 def sync_user(user, lists=None):
-    """Put one person in listmonk: the users list always, the customers list while they want the menu email (with
+    """Put one person in listmonk: the users list always, the customers list while they want news and offers (with
     their language). Someone who left the customers list in listmonk is only put back if they tick it again here."""
     from users.models import language_of
     if not user.email or not user.is_active:
@@ -248,8 +248,9 @@ def sync_user(user, lists=None):
     lists = lists or ensure_lists()
     wants = bool(getattr(getattr(user, "customer_profile", None), "newsletter", False))
     from push.models import PushSubscription
-    # `pavilion_push`: their store devices that want news, for push campaigns through Pavilion's messenger (push/listmonk.py)
-    devices = list(PushSubscription.objects.filter(user=user, app=PushSubscription.STORE, news_updates=True).order_by("id").values_list("id", flat=True))
+    # `pavilion_push`: their store devices while they want news and offers, for push campaigns through Pavilion's
+    # messenger (push/listmonk.py)
+    devices = list(PushSubscription.objects.filter(user=user, app=PushSubscription.STORE).order_by("id").values_list("id", flat=True)) if wants else []
     attribs = {"pavilion_id": user.pk, "language": language_of(user), "staff": bool(user.is_staff), "pavilion_push": devices}
     name = user.get_full_name() or user.username
     found = _subscriber(user.email)
@@ -337,7 +338,7 @@ def sync_all_later():
 
 
 def sync_later(user):
-    """After this transaction, in the background: sync someone whose account, menu-email choice or language changed."""
+    """After this transaction, in the background: sync someone whose account, News and offers choice or language changed."""
     if not is_configured():
         return
 

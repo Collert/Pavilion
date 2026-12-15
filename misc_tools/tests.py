@@ -164,7 +164,7 @@ class EmailTests(TestCase):
         self.assertEqual(EmailTemplate.objects.filter(kind="test").count(), len(listmonk.languages()))
         self.assertEqual(len(self.fake.sent), 1)
 
-    def test_everyone_in_the_users_list_and_menu_email_people_in_the_customers_list(self):
+    def test_everyone_in_the_users_list_and_news_people_in_the_customers_list(self):
         from admin_portal.models import StoreSettings
         ben = User.objects.create_user("ben", email="ben@example.com", is_staff=True)
         ben.customer_profile.newsletter = True
@@ -199,12 +199,13 @@ class EmailTests(TestCase):
         customers = StoreSettings.load().listmonk_list
         sub = self.fake.by_email("ana@example.com")
         sub["lists"].append({"id": customers, "subscription_status": "unsubscribed"})  # she left the newsletter in listmonk
-        phone = PushSubscription.objects.create(app="store", user=self.ana, news_updates=True, endpoint="https://push.example.com/1", p256dh="k", auth="a")
+        phone = PushSubscription.objects.create(app="store", user=self.ana, endpoint="https://push.example.com/1", p256dh="k", auth="a")
         self.ana.first_name = "Anastasia"
         self.ana.save()
         listmonk.sync_user(self.ana)
         sub = self.fake.by_email("ana@example.com")
-        self.assertEqual((sub["name"], sub["attribs"]["pavilion_push"]), ("Anastasia", [phone.pk]))  # through PUT
+        self.assertEqual((sub["name"], sub["attribs"]["pavilion_push"]), ("Anastasia", []))  # through PUT; news off: no devices
+        self.assertTrue(phone.pk)
         self.assertTrue(self.fake.in_list("ana@example.com", StoreSettings.load().listmonk_users_list))  # still in the users list
         self.assertFalse(self.fake.in_list("ana@example.com", customers))  # and still out of the newsletter
         self.assertTrue(cache.get(listmonk.NO_PATCH))  # later syncs go straight to PUT

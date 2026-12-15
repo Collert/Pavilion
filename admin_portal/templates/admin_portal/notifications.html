@@ -56,7 +56,7 @@ how it looks on a phone.
                 <button class="em-soft" name="op" value="newpass">{% trans "New password" %}</button>
             </div>
             <button class="em-connect" name="op" value="messenger"{% if not m.url_ok %} disabled{% endif %}>{% if m.status.messenger %}{% trans "Update it in listmonk" %}{% else %}{% trans "Set it up in listmonk" %}{% endif %}</button>
-            <div class="em-hint">{% blocktrans with name=m.name %}Then in listmonk, make a campaign with the “Pavilion push” template, Plain text, and Messenger “{{ name }}”. Its subject is the title and its text the message; the first link is where a tap goes (end it in @TrackLink to count clicks). It reaches customers with an account who turned on News and offers on a device.{% endblocktrans %}</div>
+            <div class="em-hint">{% blocktrans with name=m.name %}Then in listmonk, make a campaign with the “Pavilion push” template, Plain text, and Messenger “{{ name }}”. Its subject is the title and its text the message; the first link is where a tap goes (end it in @TrackLink to count clicks). It reaches the devices of customers who switched on News and offers in their account.{% endblocktrans %}</div>
             {% endif %}
             {% endwith %}
         </section>

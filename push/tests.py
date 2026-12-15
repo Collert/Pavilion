@@ -110,13 +110,13 @@ class SubscriptionTests(TestCase):
         guest = subscriptions.save(self.request(), "store", browser_subscription())
         self.assertEqual((guest.user, guest.device, guest.order_updates, guest.event_updates), (None, "Chrome on Android", True, False))
         mine = subscriptions.save(self.request(self.ana), "store", browser_subscription())
-        self.assertEqual((mine.pk, mine.user, mine.event_updates, mine.news_updates), (guest.pk, self.ana, True, True))  # what accounts get
-        mine.news_updates = False
+        self.assertEqual((mine.pk, mine.user, mine.event_updates), (guest.pk, self.ana, True))  # what accounts get
+        mine.event_updates = False
         mine.save()
         again = subscriptions.save(self.request(self.ana), "store", browser_subscription())
-        self.assertFalse(again.news_updates)  # once it's theirs, their choices stay
+        self.assertFalse(again.event_updates)  # once it's theirs, their choices stay
         fresh = subscriptions.save(self.request(self.ana), "store", browser_subscription(2))
-        self.assertTrue(fresh.order_updates and fresh.event_updates and fresh.news_updates)  # an account's new device: everything
+        self.assertTrue(fresh.order_updates and fresh.event_updates)  # an account's new device: everything
         self.assertEqual(PushSubscription.objects.count(), 2)  # the guest's phone (now Ana's) and her new device
 
     def test_only_its_owner_or_a_guest_can_forget_one(self):
@@ -261,13 +261,12 @@ class AccountNotificationsTests(TestCase):
         page = self.client.get(self.url)
         self.assertContains(page, "Chrome on Android")
         self.assertNotContains(page, self.bos.endpoint[:30])
-        self.assertTrue(self.phone.event_updates and self.phone.news_updates)  # on until they say otherwise
+        self.assertTrue(self.phone.event_updates)  # on until they say otherwise
+        self.assertContains(page, "News and offers are off in your profile")  # one switch for news, on the profile
+        self.assertNotContains(page, f"toggle:{self.phone.id}:news")
         self.client.post(self.url, {"op": f"toggle:{self.phone.id}:events"})
         self.phone.refresh_from_db()
         self.assertFalse(self.phone.event_updates)
-        self.client.post(self.url, {"op": f"toggle:{self.phone.id}:news"})  # listmonk's push campaigns
-        self.phone.refresh_from_db()
-        self.assertFalse(self.phone.news_updates)
         self.client.post(self.url, {"op": f"toggle:{self.bos.id}:events"})  # someone else's: nothing
         self.bos.refresh_from_db()
         self.assertTrue(self.bos.event_updates)
@@ -293,10 +292,16 @@ class ListmonkMessengerTests(TestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
         self.ana = User.objects.create_user("ana", email="ana@example.com", password="x")
+        self.news(self.ana, True)
         self.url = reverse("listmonk_messenger")
 
-    def phone(self, n=1, user=None, news=True, app="store"):
-        return PushSubscription.objects.create(app=app, user=user or self.ana, news_updates=news, **subscriptions.parse(browser_subscription(n)))
+    def news(self, user, on):
+        profile = user.customer_profile
+        profile.newsletter = on
+        profile.save()
+
+    def phone(self, n=1, user=None, app="store"):
+        return PushSubscription.objects.create(app=app, user=user or self.ana, **subscriptions.parse(browser_subscription(n)))
 
     def post(self, body, auth=True):
         from push import listmonk as messenger
@@ -311,12 +316,12 @@ class ListmonkMessengerTests(TestCase):
                 "recipients": [{"uuid": "u-1", "email": "ana@example.com", "name": "Ana", "attribs": attribs, "status": "enabled"}],
                 "campaign": {"uuid": "c-1", "name": "Tacos", "tags": []}}
 
-    def test_a_campaign_message_goes_to_that_accounts_devices_with_news_on(self):
+    def test_a_campaign_message_goes_to_that_accounts_devices_while_news_is_on(self):
         mine = self.phone(1)
-        quiet = self.phone(2, news=False)
         bo = User.objects.create_user("bo", password="x")
+        self.news(bo, True)
         theirs = self.phone(3, user=bo)
-        attribs = {"pavilion_id": self.ana.pk, "pavilion_push": [mine.pk, quiet.pk, theirs.pk]}  # someone else's id can't sneak in
+        attribs = {"pavilion_id": self.ana.pk, "pavilion_push": [mine.pk, theirs.pk]}  # someone else's id can't sneak in
         with mock.patch("push.send.webpush") as webpush, mock.patch("push.send.pooled", lambda job: job()):
             response = self.post(self.payload(attribs))
         self.assertEqual((response.status_code, response.json()["devices"]), (200, 1))
@@ -367,17 +372,21 @@ class ListmonkMessengerTests(TestCase):
         self.assertEqual((len(self.fake.settings["messengers"]), len(self.fake.templates)), (1, 1))
         self.assertTrue(messenger.status(force=True)["messenger"])
 
-    def test_devices_with_news_are_a_subscriber_attribute(self):
+    def test_devices_are_a_subscriber_attribute_while_news_is_on(self):
         from misc_tools import listmonk
         with mock.patch("misc_tools.listmonk._background", lambda job: job()), self.captureOnCommitCallbacks(execute=True):
             mine = self.phone(1)
         self.assertEqual(self.fake.by_email("ana@example.com")["attribs"]["pavilion_push"], [mine.pk])
         with mock.patch("misc_tools.listmonk.sync_later") as sync:
-            self.phone(2, news=False)  # nothing for listmonk to know
+            PushSubscription.objects.create(app="store", **subscriptions.parse(browser_subscription(2)))  # a guest's
             sync.assert_not_called()
-            mine.news_updates = False
+            mine.event_updates = False  # still hers: nothing for listmonk to know
             mine.save()
+            sync.assert_not_called()
+            mine.delete()
             sync.assert_called_once()
+        mine = self.phone(1)
+        self.news(self.ana, False)  # news and offers off: no devices for campaigns
         listmonk.sync_user(self.ana)
         self.assertEqual(self.fake.by_email("ana@example.com")["attribs"]["pavilion_push"], [])
 

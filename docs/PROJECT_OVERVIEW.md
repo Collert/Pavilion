@@ -918,7 +918,7 @@ shared styles in `admin_portal/static/admin_portal/admin.css`, one CSS file per 
   group (Accounts, Orders, Catering, Gift cards, Team): on/off (account emails are always on), the listmonk template
   per language (a template staff pick themselves is theirs: Reset to default makes Pavilion's again and never
   rewrites theirs), the data each template gets, and Reset to default. The newsletter list is synced when a
-  customer's "Monthly menu email" changes (`users.models.newsletter_list`) or with "Update the list now".
+  customer's "News and offers" changes (`users.models.newsletter_list`) or with "Update the list now".
   New emails with this page: ready for pickup (`pos_server/order_emails.py`, when the kitchen finishes an online
   pickup order), refund issued, a new catering request to the staff who answer catering, and the buyer's gift card
   receipt.
@@ -1240,8 +1240,8 @@ with their attributes, campaign) to `/push/listmonk` with Basic auth (user `pavi
 keeps encrypted, `StoreSettings.push_messenger_password`); only HTTP 200 counts as delivered, so a recipient without
 devices still gets a 200. The subject is the title, the body the text (HTML turned into text), the first link where a
 tap goes (with `@TrackLink`, listmonk counts the click). Recipients are matched by their attributes: `pavilion_id` and
-`pavilion_push` (named for Pavilion: other apps on the same listmonk can't reach these devices with an attribute of their own), the ids of that account's store devices with `news_updates` on (`misc_tools/listmonk.py: sync_user` writes them;
-a signal syncs whenever a device's news switch or account changes), and the messenger re-checks both. The Notifications
+`pavilion_push` (named for Pavilion: other apps on the same listmonk can't reach these devices with an attribute of their own), the ids of that account's store devices while News and offers is on in it (`misc_tools/listmonk.py: sync_user` writes them;
+a signal syncs whenever a store device joins, moves between or leaves accounts, and the account's switch syncs too), and the messenger re-checks both. The Notifications
 page's Push campaigns card sets it up in listmonk (its settings API: the messenger entry, passwords it shows as dots sent
 back empty so they're kept; and a "Pavilion push" campaign template), shows the sign-in and makes a new password; the
 "News from listmonk" switch turns it off. The messenger's address skips the per-address rate limit (`pavilion/throttle.py`)
@@ -1499,36 +1499,38 @@ off. Each message names its app list (`list_for`: the Team emails and staff invi
 since a made-up one would point at a Post Office that isn't there.
 
 **People and lists** (`post_office/people.py`, what listmonk's users and customers lists were for): Pavilion keeps
-two app lists in Post Office, `pavilion-customers` (everyone with an account) and `pavilion-staff` (staff), named
-after the store and made once per connection (`ensure_lists`). Each person is `user_<pk>` with their email, name and
-language. **News lives on the customers list too**: one list, each person's channels. Customers who ticked "Monthly
-menu email" said yes to news there (`PUT lists/pavilion-customers/members/user_<pk>` with `"news": true` and their
-consent: the wording and `Customer.newsletter_at`, set when they tick it; migration `users/0015` filled it with
-`date_joined` for those who ticked it before), and the News and offers push channel rides on it (below), so a
-campaign to it reaches each customer by email, on their phone, or both. Only the tick sends the yes; unticking sends
-`"news": false` (`leave_news`), so a sync never undoes an unsubscribe made in Post Office after the tick. An
-unsubscribe there stops news, never the store's own emails. An **extra list** can be picked on the Email page's Post
-Office card (`StoreSettings.post_office_news_list`, optional; ops `post_office_news:<slug>` for one Post Office
-offers, `GET lists`, cached ten seconds, pressed again to unpick, or `post_office_news_new` to make one, `PUT
-lists/<slug>` kind campaign), such as a "Culinary events" list non-customers join in Post Office: menu-email tickers
-go on it too with the same consent, and event emails go to it as well. Signals in `users/models.py` sync one person after commit in the background (a new account, a
-changed name, email, staff status, language or menu-email choice; a switched-off or deleted account leaves every
-list: `forget`); everyone is synced after connecting (`connections.redeem`), after picking the list and from the
-card's people button (op `post_office_people`; progress in the cache, `SYNC`). Nothing is sent while Post Office
-isn't connected, and a failure is only logged.
+two app lists in Post Office, `pavilion-customers` ("<store> orders and account": everyone with an account, for
+receipts, order updates and account emails) and `pavilion-staff` (staff), named after the store and made once per
+connection (`ensure_lists`). Each person is `user_<pk>` with their email, name and language. **Marketing never goes
+to those two.** It goes to **the marketing list**: one Post Office campaign list picked on the Email page's Post
+Office card (`StoreSettings.post_office_news_list`; ops `post_office_news:<slug>` for one Post Office offers, `GET
+lists`, cached ten seconds, or `post_office_news_new` to make one, `PUT lists/<slug>` kind campaign), such as a
+"Culinary events" list people also join from a signup form at an event. Until one is picked the card says so, and
+event emails and push campaigns don't go out. A customer has **one marketing switch, "News and offers"**
+(`Customer.newsletter`: the sign-up form's box, never ticked for them, and the profile page's switch; it replaced
+the "Monthly menu email" and a per-device news switch on 2026-12-15). Switching it on puts their email on the
+marketing list with their consent (the wording, `people.NEWS_WORDING`, and `Customer.newsletter_at`, set when they
+switch it on); someone already on the list is the same person, on it once. Only switching it on sends the yes and
+switching it off sends the no (`leave_news`: `DELETE lists/<slug>/members/user_<pk>?channel=email`, so a Telegram
+they joined with stays), so a sync never takes off someone who joined the list another way. Picking another list
+syncs everyone onto it and moves the push channel there. Signals in `users/models.py` sync one person after commit
+in the background (a new account, a changed name, email, staff status, language or News and offers; a switched-off
+or deleted account leaves every list: `forget`); everyone is synced after connecting (`connections.redeem`), after
+picking the list and from the card's people button (op `post_office_people`; progress in the cache, `SYNC`).
+Nothing is sent while Post Office isn't connected, and a failure is only logged.
 
-The store's profile page shows Post Office's answer on the menu-email switch (`news.email` from `GET
-lists/pavilion-customers/members/user_<pk>`, or the extra list's email: someone who unsubscribed in Post Office sees
-it off; the local flag is updated without a signal) and links to "All
-email preferences" (`account_email_preferences`: `GET people/user_<pk>/preferences-link`, syncing them first if Post
-Office doesn't know them, then a redirect), Post Office's one page for every list.
+The store's profile page shows the marketing list's answer on the News and offers switch (its email channel from
+`GET lists/<slug>/members/user_<pk>`: someone who unsubscribed in Post Office sees it off, someone who joined it
+there sees it on; the local flag is updated without a signal) and links to "All email preferences"
+(`account_email_preferences`: `GET people/user_<pk>/preferences-link`, syncing them first if Post Office doesn't
+know them, then a redirect), Post Office's one page for every list.
 
 **Marketing emails** (`post_office/campaigns.py`): the two event emails are registered as Post Office **campaign
 templates** with the rest (`pavilion.event_open`, `pavilion.event_closed`, `kind: campaign`, written as blocks in every
 language that's on, so staff restyle them in Post Office's visual editor: a banner, the title, a date tile, the
 channels as chips, the place and a button, in the colours of listmonk's event emails, `email_templates.LOOKS`). While Post Office sends, saving a new event
 (`events/announce.py: announce_later`) starts a campaign from the right one (`POST campaigns`, `template`, `send:
-"now"`, idempotency key per event and start date) to the customers list and the extra list, by email and push
+"now"`, idempotency key per event and start date) to the marketing list (none picked: nothing is sent), by email and push
 (`channels`; each template has a short notification too), with the event as `data`: title, description,
 place and link as they are, and the date, month, hours, channels (also one a line for the chips) and closing note in each language under
 `by_language`
@@ -1538,17 +1540,19 @@ Office as HTML (`emails/listmonk/<key>.html`), which it turns into visual blocks
 
 **Push campaigns** (`post_office/push.py`, Post Office's INTEGRATION.md §4): Pavilion offers Post Office one push
 channel, "News and offers" (audience `news`). `register` sets it up with the building key (`PUT push-apps/news`,
-endpoint `/post-office/v1/push`, `list: pavilion-customers`) once per connection, from `ensure_lists`, and keeps the
-secret Post Office answers, encrypted on `PostOfficeConnection.push_secret`. Push is a channel of the customers list,
-not a list of its own (a channel set up earlier with its own list moves onto it).
-A signed-in customer is a member while any of their store devices has News and offers on (`news_updates`):
-`sync_member` puts or deletes `push-apps/news/members/user_<pk>`, from `people.sync_user` and from the
-`PushSubscription` signals in `push/models.py` (guests' devices aren't anyone's, so they get no campaigns). A
-campaign with notifications to the customers list posts signed batches to `receive` (`/post-office/v1/push`: HMAC of the raw body with that
-secret, `idempotency_key` remembered two days in the cache so a retry notifies nobody twice): each message goes to
-that person's devices with News and offers on, in the background, and the answer lists who was taken and who
+endpoint `/post-office/v1/push`, `list`: the marketing list) from `ensure_lists` and again whenever another list is
+picked (Post Office moves its members there and takes push off the old list), and keeps the secret Post Office
+answers, encrypted on `PostOfficeConnection.push_secret`. Push is a channel of the marketing list, not a list of its
+own; without a marketing list there is no channel. A signed-in customer is a member while News and offers is on in
+their account and they have a store device: `sync_member` puts or deletes `push-apps/news/members/user_<pk>`, from
+`people.sync_user` and from the `PushSubscription` signals in `push/models.py` (a store device added to an account,
+moved or removed; guests' devices aren't anyone's, so they get no campaigns). A campaign with notifications to the
+marketing list posts signed batches to `receive` (`/post-office/v1/push`: HMAC of the raw body with that secret,
+`idempotency_key` remembered two days in the cache so a retry notifies nobody twice): each message goes to that
+person's store devices while News and offers is on, in the background, and the answer lists who was taken and who
 wasn't. The admin's "News campaigns" switch (`push/kinds.py` `campaigns`) turns both this and listmonk's messenger
-off. Order and event notifications never go through Post Office.
+off. Order and event notifications never go through Post Office; the account's Notifications page keeps a switch
+for each per device.
 
 ## 7. Real-time: history and current design
 
