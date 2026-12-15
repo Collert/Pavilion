@@ -3,6 +3,27 @@
 Release Please adds each new release at the top of this file, from the `feat:` and `fix:` commits since the last one.
 The Pavilion POS Android app has its own changelog: `android/CHANGELOG.md`.
 
+## [2.3.0](https://github.com/Collert/Pavilion/compare/v2.2.0...v2.3.0) (2026-12-15)
+
+
+### Features
+
+* **email:** customers, staff and the monthly menu email live in Post Office ([b62b054](https://github.com/Collert/Pavilion/commit/b62b054ebfcb66a50a0be662a7c158d92957ae4e))
+* **email:** event emails are templates staff can restyle in Post Office ([c2dcf48](https://github.com/Collert/Pavilion/commit/c2dcf485ea8ba5f270af917c1fc5e521eb3fa626))
+* **email:** news and notifications go to the store's customers list in Post Office ([0b4fc84](https://github.com/Collert/Pavilion/commit/0b4fc841ba32073f3ea982d4eba83e6dcea67e6a))
+* **email:** one News and offers switch, sent to the marketing list you pick in Post Office ([e286b7b](https://github.com/Collert/Pavilion/commit/e286b7b1841cd61b85e6ef5fd2d9058458409666))
+* **email:** send email through Post Office, connected with one button ([f3b8e33](https://github.com/Collert/Pavilion/commit/f3b8e33e62dc64e5f5d8d0dcaf4ae4e4516ac4c8))
+* **push:** each device has two switches, Orders and account, and News and offers ([0954cf5](https://github.com/Collert/Pavilion/commit/0954cf5877f625d3665370de7c8151d12b74a112))
+* **push:** pick news per device, and turn notifications off from Post Office's preferences ([a14ceee](https://github.com/Collert/Pavilion/commit/a14ceee1bef71c306fe67fe6f38e2e8ac5095701))
+* **push:** Post Office campaigns can send push notifications to the store's customers ([33cf1ad](https://github.com/Collert/Pavilion/commit/33cf1ad70ba96dccc0c09099b3276fa83208ef6d))
+* **store:** pay with Apple Pay and Google Pay at checkout ([da3b7c8](https://github.com/Collert/Pavilion/commit/da3b7c8daf47c9eb6b1d146d43d9ee41a419de8d))
+
+
+### Bug Fixes
+
+* **email:** a newsletter list just made in Post Office shows up on the Email page ([3499fbc](https://github.com/Collert/Pavilion/commit/3499fbc13612e4305169a76a14cd2a4ae557d572))
+* **email:** event emails through Post Office look like they used to again ([997b8a5](https://github.com/Collert/Pavilion/commit/997b8a5bb0ac6793f2b3e971965ed9b07b0b91b2))
+
 ## 2.2.0 (2026-12-09)
 
 The first tagged release. Everything before it is summarized below from the commit history.
