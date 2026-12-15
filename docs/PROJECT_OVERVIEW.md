@@ -229,7 +229,7 @@ Component ─ OptionGroup (component-owned, e.g. Patty temperature, Milk) ─ Op
   travel_seconds)`; `phase()` says which step it's at. `CourierShift(user, mode = walking|bicycling|driving,
   started_at)` (who is on shift). Couriers' push subscriptions are `push.PushSubscription` (app `deliveries`).
 - `push`: `PushSubscription(user or none for a guest, app = store|deliveries, endpoint, keys, device, language,
-  order_updates, event_updates, seen_at, last_success_at, failures)`, `VapidKeys` (one row, made on first use; the
+  order_updates, news_updates, seen_at, last_success_at, failures)`, `VapidKeys` (one row, made on first use; the
   private key encrypted), `NotificationSwitch(kind, enabled)` (the admin's Notifications page). See §6.14.
 - `inventory`: `StockUpdate` + `UpdateIngredient` (shopping trips with a receipt upload), `Recipe` (`yield_quantity`,
   `notes`) with `RecipeIngredient` (per batch) and `RecipeStep` (title, text, optional timer, scene, ingredients it uses),
@@ -1239,9 +1239,10 @@ browsers linked to the order (`Order.push_subscriptions`) plus, for a customer's
 for it); blocked notifications get a red explanation (browsers can't ask again); iPhones outside the Home Screen app
 get a pointer to `/store/install`. **Signed-in customers** are asked with the browser's own question once a visit (a browser session) on any store or
 account page until they answer: Chromium browsers on load, Safari and Firefox (which need a tap) on the first tap that
-isn't a link or a field. An account's devices get all three kinds (order, event, news); a guest's only order updates
-until the device gets an account, when the other two turn on. **Event updates** go to store subscriptions with `event_updates` when a new event is
-saved (`events/announce.py: notify_later`). The admin's **Notifications** page (Settings) turns each kind on or off
+isn't a link or a field. Each device has two switches: "Orders and account" (on) and "News and offers" (off until
+the person switches it on: marketing as notifications, new events included); a guest's device only follows its orders.
+**Event updates** go to store devices with News and offers on when a new event is saved (`events/announce.py:
+notify_later`), except while Post Office sends event campaigns, which carry the notification. The admin's **Notifications** page (Settings) turns each kind on or off
 (`push/kinds.py`, `NotificationSwitch`) and sends you a test; the account's **Notifications** page lists your devices with
 their switches and Remove, marks "This device" and offers turning them on here.
 
@@ -1555,9 +1556,10 @@ offers it two push channels, each a channel of a list rather than a list of its 
 
 - "News and offers" (audience `news`) on the marketing list, so a campaign there reaches people's devices next to
   email. Without a marketing list there is no such channel.
-- "Order and event updates" (`updates`) on the orders-and-account list. Pavilion sends these notifications itself
-  (`online_store/order_push.py`, `events/announce.py`); the channel is there so the person's push box on that list in
-  Post Office is a real switch for them.
+- "Orders and account" (`updates`) on the orders-and-account list. Pavilion sends these notifications itself
+  (`online_store/order_push.py`); the channel is there so the person's push box on that list in Post Office is a real
+  switch for them. New events reach devices through the event's campaign to the marketing list, so Pavilion's own
+  event notifications (`events/announce.py`) only go out while Post Office isn't sending.
 
 `register` sets both up with the building key (`PUT push-apps/<audience>`, endpoint `/post-office/v1/push`, `list`)
 from `ensure_lists` and again whenever another marketing list is picked, and keeps the secrets Post Office answers,
@@ -1566,11 +1568,13 @@ one secret, read as News and offers').
 
 **Two switches decide whether a notification rings, and a "no" in either wins:**
 
-1. *Which devices*: each store device's own switches on the account's Notifications page (`order_updates`,
-   `event_updates`, `news_updates`; news only while News and offers is on in the account). `sync_member` tells Post
+1. *Which devices*: each store device's two switches on the account's Notifications page, "Orders and account"
+   (`order_updates`, on for a new device) and "News and offers" (`news_updates`, off until they switch it on; the
+   profile's "News and offers by email" switch is email only). `sync_member` tells Post
    Office whether the person has at least one device for each channel (`PUT`/`DELETE
    push-apps/<audience>/members/user_<pk>`), from `people.sync_user` and the `PushSubscription` signals in
-   `push/models.py` (a store device added, moved, switched or removed). Guests' devices aren't anyone's: they get no
+   `push/models.py` (a store device added, moved, switched or removed); when `register` sets a channel up for the
+   first time it syncs everyone who already has a device, so devices from before the channel join it. Guests' devices aren't anyone's: they get no
    campaigns, and their order notifications don't depend on Post Office.
 2. *Whether at all*: the person's push box for that list on Post Office's preferences page, theirs alone. Their first
    device ticks it (with consent); after that Pavilion never ticks it again, so switching a device on doesn't undo a

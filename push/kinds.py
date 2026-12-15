@@ -28,17 +28,17 @@ class Kind:
 GROUPS = [("store", _("Online store"), STORE)]
 
 KINDS = [
-    Kind("order_updates", "store", BAG, _("Order updates"),
+    Kind("order_updates", "store", BAG, _("Orders and account"),
          _("Each step of an online order: accepted, ready for pickup, on its way with a courier, delivered or picked up, and if it’s rejected or refunded."),
          _("Whoever placed the order and turned on notifications: guests on that device, customers on every device they turned them on."),
          _("Order #128 is ready"), _("It’s waiting for you on the pickup shelf.")),
     Kind("event_updates", "store", CALENDAR, _("Event updates"),
-         _("You save a new event on the Events page: extra hours, or a closure."),
-         _("Customers with an account, on every device they turned notifications on (unless they switch event updates off)."),
+         _("You save a new event on the Events page: extra hours, or a closure. With Post Office, the event’s campaign carries the notification instead."),
+         _("Customers’ devices with News and offers switched on."),
          _("Open late for trivia night"), _("Friday, November 6 · 7 PM – 10 PM")),
     Kind("campaigns", "store", MEGAPHONE, _("News campaigns"),
          _("You send a campaign with push from Post Office (to the store’s News and offers list), or a listmonk campaign with the Pavilion push messenger: its title, its text, and where a tap goes."),
-         _("Customers with an account, on every device they turned notifications on (unless they switch News and offers off)."),
+         _("Customers’ devices with News and offers switched on."),
          _("Two-for-one tacos tonight"), _("Show this at the counter, 5 to 7 PM.")),
 ]
 

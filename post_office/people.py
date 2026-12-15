@@ -56,7 +56,7 @@ def ensure_lists(force=False):
     found = connections.connection()
     if found is None:
         return
-    key = f"post_office:app_lists:{found.pk}:3"  # 3: the customers list is for orders and account, news on its own list
+    key = f"post_office:app_lists:{found.pk}:4"  # 4: named "orders and account"; both push channels
     store = StoreSettings.load().name or "Pavilion"
     if not force and cache.get(key) == store:
         return
@@ -64,7 +64,7 @@ def ensure_lists(force=False):
                                        "description": "Receipts, order updates and account emails"})
     _call("PUT", f"lists/{STAFF}", {"kind": "app", "name": f"{store} staff", "description": "The team"})
     from . import push
-    push.register(force=True)  # the News and offers push channel (push.py), on the marketing list
+    push.register(force=True)  # the push channels (push.py): news on the marketing list, orders and account on CUSTOMERS
     cache.set(key, store, None)
 
 

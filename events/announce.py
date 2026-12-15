@@ -100,19 +100,23 @@ def announce_later(events, request):
 
 
 def notify_later(events) -> int:
-    """Push "Event updates" (push/kinds.py) about each new event that hasn't ended to the store subscriptions that
-    turned them on, after this transaction and in the background. Returns how many events it's about."""
+    """Push "Event updates" (push/kinds.py) about each new event that hasn't ended to the store devices with News and
+    offers on (not while Post Office sends event campaigns, which carry the notification), after this transaction and in the background. Returns how many events it's about."""
     from django.urls import reverse
     from django.utils.formats import date_format
     from push import kinds, send
     from push.models import PushSubscription
     if not kinds.enabled("event_updates"):
         return 0
+    from misc_tools.email import service
+    from post_office.people import news_list
+    if service() == "post_office" and news_list():
+        return 0  # the event's campaign to the marketing list carries the notification (post_office/campaigns.py)
     today = timezone.localdate()
     fresh = [e for e in events if e.end_date >= today]
-    from post_office.push import UPDATES, holding_back
-    subs = list(PushSubscription.objects.filter(app=PushSubscription.STORE, event_updates=True)
-                .exclude(user_id__in=holding_back(UPDATES)))
+    from post_office.push import NEWS, holding_back
+    subs = list(PushSubscription.objects.filter(app=PushSubscription.STORE, news_updates=True)
+                .exclude(user_id__in=holding_back(NEWS)))
     if not fresh or not subs:
         return 0
     from online_store.app import _icon_url

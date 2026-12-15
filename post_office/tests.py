@@ -635,10 +635,10 @@ class PushTests(TestCase):
         type(user.customer_profile).objects.filter(pk=user.customer_profile.pk).update(newsletter=on)
         user.customer_profile.refresh_from_db()
 
-    def device(self, user=None, n=1):
+    def device(self, user=None, n=1, news=True):
         from push.models import PushSubscription
         return PushSubscription.objects.create(user=user, app=PushSubscription.STORE, endpoint=f"https://push.example/{n}",
-                                               p256dh="k", auth="a")
+                                               p256dh="k", auth="a", news_updates=news)
 
     def test_without_a_marketing_list_there_is_only_the_updates_channel(self):
         from unittest import mock
@@ -681,10 +681,10 @@ class PushTests(TestCase):
         fake = FakePostOffice()
         with mock.patch("post_office.emails.requests.request", fake), inline(), self.captureOnCommitCallbacks(execute=True):
             profile = self.user.customer_profile
-            profile.newsletter = False  # one switch in their account: email and devices both stop
+            profile.newsletter = False  # News and offers by email off: their email leaves, their devices keep their own switch
             profile.save()
-        self.assertIn(("DELETE", f"push-apps/news/members/{ident}"), fake.paths("DELETE"))
         self.assertIn(("DELETE", f"lists/culinary-events/members/{ident}?channel=email"), fake.paths("DELETE"))
+        self.assertNotIn(("DELETE", f"push-apps/news/members/{ident}"), fake.paths("DELETE"))
 
     def post(self, body, secret="s" * 43):
         import hashlib
@@ -699,7 +699,7 @@ class PushTests(TestCase):
         PostOfficeConnection.objects.update(push_secret=secrets.encrypt("s" * 43))
         mine = self.device(self.user)
         nobody = User.objects.create_user("dana", "dana@example.org", "x")
-        self.device(nobody, n=2)  # news and offers off in her account
+        self.device(nobody, n=2, news=False)  # her only device has News and offers off
         body = {"audience": "news", "idempotency_key": "cmp_9:push:1", "messages": [
             {"external_id": f"user_{self.user.pk}", "title": "Corner Kitchen", "body": "Tacos tonight", "url": ""},
             {"external_id": f"user_{nobody.pk}", "title": "Corner Kitchen", "body": "Tacos tonight", "url": ""},
@@ -761,6 +761,45 @@ class PushTests(TestCase):
         self.assertIn("You turned off notifications for news and offers in your preferences", page)
         self.assertNotIn("about your orders and account in your preferences", page)
         self.assertEqual(PushSubscription.objects.get(pk=mine.pk).news_updates, True)  # the device's own switch is untouched
+
+    def test_a_new_channel_brings_in_everyone_who_already_has_a_device(self):
+        """Channels set up after people turned notifications on (an older Pavilion): they join without touching
+        their devices, and the Notifications page links to the preferences page."""
+        import json as _json
+        from unittest import mock
+
+        from post_office import push
+        PostOfficeConnection.objects.update(push_secret=secrets.encrypt(_json.dumps({"news": "s" * 43})))  # no updates yet
+        with mock.patch("post_office.people._background"):
+            self.device(self.user, news=True)
+        fake = FakePostOffice()
+        with mock.patch("post_office.emails.requests.request", fake), inline(), self.captureOnCommitCallbacks(execute=True):
+            push.register()
+        ident = f"user_{self.user.pk}"
+        self.assertIn(("PUT", "push-apps/updates"), fake.paths("PUT"))
+        self.assertIn(("PUT", f"push-apps/updates/members/{ident}"), fake.paths("PUT"))
+        self.assertIn(("PUT", f"push-apps/news/members/{ident}"), fake.paths("PUT"))
+
+        self.client.force_login(self.user)
+        with mock.patch("misc_tools.email.service", return_value="post_office"):
+            page = self.client.get(reverse("account_notifications")).content.decode()
+        self.assertIn(reverse("account_email_preferences"), page)
+        self.assertIn("Email and notification preferences", page)
+
+    def test_with_post_office_an_events_notification_rides_on_its_campaign(self):
+        """Pavilion doesn't push new events itself while Post Office sends event campaigns: no notification twice."""
+        import datetime
+        from unittest import mock
+
+        from django.utils import timezone
+
+        from events.announce import notify_later
+        from events.models import Event
+        self.device(self.user, news=True)
+        day = timezone.localdate() + datetime.timedelta(days=3)
+        trivia = Event.objects.create(kind=Event.OPEN, title="Trivia night", start_date=day, end_date=day, opens=19 * 60, closes=22 * 60)
+        with mock.patch("misc_tools.email.service", return_value="post_office"):
+            self.assertEqual(notify_later([trivia]), 0)
 
     def test_nothing_is_taken_before_the_channel_is_set_up(self):
         self.assertEqual(self.post({"audience": "news", "messages": []}).status_code, 403)

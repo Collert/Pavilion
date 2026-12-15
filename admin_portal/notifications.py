@@ -91,12 +91,11 @@ def saved_url(request) -> str:
 def page(st, request) -> dict:
     from misc_tools import listmonk
     counts = PushSubscription.objects.aggregate(
-        news=Count("id", filter=Q(app=PushSubscription.STORE, news_updates=True, user__customer_profile__newsletter=True)),
+        news=Count("id", filter=Q(app=PushSubscription.STORE, news_updates=True, user__isnull=False)),
         store=Count("id", filter=Q(app=PushSubscription.STORE)),
         accounts=Count("id", filter=Q(app=PushSubscription.STORE, user__isnull=False)),
-        events=Count("id", filter=Q(app=PushSubscription.STORE, event_updates=True)),
         couriers=Count("id", filter=Q(app=PushSubscription.DELIVERIES)))
-    reach = {"order_updates": counts["store"], "event_updates": counts["events"], "campaigns": counts["news"]}
+    reach = {"order_updates": counts["store"], "event_updates": counts["news"], "campaigns": counts["news"]}
     connected = listmonk.is_configured()
     found = push_listmonk.status() if connected else {}
     messenger = {"connected": connected, "status": found, "name": push_listmonk.NAME, "user": push_listmonk.USER,
@@ -112,6 +111,6 @@ def page(st, request) -> dict:
         "group": {"key": group[0], "label": group[1], "count": len(kinds)},
         "kinds": [{"k": k, "on": st["on"].get(k.key, True), "reach": reach.get(k.key)} for k in kinds],
         "facts": [(_("Store devices"), counts["store"]), (_("With an account"), counts["accounts"]),
-                  (_("Event updates on"), counts["events"]), (_("Courier devices"), counts["couriers"])],
+                  (_("News and offers on"), counts["news"]), (_("Courier devices"), counts["couriers"])],
         "key": vapid.public_key()[:12] + "…",
     }

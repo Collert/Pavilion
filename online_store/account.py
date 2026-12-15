@@ -233,8 +233,8 @@ def store_name():
 
 @_required
 def notifications(request):
-    """Notifications: each device this account turned them on for (push.PushSubscription), what it gets (order and
-    event updates, and news and offers while that's on in the profile), and removing it. What they unticked in Post
+    """Notifications: each device this account turned them on for (push.PushSubscription), what it gets (orders and
+    account, and news and offers), and removing it. What they unticked in Post
     Office's preferences holds back every device (post_office/push.py: choices), and the page says so. "This device"
     and turning them on here are worked out in the browser (online_store/static/online_store/push.js), which knows its
     own subscription."""
@@ -251,16 +251,17 @@ def notifications(request):
         if sub and op == "remove":
             sub.delete()
             messages.success(request, _("That device won’t get notifications any more."))
-        elif sub and op == "toggle" and rest.endswith((":orders", ":events", ":news")):
-            field = {"orders": "order_updates", "events": "event_updates", "news": "news_updates"}[rest.rsplit(":", 1)[1]]
+        elif sub and op == "toggle" and rest.endswith((":orders", ":news")):
+            field = {"orders": "order_updates", "news": "news_updates"}[rest.rsplit(":", 1)[1]]
             setattr(sub, field, not getattr(sub, field))
             sub.save(update_fields=[field])
         return redirect("account_notifications")
     devices = [{"sub": s, "hash": hashlib.sha256(s.endpoint.encode()).hexdigest()[:16],
                 "name": s.device or _("A browser")} for s in mine.order_by("-seen_at")]
     return _page(request, "notifications.html", "notifications", {
-        "devices": devices, "orders_on": kinds.enabled("order_updates"), "events_on": kinds.enabled("event_updates"),
-        "news_on": kinds.enabled("campaigns"), "news": _customer(request.user).newsletter,
+        "devices": devices, "orders_on": kinds.enabled("order_updates"),
+        "news_on": kinds.enabled("campaigns") or kinds.enabled("event_updates"),
+        "post_office": service() == "post_office" and bool(request.user.email),
         "held": post_office_push.choices(request.user) if service() == "post_office" else {}})
 
 
@@ -348,7 +349,7 @@ def profile(request):
         "adding_card": request.GET.get("card") == "1", "gift_cards": gift_cards, "work": work, "email_prefs": email_prefs,
         "toggles": [("order_texts", _("Order texts"), _("When your order is ready or on the way"), prof.order_texts),
                     ("catering_emails", _("Catering updates by email"), _("New messages and proposed changes"), prof.catering_emails),
-                    ("newsletter", _("News and offers"), _("New menus, event announcements and specials, by email and on your devices with notifications on"), prof.newsletter)]})
+                    ("newsletter", _("News and offers by email"), _("New menus, event announcements and specials. To get them as notifications too, switch them on for a device under Notifications."), prof.newsletter)]})
 
 
 def _news_from_post_office(user, prof) -> bool:

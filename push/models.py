@@ -24,13 +24,12 @@ class PushSubscription(models.Model):
     auth = models.CharField(max_length=255)
     device = models.CharField(max_length=80, blank=True, help_text="e.g. “Chrome on Android”, for the account page")
     language = models.CharField(max_length=10, blank=True, help_text="What its notifications are written in")
-    # What a store subscription gets besides the orders it's linked to: every order of its account (for a guest, its
-    # later orders on that browser are linked when they're placed), new events, and news (campaigns from Post Office or
-    # listmonk, only while News and offers is on in the account: users.Customer.newsletter). All on for an account; a
-    # guest's only follows orders (push/subscriptions.py) until it gets one.
+    # The device's two switches on the account's Notifications page. "Orders and account": every order of its account
+    # (a guest's follows the orders it's linked to, and its later orders on that browser). "News and offers": marketing
+    # as notifications, new events included (Post Office campaigns to the marketing list, listmonk campaigns, or
+    # Pavilion's own event notifications). Orders on and news off for a new device: news is the person's own yes.
     order_updates = models.BooleanField(default=True)
-    event_updates = models.BooleanField(default=True)
-    news_updates = models.BooleanField(default=True)
+    news_updates = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     seen_at = models.DateTimeField(default=timezone.now, help_text="When the browser last said it still has it")
     last_success_at = models.DateTimeField(null=True, blank=True)
@@ -47,7 +46,7 @@ class PushSubscription(models.Model):
         return {"endpoint": self.endpoint, "keys": {"p256dh": self.p256dh, "auth": self.auth}}
 
 
-SWITCHES = ("order_updates", "event_updates", "news_updates")
+SWITCHES = ("order_updates", "news_updates")
 
 
 def _state(instance):

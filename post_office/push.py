@@ -4,13 +4,13 @@ offers it two push channels and delivers what it sends to them. Push is a channe
 
 - "News and offers" (`NEWS`) rides on the marketing list (people.news_list(), picked on the Email page), so a campaign
   to it reaches people's devices too. Without a marketing list there's no channel.
-- "Order and event updates" (`UPDATES`) rides on the orders-and-account list (people.CUSTOMERS). Pavilion sends those
-  notifications itself (online_store/order_push.py, events/announce.py); the channel is there so the person's push
-  box on that list in Post Office is a real switch for them.
+- "Orders and account" (`UPDATES`) rides on the orders-and-account list (people.CUSTOMERS). Pavilion sends those
+  notifications itself (online_store/order_push.py); the channel is there so the person's push box on that list in
+  Post Office is a real switch for them. New events reach devices as part of the event campaign to the marketing list.
 
 Two switches decide whether a notification rings. Which devices: each store device's own switches on the account's
-Notifications page (`news_updates`, `order_updates`/`event_updates`; news also needs News and offers on in the
-account). Whether at all: the person's push box for that list in Post Office, theirs alone. So:
+Notifications page (`order_updates`, `news_updates`). Whether at all: the person's push box for that list in Post
+Office, theirs alone. So:
 
 - `register()` sets both channels up with the building key (`PUT push-apps/<audience>` naming the list, with
   `ensure_lists` and again when another marketing list is picked) and keeps their secrets, encrypted on the
@@ -42,7 +42,7 @@ logger = logging.getLogger(__name__)
 
 NEWS, UPDATES = "news", "updates"
 AUDIENCE = NEWS  # the name people.forget uses
-LABELS = {NEWS: "News and offers", UPDATES: "Order and event updates"}
+LABELS = {NEWS: "News and offers", UPDATES: "Orders and account"}
 ENDPOINT = "/post-office/v1/push"
 SEEN = "post_office:push:{}"  # cache: a batch already taken, its answer (two days)
 
@@ -82,23 +82,27 @@ def register(force=False):
     wanted = _lists()
     if not force and set(wanted) <= set(have):
         return
+    new = set(wanted) - set(have)
     for audience, slug in wanted.items():
         answer = call("PUT", f"push-apps/{audience}", {"label": LABELS[audience], "endpoint": ENDPOINT, "list": slug})
         if answer.get("secret"):
             have[audience] = str(answer["secret"])
     type(found).objects.filter(pk=found.pk).update(push_secret=secrets.encrypt(json.dumps(have)))
+    if new:  # a channel that's new here: everyone who already has a device joins it
+        from django.contrib.auth.models import User
+
+        from push.models import PushSubscription
+
+        from .people import later
+        for user in User.objects.filter(push_subscriptions__app=PushSubscription.STORE, is_active=True).distinct():
+            later(sync_member, user)
 
 
 def devices(user_id, audience=NEWS):
-    """A person's store devices for a channel: news needs the device's switch and News and offers in the account;
-    updates, the device's order or event updates."""
-    from django.db.models import Q
-
+    """A person's store devices for a channel: the ones with that switch on (News and offers, or Orders and account)."""
     from push.models import PushSubscription
     mine = PushSubscription.objects.filter(user_id=user_id, app=PushSubscription.STORE)
-    if audience == NEWS:
-        return mine.filter(news_updates=True, user__customer_profile__newsletter=True)
-    return mine.filter(Q(order_updates=True) | Q(event_updates=True))
+    return mine.filter(news_updates=True) if audience == NEWS else mine.filter(order_updates=True)
 
 
 def keep_choice(user_id, audience, state):

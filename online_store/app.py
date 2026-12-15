@@ -211,7 +211,7 @@ def _body(request):
 
 
 def _state(sub) -> dict:
-    return {"saved": True, "orders": sub.order_updates, "events": sub.event_updates}
+    return {"saved": True, "orders": sub.order_updates, "news": sub.news_updates}
 
 
 def push_sync(request):

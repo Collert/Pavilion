@@ -49,8 +49,8 @@ def device_name(user_agent: str) -> str:
 def save(request, app, data, replaces="", **wants) -> PushSubscription:
     """
     The row for this browser's subscription (made or brought up to date), with the signed-in person as its user.
-    `wants` (order_updates, event_updates): what a new one is for (an existing one keeps its own). `replaces`: the
-    endpoint it renews.
+    `wants` (order_updates, news_updates): what a new one is for (an existing one keeps its own; a new one gets orders,
+    not news, which is the person's own yes on the Notifications page). `replaces`: the endpoint it renews.
     """
     fields = parse(data)
     user = request.user if request.user.is_authenticated else None
@@ -58,10 +58,7 @@ def save(request, app, data, replaces="", **wants) -> PushSubscription:
     if sub is None and replaces:
         sub = PushSubscription.objects.filter(endpoint=replaces, app=app).first()
     if sub is None:
-        # an account's gets everything; a guest's only its orders (we agreed to ask guests about nothing else)
-        sub = PushSubscription(app=app, **{**({} if user else {"event_updates": False, "news_updates": False}), **wants})
-    elif user is not None and sub.user_id is None:
-        sub.event_updates = sub.news_updates = True  # a guest's device gets an account: what accounts get
+        sub = PushSubscription(app=app, **wants)
     sub.app = app
     sub.endpoint, sub.p256dh, sub.auth = fields["endpoint"], fields["p256dh"], fields["auth"]
     if user is not None:

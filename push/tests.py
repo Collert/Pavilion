@@ -108,15 +108,15 @@ class SubscriptionTests(TestCase):
 
     def test_a_guest_subscription_gets_its_account_when_they_sign_in(self):
         guest = subscriptions.save(self.request(), "store", browser_subscription())
-        self.assertEqual((guest.user, guest.device, guest.order_updates, guest.event_updates), (None, "Chrome on Android", True, False))
+        self.assertEqual((guest.user, guest.device, guest.order_updates, guest.news_updates), (None, "Chrome on Android", True, False))
         mine = subscriptions.save(self.request(self.ana), "store", browser_subscription())
-        self.assertEqual((mine.pk, mine.user, mine.event_updates), (guest.pk, self.ana, True))  # what accounts get
-        mine.event_updates = False
+        self.assertEqual((mine.pk, mine.user, mine.news_updates), (guest.pk, self.ana, False))  # news is her own yes
+        mine.news_updates = True
         mine.save()
         again = subscriptions.save(self.request(self.ana), "store", browser_subscription())
-        self.assertFalse(again.event_updates)  # once it's theirs, their choices stay
+        self.assertTrue(again.news_updates)  # once it's theirs, their choices stay
         fresh = subscriptions.save(self.request(self.ana), "store", browser_subscription(2))
-        self.assertTrue(fresh.order_updates and fresh.event_updates)  # an account's new device: everything
+        self.assertTrue(fresh.order_updates and not fresh.news_updates)  # an account's new device: orders, not news
         self.assertEqual(PushSubscription.objects.count(), 2)  # the guest's phone (now Ana's) and her new device
 
     def test_only_its_owner_or_a_guest_can_forget_one(self):
@@ -185,14 +185,14 @@ class CourierPushTests(TestCase):
 class EventUpdateTests(TestCase):
     """Event updates (events/announce.py: notify_later) to the store devices that turned them on."""
 
-    def test_a_new_event_goes_to_devices_with_event_updates_on(self):
+    def test_a_new_event_goes_to_devices_with_news_on(self):
         import datetime
         from django.utils import timezone
         from events.announce import notify_later
         from events.models import Event
         from push.models import NotificationSwitch
-        on = PushSubscription.objects.create(app="store", event_updates=True, **subscriptions.parse(browser_subscription()))
-        PushSubscription.objects.create(app="store", event_updates=False, **subscriptions.parse(browser_subscription(2)))  # order updates only
+        on = PushSubscription.objects.create(app="store", news_updates=True, **subscriptions.parse(browser_subscription()))
+        PushSubscription.objects.create(app="store", news_updates=False, **subscriptions.parse(browser_subscription(2)))  # orders only
         day = timezone.localdate() + datetime.timedelta(days=3)
         trivia = Event.objects.create(kind=Event.OPEN, title="Trivia night", start_date=day, end_date=day, opens=19 * 60, closes=22 * 60)
         past = Event.objects.create(kind=Event.CLOSED, title="Long ago", start_date=datetime.date(2020, 1, 1), end_date=datetime.date(2020, 1, 1))
@@ -221,7 +221,7 @@ class NotificationsPageTests(TestCase):
     def test_switches_are_saved_with_save(self):
         from push import kinds
         page = self.client.get(self.url)
-        self.assertContains(page, "Order updates")
+        self.assertContains(page, "Orders and account")
         self.assertContains(page, "Event updates")
         self.client.post(self.url, {"op": "flip:event_updates"})
         self.assertTrue(kinds.enabled("event_updates"))  # a draft until Save
@@ -261,15 +261,16 @@ class AccountNotificationsTests(TestCase):
         page = self.client.get(self.url)
         self.assertContains(page, "Chrome on Android")
         self.assertNotContains(page, self.bos.endpoint[:30])
-        self.assertTrue(self.phone.event_updates)  # on until they say otherwise
-        self.assertContains(page, "News and offers are off in your profile")  # one switch for news, on the profile
-        self.assertNotContains(page, f"toggle:{self.phone.id}:news")
-        self.client.post(self.url, {"op": f"toggle:{self.phone.id}:events"})
+        self.assertTrue(self.phone.order_updates and not self.phone.news_updates)  # orders on, news theirs to switch on
+        self.assertContains(page, "Orders and account")
+        self.assertContains(page, f"toggle:{self.phone.id}:news")  # news per device, whatever the profile's email switch says
+        self.assertNotContains(page, ":events")
+        self.client.post(self.url, {"op": f"toggle:{self.phone.id}:news"})
         self.phone.refresh_from_db()
-        self.assertFalse(self.phone.event_updates)
-        self.client.post(self.url, {"op": f"toggle:{self.bos.id}:events"})  # someone else's: nothing
+        self.assertTrue(self.phone.news_updates)
+        self.client.post(self.url, {"op": f"toggle:{self.bos.id}:news"})  # someone else's: nothing
         self.bos.refresh_from_db()
-        self.assertTrue(self.bos.event_updates)
+        self.assertFalse(self.bos.news_updates)
         self.client.post(self.url, {"op": f"remove:{self.bos.id}"})
         self.assertTrue(PushSubscription.objects.filter(pk=self.bos.pk).exists())
         self.client.post(self.url, {"op": f"remove:{self.phone.id}"})
@@ -301,7 +302,8 @@ class ListmonkMessengerTests(TestCase):
         profile.save()
 
     def phone(self, n=1, user=None, app="store"):
-        return PushSubscription.objects.create(app=app, user=user or self.ana, **subscriptions.parse(browser_subscription(n)))
+        return PushSubscription.objects.create(app=app, user=user or self.ana, news_updates=True,
+                                               **subscriptions.parse(browser_subscription(n)))
 
     def post(self, body, auth=True):
         from push import listmonk as messenger
