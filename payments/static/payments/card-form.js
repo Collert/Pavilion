@@ -1,12 +1,17 @@
 // The card form (payments/templates/payments/_card_form.html): Square's card fields, styled with the store theme's
 // colours, then the card's token goes to `payUrl`, which charges the amount the server fixed (never one from here).
 // Once paid: in the store's sheet, tell the page (postMessage closeCardPopup, as checkout.js expects); on the
-// customer's phone, reload to show the paid page.
+// customer's phone, reload to show the paid page. Apple Pay and Google Pay show above the card fields when the device
+// has them: Square's wallets give a token like the card's, sent to the same place (with `wallet`, as a wallet can't be
+// kept on file). Apple Pay also needs the store's domain registered on the admin's Payments page.
 
 const config = JSON.parse(document.getElementById("card-config").textContent);
 const button = document.getElementById("card-pay");
 const label = document.getElementById("card-pay-text");
 const errorBox = document.getElementById("card-error");
+const walletBox = document.getElementById("wallets");
+const appleButton = document.getElementById("wallet-apple");
+const googleBox = document.getElementById("wallet-google");
 const csrf = document.querySelector('input[name="csrfmiddlewaretoken"]')?.value || "";
 
 const MESSAGES = {
@@ -25,6 +30,8 @@ function showError(text) {
 
 function busy(on, text) {
     button.disabled = on;
+    appleButton.disabled = on;
+    walletBox.classList.toggle("busy", on);
     button.classList.toggle("busy", on);
     label.textContent = text;
 }
@@ -47,19 +54,24 @@ function themeStyle() {
     };
 }
 
-async function pay(card) {
+// `method` is the card fields or a wallet. tokenize() comes first: Apple Pay's sheet must open straight from the tap.
+async function pay(method, wallet = false) {
+    if (button.classList.contains("busy")) return;
     showError("");
+    const tokenizing = method.tokenize();
     busy(true, gettext("Paying…"));
     try {
-        const tokenized = await card.tokenize();
+        const tokenized = await tokenizing;
         if (tokenized.status !== "OK") {
             busy(false, interpolate(gettext("Pay %s"), [config.amountText]));
-            return;  // Square shows what's wrong under its fields
+            // Square shows what's wrong under its card fields; a closed wallet sheet needs no message
+            if (wallet && tokenized.status !== "Cancel") showError(gettext("The payment didn’t go through. Try again."));
+            return;
         }
         const response = await fetch(config.payUrl, {
             method: "POST",
             headers: { "Content-Type": "application/json", "X-CSRFToken": csrf, Accept: "application/json" },
-            body: JSON.stringify({ token: tokenized.token, ...(config.extra || {}) }),
+            body: JSON.stringify({ token: tokenized.token, ...(config.extra || {}), wallet }),
         });
         const data = await response.json().catch(() => ({}));
         if (!response.ok || data.status !== "success") {
@@ -79,6 +91,32 @@ async function pay(card) {
     }
 }
 
+// Apple Pay and Google Pay, for the amount the server fixed. Each shows only where Square says it can be used.
+async function startWallets(payments) {
+    if (!config.wallets) return;
+    const request = () => payments.paymentRequest({
+        countryCode: "CA", currencyCode: "CAD", total: { amount: config.amount, label: config.store },
+    });
+    try {
+        const applePay = await payments.applePay(request());
+        appleButton.hidden = false;
+        walletBox.hidden = false;
+        appleButton.addEventListener("click", () => pay(applePay, true));
+    } catch (e) {
+        // not Safari on an Apple device with a card in Wallet, or the domain isn't registered
+    }
+    try {
+        const googlePay = await payments.googlePay(request());
+        googleBox.hidden = false;
+        walletBox.hidden = false;
+        await googlePay.attach("#wallet-google", { buttonColor: "black", buttonSizeMode: "fill", buttonType: "pay" });
+        googleBox.addEventListener("click", () => pay(googlePay, true));
+    } catch (e) {
+        googleBox.hidden = true;
+        walletBox.hidden = appleButton.hidden;
+    }
+}
+
 async function start() {
     if (!window.Square) {
         showError(gettext("The card form couldn’t load. Check the connection and reload."));
@@ -91,6 +129,7 @@ async function start() {
         await card.attach("#card-container");
         busy(false, interpolate(gettext("Pay %s"), [config.amountText]));
         button.addEventListener("click", () => pay(card));
+        startWallets(payments);
     } catch (e) {
         console.error(e);
         showError(gettext("The card form couldn’t load. Reload to try again."));

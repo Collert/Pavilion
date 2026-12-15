@@ -67,7 +67,7 @@ paid). Without JavaScript it's still a plain form. The card is emailed with its 
         <div class="nb-paycard" aria-label="{% trans 'Pay by card' %}">
             <div class="nb-paycard-head"><span class="nb-serif nb-grow">{% trans "Pay by card" %}</span><a class="nb-paycard-back" href="{% url 'store_gift_cards' %}">{% trans "Back" %}</a></div>
             <div class="muted nb-paycard-note">{% blocktrans with a=pay.amount|floatformat:2 %}${{ a }} for the gift card, charged now.{% endblocktrans %}</div>
-            <iframe class="nb-pay-inline" src="{{ pay.url }}" title="{% trans 'Card payment' %}" data-card-frame></iframe>
+            <iframe class="nb-pay-inline" src="{{ pay.url }}" title="{% trans 'Card payment' %}" allow="payment" data-card-frame></iframe>
         </div>
         {% endif %}
         <button class="nb-btn nb-btn-accent nb-btn-big nb-gift-buy" id="gift-buy"{% if pay %} hidden{% endif %} name="op" value="place" data-text="{% trans 'Buy $%s gift card' %}" data-plain="{% trans 'Buy gift card' %}"{% if not can_buy %} disabled{% endif %}>{% if amount %}{% blocktrans %}Buy ${{ amount }} gift card{% endblocktrans %}{% else %}{% trans "Buy gift card" %}{% endif %}</button>

@@ -2,10 +2,16 @@
 {% comment %}
 The card form (Square's Web Payments card fields, styled with the store theme): used in the store's "Pay by card"
 sheet (square-checkout.html) and on the customer's phone (phone_pay.html). card-form.js reads `config`: the Square
-app and location, the amount, where to send the card and what to do once paid.
+app and location, the amount, where to send the card and what to do once paid. Apple Pay and Google Pay show above
+the card fields when the device has them (`wallets`).
 {% endcomment %}
 {{ config|json_script:"card-config" }}
 <div class="pc-form">
+    <div class="pc-wallets" id="wallets" hidden>
+        <button class="pc-apple" id="wallet-apple" type="button" lang="{{ LANGUAGE_CODE|default:'en' }}" aria-label="{% trans 'Pay with Apple Pay' %}" hidden></button>
+        <div class="pc-google" id="wallet-google" hidden></div>
+        <div class="pc-or"><span>{% trans "or pay by card" %}</span></div>
+    </div>
     <div id="card-container" class="pc-card"><div class="pc-loading"><span class="pc-spin" aria-hidden="true"></span>{% trans "Loading the card form…" %}</div></div>
     <div class="pc-error" id="card-error" role="alert" hidden></div>
     <button class="pc-pay" id="card-pay" type="button" disabled>

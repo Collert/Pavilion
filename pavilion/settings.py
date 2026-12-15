@@ -30,6 +30,8 @@ SQUARE_LOCATION_ID = os.getenv('SQUARE_LOCATION_ID')
 SQUARE_WEBHOOK_SIGNATURE_KEY = os.getenv('SQUARE_WEBHOOK_SIGNATURE_KEY')
 SQUARE_APPLICATION_ID = os.getenv('SQUARE_APPLICATION_ID')
 SQUARE_APPLICATION_SECRET = os.getenv('SQUARE_APPLICATION_SECRET', '')  # Pavilion's Square app: stores connect with OAuth (admin Payments page)
+# Apple Pay's domain file, a path: only needed in the sandbox (live accounts use Square's own, payments/square.py)
+SQUARE_APPLE_PAY_FILE = os.getenv('SQUARE_APPLE_PAY_FILE', '')
 POS_APP_GITHUB_REPO = os.getenv('POS_APP_GITHUB_REPO', 'Collert/Pavilion')  # where the Pavilion POS Android app's releases are (payments/pos_app.py); empty turns updates off
 WEATHER_API_KEY = os.getenv('WEATHER_API_KEY')
 # Email goes through listmonk (misc_tools/email.py). Unset: emails are logged, not sent.

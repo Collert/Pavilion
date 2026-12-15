@@ -1,7 +1,8 @@
 """
 Payments (Settings; no mockup, laid out like the Email page): connect the store's own Square account with OAuth
 (payments/square_oauth.py), pick the location payments go to, and see what Square needs to know about Pavilion
-(its webhook address and events). Terminals are paired from each register.
+(its webhook address and events), and turn on Apple Pay for the store's domain (Google Pay needs nothing). Terminals
+are paired from each register.
 """
 import logging
 
@@ -28,6 +29,11 @@ def webhook_url(request) -> str:
     return request.build_absolute_uri(reverse("square_webhook_plain"))
 
 
+def apple_pay_domain(request) -> str:
+    """The domain this page is open on, which Apple Pay is turned on for: the store's checkout is on the same one."""
+    return request.get_host().rsplit(":", 1)[0].lower()
+
+
 def page(request) -> dict:
     connection = SquareConnection.current()
     places, problem = [], ""
@@ -52,4 +58,5 @@ def page(request) -> dict:
         "webhook_key": bool(settings.SQUARE_WEBHOOK_SIGNATURE_KEY),
         "terminals": SquareTerminal.objects.filter(register__isnull=False, status="PAIRED").select_related("register"),
         "scopes": square_oauth.SCOPES,
+        "apple_pay_domain": apple_pay_domain(request), "apple_pay_https": request.is_secure(),
     }

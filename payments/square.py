@@ -355,6 +355,59 @@ def claim_checkout(checkout_id, register, amount, order):
         return row
 
 
+# ---------- Apple Pay on the store's checkout ----------
+
+APPLE_PAY_FILE_URL = "https://app.squareup.com/digital-wallets/apple-pay/apple-developer-merchantid-domain-association"
+APPLE_PAY_FILE_KEY = "square:apple-pay-file"
+
+
+def apple_pay_domain_file() -> bytes:
+    """
+    The domain association file Apple checks before Apple Pay works on a domain. Square's own for live accounts,
+    fetched from Square and kept a day; SQUARE_APPLE_PAY_FILE (a path) replaces it, which the sandbox needs (its file
+    comes from the Square Developer Console, Apple Pay). Empty when there's none.
+    """
+    from django.core.cache import cache
+    path = getattr(settings, "SQUARE_APPLE_PAY_FILE", "")
+    if path:
+        try:
+            with open(path, "rb") as f:
+                return f.read()
+        except OSError:
+            logger.warning("SQUARE_APPLE_PAY_FILE can't be read: %s", path)
+            return b""
+    from .square_oauth import environment
+    if environment() != "production":
+        return b""
+    content = cache.get(APPLE_PAY_FILE_KEY)
+    if content is None:
+        import requests
+        try:
+            response = requests.get(APPLE_PAY_FILE_URL, timeout=10)
+            response.raise_for_status()
+            content = response.content
+        except requests.RequestException:
+            logger.warning("Fetching Square's Apple Pay domain file failed", exc_info=True)
+            return b""
+        cache.set(APPLE_PAY_FILE_KEY, content, 60 * 60 * 24)
+    return content
+
+
+def register_apple_pay(connection, domain: str) -> str:
+    """
+    Turn on Apple Pay for `domain` (a host name, no scheme or port) on the connected Square account. Square fetches the
+    domain file from it first, so it must be the address customers use, reachable over HTTPS. Keeps and returns
+    Square's answer: VERIFIED, or VERIFICATION_PENDING. Raises SquareError.
+    """
+    result = square_client.apple_pay.register_domain({"domain_name": domain})
+    if not result.is_success():
+        raise SquareError(result.errors)
+    connection.apple_pay_domain = domain
+    connection.apple_pay_status = result.body.get("status", "")
+    connection.save(update_fields=["apple_pay_domain", "apple_pay_status"])
+    return connection.apple_pay_status
+
+
 def to_cents(amount) -> int:
     """Dollars (Decimal/str/float) to integer cents, which is what Square expects."""
     return int((Decimal(str(amount)) * 100).quantize(Decimal("1")))

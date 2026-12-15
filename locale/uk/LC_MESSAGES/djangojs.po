@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pavilion\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 23:28-0700\n"
+"POT-Creation-Date: 2026-12-15 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Pavilion\n"
 "Language-Team: Ukrainian\n"
@@ -707,56 +707,57 @@ msgstr[3] "Надіслати зміну доступності · %s дня"
 msgid "Change a day to send"
 msgstr "Змініть день, щоб надіслати"
 
-#: payments/static/payments/card-form.js:13
+#: payments/static/payments/card-form.js:18
 msgid "The card was declined. Try another card."
 msgstr "Картку відхилено. Спробуйте іншу картку."
 
-#: payments/static/payments/card-form.js:14
+#: payments/static/payments/card-form.js:19
 msgid "The security code (CVV) doesn’t match."
 msgstr "Код безпеки (CVV) не збігається."
 
-#: payments/static/payments/card-form.js:15
+#: payments/static/payments/card-form.js:20
 msgid "The postal code doesn’t match the card."
 msgstr "Поштовий індекс не збігається з карткою."
 
-#: payments/static/payments/card-form.js:16
+#: payments/static/payments/card-form.js:21
 msgid "The expiry date isn’t right."
 msgstr "Неправильний термін дії."
 
-#: payments/static/payments/card-form.js:17
+#: payments/static/payments/card-form.js:22
 msgid "The card was declined: not enough funds."
 msgstr "Картку відхилено: недостатньо коштів."
 
-#: payments/static/payments/card-form.js:18
+#: payments/static/payments/card-form.js:23
 msgid "This card has expired."
 msgstr "Термін дії цієї картки минув."
 
-#: payments/static/payments/card-form.js:52
+#: payments/static/payments/card-form.js:62
 msgid "Paying…"
 msgstr "Оплата…"
 
-#: payments/static/payments/card-form.js:56
-#: payments/static/payments/card-form.js:77
-#: payments/static/payments/card-form.js:92
+#: payments/static/payments/card-form.js:66
+#: payments/static/payments/card-form.js:89
+#: payments/static/payments/card-form.js:130
 #, javascript-format
 msgid "Pay %s"
 msgstr "Сплатити %s"
 
-#: payments/static/payments/card-form.js:67
+#: payments/static/payments/card-form.js:68
+#: payments/static/payments/card-form.js:79
 msgid "The payment didn’t go through. Try again."
 msgstr "Платіж не пройшов. Спробуйте ще раз."
 
-#: payments/static/payments/card-form.js:69
+#: payments/static/payments/card-form.js:81
 msgid "Paid"
 msgstr "Сплачено"
 
-#: payments/static/payments/card-form.js:84
+#: payments/static/payments/card-form.js:122
 msgid "The card form couldn’t load. Check the connection and reload."
 msgstr ""
 "Не вдалося завантажити форму картки. Перевірте з'єднання й перезавантажте "
 "сторінку."
 
-#: payments/static/payments/card-form.js:96
+#: payments/static/payments/card-form.js:135
 msgid "The card form couldn’t load. Reload to try again."
 msgstr ""
 "Не вдалося завантажити форму картки. Перезавантажте, щоб спробувати ще раз."

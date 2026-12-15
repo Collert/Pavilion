@@ -4,6 +4,7 @@ delete (admin_portal/access.py; groups grant them, users/access.py). Pages follo
 templates, forms that POST and redirect, static/js/live-page.js to keep them current.
 """
 import datetime
+import logging
 import time
 
 from urllib.parse import quote, urlencode
@@ -75,6 +76,8 @@ from users.access import can
 from .access import admin_page, page_perms
 from .models import StoreSettings
 from .nav import rail
+
+logger = logging.getLogger(__name__)
 
 
 def page(request, template, active, context=None):
@@ -1191,7 +1194,7 @@ def _dongle_op(request, op, dongle_id, pairing, Dongle, Screen, devices_data):
     return redirect(here)
 
 
-@admin_page("payments", edit={"connect", "disconnect", "location", "renew"})
+@admin_page("payments", edit={"connect", "disconnect", "location", "renew", "apple_pay"})
 def payments(request):
     """Payments: the store's own Square account, connected with OAuth (admin_portal/payment_settings.py)."""
     from payments import square_oauth
@@ -1224,6 +1227,19 @@ def payments(request):
                 messages.success(request, _("Square access renewed."))
             except square_oauth.OAuthError as e:
                 messages.error(request, str(e))
+        elif connection and op == "apple_pay":
+            from payments import square
+            domain = payment_settings.apple_pay_domain(request)
+            try:
+                status = square.register_apple_pay(connection, domain)
+            except square.SquareError as e:
+                logger.warning("Registering %s for Apple Pay failed: %s", domain, e.args)
+                messages.error(request, _("Square couldn’t turn on Apple Pay for %(domain)s. Check that the store opens at https://%(domain)s and try again.") % {"domain": domain})
+            else:
+                if status == "VERIFIED":
+                    messages.success(request, _("Apple Pay is on for %(domain)s.") % {"domain": domain})
+                else:
+                    messages.info(request, _("Square is checking %(domain)s. Press Check again in a few minutes.") % {"domain": domain})
         return redirect("admin_payments")
     return page(request, "admin_portal/payments.html", "payments", {"x": payment_settings.page(request)})
 

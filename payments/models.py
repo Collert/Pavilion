@@ -166,6 +166,9 @@ class SquareConnection(models.Model):
     connected_at = models.DateTimeField(auto_now_add=True)
     connected_by = models.ForeignKey("auth.User", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
     refreshed_at = models.DateTimeField(null=True, blank=True)
+    # Apple Pay on the store's checkout: the domain registered with Square for this account (square.register_apple_pay)
+    apple_pay_domain = models.CharField(max_length=253, blank=True)
+    apple_pay_status = models.CharField(max_length=32, blank=True, help_text="Square's answer: VERIFIED or VERIFICATION_PENDING")
 
     def __str__(self):
         return f"{self.business_name or self.merchant_id} ({self.environment})"

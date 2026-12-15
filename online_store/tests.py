@@ -665,6 +665,28 @@ class AccountTests(MenuFixture, TestCase):
         self.client.post(url, {"name": "Sofia", "op": "place", "transaction_uuid": str(transaction.uuid)})
         self.assertEqual(Order.objects.get().payments.get(method="card").card_last4, "1111")
 
+    def test_a_wallet_pays_without_being_saved(self):
+        """Apple Pay and Google Pay can't be kept on file: "Save this card" ticked, a wallet just pays."""
+        from payments.models import Transaction
+        self.client.force_login(self.user)
+        self.add_burger()
+        url = reverse("store_cart")
+        config = self.client.get(self.client.post(url, {"name": "Sofia", "op": "place"}).context["pay"]["url"]).context["config"]
+        self.assertTrue(config["extra"]["save_card"])
+        self.assertTrue(config["wallets"])
+        paid = mock.Mock(is_success=lambda: True, body={"payment": {"id": "pay-w", "amount_money": {"currency": "CAD"},
+                                                                    "card_details": {"card": {"card_brand": "VISA", "last_4": "4242"}}}})
+        with mock.patch("payments.square.save_card") as saved, mock.patch("payments.square.square_client") as client:
+            client.payments.create_payment.return_value = paid
+            answer = self.client.post(reverse("process-web-payment"), json.dumps({"token": "wnon:apple", **config["extra"], "wallet": True}),
+                                      content_type="application/json").json()
+        self.assertEqual(answer["status"], "success")
+        saved.assert_not_called()
+        self.assertEqual(client.payments.create_payment.call_args.args[0]["source_id"], "wnon:apple")
+        self.assertFalse(client.payments.create_payment.call_args.args[0]["autocomplete"])  # held until the kitchen accepts
+        self.assertFalse(self.user.saved_cards.exists())
+        self.assertTrue(Transaction.objects.get(uuid=config["extra"]["transaction_uuid"]).successful)
+
     def test_saving_the_same_card_again_replaces_it(self):
         from online_store.account import save_customer_card
         card = {"customer": "cust-1", "id": "ccof:1", "brand": "VISA", "last4": "1111", "exp_month": 4, "exp_year": 2030}

@@ -11,6 +11,15 @@ body.pc-body.page { background: var(--pc-paper); min-height: 100dvh; }
 
 .pc-form { display: flex; flex-direction: column; gap: 12px; }
 .pc-card { min-height: 92px; }
+/* Apple Pay and Google Pay (each only where the device has it) */
+.pc-wallets { display: flex; flex-direction: column; gap: 10px; }
+.pc-wallets[hidden], .pc-apple[hidden], .pc-google[hidden] { display: none; }
+.pc-wallets.busy { opacity: .55; pointer-events: none; }
+.pc-apple { -webkit-appearance: -apple-pay-button; appearance: auto; -apple-pay-button-type: pay; -apple-pay-button-style: black;
+            display: block; width: 100%; height: 52px; border: none; border-radius: 26px; cursor: pointer; }
+.pc-google { height: 52px; border-radius: 26px; overflow: hidden; }
+.pc-or { display: flex; align-items: center; gap: 12px; margin: 4px 0 2px; color: var(--pc-soft); font-size: 13px; font-weight: 600; }
+.pc-or::before, .pc-or::after { content: ""; flex: 1; border-top: 1px solid var(--pc-line); }
 .pc-loading { display: flex; align-items: center; gap: 10px; height: 92px; justify-content: center; color: var(--pc-soft); font-size: 14px; font-weight: 600; border-radius: 14px; background: var(--pc-card); }
 .pc-error { margin: 0; padding: 12px 14px; border-radius: 14px; background: #FBE9E5; color: #8E2914; font-size: 14px; font-weight: 600; line-height: 1.4; }
 .pc-error[hidden] { display: none; }

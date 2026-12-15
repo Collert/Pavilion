@@ -25,7 +25,7 @@ from pavilion.i18n import javascript_catalog
 
 from admin_portal import views as admin_views  # noqa: E402
 from pos_server import views as pos_views  # noqa: E402
-from payments import pos_app  # noqa: E402
+from payments import pos_app, views as payment_views  # noqa: E402
 
 # No language prefixes: the language is the cookie the pickers set (i18n/), else the browser's (LocaleMiddleware).
 urlpatterns = [
@@ -35,6 +35,8 @@ urlpatterns = [
     # Square needs fixed addresses: the OAuth redirect URL and the webhook
     path('square/oauth/callback', admin_views.square_oauth_callback, name='square_oauth_callback'),
     path('square/webhook', pos_views.square_webhook, name='square_webhook_plain'),
+    # Apple reads this before Apple Pay works on the store's checkout (payments/views.py)
+    path('.well-known/apple-developer-merchantid-domain-association', payment_views.apple_pay_domain_file, name='apple_pay_domain_file'),
     path('push/', include("push.urls")),  # listmonk's messenger posts here (push/listmonk.py)
     # The translations for gettext() in our scripts. The language is in the address so browsers can keep each one for
     # a day instead of fetching it again on every page.

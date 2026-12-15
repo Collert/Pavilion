@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <nav>
                 <button class="icon back-button"><span class="material-symbols-outlined">arrow_back</span></button>
             </nav>
-            <iframe style="height: 50vh;border-radius: 10px;" frameborder="0"></iframe>
+            <iframe style="height: 50vh;border-radius: 10px;" frameborder="0" allow="payment"></iframe>
         </div>
     `
 

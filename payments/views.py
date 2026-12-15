@@ -19,7 +19,8 @@ logger = logging.getLogger(__name__)
 # Create your views here.
 
 def card_page_context(request, amount, pay_url, extra=None, mode="sheet") -> dict:
-    """What the card form pages need: the store theme's look, and the card form's config (payments/_card_form.html)."""
+    """What the card form pages need: the store theme's look, and the card form's config (payments/_card_form.html).
+    `amount` is shown and given to Apple Pay and Google Pay's sheets; what's charged is always fixed on the server."""
     from online_store import themes
     from .square_oauth import environment
     cur = themes.current(request)
@@ -27,7 +28,7 @@ def card_page_context(request, amount, pay_url, extra=None, mode="sheet") -> dic
         # css_vars checks every value against its param (online_store/themes.py), so it's safe in a style tag
         "fonts": cur.theme.fonts, "css_vars": mark_safe(themes.css_vars(cur.theme, cur.values)), "store_name": cur.store["name"],
         "config": {"appId": settings.SQUARE_APPLICATION_ID, "locationId": square.location_id(), "sandbox": environment() == "sandbox",
-                   "amountText": f"${amount:,.2f}", "payUrl": pay_url, "extra": extra or {}, "mode": mode, "store": cur.store["name"]},
+                   "amountText": f"${amount:,.2f}", "amount": f"{amount:.2f}", "wallets": True, "payUrl": pay_url, "extra": extra or {}, "mode": mode, "store": cur.store["name"]},
     }
 
 
@@ -119,7 +120,9 @@ def process_web_payment(request):
                 return JsonResponse({'status': 'error', 'errors': ['Unknown transaction']}, status=404)
             if transaction.successful:
                 return JsonResponse({'status': 'error', 'errors': ['This transaction is already paid']}, status=409)
-            if data.get("save_card") in (True, "true") and request.user.is_authenticated:
+            # Apple Pay and Google Pay can't be kept on file: a wallet pays once even with "Save this card" ticked
+            wallet = data.get("wallet") in (True, "true")
+            if data.get("save_card") in (True, "true") and request.user.is_authenticated and not wallet:
                 try:
                     _save_and_charge(request.user, token, transaction, autocomplete=not confirmation_needed)
                 except square.SquareError as e:
@@ -141,6 +144,18 @@ def process_web_payment(request):
 
     return JsonResponse({'status': 'method not allowed'}, status=405)
 
+
+
+def apple_pay_domain_file(request):
+    """
+    /.well-known/apple-developer-merchantid-domain-association: the file Apple reads to check that this domain may
+    take Apple Pay through Square (square.apple_pay_domain_file). 404 until there is one.
+    """
+    from django.http import Http404, HttpResponse
+    content = square.apple_pay_domain_file()
+    if not content:
+        raise Http404("No Apple Pay domain file")
+    return HttpResponse(content, content_type="text/plain")
 
 
 def square_customer(user, key=None) -> str:

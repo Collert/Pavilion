@@ -364,6 +364,17 @@ that opens the order in the menu's place; paying keeps it open, and a finished o
    register's amount once (the checkout id is Square's idempotency key) and publishes `checkout`. Cancel closes the link;
    links last 15 minutes. The card form (`_card_form.html`, `card-form.js`, `card-form.css`) also replaced the old
    "Pay by card" page in the store's sheet; Square's script follows `SQUARE_ENVIRONMENT`, not DEBUG.
+   **Apple Pay and Google Pay** (December 2026) show above the card fields wherever the card form is (the store's
+   sheet, gift cards, the phone page), each only where Square says the device can use it: Square's `applePay`/
+   `googlePay` give a token like the card's, sent to the same address with `wallet: true` for the amount the server
+   fixed (`config.amount`). A wallet can't be kept on file, so `process-web-payment` just charges it even with "Save
+   this card" ticked; catering's `save-card` stays card-only. The checkout frames have `allow="payment"`. Google Pay
+   needs no setup. Apple Pay needs the domain verified: Pavilion serves `/.well-known/apple-developer-merchantid-
+   domain-association` (`square.apple_pay_domain_file`: Square's own file, fetched and cached a day, for live
+   accounts; `SQUARE_APPLE_PAY_FILE`, a path, replaces it, which the sandbox needs), and the admin's Payments page
+   turns it on for the domain it's open on (`square.register_apple_pay`, Square's RegisterDomain with the
+   store's token; `SquareConnection.apple_pay_domain/apple_pay_status`, VERIFIED or VERIFICATION_PENDING: press
+   Check again). Only over HTTPS.
    `pair-terminal` (superuser) lists every Terminal and its register. Before this, one "active"
    Terminal took every register's payments and the checkout lived under two global cache keys.
 7. **Tap to Pay** (December 2026): in the Pavilion POS Android app, the phone itself takes the card (§6.2.1).
@@ -1689,7 +1700,8 @@ Committed. The DB was reset on 2026-10-13; every app starts at `0001_initial` (t
 
 1. **Rotate the Square, SendGrid, Google, VAPID and RustFS keys.** The old dev server served the whole project folder
    (including `.env`) and was exposed through ngrok. The old hard-coded `SECRET_KEY` is in git history; never reuse it.
-2. Re-test against real services: Square Web Payments popup (authorize → capture on approval, void on reject), Square
+2. Re-test against real services: Square Web Payments popup (authorize → capture on approval, void on reject), Apple
+   Pay and Google Pay on real phones (and Apple Pay's domain verification), Square
    Terminal pairing and checkout, listmonk gift card email, web push to couriers. All are covered by mocked tests only.
 3. Run the stack once with Docker + Redis (`docker compose up`) to check multi-worker live updates; locally only the
    in-process broker and a fakeredis test were exercised.

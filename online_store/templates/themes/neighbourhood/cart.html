@@ -209,7 +209,7 @@ order, or first opens Square's card form for what gift cards don't cover (checko
         <div class="nb-paycard" aria-label="{% trans 'Pay by card' %}">
             <div class="nb-paycard-head"><span class="nb-serif nb-grow">{% trans "Pay by card" %}</span><a class="nb-paycard-back" href="{% url 'store_cart' %}">{% trans "Back to the order" %}</a></div>
             <div class="muted nb-paycard-note">{% blocktrans with a=pay.amount|floatformat:2 %}${{ a }}, held on your card until the kitchen accepts the order.{% endblocktrans %}</div>
-            <iframe class="nb-pay-inline" src="{{ pay.url }}" title="{% trans 'Card payment' %}" data-card-frame></iframe>
+            <iframe class="nb-pay-inline" src="{{ pay.url }}" title="{% trans 'Card payment' %}" allow="payment" data-card-frame></iframe>
             <button hidden name="op" value="place" tabindex="-1"></button>{# checkout.js places the order through it once the card is paid #}
         </div>
         {% else %}

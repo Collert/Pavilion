@@ -261,6 +261,46 @@ class SquareOAuthTests(TestCase):
         self.assertFalse(refused.get("Location", "").startswith("https://connect."))
         self.assertNotEqual(self.client.get(reverse("square_oauth_callback"), {"code": "c", "state": "s"})["Location"], reverse("admin_payments"))
 
+    def test_turning_on_apple_pay(self):
+        from payments.models import SquareConnection
+        self.connect()
+        page = self.client.get(reverse("admin_payments"), secure=True)
+        self.assertContains(page, "Turn on Apple Pay for testserver")
+        seller = mock.Mock()
+        seller.apple_pay.register_domain.return_value = ok({"status": "VERIFICATION_PENDING"})
+        with mock.patch("payments.square_oauth.seller_client", return_value=seller):
+            self.client.post(reverse("admin_payments"), {"op": "apple_pay"}, secure=True)
+        seller.apple_pay.register_domain.assert_called_once_with({"domain_name": "testserver"})
+        connection = SquareConnection.current()
+        self.assertEqual((connection.apple_pay_domain, connection.apple_pay_status), ("testserver", "VERIFICATION_PENDING"))
+        self.assertContains(self.client.get(reverse("admin_payments"), secure=True), "Check again")
+        seller.apple_pay.register_domain.return_value = ok({"status": "VERIFIED"})
+        with mock.patch("payments.square_oauth.seller_client", return_value=seller):
+            self.client.post(reverse("admin_payments"), {"op": "apple_pay"}, secure=True)
+        page = self.client.get(reverse("admin_payments"), secure=True)
+        self.assertContains(page, "On for testserver")
+        self.assertNotContains(page, 'value="apple_pay"')
+
+    def test_apple_pay_needs_https_and_someone_who_can_edit(self):
+        self.connect()
+        self.assertContains(self.client.get(reverse("admin_payments")), "Apple Pay only works over HTTPS")
+        viewer = crew(User.objects.create_user("viewer", password="x", is_staff=True), "app.admin", "admin.payments.view")
+        self.client.force_login(viewer)
+        seller = mock.Mock()
+        with mock.patch("payments.square_oauth.seller_client", return_value=seller):
+            self.client.post(reverse("admin_payments"), {"op": "apple_pay"}, secure=True)
+        seller.apple_pay.register_domain.assert_not_called()
+
+    def test_a_refused_domain_says_so(self):
+        from payments.models import SquareConnection
+        self.connect()
+        seller = mock.Mock()
+        seller.apple_pay.register_domain.return_value = mock.Mock(is_success=lambda: False, errors=[{"code": "BAD_REQUEST"}])
+        with mock.patch("payments.square_oauth.seller_client", return_value=seller):
+            page = self.client.post(reverse("admin_payments"), {"op": "apple_pay"}, secure=True, follow=True)
+        self.assertContains(page, "Square couldn’t turn on Apple Pay for testserver")
+        self.assertEqual(SquareConnection.current().apple_pay_status, "")
+
     @override_settings(SQUARE_APPLICATION_SECRET="")
     def test_the_page_says_when_the_app_isnt_set_up(self):
         self.assertContains(self.client.get(reverse("admin_payments")), "SQUARE_APPLICATION_SECRET")
@@ -448,6 +488,8 @@ class PhonePaymentTests(RegistersAndTerminals):
         self.assertContains(page, "sandbox.web.squarecdn.com")
         self.assertNotContains(page, "UrkVan")
         self.assertNotContains(page, "&#x27;")  # the theme's font names arrive as written, not HTML-escaped
+        self.assertEqual((config["amount"], config["wallets"]), ("12.50", True))  # Apple Pay and Google Pay's sheets
+        self.assertContains(page, 'id="wallet-apple"')
 
 
 def square_payment(payment_id, checkout_id, cents=300, status="COMPLETED", currency="CAD", location="L1"):
@@ -627,3 +669,48 @@ class PosAppTests(RegistersAndTerminals):
         cache.delete(pos_app.VERSION_CACHE)
         get.side_effect = pos_app.requests.ConnectionError()
         self.assertEqual(self.client.get(reverse("pos_app_version")).json(), {"app": "pavilion-pos", "versionCode": 0})
+
+
+class ApplePayDomainFileTests(TestCase):
+    """/.well-known/apple-developer-merchantid-domain-association: what Apple reads before Apple Pay works on the domain."""
+
+    def setUp(self):
+        from django.core.cache import cache
+        cache.delete(square.APPLE_PAY_FILE_KEY)
+
+    def url(self):
+        return "/.well-known/apple-developer-merchantid-domain-association"
+
+    @override_settings(SQUARE_ENVIRONMENT="sandbox", SQUARE_APPLE_PAY_FILE="")
+    def test_none_in_the_sandbox_without_a_file(self):
+        with mock.patch("requests.get") as fetched:
+            self.assertEqual(self.client.get(self.url()).status_code, 404)
+        fetched.assert_not_called()
+
+    def test_the_sandbox_file_from_the_setting(self):
+        import tempfile
+        with tempfile.NamedTemporaryFile("wb", suffix=".txt", delete=False) as f:
+            f.write(b"sandbox-association")
+        with override_settings(SQUARE_ENVIRONMENT="sandbox", SQUARE_APPLE_PAY_FILE=f.name):
+            answer = self.client.get(self.url())
+        self.assertEqual((answer.status_code, answer.content), (200, b"sandbox-association"))
+
+    @override_settings(SQUARE_ENVIRONMENT="production", SQUARE_APPLE_PAY_FILE="")
+    def test_live_uses_squares_file_and_keeps_it(self):
+        fetched = mock.Mock(content=b"square-association", raise_for_status=lambda: None)
+        with mock.patch("requests.get", return_value=fetched) as get:
+            self.assertEqual(self.client.get(self.url()).content, b"square-association")
+            self.assertEqual(self.client.get(self.url()).content, b"square-association")
+        get.assert_called_once()
+        self.assertEqual(get.call_args.args[0], square.APPLE_PAY_FILE_URL)
+
+    @override_settings(SQUARE_ENVIRONMENT="production", SQUARE_APPLE_PAY_FILE="")
+    def test_square_unreachable_is_a_404(self):
+        import requests
+        with mock.patch("requests.get", side_effect=requests.ConnectionError):
+            self.assertEqual(self.client.get(self.url()).status_code, 404)
+
+    @override_settings(SQUARE_ENVIRONMENT="sandbox", SQUARE_APPLE_PAY_FILE="")
+    def test_first_time_setup_doesnt_redirect_it(self):
+        with override_settings(SETUP_REDIRECT=True):
+            self.assertEqual(self.client.get(self.url()).status_code, 404)  # not a redirect to /users/setup

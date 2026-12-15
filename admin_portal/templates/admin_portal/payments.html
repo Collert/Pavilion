@@ -58,6 +58,25 @@ Square account, connected with OAuth, the location payments go to, and what to s
         {% endif %}
     </section>
 
+    {% if x.connection %}
+    <section class="card tm-card pm-card" aria-label="{% trans 'Apple Pay and Google Pay' %}">
+        <h2 class="disp tm-h2">{% trans "Apple Pay and Google Pay" %}</h2>
+        <div class="small muted strong">{% trans "Customers paying online, or on their phone at the counter, can pay with them as well as a card. Google Pay needs nothing; Apple Pay needs the store’s domain turned on." %}</div>
+        <div class="em-facts">
+            <div><span>{% trans "Google Pay" %}</span><span>{% trans "On" %}</span></div>
+            <div><span>{% trans "Apple Pay" %}</span><span class="ellipsis">{% if x.connection.apple_pay_status == "VERIFIED" %}{% blocktrans with domain=x.connection.apple_pay_domain %}On for {{ domain }}{% endblocktrans %}{% elif x.connection.apple_pay_status %}{% blocktrans with domain=x.connection.apple_pay_domain %}Square is checking {{ domain }}{% endblocktrans %}{% else %}{% trans "Off" %}{% endif %}</span></div>
+        </div>
+        {% if x.connection.apple_pay_domain and x.connection.apple_pay_domain != x.apple_pay_domain %}<div class="em-hint">{% blocktrans with domain=x.apple_pay_domain %}This page is open on {{ domain }}. Turn Apple Pay on from the address customers use.{% endblocktrans %}</div>{% endif %}
+        {% if not x.apple_pay_https %}<div class="em-hint bad">{% trans "Apple Pay only works over HTTPS: open this page at the store’s https:// address to turn it on." %}</div>
+        {% elif x.connection.apple_pay_status != "VERIFIED" or x.connection.apple_pay_domain != x.apple_pay_domain %}
+        <form method="post" class="em-btns">{% csrf_token %}
+            <button class="em-soft" name="op" value="apple_pay">{% if x.connection.apple_pay_status and x.connection.apple_pay_status != "VERIFIED" and x.connection.apple_pay_domain == x.apple_pay_domain %}{% trans "Check again" %}{% else %}{% blocktrans with domain=x.apple_pay_domain %}Turn on Apple Pay for {{ domain }}{% endblocktrans %}{% endif %}</button>
+        </form>
+        {% if x.environment == "sandbox" %}<div class="em-hint">{% trans "Sandbox: put the domain file from the Square Developer Console (Apple Pay) in SQUARE_APPLE_PAY_FILE first." %}</div>{% endif %}
+        {% endif %}
+    </section>
+    {% endif %}
+
     <section class="card tm-card pm-card" aria-label="{% trans 'Set up in Square' %}">
         <h2 class="disp tm-h2">{% trans "Set up in Square" %}</h2>
         <div class="small muted strong">{% trans "In the Square Developer Dashboard, for Pavilion’s app. Usually done once by whoever runs the server." %}</div>

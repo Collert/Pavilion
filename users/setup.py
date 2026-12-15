@@ -23,7 +23,7 @@ CODE_KEY = "setup:code"
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # no 0/O or 1/I to misread
 # Switchboard's manifest and API are read by a server, which needs JSON, never a redirect to a page
 EXEMPT = ("/static/", "/media/", "/events/", "/i18n/", "/jsi18n/", "/square/", "/favicon", "/switchboard/v1", "/.well-known/switchboard",
-          "/post-office/v1", "/.well-known/post-office")
+          "/post-office/v1", "/.well-known/post-office", "/.well-known/apple-developer-merchantid-domain-association")
 
 
 def needed() -> bool:
