@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pavilion\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 18:42-0700\n"
+"POT-Creation-Date: 2026-12-14 23:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Pavilion\n"
 "Language-Team: Ukrainian\n"
@@ -1393,7 +1393,6 @@ msgstr ""
 "розробника. Вимкніть їх у налаштуваннях телефона."
 
 #: pos_server/static/pos_server/pay-providers.js:81
-#| msgid "Square reported a problem on the phone."
 msgid "Square won't take taps on a rooted phone."
 msgstr "Square не приймає оплату дотиком на телефоні з root-доступом."
 

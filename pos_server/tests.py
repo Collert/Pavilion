@@ -11,7 +11,7 @@ from decimal import Decimal
 from unittest import mock
 
 from django.contrib.auth.models import User
-from django.test import TestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -1573,3 +1573,19 @@ class EstimateTests(TestCase):
         estimates.forget()
         self.assertEqual((estimates.prep_minutes(), estimates.drive_minutes()), (10.5, 14))
         self.assertEqual((storefront.pickup_minutes(), storefront.drive_minutes(), storefront.delivery_minutes()), (10, 15, 25))
+
+
+class MakemessagesTests(SimpleTestCase):
+    def test_it_skips_virtualenvs_and_vendored_scripts(self):
+        from django.core.management.commands import makemessages as django_makemessages
+        from pos_server.management.commands.makemessages import Command
+
+        seen = {}
+
+        def fake_handle(command, *args, **options):
+            seen.update(options, xgettext=command.xgettext_options)
+
+        with mock.patch.object(django_makemessages.Command, "handle", fake_handle):
+            Command().handle(domain="djangojs", ignore_patterns=["media"])
+        self.assertEqual(seen["ignore_patterns"], ["media", "venv", "node_modules", "static/vendor"])
+        self.assertIn("--keyword=t", seen["xgettext"])

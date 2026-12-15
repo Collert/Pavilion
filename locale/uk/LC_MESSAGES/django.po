@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) 2025
 # ANDREW DZOBKO MYTYBER@GMAIL.COM, 2025.
-# 
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Pavilion\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:24-0700\n"
+"POT-Creation-Date: 2026-12-14 23:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Pavilion\n"
 "Language-Team: Ukrainian\n"
@@ -409,7 +409,7 @@ msgstr "Місто й поштовий індекс"
 #: admin_portal/templates/admin_portal/staff.html:183
 #: admin_portal/templates/admin_portal/store_info.html:36
 #: online_store/templates/online_store/account/profile.html:27
-#: online_store/templates/online_store/account/profile.html:45
+#: online_store/templates/online_store/account/profile.html:47
 #: online_store/templates/themes/neighbourhood/cart.html:78
 #: online_store/templates/themes/neighbourhood/catering.html:116
 #: online_store/templates/themes/neighbourhood/login.html:47
@@ -1254,6 +1254,7 @@ msgstr ""
 #: admin_portal/catering.py:614 admin_portal/services.py:30
 #: admin_portal/templates/admin_portal/discounts.html:87 catering/models.py:30
 #: online_store/templates/themes/neighbourhood/_footer.html:15
+#: post_office/campaigns.py:32
 msgid "Hours"
 msgstr "Години"
 
@@ -1313,6 +1314,8 @@ msgstr "Нд"
 #: misc_tools/templates/emails/listmonk/event_content.html:27
 #: online_store/account.py:158
 #: online_store/templates/themes/neighbourhood/cart.html:94
+#: post_office/campaigns.py:36 post_office/campaigns.py:38
+#: post_office/campaigns.py:117
 msgid "Pickup"
 msgstr "Самовивіз"
 
@@ -1329,7 +1332,7 @@ msgstr "Вони забирають його із закладу."
 #: misc_tools/templates/emails/listmonk/event_content.html:27
 #: online_store/account.py:158
 #: online_store/templates/themes/neighbourhood/cart.html:98
-#: pos_server/pricing.py:889
+#: pos_server/pricing.py:889 post_office/campaigns.py:117
 msgid "Delivery"
 msgstr "Доставка"
 
@@ -2666,6 +2669,7 @@ msgid "Give every address a street, or remove it."
 msgstr "Вкажіть вулицю для кожної адреси або видаліть її."
 
 #: admin_portal/customers.py:180
+#: admin_portal/templates/admin_portal/email.html:33
 msgid "Address"
 msgstr "Адреса"
 
@@ -3081,7 +3085,7 @@ msgstr "%(n)d хв"
 msgid "Average wait"
 msgstr "Середнє очікування"
 
-#: admin_portal/dashboard.py:277 admin_portal/email_settings.py:233
+#: admin_portal/dashboard.py:277 admin_portal/email_settings.py:240
 #: deliveries/signals.py:40 deliveries/templates/deliveries/current.html:43
 #: deliveries/views.py:48 misc_tools/emails.py:81
 #: online_store/storefront.py:328 online_store/storefront.py:398
@@ -3676,7 +3680,7 @@ msgstr "Економія %(amount)s %(when)s."
 msgid "Sold out"
 msgstr "Розпродано"
 
-#: admin_portal/dishes.py:36 admin_portal/templates/admin_portal/email.html:103
+#: admin_portal/dishes.py:36 admin_portal/templates/admin_portal/email.html:165
 msgid "Always on"
 msgstr "Завжди ввімкнено"
 
@@ -4096,11 +4100,11 @@ msgstr[1] "За такого темпу запасу вистачить приб
 msgstr[2] "За такого темпу запасу вистачить приблизно на %(n)d днів."
 msgstr[3] "За такого темпу запасу вистачить приблизно на %(n)d дня."
 
-#: admin_portal/email_settings.py:111
+#: admin_portal/email_settings.py:112
 msgid "Fill in the address, the API user and its key."
 msgstr "Заповніть адресу, користувача API та його ключ."
 
-#: admin_portal/email_settings.py:124
+#: admin_portal/email_settings.py:125
 #, python-format
 msgid ""
 "Connected to listmonk. %(n)d templates found. Adding everyone’s accounts to "
@@ -4109,87 +4113,87 @@ msgstr ""
 "Підключено до listmonk. Знайдено шаблонів: %(n)d. Зараз додаємо всі акаунти "
 "до listmonk."
 
-#: admin_portal/email_settings.py:129
+#: admin_portal/email_settings.py:130
 msgid "Disconnected. Email stops until you connect again."
 msgstr "Відключено. Листи не надсилатимуться, доки ви не підключитеся знову."
 
-#: admin_portal/email_settings.py:133
+#: admin_portal/email_settings.py:134
 msgid "Templates and lists reloaded from listmonk."
 msgstr "Шаблони та списки знову завантажено з listmonk."
 
-#: admin_portal/email_settings.py:141
+#: admin_portal/email_settings.py:142
 #, python-format
 msgid ""
 "Pavilion’s templates are in listmonk: %(made)d added, %(kept)d already there."
 msgstr "Шаблони Pavilion у listmonk: додано %(made)d, уже були %(kept)d."
 
-#: admin_portal/email_settings.py:150
+#: admin_portal/email_settings.py:151
 #, python-format
 msgid "%(email)s is back to Pavilion’s template."
 msgstr "Для «%(email)s» знову шаблон Pavilion."
 
-#: admin_portal/email_settings.py:155
+#: admin_portal/email_settings.py:156
 msgid "Your account has no email address to send the test to."
 msgstr "У вашому акаунті немає адреси ел. пошти, щоб надіслати тестовий лист."
 
-#: admin_portal/email_settings.py:160
+#: admin_portal/email_settings.py:161
 #, python-format
 msgid "Test email sent to %(email)s."
 msgstr "Тестовий лист надіслано на %(email)s."
 
-#: admin_portal/email_settings.py:163
+#: admin_portal/email_settings.py:164
 msgid "Updating everyone in listmonk. This page shows when it’s done."
 msgstr "Оновлюємо всіх у listmonk. Ця сторінка покаже, коли буде готово."
 
-#: admin_portal/email_settings.py:193
+#: admin_portal/email_settings.py:196
 msgid "All languages"
 msgstr "Усі мови"
 
-#: admin_portal/email_settings.py:199
+#: admin_portal/email_settings.py:203
 #, python-format
 msgid "%(on)d of %(n)d on"
 msgstr "Увімкнено %(on)d з %(n)d"
 
-#: admin_portal/email_settings.py:213
+#: admin_portal/email_settings.py:218
 #, python-format
 msgid "#%(id)s (missing in listmonk)"
 msgstr "#%(id)s (немає в listmonk)"
 
-#: admin_portal/email_settings.py:229
+#: admin_portal/email_settings.py:236
 msgid "Server"
 msgstr "Сервер"
 
-#: admin_portal/email_settings.py:229
-#: admin_portal/templates/admin_portal/email.html:43
+#: admin_portal/email_settings.py:236
+#: admin_portal/templates/admin_portal/email.html:99
 msgid "API user"
 msgstr "Користувач API"
 
-#: admin_portal/email_settings.py:230
+#: admin_portal/email_settings.py:237
 msgid "Sends as"
 msgstr "Відправник"
 
-#: admin_portal/email_settings.py:230
+#: admin_portal/email_settings.py:237
 msgid "listmonk’s default"
 msgstr "за замовчуванням у listmonk"
 
-#: admin_portal/email_settings.py:230
+#: admin_portal/email_settings.py:237
 msgid "Templates"
 msgstr "Шаблони"
 
-#: admin_portal/email_settings.py:230
+#: admin_portal/email_settings.py:237
 #, python-format
 msgid "%(tx)d transactional, %(c)d campaign"
 msgstr "%(tx)d транзакційних, %(c)d для розсилок"
 
-#: admin_portal/email_settings.py:233
+#: admin_portal/email_settings.py:240
 msgid "Order receipts"
 msgstr "Чеки замовлень"
 
-#: admin_portal/email_settings.py:233
+#: admin_portal/email_settings.py:240
 msgid "Catering updates"
 msgstr "Новини кейтерингу"
 
-#: admin_portal/email_settings.py:233 admin_portal/nav.py:54
+#: admin_portal/email_settings.py:240 admin_portal/nav.py:54
 #: admin_portal/templates/admin_portal/giftcards.html:8
 #: admin_portal/templates/admin_portal/giftcards.html:21
 #: admin_portal/templates/admin_portal/giftcards.html:31
@@ -4205,17 +4209,19 @@ msgstr "Новини кейтерингу"
 msgid "Gift cards"
 msgstr "Подарункові картки"
 
-#: admin_portal/email_settings.py:233
+#: admin_portal/email_settings.py:240
 msgid "Password resets"
 msgstr "Скидання пароля"
 
-#: admin_portal/email_settings.py:233
+#: admin_portal/email_settings.py:240
 msgid "Schedules"
 msgstr "Розклади"
 
 #: admin_portal/events.py:21 admin_portal/hours.py:296
 #: admin_portal/templates/admin_portal/condiment.html:166
 #: misc_tools/templates/emails/listmonk/event_content.html:27
+#: post_office/campaigns.py:36 post_office/campaigns.py:38
+#: post_office/campaigns.py:117
 msgid "Dine-in"
 msgstr "У закладі"
 
@@ -6207,7 +6213,7 @@ msgstr "Меню без назви"
 msgid "store name"
 msgstr "назва закладу"
 
-#: admin_portal/models.py:59 admin_portal/models.py:60
+#: admin_portal/models.py:65 admin_portal/models.py:66
 msgid "store settings"
 msgstr "налаштування закладу"
 
@@ -6631,7 +6637,7 @@ msgstr "Чайові"
 
 #: admin_portal/orders.py:190 admin_portal/orders.py:329
 #: online_store/pages.py:504 online_store/storefront.py:411
-#: online_store/templates/online_store/account/profile.html:101
+#: online_store/templates/online_store/account/profile.html:103
 #, python-format
 msgid "Gift card •• %(last4)s"
 msgstr "Подарункова картка •• %(last4)s"
@@ -6960,7 +6966,7 @@ msgid "Sandbox (test payments)"
 msgstr "Пісочниця (тестові платежі)"
 
 #: admin_portal/payment_settings.py:44
-#: admin_portal/templates/admin_portal/email.html:21
+#: admin_portal/templates/admin_portal/email.html:34
 #: admin_portal/templates/admin_portal/switchboard.html:47
 #: admin_portal/templates/admin_portal/switchboard.html:50
 msgid "Connected"
@@ -7964,7 +7970,7 @@ msgstr "Папір"
 msgid "Empty slot"
 msgstr "Порожній слот"
 
-#: admin_portal/screens.py:229 admin_portal/views.py:2054
+#: admin_portal/screens.py:229 admin_portal/views.py:2152
 msgid "Use a PNG, JPEG, WebP, GIF or SVG image under 8 MB."
 msgstr "Використайте зображення PNG, JPEG, WebP, GIF або SVG до 8 МБ."
 
@@ -8750,7 +8756,7 @@ msgstr "Ніхто не почав цю зміну."
 msgid "Shifts over 5 hours usually need a 30 minute meal break."
 msgstr "Змінам понад 5 годин зазвичай потрібна 30-хвилинна перерва на їжу."
 
-#: admin_portal/shifts.py:365 admin_portal/views.py:1698
+#: admin_portal/shifts.py:365 admin_portal/views.py:1796
 msgid "The shift ends before it starts."
 msgstr "Зміна закінчується раніше, ніж починається."
 
@@ -9352,7 +9358,7 @@ msgstr "Не більше %(cap)s на замовлення."
 msgid "Takes %(amount)s off this order."
 msgstr "Знімає %(amount)s з цього замовлення."
 
-#: admin_portal/staffcards.py:384 online_store/account.py:378
+#: admin_portal/staffcards.py:384 online_store/account.py:420
 msgid "One-time balance"
 msgstr "Одноразовий баланс"
 
@@ -9843,7 +9849,7 @@ msgstr "Завантажити"
 #: online_store/templates/online_store/account/_address_form.html:15
 #: online_store/templates/online_store/account/notifications.html:30
 #: online_store/templates/online_store/account/profile.html:20
-#: online_store/templates/online_store/account/profile.html:74
+#: online_store/templates/online_store/account/profile.html:76
 #: online_store/templates/themes/neighbourhood/cart.html:48
 #: online_store/templates/themes/neighbourhood/cart.html:194
 #: online_store/templates/themes/neighbourhood/cart.html:195
@@ -9951,6 +9957,7 @@ msgstr ""
 #: pos_server/templates/pos_server/register.html:427
 #: pos_server/templates/pos_server/register.html:492
 #: pos_server/templates/pos_server/register.html:512
+#: post_office/templates/post_office/authorize.html:37
 #: switchboard/templates/switchboard/authorize.html:33
 msgid "Cancel"
 msgstr "Скасувати"
@@ -10035,7 +10042,7 @@ msgstr "Нотатки"
 #: admin_portal/templates/admin_portal/audio.html:80
 #: admin_portal/templates/admin_portal/coupons.html:75
 #: admin_portal/templates/admin_portal/discounts.html:114
-#: admin_portal/templates/admin_portal/email.html:47
+#: admin_portal/templates/admin_portal/email.html:103
 #: admin_portal/templates/admin_portal/giftcards.html:124
 #: admin_portal/templates/admin_portal/staff.html:183
 #: admin_portal/templates/admin_portal/store_info.html:48
@@ -10783,6 +10790,7 @@ msgstr "Назва на кухонних чеках"
 #: admin_portal/templates/admin_portal/combo.html:60
 #: admin_portal/templates/admin_portal/groups.html:51
 #: admin_portal/templates/admin_portal/roles.html:49
+#: post_office/campaigns.py:33
 msgid "Description"
 msgstr "Опис"
 
@@ -10862,7 +10870,7 @@ msgstr "Прибрати вибір"
 #: admin_portal/templates/admin_portal/customers.html:111
 #: admin_portal/templates/admin_portal/customers.html:132
 #: admin_portal/templates/admin_portal/languages.html:46
-#: online_store/templates/online_store/account/profile.html:73
+#: online_store/templates/online_store/account/profile.html:75
 #: online_store/templates/themes/neighbourhood/cart.html:182
 msgid "Default"
 msgstr "Типово"
@@ -11200,6 +11208,7 @@ msgstr "Примітка для касира, напр. Готується на 
 #: admin_portal/templates/admin_portal/shifts.html:150
 #: online_store/templates/online_store/account/shifts.html:90
 #: pos_server/templates/pos_server/register.html:312
+#: post_office/campaigns.py:45
 msgid "Note"
 msgstr "Примітка"
 
@@ -11957,7 +11966,7 @@ msgid "Address label"
 msgstr "Мітка адреси"
 
 #: admin_portal/templates/admin_portal/customers.html:132
-#: online_store/templates/online_store/account/profile.html:73
+#: online_store/templates/online_store/account/profile.html:75
 msgid "Make default"
 msgstr "Зробити типовою"
 
@@ -12106,7 +12115,7 @@ msgstr "Що показує"
 #: admin_portal/templates/admin_portal/pars.html:40
 #: admin_portal/templates/admin_portal/screen.html:139
 #: admin_portal/templates/admin_portal/screens.html:56
-#: online_store/templates/online_store/account/profile.html:42
+#: online_store/templates/online_store/account/profile.html:44
 #: pos_server/templates/pos_server/pair_pos.html:22
 #: users/templates/users/setup.html:43
 msgid "Name"
@@ -12793,7 +12802,7 @@ msgid "New dish"
 msgstr "Нова страва"
 
 #: admin_portal/templates/admin_portal/dishes.html:27
-#: admin_portal/templates/admin_portal/email.html:46
+#: admin_portal/templates/admin_portal/email.html:102
 #: admin_portal/templates/admin_portal/languages.html:36
 #: admin_portal/templates/admin_portal/recipes.html:25
 msgid "Show"
@@ -12957,6 +12966,14 @@ msgid "Nothing matches"
 msgstr "Нічого не знайдено"
 
 #: admin_portal/templates/admin_portal/email.html:21
+msgid "Sending through Post Office"
+msgstr "Надсилає Post Office"
+
+#: admin_portal/templates/admin_portal/email.html:21
+msgid "Sending through listmonk"
+msgstr "Надсилає listmonk"
+
+#: admin_portal/templates/admin_portal/email.html:21
 #: admin_portal/templates/admin_portal/notifications.html:44
 msgid "Can’t reach listmonk"
 msgstr "Не вдається з'єднатися з listmonk"
@@ -12967,72 +12984,231 @@ msgstr "Не вдається з'єднатися з listmonk"
 msgid "Not connected"
 msgstr "Не під'єднано"
 
+#: admin_portal/templates/admin_portal/email.html:27
 #: admin_portal/templates/admin_portal/email.html:29
-msgid "Pavilion sends email through your own listmonk."
-msgstr "Pavilion надсилає листи через ваш власний listmonk."
+#: admin_portal/templates/admin_portal/email.html:40
+#: post_office/templates/post_office/authorize.html:19
+msgid "Post Office"
+msgstr "Post Office"
 
-#: admin_portal/templates/admin_portal/email.html:34
-msgid "Send a test email"
-msgstr "Надіслати тестовий лист"
+#: admin_portal/templates/admin_portal/email.html:29
+msgid ""
+"Hamlet’s messaging app. Your team restyles every email there, and sees "
+"whether each one went out."
+msgstr ""
+"Застосунок повідомлень Hamlet. Там ваша команда змінює вигляд кожного листа "
+"й бачить, чи його надіслано."
 
-#: admin_portal/templates/admin_portal/email.html:35
-msgid "Reload templates from listmonk"
-msgstr "Перезавантажити шаблони з listmonk"
+#: admin_portal/templates/admin_portal/email.html:32
+#: online_store/templates/themes/neighbourhood/catering.html:114
+msgid "Organization"
+msgstr "Організація"
 
-#: admin_portal/templates/admin_portal/email.html:35
-msgid "Reload templates"
-msgstr "Оновити шаблони"
+#: admin_portal/templates/admin_portal/email.html:37
+#: admin_portal/templates/admin_portal/email.html:38
+msgid "Send emails through"
+msgstr "Надсилати листи через"
 
-#: admin_portal/templates/admin_portal/email.html:36
+#: admin_portal/templates/admin_portal/email.html:45
+msgid "Where news goes"
+msgstr "Куди йдуть новини"
+
+#: admin_portal/templates/admin_portal/email.html:46
+msgid "Menu email and event news go to"
+msgstr "Розсилка меню й новини про події йдуть до"
+
+#: admin_portal/templates/admin_portal/email.html:49
+#, python-format
+msgid "%(store)s customers"
+msgstr "Клієнти %(store)s"
+
+#: admin_portal/templates/admin_portal/email.html:49
+msgid ""
+"Customers who ticked “Monthly menu email” get it by email, and those with "
+"News and offers on get it on their phone"
+msgstr ""
+"Клієнти, які позначили «Щомісячний лист із меню», отримають його поштою, а "
+"ті, в кого увімкнено «Новини та пропозиції», — на телефон"
+
+#: admin_portal/templates/admin_portal/email.html:51
+msgid "Also send it to"
+msgstr "Також надсилати до"
+
+#: admin_portal/templates/admin_portal/email.html:55
+msgid "Made in Post Office"
+msgstr "Створено в Post Office"
+
+#: admin_portal/templates/admin_portal/email.html:56
+#: admin_portal/templates/admin_portal/email.html:195
+#: admin_portal/templates/admin_portal/email.html:201
+#, python-format
+msgid "%(n)s person"
+msgid_plural "%(n)s people"
+msgstr[0] "%(n)s особа"
+msgstr[1] "%(n)s особи"
+msgstr[2] "%(n)s осіб"
+msgstr[3] "%(n)s особи"
+
+#: admin_portal/templates/admin_portal/email.html:59
+msgid ""
+"No other lists in Post Office yet. Make one here, or in Post Office under "
+"Lists."
+msgstr ""
+"У Post Office ще немає інших списків. Створіть список тут або в Post Office "
+"у розділі «Списки»."
+
+#: admin_portal/templates/admin_portal/email.html:61
+msgid "The list you picked isn’t in Post Office any more. Pick another."
+msgstr "Вибраного списку вже немає в Post Office. Виберіть інший."
+
+#: admin_portal/templates/admin_portal/email.html:64
+msgid "New list, e.g. Menu and events"
+msgstr "Новий список, напр. Меню й події"
+
+#: admin_portal/templates/admin_portal/email.html:64
+msgid "Name of a new list"
+msgstr "Назва нового списку"
+
+#: admin_portal/templates/admin_portal/email.html:65
+msgid "Make it"
+msgstr "Створити"
+
+#: admin_portal/templates/admin_portal/email.html:67
+msgid ""
+"Everyone with an account is on the store’s customers list, and staff on its "
+"staff list, for receipts, orders and schedules. News sent to the customers "
+"list reaches only those who said yes to it. People choose what they get on "
+"Post Office’s preferences page; password resets always come."
+msgstr ""
+"Усі, хто має обліковий запис, є в списку клієнтів закладу, а працівники — у "
+"списку працівників: для чеків, замовлень і розкладів. Новини для списку "
+"клієнтів отримують лише ті, хто на них погодився. Люди самі обирають, що "
+"отримувати, на сторінці налаштувань Post Office; листи для скидання пароля "
+"надходять завжди."
+
+#: admin_portal/templates/admin_portal/email.html:68
+msgid "Adding everyone to Post Office…"
+msgstr "Додаємо всіх до Post Office…"
+
+#: admin_portal/templates/admin_portal/email.html:68
+#, python-format
+msgid "%(n)s person is up to date in Post Office."
+msgid_plural "%(n)s people are up to date in Post Office."
+msgstr[0] "%(n)s особа актуальна в Post Office."
+msgstr[1] "%(n)s особи актуальні в Post Office."
+msgstr[2] "%(n)s осіб актуальні в Post Office."
+msgstr[3] "%(n)s особи актуальні в Post Office."
+
+#: admin_portal/templates/admin_portal/email.html:71
+msgid "Restyle in Post Office"
+msgstr "Змінити вигляд у Post Office"
+
+#: admin_portal/templates/admin_portal/email.html:72
+msgid "Update everyone’s lists in Post Office"
+msgstr "Оновити списки всіх людей у Post Office"
+
+#: admin_portal/templates/admin_portal/email.html:72
+msgid "Update everyone in Post Office"
+msgstr "Оновити всіх у Post Office"
+
+#: admin_portal/templates/admin_portal/email.html:73
+msgid "Send Pavilion’s emails to Post Office again"
+msgstr "Знову надіслати листи Pavilion до Post Office"
+
+#: admin_portal/templates/admin_portal/email.html:73
+msgid "Update the emails in Post Office"
+msgstr "Оновити листи в Post Office"
+
+#: admin_portal/templates/admin_portal/email.html:74
+#: admin_portal/templates/admin_portal/email.html:92
 #: admin_portal/templates/admin_portal/payments.html:41
 #: admin_portal/templates/admin_portal/switchboard.html:56
 #: admin_portal/templates/admin_portal/switchboard.html:89
 msgid "Disconnect"
 msgstr "Від'єднати"
 
-#: admin_portal/templates/admin_portal/email.html:39
+#: admin_portal/templates/admin_portal/email.html:77
+msgid "Post Office address"
+msgstr "Адреса Post Office"
+
+#: admin_portal/templates/admin_portal/email.html:78
+msgid "Connect to Post Office"
+msgstr "Підключитися до Post Office"
+
+#: admin_portal/templates/admin_portal/email.html:79
+#, python-format
+msgid ""
+"You approve it in Post Office and come back here. You can also start there: "
+"Settings › Connected buildings, then type %(address)s."
+msgstr ""
+"Ви схвалите це в Post Office і повернетеся сюди. Можна почати й там: "
+"Налаштування › Підключені будівлі, потім введіть %(address)s."
+
+#: admin_portal/templates/admin_portal/email.html:85
+msgid "Not used while Post Office sends. Switch back any time."
+msgstr ""
+"Не використовується, поки листи надсилає Post Office. Повернутися можна будь-"
+"коли."
+
+#: admin_portal/templates/admin_portal/email.html:85
+msgid "Pavilion sends email through your own listmonk."
+msgstr "Pavilion надсилає листи через ваш власний listmonk."
+
+#: admin_portal/templates/admin_portal/email.html:90
+msgid "Send a test email"
+msgstr "Надіслати тестовий лист"
+
+#: admin_portal/templates/admin_portal/email.html:91
+msgid "Reload templates from listmonk"
+msgstr "Перезавантажити шаблони з listmonk"
+
+#: admin_portal/templates/admin_portal/email.html:91
+msgid "Reload templates"
+msgstr "Оновити шаблони"
+
+#: admin_portal/templates/admin_portal/email.html:95
 msgid "listmonk URL"
 msgstr "URL listmonk"
 
-#: admin_portal/templates/admin_portal/email.html:40
+#: admin_portal/templates/admin_portal/email.html:96
 msgid "Paste the address you use to open listmonk."
 msgstr "Вставте адресу, за якою ви відкриваєте listmonk."
 
-#: admin_portal/templates/admin_portal/email.html:41
+#: admin_portal/templates/admin_portal/email.html:97
 #: admin_portal/templates/admin_portal/notifications.html:48
 msgid "That doesn’t look like a web address yet."
 msgstr "Це ще не схоже на вебадресу."
 
-#: admin_portal/templates/admin_portal/email.html:43
+#: admin_portal/templates/admin_portal/email.html:99
 msgid "e.g. pavilion"
 msgstr "напр. pavilion"
 
-#: admin_portal/templates/admin_portal/email.html:44
+#: admin_portal/templates/admin_portal/email.html:100
 msgid "API key"
 msgstr "Ключ API"
 
-#: admin_portal/templates/admin_portal/email.html:45
+#: admin_portal/templates/admin_portal/email.html:101
 #: admin_portal/templates/admin_portal/store_info.html:109
 msgid "Saved. Paste a new one to change it"
 msgstr "Збережено. Вставте новий, щоб змінити"
 
-#: admin_portal/templates/admin_portal/email.html:45
+#: admin_portal/templates/admin_portal/email.html:101
 msgid "Paste the key from listmonk"
 msgstr "Вставте ключ із listmonk"
 
-#: admin_portal/templates/admin_portal/email.html:46
+#: admin_portal/templates/admin_portal/email.html:102
 msgid "Hide"
 msgstr "Сховати"
 
-#: admin_portal/templates/admin_portal/email.html:47
+#: admin_portal/templates/admin_portal/email.html:103
 msgid "Send as"
 msgstr "Відправник"
 
-#: admin_portal/templates/admin_portal/email.html:47
+#: admin_portal/templates/admin_portal/email.html:103
 msgid "Corner Kitchen <hello@example.com>"
 msgstr "Corner Kitchen <hello@example.com>"
 
-#: admin_portal/templates/admin_portal/email.html:48
+#: admin_portal/templates/admin_portal/email.html:104
 msgid ""
 "In listmonk, go to Admin › Users and create an API user whose role can "
 "manage templates, lists, subscribers and campaigns and send transactional "
@@ -13042,11 +13218,11 @@ msgstr ""
 "керувати шаблонами, списками, підписниками й розсилками та надсилати "
 "транзакційні листи."
 
-#: admin_portal/templates/admin_portal/email.html:49
+#: admin_portal/templates/admin_portal/email.html:105
 msgid "Test and connect"
 msgstr "Перевірити й під'єднати"
 
-#: admin_portal/templates/admin_portal/email.html:57
+#: admin_portal/templates/admin_portal/email.html:113
 #, python-format
 msgid "%(n)s template isn’t in listmonk yet"
 msgid_plural "%(n)s templates aren’t in listmonk yet"
@@ -13055,7 +13231,7 @@ msgstr[1] "%(n)s шаблонів ще немає в listmonk"
 msgstr[2] "%(n)s шаблонів ще немає в listmonk"
 msgstr[3] "%(n)s шаблону ще немає в listmonk"
 
-#: admin_portal/templates/admin_portal/email.html:58
+#: admin_portal/templates/admin_portal/email.html:114
 #, python-format
 msgid ""
 "Pavilion writes one for each email in each language that’s on (%(langs)s), "
@@ -13064,23 +13240,23 @@ msgstr ""
 "Pavilion створює шаблон для кожного листа кожною ввімкненою мовою "
 "(%(langs)s), а також шаблон розсилки та список клієнтів."
 
-#: admin_portal/templates/admin_portal/email.html:59
+#: admin_portal/templates/admin_portal/email.html:115
 msgid "Add Pavilion’s templates"
 msgstr "Додати шаблони Pavilion"
 
-#: admin_portal/templates/admin_portal/email.html:62
+#: admin_portal/templates/admin_portal/email.html:118
 msgid "Email groups"
 msgstr "Групи листів"
 
-#: admin_portal/templates/admin_portal/email.html:68
+#: admin_portal/templates/admin_portal/email.html:124
 msgid "Missing templates"
 msgstr "Відсутні шаблони"
 
-#: admin_portal/templates/admin_portal/email.html:73
+#: admin_portal/templates/admin_portal/email.html:129
 msgid "People in listmonk"
 msgstr "Люди в listmonk"
 
-#: admin_portal/templates/admin_portal/email.html:74
+#: admin_portal/templates/admin_portal/email.html:130
 msgid ""
 "Everyone with an account is in the users list, which only gets transactional "
 "email: never send it a campaign, so nobody can unsubscribe from receipts and "
@@ -13093,11 +13269,11 @@ msgstr ""
 "лист із меню», є також у списку клієнтів — для розсилок (з нього можна "
 "вийти)."
 
-#: admin_portal/templates/admin_portal/email.html:75
+#: admin_portal/templates/admin_portal/email.html:131
 msgid "Adding everyone’s accounts to listmonk…"
 msgstr "Додаємо всі облікові записи до listmonk…"
 
-#: admin_portal/templates/admin_portal/email.html:76
+#: admin_portal/templates/admin_portal/email.html:132
 #, python-format
 msgid "%(n)s account is in listmonk."
 msgid_plural "%(n)s accounts are in listmonk."
@@ -13106,28 +13282,48 @@ msgstr[1] "%(n)s облікові записи є в listmonk."
 msgstr[2] "%(n)s облікових записів є в listmonk."
 msgstr[3] "%(n)s облікового запису є в listmonk."
 
-#: admin_portal/templates/admin_portal/email.html:78
+#: admin_portal/templates/admin_portal/email.html:134
 msgid "Update everyone now"
 msgstr "Оновити всіх зараз"
 
-#: admin_portal/templates/admin_portal/email.html:83
+#: admin_portal/templates/admin_portal/email.html:139
 msgid "Emails"
 msgstr "Листи"
 
-#: admin_portal/templates/admin_portal/email.html:87
+#: admin_portal/templates/admin_portal/email.html:143
 msgid "No email is going out yet"
 msgstr "Листи поки не надсилаються"
 
-#: admin_portal/templates/admin_portal/email.html:88
+#: admin_portal/templates/admin_portal/email.html:144
 msgid ""
-"Connect listmonk to send receipts, catering updates, gift cards and staff "
-"notices. Until then, customers still get on-screen updates."
+"Connect Post Office to send receipts, catering updates, gift cards and staff "
+"notices, or use your own listmonk. Until then, customers still get on-screen "
+"updates."
 msgstr ""
-"Під'єднайте listmonk, щоб надсилати чеки, новини про кейтеринг, подарункові "
-"картки та повідомлення для персоналу. А доти клієнти бачитимуть оновлення на "
-"екрані."
+"Підключіть Post Office, щоб надсилати чеки, новини про кейтеринг, "
+"подарункові картки й повідомлення для працівників, або скористайтеся власним "
+"listmonk. Доти клієнти й далі бачать оновлення на екрані."
 
-#: admin_portal/templates/admin_portal/email.html:94
+#: admin_portal/templates/admin_portal/email.html:150
+#, python-format
+msgid ""
+"Marketing emails, sent from Post Office to “%(list)s” when you save a new "
+"event on the Events page, in each reader’s language. Every one has an "
+"unsubscribe link."
+msgstr ""
+"Маркетингові листи, які Post Office надсилає до списку «%(list)s», коли ви "
+"зберігаєте нову подію на сторінці «Події», мовою кожного читача. У кожному є "
+"посилання для відписки."
+
+#: admin_portal/templates/admin_portal/email.html:150
+msgid ""
+"Marketing emails, sent from Post Office when you save a new event. Pick the "
+"list they go to on the Post Office card first."
+msgstr ""
+"Маркетингові листи, які Post Office надсилає, коли ви зберігаєте нову подію. "
+"Спершу виберіть список у картці Post Office."
+
+#: admin_portal/templates/admin_portal/email.html:152
 msgid ""
 "Marketing emails, sent as listmonk campaigns when you save a new event on "
 "the Events page. One template holds every language; people with an account "
@@ -13137,7 +13333,15 @@ msgstr ""
 "подію на сторінці «Події». Один шаблон містить усі мови: люди з обліковим "
 "записом отримують лист своєю мовою, решта — основною мовою магазину."
 
-#: admin_portal/templates/admin_portal/email.html:96
+#: admin_portal/templates/admin_portal/email.html:155
+msgid ""
+"Sent through Post Office in each person’s language. Turn them on or off "
+"here; change how they look in Post Office."
+msgstr ""
+"Надсилаються через Post Office мовою кожної людини. Вмикайте й вимикайте їх "
+"тут, а вигляд змінюйте в Post Office."
+
+#: admin_portal/templates/admin_portal/email.html:157
 msgid ""
 "One template per language you’ve turned on in Languages. People get the one "
 "in their language."
@@ -13145,41 +13349,57 @@ msgstr ""
 "Один шаблон для кожної мови, ввімкненої в розділі «Мови». Кожен отримує лист "
 "своєю мовою."
 
-#: admin_portal/templates/admin_portal/email.html:103
+#: admin_portal/templates/admin_portal/email.html:165
 msgid "Marketing"
 msgstr "Маркетинг"
 
-#: admin_portal/templates/admin_portal/email.html:108
+#: admin_portal/templates/admin_portal/email.html:170
 #: admin_portal/templates/admin_portal/notifications.html:89
 #, python-format
 msgid "Stop sending %(name)s"
 msgstr "Не надсилати «%(name)s»"
 
-#: admin_portal/templates/admin_portal/email.html:108
+#: admin_portal/templates/admin_portal/email.html:170
 #: admin_portal/templates/admin_portal/notifications.html:89
 #, python-format
 msgid "Send %(name)s"
 msgstr "Надсилати «%(name)s»"
 
-#: admin_portal/templates/admin_portal/email.html:115
+#: admin_portal/templates/admin_portal/email.html:173
+msgid ""
+"Written in every language you’ve turned on and sent from Post Office, where "
+"you see who opened it."
+msgstr ""
+"Написано всіма увімкненими мовами й надсилається з Post Office, де видно, "
+"хто відкрив лист."
+
+#: admin_portal/templates/admin_portal/email.html:173
+msgid ""
+"Written in every language you’ve turned on. Change how it looks in Post "
+"Office, under Templates."
+msgstr ""
+"Написано всіма мовами, які ви ввімкнули. Змінити вигляд можна в Post Office, "
+"у розділі «Шаблони»."
+
+#: admin_portal/templates/admin_portal/email.html:179
 #, python-format
 msgid "%(name)s template in %(lang)s"
 msgstr "Шаблон «%(name)s» мовою: %(lang)s"
 
-#: admin_portal/templates/admin_portal/email.html:116
+#: admin_portal/templates/admin_portal/email.html:180
 msgid "Choose a template…"
 msgstr "Виберіть шаблон…"
 
-#: admin_portal/templates/admin_portal/email.html:119
+#: admin_portal/templates/admin_portal/email.html:183
 #, python-format
 msgid "Edit the %(lang)s template in listmonk"
 msgstr "Редагувати шаблон (%(lang)s) у listmonk"
 
-#: admin_portal/templates/admin_portal/email.html:119
+#: admin_portal/templates/admin_portal/email.html:183
 msgid "Edit in listmonk"
 msgstr "Редагувати в listmonk"
 
-#: admin_portal/templates/admin_portal/email.html:121
+#: admin_portal/templates/admin_portal/email.html:185
 #, python-format
 msgid ""
 "No %(lang)s template picked. People who use %(lang)s get the default "
@@ -13188,41 +13408,31 @@ msgstr ""
 "Шаблон для мови %(lang)s не вибрано. Ті, хто користується мовою %(lang)s, "
 "отримають шаблон мови за замовчуванням."
 
-#: admin_portal/templates/admin_portal/email.html:122
+#: admin_portal/templates/admin_portal/email.html:186
 msgid ""
 "This template isn’t in listmonk any more. Pick another, or reset to default."
 msgstr ""
 "Цього шаблону більше немає в listmonk. Виберіть інший або скиньте до "
 "стандартного."
 
-#: admin_portal/templates/admin_portal/email.html:125
+#: admin_portal/templates/admin_portal/email.html:189
 #, python-format
 msgid "Lists %(name)s goes to"
 msgstr "Списки, яким надсилається «%(name)s»"
 
-#: admin_portal/templates/admin_portal/email.html:126
+#: admin_portal/templates/admin_portal/email.html:190
 msgid "Send to"
 msgstr "Кому надсилати"
 
-#: admin_portal/templates/admin_portal/email.html:129
+#: admin_portal/templates/admin_portal/email.html:193
 msgid "Customers list"
 msgstr "Список клієнтів"
 
-#: admin_portal/templates/admin_portal/email.html:130
+#: admin_portal/templates/admin_portal/email.html:194
 msgid "Customers who ticked “Monthly menu email”"
 msgstr "Клієнти, які позначили «Щомісячний лист із меню»"
 
-#: admin_portal/templates/admin_portal/email.html:131
-#: admin_portal/templates/admin_portal/email.html:137
-#, python-format
-msgid "%(n)s person"
-msgid_plural "%(n)s people"
-msgstr[0] "%(n)s особа"
-msgstr[1] "%(n)s особи"
-msgstr[2] "%(n)s осіб"
-msgstr[3] "%(n)s особи"
-
-#: admin_portal/templates/admin_portal/email.html:140
+#: admin_portal/templates/admin_portal/email.html:204
 msgid ""
 "No other lists in listmonk yet. Lists you make there (say, for people who "
 "want to hear about events) show up here."
@@ -13230,7 +13440,7 @@ msgstr ""
 "У listmonk ще немає інших списків. Списки, які ви там створите (наприклад, "
 "для тих, хто хоче знати про події), з’являться тут."
 
-#: admin_portal/templates/admin_portal/email.html:142
+#: admin_portal/templates/admin_portal/email.html:206
 #, python-format
 msgid "A list you picked isn’t in listmonk any more."
 msgid_plural "%(n)s lists you picked aren’t in listmonk any more."
@@ -13239,15 +13449,15 @@ msgstr[1] "%(n)s вибраних списків уже немає в listmonk."
 msgstr[2] "%(n)s вибраних списків уже немає в listmonk."
 msgstr[3] "%(n)s вибраних списків уже немає в listmonk."
 
-#: admin_portal/templates/admin_portal/email.html:147
+#: admin_portal/templates/admin_portal/email.html:211
 msgid "Template data"
 msgstr "Дані шаблону"
 
-#: admin_portal/templates/admin_portal/email.html:149
+#: admin_portal/templates/admin_portal/email.html:213
 msgid "Reset to default"
 msgstr "Скинути до стандартного"
 
-#: admin_portal/templates/admin_portal/email.html:153
+#: admin_portal/templates/admin_portal/email.html:217
 msgid "Use these in your listmonk template, e.g."
 msgstr "Використовуйте їх у шаблоні listmonk, напр."
 
@@ -13306,6 +13516,7 @@ msgstr "Тип події"
 #: admin_portal/templates/admin_portal/events.html:118
 #: admin_portal/templates/admin_portal/hours.html:59
 #: misc_tools/templates/emails/listmonk/event_content.html:18
+#: post_office/campaigns.py:123
 msgid "Closed all day"
 msgstr "Зачинено весь день"
 
@@ -15195,7 +15406,7 @@ msgstr "№ замовлення, клієнт, картка або касир"
 #: admin_portal/templates/admin_portal/reports.html:44
 #: online_store/templates/themes/neighbourhood/cart.html:152
 #: online_store/templates/themes/neighbourhood/catering.html:36
-#: pos_server/templates/pos_server/history.html:26
+#: pos_server/templates/pos_server/history.html:26 post_office/campaigns.py:31
 msgid "Date"
 msgstr "Дата"
 
@@ -16846,7 +17057,7 @@ msgid "What parts of Pavilion they can open."
 msgstr "Які частини Pavilion вони можуть відкривати."
 
 #: admin_portal/templates/admin_portal/staff.html:100
-#: online_store/templates/online_store/account/profile.html:39
+#: online_store/templates/online_store/account/profile.html:41
 msgid "Emergency contact"
 msgstr "Екстрений контакт"
 
@@ -16859,7 +17070,7 @@ msgid "Who to call"
 msgstr "Кому дзвонити"
 
 #: admin_portal/templates/admin_portal/staff.html:104
-#: online_store/templates/online_store/account/profile.html:43
+#: online_store/templates/online_store/account/profile.html:45
 msgid "Relationship"
 msgstr "Ким доводиться"
 
@@ -17583,8 +17794,8 @@ msgstr "Введіть адресу ел. пошти."
 msgid "The receipt wasn't sent: %(error)s"
 msgstr "Чек не надіслано: %(error)s"
 
-#: admin_portal/views.py:217 admin_portal/views.py:1905
-#: admin_portal/views.py:1910
+#: admin_portal/views.py:217 admin_portal/views.py:2003
+#: admin_portal/views.py:2008
 msgid ""
 "Email isn’t set up yet (connect listmonk on the Email page), so nothing was "
 "sent."
@@ -17871,7 +18082,7 @@ msgstr "Збережено. Кейтеринг для клієнтів вимк�
 msgid "Languages saved. Restart Pavilion to use them."
 msgstr "Мови збережено. Перезапустіть Pavilion, щоб їх застосувати."
 
-#: admin_portal/views.py:1039 admin_portal/views.py:1315
+#: admin_portal/views.py:1039 admin_portal/views.py:1413
 msgid "Pavilion can’t restart itself here. Restart it the way you started it."
 msgstr ""
 "Pavilion не може перезапуститися тут сам. Перезапустіть його так само, як "
@@ -18001,45 +18212,119 @@ msgstr ""
 msgid "Connected to %(name)s on Square."
 msgstr "Під'єднано до %(name)s у Square."
 
-#: admin_portal/views.py:1268
+#: admin_portal/views.py:1272
 msgid "Email settings saved."
 msgstr "Налаштування ел. пошти збережено."
 
-#: admin_portal/views.py:1291
+#: admin_portal/views.py:1284
+msgid ""
+"Post Office is connected. Pavilion’s emails, the menu email and event news "
+"go out through it now."
+msgstr ""
+"Post Office підключено. Листи Pavilion, лист із меню та новини про події "
+"тепер надсилаються через нього."
+
+#: admin_portal/views.py:1287
+msgid ""
+"Post Office couldn’t connect. Try again, or start from Post Office’s "
+"Settings."
+msgstr ""
+"Не вдалося підключити Post Office. Спробуйте ще раз або почніть із "
+"налаштувань Post Office."
+
+#: admin_portal/views.py:1318
+msgid "Type Post Office’s address, like https://post.example.org."
+msgstr "Введіть адресу Post Office, наприклад https://post.example.org."
+
+#: admin_portal/views.py:1325
+msgid "Emails go out through Post Office now."
+msgstr "Тепер листи надсилаються через Post Office."
+
+#: admin_portal/views.py:1326
+msgid "Emails go out through listmonk now."
+msgstr "Тепер листи надсилаються через listmonk."
+
+#: admin_portal/views.py:1330
+#, python-format
+msgid ""
+"Pavilion’s emails are up to date in Post Office (%(made)s new, %(updated)s "
+"updated, %(kept)s restyled there and left alone)."
+msgstr ""
+"Листи Pavilion у Post Office оновлено (нових: %(made)s, оновлених: "
+"%(updated)s, змінених там і залишених як є: %(kept)s)."
+
+#: admin_portal/views.py:1341
+msgid "News goes to the customers list only now."
+msgstr "Тепер новини йдуть лише до списку клієнтів."
+
+#: admin_portal/views.py:1346
+msgid ""
+"Event emails go to this list too now. Adding the customers who ticked the "
+"monthly menu email."
+msgstr ""
+"Тепер листи про події йдуть і до цього списку. Додаємо клієнтів, які "
+"позначили щомісячний лист із меню."
+
+#: admin_portal/views.py:1352
+msgid "Name the new list."
+msgstr "Назвіть новий список."
+
+#: admin_portal/views.py:1361
+#, python-format
+msgid ""
+"“%(name)s” is made in Post Office. Adding the customers who ticked the "
+"monthly menu email."
+msgstr ""
+"Список «%(name)s» створено в Post Office. Додаємо клієнтів, які обрали "
+"щомісячну розсилку меню."
+
+#: admin_portal/views.py:1366
+msgid "Updating everyone in Post Office. This page shows when it’s done."
+msgstr ""
+"Оновлюємо всіх у Post Office. На цій сторінці буде видно, коли закінчимо."
+
+#: admin_portal/views.py:1369
+msgid ""
+"Post Office is disconnected. Disconnect Pavilion in Post Office’s Settings "
+"too."
+msgstr ""
+"Post Office відключено. Відключіть Pavilion і в налаштуваннях Post Office."
+
+#: admin_portal/views.py:1389
 msgid "Notification settings saved."
 msgstr "Налаштування сповіщень збережено."
 
-#: admin_portal/views.py:1320
+#: admin_portal/views.py:1418
 msgid "Fix the fields marked in red first."
 msgstr "Спершу виправте поля, позначені червоним."
 
-#: admin_portal/views.py:1324
+#: admin_portal/views.py:1422
 msgid "Store info saved. Restart Pavilion to use the new time zone."
 msgstr ""
 "Інформацію про заклад збережено. Перезапустіть Pavilion, щоб застосувати "
 "новий часовий пояс."
 
-#: admin_portal/views.py:1326
+#: admin_portal/views.py:1424
 msgid "Store info saved."
 msgstr "Інформацію про заклад збережено."
 
-#: admin_portal/views.py:1355
+#: admin_portal/views.py:1453
 msgid "Fix the hours marked in red first."
 msgstr "Спершу виправте години, позначені червоним."
 
-#: admin_portal/views.py:1358
+#: admin_portal/views.py:1456
 msgid "Store hours saved. The online store and register are updated."
 msgstr "Години роботи збережено. Онлайн-магазин і касу оновлено."
 
-#: admin_portal/views.py:1362
+#: admin_portal/views.py:1460
 msgid "Online orders paused. The store shows “Back soon”."
 msgstr "Онлайн-замовлення призупинено. Магазин показує «Скоро повернемося»."
 
-#: admin_portal/views.py:1365
+#: admin_portal/views.py:1463
 msgid "Online orders are back on"
 msgstr "Онлайн-замовлення знову працюють"
 
-#: admin_portal/views.py:1392
+#: admin_portal/views.py:1490
 msgid ""
 "Stations saved. Order marking screens pick up the changes on their next "
 "refresh."
@@ -18047,86 +18332,86 @@ msgstr ""
 "Станції збережено. Екрани позначення замовлень підхоплять зміни під час "
 "наступного оновлення."
 
-#: admin_portal/views.py:1412
+#: admin_portal/views.py:1510
 msgid "Fix the events marked in red first."
 msgstr "Спершу виправте події, позначені червоним."
 
-#: admin_portal/views.py:1418
+#: admin_portal/views.py:1516
 msgid ""
 "Events saved. Store hours, the online store and the register are updated."
 msgstr "Події збережено. Години роботи, онлайн-магазин і касу оновлено."
 
-#: admin_portal/views.py:1420
+#: admin_portal/views.py:1518
 #, python-format
 msgid "Emailing customers about %(names)s."
 msgstr "Надсилаємо клієнтам лист про %(names)s."
 
-#: admin_portal/views.py:1463
+#: admin_portal/views.py:1561
 msgid "Left without saving. Changes were discarded."
 msgstr "Вийшли без збереження. Зміни скасовано."
 
-#: admin_portal/views.py:1472
+#: admin_portal/views.py:1570
 #, python-format
 msgid "%(name)s removed. Its display goes back to the session list."
 msgstr "%(name)s видалено. Його дисплей повертається до списку сеансів."
 
-#: admin_portal/views.py:1481
+#: admin_portal/views.py:1579
 msgid "Saved. Open screens update within a few seconds."
 msgstr "Збережено. Відкриті екрани оновляться за кілька секунд."
 
-#: admin_portal/views.py:1523
+#: admin_portal/views.py:1621
 msgid "Channels saved. Screens pick up the changes on their next refresh."
 msgstr ""
 "Канали збережено. Екрани підхоплять зміни під час наступного оновлення."
 
-#: admin_portal/views.py:1594
+#: admin_portal/views.py:1692
 msgid "Type the 4-digit PIN first."
 msgstr "Спершу введіть 4-значний PIN."
 
-#: admin_portal/views.py:1596
+#: admin_portal/views.py:1694
 #, python-format
 msgid "%(name)s’s register PIN is set."
 msgstr "PIN для каси (%(name)s) задано."
 
-#: admin_portal/views.py:1596
+#: admin_portal/views.py:1694
 #, python-format
 msgid "%(name)s’s register PIN is removed."
 msgstr "PIN для каси (%(name)s) видалено."
 
-#: admin_portal/views.py:1605
+#: admin_portal/views.py:1703
 #, python-format
 msgid "%(name)s’s password is changed."
 msgstr "Пароль (%(name)s) змінено."
 
-#: admin_portal/views.py:1608
+#: admin_portal/views.py:1706
 msgid "They already have a password. Email them a reset link instead."
 msgstr ""
 "У них уже є пароль. Натомість надішліть їм посилання для скидання на пошту."
 
-#: admin_portal/views.py:1614
+#: admin_portal/views.py:1712
 msgid "They have no email to send a link to. Set a password here instead."
 msgstr "У них немає ел. пошти, щоб надіслати посилання. Задайте пароль тут."
 
-#: admin_portal/views.py:1618
+#: admin_portal/views.py:1716
 #, python-format
 msgid "A link to set a new password was sent to %(email)s."
 msgstr "Посилання для встановлення нового пароля надіслано на %(email)s."
 
-#: admin_portal/views.py:1620
+#: admin_portal/views.py:1718
 msgid ""
 "The email couldn’t be sent. Check listmonk, or set a password here instead."
 msgstr "Не вдалося надіслати лист. Перевірте listmonk або задайте пароль тут."
 
-#: admin_portal/views.py:1631
+#: admin_portal/views.py:1729
 msgid "Staff saved."
 msgstr "Персонал збережено."
 
-#: admin_portal/views.py:1649 admin_portal/views.py:1927
+#: admin_portal/views.py:1747 admin_portal/views.py:2025
 #, python-format
 msgid "%(name)s added to staff. Pick their roles and groups."
 msgstr "%(name)s додано до персоналу. Виберіть ролі та групи."
 
-#: admin_portal/views.py:1661
+#: admin_portal/views.py:1759
 msgid ""
 "The invite email couldn’t be sent. Check listmonk, then try again from their "
 "profile."
@@ -18134,7 +18419,7 @@ msgstr ""
 "Не вдалося надіслати запрошення. Перевірте listmonk, а потім спробуйте ще "
 "раз із профілю."
 
-#: admin_portal/views.py:1664
+#: admin_portal/views.py:1762
 #, python-format
 msgid ""
 "%(name)s added to staff, invite sent to %(email)s. Pick their roles and "
@@ -18143,7 +18428,7 @@ msgstr ""
 "%(name)s додано до персоналу, запрошення надіслано на %(email)s. Виберіть "
 "ролі та групи."
 
-#: admin_portal/views.py:1708
+#: admin_portal/views.py:1806
 #, python-format
 msgid "Schedule published. %(n)d staff member told about their changes."
 msgid_plural "Schedule published. %(n)d staff told about their changes."
@@ -18152,20 +18437,20 @@ msgstr[1] "Розклад опубліковано. %(n)d працівників
 msgstr[2] "Розклад опубліковано. %(n)d працівників повідомлено про зміни."
 msgstr[3] "Розклад опубліковано. %(n)d працівника повідомлено про зміни."
 
-#: admin_portal/views.py:1731
+#: admin_portal/views.py:1829
 msgid "Pars saved. The coverage strip on Shifts uses them now."
 msgstr ""
 "Норми збережено. Смуга покриття на сторінці «Зміни» тепер їх використовує."
 
-#: admin_portal/views.py:1755
+#: admin_portal/views.py:1853
 msgid "Approved. The shifts moved and both of them get a notification."
 msgstr "Схвалено. Зміни переміщено, обоє отримають сповіщення."
 
-#: admin_portal/views.py:1756
+#: admin_portal/views.py:1854
 msgid "Declined. Both of them get a notification."
 msgstr "Відхилено. Обоє отримають сповіщення."
 
-#: admin_portal/views.py:1765
+#: admin_portal/views.py:1863
 #, python-format
 msgid ""
 "Approved. %(name)s gets a notification and %(n)d shift moved to open shifts."
@@ -18184,74 +18469,74 @@ msgstr[3] ""
 "Схвалено. %(name)s отримає сповіщення, а %(n)d зміни переміщено до відкритих "
 "змін."
 
-#: admin_portal/views.py:1767
+#: admin_portal/views.py:1865
 #, python-format
 msgid "Approved. %(name)s gets a notification."
 msgstr "Схвалено. %(name)s отримає сповіщення."
 
-#: admin_portal/views.py:1769
+#: admin_portal/views.py:1867
 #, python-format
 msgid "Declined. %(name)s gets a notification with your message."
 msgstr "Відхилено. %(name)s отримає сповіщення з вашим повідомленням."
 
-#: admin_portal/views.py:1770 online_store/work.py:350
+#: admin_portal/views.py:1868 online_store/work.py:350
 #, python-format
 msgid "Declined. %(name)s gets a notification."
 msgstr "Відхилено. %(name)s отримає сповіщення."
 
-#: admin_portal/views.py:1793
+#: admin_portal/views.py:1891
 msgid "Roles saved. Staff profiles show the changes."
 msgstr "Ролі збережено. Профілі персоналу показують зміни."
 
-#: admin_portal/views.py:1818
+#: admin_portal/views.py:1916
 msgid "Groups saved. Everyone in them has the new permissions straight away."
 msgstr "Групи збережено. Усі учасники одразу отримують нові дозволи."
 
-#: admin_portal/views.py:1844
+#: admin_portal/views.py:1942
 msgid "Staff cards saved. Registers use the new rules on the next scan."
 msgstr ""
 "Картки працівників збережено. Каси застосують нові правила під час "
 "наступного сканування."
 
-#: admin_portal/views.py:1899
+#: admin_portal/views.py:1997
 msgid "Customer changes saved."
 msgstr "Зміни клієнта збережено."
 
-#: admin_portal/views.py:1903
+#: admin_portal/views.py:2001
 #, python-format
 msgid "Password reset link sent to %(email)s."
 msgstr "Посилання для скидання пароля надіслано на %(email)s."
 
-#: admin_portal/views.py:1908
+#: admin_portal/views.py:2006
 #, python-format
 msgid "Verification email sent to %(email)s."
 msgstr "Лист для підтвердження надіслано на %(email)s."
 
-#: admin_portal/views.py:1921
+#: admin_portal/views.py:2019
 msgid "Your groups don’t let you change staff."
 msgstr "Ваші групи не дозволяють змінювати персонал."
 
-#: admin_portal/views.py:1932
+#: admin_portal/views.py:2030
 msgid "The email couldn’t be sent. Check listmonk, then try again."
 msgstr "Не вдалося надіслати лист. Перевірте listmonk і спробуйте ще раз."
 
-#: admin_portal/views.py:1955
+#: admin_portal/views.py:2053
 msgid "Coupons saved. Codes work at checkout right away."
 msgstr "Купони збережено. Коди одразу діють під час оформлення замовлення."
 
-#: admin_portal/views.py:1981
+#: admin_portal/views.py:2079
 msgid "Discounts saved. The register and online store pick them up right away."
 msgstr "Знижки збережено. Каса й онлайн-магазин одразу їх підхоплять."
 
-#: admin_portal/views.py:2028
+#: admin_portal/views.py:2126
 msgid "Designs saved. The online store and register show them right away."
 msgstr "Дизайни збережено. Онлайн-магазин і каса одразу їх покажуть."
 
-#: admin_portal/views.py:2063
+#: admin_portal/views.py:2161
 msgid "Give the store a name first."
 msgstr "Спершу дайте закладу назву."
 
-#: admin_portal/views.py:2068
+#: admin_portal/views.py:2166
 #, python-format
 msgid "%(name)s is live on your online store"
 msgstr "%(name)s тепер працює у вашому онлайн-магазині"
@@ -20493,17 +20778,17 @@ msgstr "Цей донгл більше не під'єднано до Pavilion."
 msgid "No screen is assigned to this dongle."
 msgstr "Цьому донглу не призначено екран."
 
-#: events/announce.py:61
+#: events/announce.py:68
 #, python-format
 msgid "Event: %(title)s (%(day)s)"
 msgstr "Подія: %(title)s (%(day)s)"
 
-#: events/announce.py:110
+#: events/announce.py:126
 #, python-format
 msgid "Closed %(day)s"
 msgstr "Зачинено %(day)s"
 
-#: events/announce.py:112
+#: events/announce.py:128
 #, python-format
 msgid "Closed %(day)s, %(from)s – %(to)s"
 msgstr "Зачинено %(day)s, %(from)s – %(to)s"
@@ -22354,6 +22639,7 @@ msgstr "Ваш обмін змінами %(decision)s"
 
 #: misc_tools/emails.py:139
 #: misc_tools/templates/emails/listmonk/event_open.html:2
+#: post_office/campaigns.py:55
 msgid "Extra hours"
 msgstr "Додаткові години"
 
@@ -22568,14 +22854,17 @@ msgstr ""
 "Якщо ви цього не просили, дайте відповідь на цей лист або зателефонуйте нам."
 
 #: misc_tools/templates/emails/listmonk/event_closed.html:2
+#: post_office/campaigns.py:59
 msgid "Change of hours"
 msgstr "Зміна графіка"
 
 #: misc_tools/templates/emails/listmonk/event_closed.html:3
+#: post_office/campaigns.py:59
 msgid "We’re closed for a little while"
 msgstr "Ми ненадовго зачиняємося"
 
 #: misc_tools/templates/emails/listmonk/event_closed.html:4
+#: post_office/campaigns.py:60
 #, python-format
 msgid ""
 "A heads-up from %(store)s, so you can plan ahead and don’t make the trip for "
@@ -22584,61 +22873,75 @@ msgstr ""
 "Попередження від %(store)s, щоб ви могли все спланувати й не прийшли даремно."
 
 #: misc_tools/templates/emails/listmonk/event_content.html:18
+#: post_office/campaigns.py:123
 msgid "Closed all day, every day"
 msgstr "Зачинено весь день, щодня"
 
 #: misc_tools/templates/emails/listmonk/event_content.html:18
+#: post_office/campaigns.py:125
 #, python-format
 msgid "%(times)s, each day"
 msgstr "%(times)s, щодня"
 
 #: misc_tools/templates/emails/listmonk/event_content.html:25
+#: post_office/campaigns.py:70
 msgid "Open for"
 msgstr "Працюємо"
 
 #: misc_tools/templates/emails/listmonk/event_content.html:25
+#: post_office/campaigns.py:44 post_office/campaigns.py:133
 msgid "What’s closed"
 msgstr "Що не працює"
 
 #: misc_tools/templates/emails/listmonk/event_content.html:25
+#: post_office/campaigns.py:133
 msgid "What’s paused"
 msgstr "Що призупинено"
 
 #: misc_tools/templates/emails/listmonk/event_content.html:33
+#: post_office/campaigns.py:42 post_office/campaigns.py:71
 msgid "Where"
 msgstr "Де"
 
 #: misc_tools/templates/emails/listmonk/event_content.html:39
+#: post_office/campaigns.py:135
 #, python-format
 msgid "We’re back to our usual hours on <strong>%(day)s</strong>."
 msgstr "Звичайний графік повертається: <strong>%(day)s</strong>."
 
 #: misc_tools/templates/emails/listmonk/event_content.html:39
+#: post_office/campaigns.py:137
 msgid "Outside those hours we’re open as usual."
 msgstr "Поза цими годинами ми працюємо як завжди."
 
 #: misc_tools/templates/emails/listmonk/event_content.html:39
+#: post_office/campaigns.py:45 post_office/campaigns.py:139
 msgid "Everything else runs as usual."
 msgstr "Усе інше працює як завжди."
 
 #: misc_tools/templates/emails/listmonk/event_content.html:40
+#: post_office/campaigns.py:141
 msgid "You can still order ahead online for when we’re open."
 msgstr "Ви й далі можете замовити онлайн наперед — на час, коли ми відкриті."
 
 #: misc_tools/templates/emails/listmonk/event_content.html:46
 #: online_store/templates/themes/neighbourhood/install.html:28
+#: post_office/campaigns.py:72 post_office/campaigns.py:86
 msgid "See the menu"
 msgstr "Переглянути меню"
 
 #: misc_tools/templates/emails/listmonk/event_content.html:46
+#: post_office/campaigns.py:78 post_office/campaigns.py:88
 msgid "See our hours"
 msgstr "Наш графік роботи"
 
 #: misc_tools/templates/emails/listmonk/event_open.html:3
+#: post_office/campaigns.py:55
 msgid "Come by, we’re open for something special"
 msgstr "Завітайте до нас — у нас особлива подія"
 
 #: misc_tools/templates/emails/listmonk/event_open.html:4
+#: post_office/campaigns.py:56
 #, python-format
 msgid ""
 "%(store)s is opening its doors for an event. Here’s everything you need to "
@@ -22833,11 +23136,11 @@ msgstr "Якщо ви не створювали обліковий запис, �
 msgid "Miscellaneous Tools"
 msgstr "Інші інструменти"
 
-#: misc_tools/templatetags/listmonk.py:98
+#: misc_tools/templatetags/listmonk.py:156
 msgid "l, F j"
 msgstr "l, j E"
 
-#: misc_tools/templatetags/listmonk.py:106
+#: misc_tools/templatetags/listmonk.py:164
 msgid "D, M j"
 msgstr "D, j E"
 
@@ -22930,44 +23233,49 @@ msgstr "Додайте адресу (вулицю й будинок)."
 msgid "Address saved."
 msgstr "Адресу збережено."
 
-#: online_store/account.py:342
+#: online_store/account.py:343
 msgid "Order texts"
 msgstr "Повідомлення про замовлення"
 
-#: online_store/account.py:342
+#: online_store/account.py:343
 msgid "When your order is ready or on the way"
 msgstr "Коли замовлення готове або в дорозі"
 
-#: online_store/account.py:343
+#: online_store/account.py:344
 msgid "Catering updates by email"
 msgstr "Новини кейтерингу ел. поштою"
 
-#: online_store/account.py:343
+#: online_store/account.py:344
 msgid "New messages and proposed changes"
 msgstr "Нові повідомлення й запропоновані зміни"
 
-#: online_store/account.py:344
+#: online_store/account.py:345
 msgid "Monthly menu email"
 msgstr "Щомісячний лист із меню"
 
-#: online_store/account.py:344
+#: online_store/account.py:345
 msgid "New dishes and seasonal menus"
 msgstr "Нові страви та сезонні меню"
 
-#: online_store/account.py:378
+#: online_store/account.py:382
+msgid ""
+"Your email preferences can’t be opened right now. Try again in a minute."
+msgstr "Налаштування листів зараз не відкриваються. Спробуйте за хвилину."
+
+#: online_store/account.py:420
 #, python-format
 msgid "%(amount)s %(when)s"
 msgstr "%(amount)s %(when)s"
 
-#: online_store/account.py:380
+#: online_store/account.py:422
 msgid "resets when you clock in"
 msgstr "оновлюється, коли ви починаєте зміну"
 
-#: online_store/account.py:383
+#: online_store/account.py:425
 msgid "off"
 msgstr "знижки"
 
-#: online_store/account.py:384
+#: online_store/account.py:426
 msgid "Comes off automatically when you order"
 msgstr "Застосовується автоматично під час замовлення"
 
@@ -23467,7 +23775,7 @@ msgstr "Профіль і гаманець"
 
 #: online_store/templates/online_store/account/base.html:37
 #: online_store/templates/online_store/account/base.html:38
-#: online_store/templates/online_store/account/profile.html:48
+#: online_store/templates/online_store/account/profile.html:50
 msgid "Work"
 msgstr "Робота"
 
@@ -23682,75 +23990,87 @@ msgstr "Компанія"
 msgid "shows on catering invoices"
 msgstr "показується в рахунках за кейтеринг"
 
-#: online_store/templates/online_store/account/profile.html:40
+#: online_store/templates/online_store/account/profile.html:35
+msgid "All email preferences"
+msgstr "Усі налаштування листів"
+
+#: online_store/templates/online_store/account/profile.html:36
+msgid ""
+"Choose which emails you get, all in one place. Password resets and receipts "
+"you ask for still come."
+msgstr ""
+"Виберіть, які листи отримувати, — усе в одному місці. Листи для скидання "
+"пароля й чеки, які ви просите, приходять і далі."
+
+#: online_store/templates/online_store/account/profile.html:42
 msgid ""
 "Only managers can see this. We’ll only call if something happens at work."
 msgstr ""
 "Це бачать лише менеджери. Ми зателефонуємо, лише якщо щось станеться на "
 "роботі."
 
-#: online_store/templates/online_store/account/profile.html:55
+#: online_store/templates/online_store/account/profile.html:57
 msgid "Roles and groups are set by your manager."
 msgstr "Ролі та групи призначає ваш менеджер."
 
-#: online_store/templates/online_store/account/profile.html:60
+#: online_store/templates/online_store/account/profile.html:62
 #: online_store/templates/themes/neighbourhood/_language.html:6
 msgid "Language"
 msgstr "Мова"
 
-#: online_store/templates/online_store/account/profile.html:61
+#: online_store/templates/online_store/account/profile.html:63
 msgid ""
 "What you see here and in the apps, and what our emails to you are written in."
 msgstr "Мова інтерфейсу тут і в застосунках, а також наших листів вам."
 
-#: online_store/templates/online_store/account/profile.html:69
+#: online_store/templates/online_store/account/profile.html:71
 msgid "Saved cards"
 msgstr "Збережені картки"
 
-#: online_store/templates/online_store/account/profile.html:69
-#: online_store/templates/online_store/account/profile.html:79
+#: online_store/templates/online_store/account/profile.html:71
+#: online_store/templates/online_store/account/profile.html:81
 #: online_store/templates/themes/neighbourhood/catering.html:168
 msgid "Add a card"
 msgstr "Додати картку"
 
-#: online_store/templates/online_store/account/profile.html:72
+#: online_store/templates/online_store/account/profile.html:74
 #, python-format
 msgid "Expires %(m)s/%(y)s"
 msgstr "Дійсна до %(m)s/%(y)s"
 
-#: online_store/templates/online_store/account/profile.html:72
+#: online_store/templates/online_store/account/profile.html:74
 msgid "On file"
 msgstr "Збережена"
 
-#: online_store/templates/online_store/account/profile.html:76
+#: online_store/templates/online_store/account/profile.html:78
 msgid "No saved cards yet."
 msgstr "Збережених карток ще немає."
 
-#: online_store/templates/online_store/account/profile.html:80
+#: online_store/templates/online_store/account/profile.html:82
 #, python-format
 msgid "Cards are stored by Square. %(name)s never sees your full card number."
 msgstr ""
 "Картки зберігає Square. %(name)s ніколи не бачить повного номера вашої "
 "картки."
 
-#: online_store/templates/online_store/account/profile.html:83
+#: online_store/templates/online_store/account/profile.html:85
 msgid "Addresses"
 msgstr "Адреси"
 
-#: online_store/templates/online_store/account/profile.html:83
+#: online_store/templates/online_store/account/profile.html:85
 msgid "Add an address"
 msgstr "Додати адресу"
 
-#: online_store/templates/online_store/account/profile.html:90
+#: online_store/templates/online_store/account/profile.html:92
 #: users/access.py:34
 msgid "Edit"
 msgstr "Редагувати"
 
-#: online_store/templates/online_store/account/profile.html:93
+#: online_store/templates/online_store/account/profile.html:95
 msgid "No saved addresses yet."
 msgstr "Збережених адрес ще немає."
 
-#: online_store/templates/online_store/account/profile.html:101
+#: online_store/templates/online_store/account/profile.html:103
 msgid "Used automatically at checkout"
 msgstr "Використовується автоматично під час оформлення замовлення"
 
@@ -24483,10 +24803,6 @@ msgstr "Алергії, харчові потреби, доступність, �
 #: online_store/templates/themes/neighbourhood/catering.html:111
 msgid "Notes for the restaurant"
 msgstr "Примітки для ресторану"
-
-#: online_store/templates/themes/neighbourhood/catering.html:114
-msgid "Organization"
-msgstr "Організація"
 
 #: online_store/templates/themes/neighbourhood/catering.html:121
 #: online_store/templates/themes/neighbourhood/catering.html:123
@@ -25802,15 +26118,15 @@ msgstr "Відкликати можна лише запити, що ще очі�
 msgid "Request withdrawn."
 msgstr "Запит відкликано."
 
-#: pavilion/settings.py:345
+#: pavilion/settings.py:346
 msgid "English"
 msgstr "Англійська"
 
-#: pavilion/settings.py:346
+#: pavilion/settings.py:347
 msgid "Ukrainian"
 msgstr "Українська"
 
-#: pavilion/settings.py:347
+#: pavilion/settings.py:348
 msgid "Cantonese (Hong Kong)"
 msgstr "Кантонська (Гонконг)"
 
@@ -27708,6 +28024,132 @@ msgstr "горнятко "
 msgid "%(count)s cups of "
 msgstr "%(count)s чашок "
 
+#: post_office/campaigns.py:30
+msgid "Event name"
+msgstr "Назва події"
+
+#: post_office/campaigns.py:30
+msgid "Choir night"
+msgstr "Вечір хору"
+
+#: post_office/campaigns.py:33
+msgid "Carols, tea and the bakery's poppy seed roll."
+msgstr "Колядки, чай і маковий рулет з нашої пекарні."
+
+#: post_office/campaigns.py:34
+msgid "Month"
+msgstr "Місяць"
+
+#: post_office/campaigns.py:35
+msgid "Day of the month"
+msgstr "День місяця"
+
+#: post_office/campaigns.py:36
+msgid "Dine-in, pickup or delivery"
+msgstr "У закладі, самовивіз чи доставка"
+
+#: post_office/campaigns.py:37
+msgid "Dine-in, pickup or delivery, one a line"
+msgstr "У закладі, самовивіз чи доставка, по одному в рядку"
+
+#: post_office/campaigns.py:39
+msgid "Link to the store"
+msgstr "Посилання на онлайн-магазин"
+
+#: post_office/campaigns.py:86
+#, python-brace-format
+msgid "*{title}*: we’re open {date}, {times}."
+msgstr "*{title}*: ми відчинені {date}, {times}."
+
+#: post_office/campaigns.py:88
+#, python-brace-format
+msgid "*{title}*: we’re closed {date}, {times}."
+msgstr "*{title}*: ми зачинені {date}, {times}."
+
+#: post_office/templates/post_office/authorize.html:8
+msgid "Connect Post Office"
+msgstr "Підключити Post Office"
+
+#: post_office/templates/post_office/authorize.html:21
+msgid "This link can’t connect Post Office"
+msgstr "Це посилання не може підключити Post Office"
+
+#: post_office/templates/post_office/authorize.html:22
+msgid ""
+"It’s missing the address to go back to. Start again from Post Office: in its "
+"Settings, connect a building and type this Pavilion’s address."
+msgstr ""
+"У ньому немає адреси, куди повернутися. Почніть знову з Post Office: у його "
+"налаштуваннях підключіть будівлю й введіть адресу цього Pavilion."
+
+#: post_office/templates/post_office/authorize.html:23
+msgid "Open the Email page"
+msgstr "Відкрити сторінку «Ел. пошта»"
+
+#: post_office/templates/post_office/authorize.html:25
+#, python-format
+msgid "Connect %(name)s’s Post Office to %(store)s?"
+msgstr "Підключити Post Office організації %(name)s до %(store)s?"
+
+#: post_office/templates/post_office/authorize.html:25
+#, python-format
+msgid "Connect a Post Office to %(store)s?"
+msgstr "Підключити Post Office до %(store)s?"
+
+#: post_office/templates/post_office/authorize.html:26
+msgid "The Post Office asking is at"
+msgstr "Post Office, що надсилає запит, розташований за адресою"
+
+#: post_office/templates/post_office/authorize.html:27
+msgid ""
+"Approve only if this is your organization’s Post Office and you just pressed "
+"Connect there."
+msgstr ""
+"Схвалюйте, лише якщо це Post Office вашої організації і ви щойно натиснули "
+"там «Підключити»."
+
+#: post_office/templates/post_office/authorize.html:28
+msgid "Once connected:"
+msgstr "Після підключення:"
+
+#: post_office/templates/post_office/authorize.html:30
+msgid ""
+"Pavilion sends its emails (receipts, catering, gift cards, staff notices) "
+"through Post Office, where your team can restyle them"
+msgstr ""
+"Pavilion надсилає свої листи (чеки, кейтеринг, подарункові картки, "
+"повідомлення для працівників) через Post Office, де ваша команда може "
+"змінити їхній вигляд"
+
+#: post_office/templates/post_office/authorize.html:31
+msgid ""
+"Post Office learns the name, email address and language of each person "
+"Pavilion writes to"
+msgstr ""
+"Post Office дізнається ім’я, адресу ел. пошти й мову кожної людини, якій "
+"пише Pavilion"
+
+#: post_office/templates/post_office/authorize.html:33
+#, python-format
+msgid ""
+"This replaces the Post Office at %(old)s, which Pavilion is connected to now."
+msgstr ""
+"Це замінить Post Office за адресою %(old)s, до якого Pavilion підключено "
+"зараз."
+
+#: post_office/templates/post_office/authorize.html:34
+msgid ""
+"Post Office never sees passwords or card details. You can disconnect it any "
+"time on the Email page in Settings."
+msgstr ""
+"Post Office ніколи не бачить паролів чи даних карток. Відключити його можна "
+"будь-коли на сторінці «Ел. пошта» в налаштуваннях."
+
+#: post_office/templates/post_office/authorize.html:38
+#: switchboard/templates/switchboard/authorize.html:34
+msgid "Approve"
+msgstr "Схвалити"
+
 #: push/kinds.py:32
 msgid ""
 "Each step of an online order: accepted, ready for pickup, on its way with a "
@@ -27855,11 +28297,11 @@ msgstr "спливні вікна"
 
 #: screens/models.py:32
 msgid ""
-"Pop-up widgets shown over the screen: [{\"widget\": \"order_ready\", \"params"
-"\": {...}}]"
+"Pop-up widgets shown over the screen: [{\"widget\": \"order_ready\", "
+"\"params\": {...}}]"
 msgstr ""
-"Віджети спливних вікон поверх екрана: [{\"widget\": \"order_ready\", \"params"
-"\": {...}}]"
+"Віджети спливних вікон поверх екрана: [{\"widget\": \"order_ready\", "
+"\"params\": {...}}]"
 
 #: screens/models.py:33
 msgid "audio channels"
@@ -28214,10 +28656,6 @@ msgstr ""
 "карток і не може ні з кого списати кошти, повернути їх чи змінити "
 "замовлення. Від'єднати його можна будь-коли на сторінці Switchboard у "
 "налаштуваннях."
-
-#: switchboard/templates/switchboard/authorize.html:34
-msgid "Approve"
-msgstr "Схвалити"
 
 #: team/clock.py:69
 #, python-format
@@ -29057,6 +29495,14 @@ msgstr "Вкажіть, будь ласка, своє ім'я."
 msgid "Choose a password."
 msgstr "Виберіть пароль."
 
+#~ msgid ""
+#~ "Connect listmonk to send receipts, catering updates, gift cards and staff "
+#~ "notices. Until then, customers still get on-screen updates."
+#~ msgstr ""
+#~ "Під'єднайте listmonk, щоб надсилати чеки, новини про кейтеринг, "
+#~ "подарункові картки та повідомлення для персоналу. А доти клієнти "
+#~ "бачитимуть оновлення на екрані."
+
 #~ msgid "They set their own password from the link"
 #~ msgstr "Вони самі задають пароль за посиланням"
 
@@ -29432,8 +29878,8 @@ msgstr "Виберіть пароль."
 
 #~ msgid ""
 #~ "\n"
-#~ "                    Currently in inventory: <span>%(component."
-#~ "inventory)s</span> %(component.unit_of_measurement|title)s\n"
+#~ "                    Currently in inventory: <span>%"
+#~ "(component.inventory)s</span> %(component.unit_of_measurement|title)s\n"
 #~ "                    "
 #~ msgstr ""
 #~ "\n"
@@ -29695,8 +30141,8 @@ msgstr "Виберіть пароль."
 #~ "        "
 #~ msgstr ""
 #~ "\n"
-#~ "        Ми не змогли приготувати ваше замовлення №%(rejected_order."
-#~ "order_id)s\n"
+#~ "        Ми не змогли приготувати ваше замовлення №%"
+#~ "(rejected_order.order_id)s\n"
 #~ "        "
 
 #~ msgid "Leave the package at the door. "
@@ -29803,299 +30249,61 @@ msgstr "Виберіть пароль."
 #~ msgid "Issue staff cards and add shifts to the schedule"
 #~ msgstr "Видавати картки працівників і додавати зміни до розкладу"
 
-#: post_office
-msgid "Connect Post Office"
-msgstr "Підключити Post Office"
-
-#: post_office
-msgid "Post Office"
-msgstr "Post Office"
-
-#: post_office
-msgid "This link can’t connect Post Office"
-msgstr "Це посилання не може підключити Post Office"
-
-#: post_office
-msgid "It’s missing the address to go back to. Start again from Post Office: in its Settings, connect a building and type this Pavilion’s address."
-msgstr "У ньому немає адреси, куди повернутися. Почніть знову з Post Office: у його налаштуваннях підключіть будівлю й введіть адресу цього Pavilion."
-
-#: post_office
-msgid "Open the Email page"
-msgstr "Відкрити сторінку «Ел. пошта»"
-
-#: post_office
-msgid "Connect %(name)s’s Post Office to %(store)s?"
-msgstr "Підключити Post Office організації %(name)s до %(store)s?"
-
-#: post_office
-msgid "Connect a Post Office to %(store)s?"
-msgstr "Підключити Post Office до %(store)s?"
-
-#: post_office
-msgid "The Post Office asking is at"
-msgstr "Post Office, що надсилає запит, розташований за адресою"
-
-#: post_office
-msgid "Approve only if this is your organization’s Post Office and you just pressed Connect there."
-msgstr "Схвалюйте, лише якщо це Post Office вашої організації і ви щойно натиснули там «Підключити»."
-
-#: post_office
-msgid "Once connected:"
-msgstr "Після підключення:"
-
-#: post_office
-msgid "This replaces the Post Office at %(old)s, which Pavilion is connected to now."
-msgstr "Це замінить Post Office за адресою %(old)s, до якого Pavilion підключено зараз."
-
-#: post_office
-msgid "Post Office is disconnected. Disconnect Pavilion in Post Office’s Settings too."
-msgstr "Post Office відключено. Відключіть Pavilion і в налаштуваннях Post Office."
-
-#: post_office
-msgid "Pavilion sends its emails (receipts, catering, gift cards, staff notices) through Post Office, where your team can restyle them"
-msgstr "Pavilion надсилає свої листи (чеки, кейтеринг, подарункові картки, повідомлення для працівників) через Post Office, де ваша команда може змінити їхній вигляд"
-
-#: post_office
-msgid "Post Office learns the name, email address and language of each person Pavilion writes to"
-msgstr "Post Office дізнається ім’я, адресу ел. пошти й мову кожної людини, якій пише Pavilion"
-
-#: post_office
-msgid "Post Office never sees passwords or card details. You can disconnect it any time on the Email page in Settings."
-msgstr "Post Office ніколи не бачить паролів чи даних карток. Відключити його можна будь-коли на сторінці «Ел. пошта» в налаштуваннях."
-
-#: post_office
-msgid "Sending through Post Office"
-msgstr "Надсилає Post Office"
-
-#: post_office
-msgid "Sending through listmonk"
-msgstr "Надсилає listmonk"
-
-#: post_office
-msgid "Hamlet’s messaging app. Your team restyles every email there, and sees whether each one went out."
-msgstr "Застосунок повідомлень Hamlet. Там ваша команда змінює вигляд кожного листа й бачить, чи його надіслано."
-
-#: post_office
-msgid "Send emails through"
-msgstr "Надсилати листи через"
-
-#: post_office
-msgid "Restyle in Post Office"
-msgstr "Змінити вигляд у Post Office"
-
-#: post_office
-msgid "Send Pavilion’s emails to Post Office again"
-msgstr "Знову надіслати листи Pavilion до Post Office"
-
-#: post_office
-msgid "Update the emails in Post Office"
-msgstr "Оновити листи в Post Office"
-
-#: post_office
-msgid "Post Office address"
-msgstr "Адреса Post Office"
-
-#: post_office
-msgid "Connect to Post Office"
-msgstr "Підключитися до Post Office"
-
-#: post_office
-#, python-format
-msgid "You approve it in Post Office and come back here. You can also start there: Settings › Connected buildings, then type %(address)s."
-msgstr "Ви схвалите це в Post Office і повернетеся сюди. Можна почати й там: Налаштування › Підключені будівлі, потім введіть %(address)s."
-
-#: post_office
-msgid "Marketing emails go out as listmonk campaigns. Everything else goes through Post Office."
-msgstr "Маркетингові листи надсилаються як кампанії listmonk. Усе інше йде через Post Office."
-
-#: post_office
-msgid "Connect Post Office to send receipts, catering updates, gift cards and staff notices, or use your own listmonk. Until then, customers still get on-screen updates."
-msgstr "Підключіть Post Office, щоб надсилати чеки, новини про кейтеринг, подарункові картки й повідомлення для працівників, або скористайтеся власним listmonk. Доти клієнти й далі бачать оновлення на екрані."
-
-#: post_office
-msgid "Sent through Post Office in each person’s language. Turn them on or off here; change how they look in Post Office."
-msgstr "Надсилаються через Post Office мовою кожної людини. Вмикайте й вимикайте їх тут, а вигляд змінюйте в Post Office."
-
-#: post_office
-msgid "Marketing emails go out as listmonk campaigns. Connect listmonk to send this one."
-msgstr "Маркетингові листи надсилаються як кампанії listmonk. Підключіть listmonk, щоб надіслати цей."
-
-#: post_office
-msgid "Written in every language you’ve turned on. Change how it looks in Post Office, under Templates."
-msgstr "Написано всіма мовами, які ви ввімкнули. Змінити вигляд можна в Post Office, у розділі «Шаблони»."
-
-#: post_office
-msgid "Post Office is connected. Pavilion’s emails go out through it now."
-msgstr "Post Office підключено. Тепер листи Pavilion надсилаються через нього."
-
-#: post_office
-msgid "Post Office couldn’t connect. Try again, or start from Post Office’s Settings."
-msgstr "Не вдалося підключити Post Office. Спробуйте ще раз або почніть із налаштувань Post Office."
-
-#: post_office
-msgid "Type Post Office’s address, like https://post.example.org."
-msgstr "Введіть адресу Post Office, наприклад https://post.example.org."
-
-#: post_office
-msgid "Emails go out through Post Office now."
-msgstr "Тепер листи надсилаються через Post Office."
-
-#: post_office
-msgid "Emails go out through listmonk now."
-msgstr "Тепер листи надсилаються через listmonk."
-
-#: post_office
-#, python-format
-msgid "Pavilion’s emails are up to date in Post Office (%(made)s new, %(updated)s updated, %(kept)s restyled there and left alone)."
-msgstr "Листи Pavilion у Post Office оновлено (нових: %(made)s, оновлених: %(updated)s, змінених там і залишених як є: %(kept)s)."
-
-msgid "Post Office is connected. Pavilion’s emails go out through it now. Pick where the monthly menu email goes."
-msgstr "Post Office підключено. Тепер листи Pavilion надсилаються через нього. Виберіть, куди йде щомісячна розсилка меню."
-
-msgid "The monthly menu email and event emails go to this list now. Adding the customers who ticked it."
-msgstr "Тепер щомісячна розсилка меню й листи про події йдуть до цього списку. Додаємо клієнтів, які її обрали."
-
-msgid "Name the new list."
-msgstr "Назвіть новий список."
-
-#, python-format
-msgid "“%(name)s” is made in Post Office. Adding the customers who ticked the monthly menu email."
-msgstr "Список «%(name)s» створено в Post Office. Додаємо клієнтів, які обрали щомісячну розсилку меню."
-
-msgid "Updating everyone in Post Office. This page shows when it’s done."
-msgstr "Оновлюємо всіх у Post Office. На цій сторінці буде видно, коли закінчимо."
-
-msgid "Your email preferences can’t be opened right now. Try again in a minute."
-msgstr "Налаштування листів зараз не відкриваються. Спробуйте за хвилину."
-
-msgid "Where the monthly menu email goes"
-msgstr "Куди йде щомісячна розсилка меню"
-
-msgid "Menu email and event news go to"
-msgstr "Розсилка меню й новини про події йдуть до"
-
-msgid "Made in Post Office"
-msgstr "Створено в Post Office"
-
-msgid "No newsletter lists in Post Office yet. Make one here, or in Post Office under Lists."
-msgstr "У Post Office ще немає списків розсилки. Створіть список тут або в Post Office у розділі «Списки»."
-
-msgid "The list you picked isn’t in Post Office any more. Pick another."
-msgstr "Вибраного списку вже немає в Post Office. Виберіть інший."
-
-msgid "Pick a list. Until then, customers who tick “Monthly menu email” aren’t added anywhere and event emails aren’t sent."
-msgstr "Виберіть список. Доти клієнти, які обрали «Щомісячна розсилка меню», нікуди не додаються, а листи про події не надсилаються."
-
-msgid "New list, e.g. Menu and events"
-msgstr "Новий список, напр. Меню й події"
-
-msgid "Name of a new list"
-msgstr "Назва нового списку"
-
-msgid "Make it"
-msgstr "Створити"
-
-msgid "Everyone with an account is on the store’s customers list, and staff on its staff list, for receipts, orders and schedules. People choose what they get on Post Office’s preferences page; password resets always come."
-msgstr "Усі, хто має обліковий запис, є у списку клієнтів закладу, а працівники — ще й у списку працівників: для чеків, замовлень і графіків. Люди самі вибирають, що отримувати, на сторінці налаштувань Post Office; листи для скидання пароля приходять завжди."
-
-msgid "Adding everyone to Post Office…"
-msgstr "Додаємо всіх до Post Office…"
-
-#, python-format
-msgid "%(n)s person is up to date in Post Office."
-msgid_plural "%(n)s people are up to date in Post Office."
-msgstr[0] "%(n)s особа актуальна в Post Office."
-msgstr[1] "%(n)s особи актуальні в Post Office."
-msgstr[2] "%(n)s осіб актуальні в Post Office."
-msgstr[3] "%(n)s особи актуальні в Post Office."
-
-msgid "Update everyone’s lists in Post Office"
-msgstr "Оновити списки всіх людей у Post Office"
-
-msgid "Update everyone in Post Office"
-msgstr "Оновити всіх у Post Office"
-
-msgid "Not used while Post Office sends. Switch back any time."
-msgstr "Не використовується, поки листи надсилає Post Office. Повернутися можна будь-коли."
-
-#, python-format
-msgid "Marketing emails, sent from Post Office to “%(list)s” when you save a new event on the Events page, in each reader’s language. Every one has an unsubscribe link."
-msgstr "Маркетингові листи, які Post Office надсилає до списку «%(list)s», коли ви зберігаєте нову подію на сторінці «Події», мовою кожного читача. У кожному є посилання для відписки."
-
-msgid "Marketing emails, sent from Post Office when you save a new event. Pick the list they go to on the Post Office card first."
-msgstr "Маркетингові листи, які Post Office надсилає, коли ви зберігаєте нову подію. Спершу виберіть список у картці Post Office."
-
-msgid "Written in every language you’ve turned on and sent from Post Office, where you see who opened it."
-msgstr "Написано всіма увімкненими мовами й надсилається з Post Office, де видно, хто відкрив лист."
-
-msgid "All email preferences"
-msgstr "Усі налаштування листів"
-
-msgid "Choose which emails you get, all in one place. Password resets and receipts you ask for still come."
-msgstr "Виберіть, які листи отримувати, — усе в одному місці. Листи для скидання пароля й чеки, які ви просите, приходять і далі."
-
-#: post_office/campaigns.py
-msgid "Event name"
-msgstr "Назва події"
-
-#: post_office/campaigns.py
-msgid "Dine-in, pickup or delivery"
-msgstr "У закладі, самовивіз чи доставка"
-
-#: post_office/campaigns.py
-msgid "Link to the store"
-msgstr "Посилання на онлайн-магазин"
-
-#: post_office/campaigns.py
-msgid "Choir night"
-msgstr "Вечір хору"
-
-#: post_office/campaigns.py
-msgid "Carols, tea and the bakery's poppy seed roll."
-msgstr "Колядки, чай і маковий рулет з нашої пекарні."
-
-#: post_office/campaigns.py
-msgid "Month"
-msgstr "Місяць"
-
-#: post_office/campaigns.py
-msgid "Day of the month"
-msgstr "День місяця"
-
-#: post_office/campaigns.py
-msgid "Dine-in, pickup or delivery, one a line"
-msgstr "У закладі, самовивіз чи доставка, по одному в рядку"
-
-msgid "Where news goes"
-msgstr "Куди йдуть новини"
-
-#, python-format
-msgid "%(store)s customers"
-msgstr "Клієнти %(store)s"
-
-msgid "Customers who ticked “Monthly menu email” get it by email, and those with News and offers on get it on their phone"
-msgstr "Клієнти, які позначили «Щомісячний лист із меню», отримають його поштою, а ті, в кого увімкнено «Новини та пропозиції», — на телефон"
-
-msgid "Also send it to"
-msgstr "Також надсилати до"
-
-msgid "No other lists in Post Office yet. Make one here, or in Post Office under Lists."
-msgstr "У Post Office ще немає інших списків. Створіть список тут або в Post Office у розділі «Списки»."
-
-msgid "Everyone with an account is on the store’s customers list, and staff on its staff list, for receipts, orders and schedules. News sent to the customers list reaches only those who said yes to it. People choose what they get on Post Office’s preferences page; password resets always come."
-msgstr "Усі, хто має обліковий запис, є в списку клієнтів закладу, а працівники — у списку працівників: для чеків, замовлень і розкладів. Новини для списку клієнтів отримують лише ті, хто на них погодився. Люди самі обирають, що отримувати, на сторінці налаштувань Post Office; листи для скидання пароля надходять завжди."
-
-msgid "News goes to the customers list only now."
-msgstr "Тепер новини йдуть лише до списку клієнтів."
-
-msgid "Event emails go to this list too now. Adding the customers who ticked the monthly menu email."
-msgstr "Тепер листи про події йдуть і до цього списку. Додаємо клієнтів, які позначили щомісячний лист із меню."
-
-msgid "Post Office is connected. Pavilion’s emails, the menu email and event news go out through it now."
-msgstr "Post Office підключено. Листи Pavilion, лист із меню та новини про події тепер надсилаються через нього."
-
-msgid "*{title}*: we’re open {date}, {times}."
-msgstr "*{title}*: ми відчинені {date}, {times}."
-
-msgid "*{title}*: we’re closed {date}, {times}."
-msgstr "*{title}*: ми зачинені {date}, {times}."
+#~ msgid ""
+#~ "Marketing emails go out as listmonk campaigns. Everything else goes "
+#~ "through Post Office."
+#~ msgstr ""
+#~ "Маркетингові листи надсилаються як кампанії listmonk. Усе інше йде через "
+#~ "Post Office."
+
+#~ msgid ""
+#~ "Marketing emails go out as listmonk campaigns. Connect listmonk to send "
+#~ "this one."
+#~ msgstr ""
+#~ "Маркетингові листи надсилаються як кампанії listmonk. Підключіть "
+#~ "listmonk, щоб надіслати цей."
+
+#~ msgid "Post Office is connected. Pavilion’s emails go out through it now."
+#~ msgstr ""
+#~ "Post Office підключено. Тепер листи Pavilion надсилаються через нього."
+
+#~ msgid ""
+#~ "Post Office is connected. Pavilion’s emails go out through it now. Pick "
+#~ "where the monthly menu email goes."
+#~ msgstr ""
+#~ "Post Office підключено. Тепер листи Pavilion надсилаються через нього. "
+#~ "Виберіть, куди йде щомісячна розсилка меню."
+
+#~ msgid ""
+#~ "The monthly menu email and event emails go to this list now. Adding the "
+#~ "customers who ticked it."
+#~ msgstr ""
+#~ "Тепер щомісячна розсилка меню й листи про події йдуть до цього списку. "
+#~ "Додаємо клієнтів, які її обрали."
+
+#~ msgid "Where the monthly menu email goes"
+#~ msgstr "Куди йде щомісячна розсилка меню"
+
+#~ msgid ""
+#~ "No newsletter lists in Post Office yet. Make one here, or in Post Office "
+#~ "under Lists."
+#~ msgstr ""
+#~ "У Post Office ще немає списків розсилки. Створіть список тут або в Post "
+#~ "Office у розділі «Списки»."
+
+#~ msgid ""
+#~ "Pick a list. Until then, customers who tick “Monthly menu email” aren’t "
+#~ "added anywhere and event emails aren’t sent."
+#~ msgstr ""
+#~ "Виберіть список. Доти клієнти, які обрали «Щомісячна розсилка меню», "
+#~ "нікуди не додаються, а листи про події не надсилаються."
+
+#~ msgid ""
+#~ "Everyone with an account is on the store’s customers list, and staff on "
+#~ "its staff list, for receipts, orders and schedules. People choose what "
+#~ "they get on Post Office’s preferences page; password resets always come."
+#~ msgstr ""
+#~ "Усі, хто має обліковий запис, є у списку клієнтів закладу, а працівники — "
+#~ "ще й у списку працівників: для чеків, замовлень і графіків. Люди самі "
+#~ "вибирають, що отримувати, на сторінці налаштувань Post Office; листи для "
+#~ "скидання пароля приходять завжди."
