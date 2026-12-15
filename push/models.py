@@ -25,11 +25,12 @@ class PushSubscription(models.Model):
     device = models.CharField(max_length=80, blank=True, help_text="e.g. “Chrome on Android”, for the account page")
     language = models.CharField(max_length=10, blank=True, help_text="What its notifications are written in")
     # What a store subscription gets besides the orders it's linked to: every order of its account (for a guest, its
-    # later orders on that browser are linked when they're placed) and new events. Both on for an account; a guest's
-    # only follows orders (push/subscriptions.py) until it gets one. Marketing (campaigns from Post Office or listmonk)
-    # reaches an account's devices while News and offers is on in the account (users.Customer.newsletter).
+    # later orders on that browser are linked when they're placed), new events, and news (campaigns from Post Office or
+    # listmonk, only while News and offers is on in the account: users.Customer.newsletter). All on for an account; a
+    # guest's only follows orders (push/subscriptions.py) until it gets one.
     order_updates = models.BooleanField(default=True)
     event_updates = models.BooleanField(default=True)
+    news_updates = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     seen_at = models.DateTimeField(default=timezone.now, help_text="When the browser last said it still has it")
     last_success_at = models.DateTimeField(null=True, blank=True)
@@ -46,23 +47,32 @@ class PushSubscription(models.Model):
         return {"endpoint": self.endpoint, "keys": {"p256dh": self.p256dh, "auth": self.auth}}
 
 
+SWITCHES = ("order_updates", "event_updates", "news_updates")
+
+
+def _state(instance):
+    return (instance.user_id,) + tuple(getattr(instance, f) for f in SWITCHES)
+
+
 def _remember(sender, instance, **kwargs):
-    instance._account_was = instance.user_id
+    instance._account_was = _state(instance)
 
 
 def _sync_listmonk(sender, instance, **kwargs):
-    """A store device was added to an account, moved to another or removed: the account's devices for marketing
-    changed (listmonk's `pavilion_push` list, Post Office's push channel)."""
+    """A store device was added to an account, moved, switched or removed: the account's devices for news (listmonk's
+    `pavilion_push` list, Post Office's News and offers channel) and for its own updates (Post Office's updates
+    channel) may have changed."""
     from django.contrib.auth.models import User
     from misc_tools import listmonk
     if instance.app != PushSubscription.STORE:
         return
-    was_user = getattr(instance, "_account_was", None)
+    was = getattr(instance, "_account_was", None)
+    was_user = was[0] if was else None
     if kwargs.get("created"):
         was_user = None
-    elif "created" in kwargs and was_user == instance.user_id:  # saved, still the same account's
+    elif "created" in kwargs and was == _state(instance):  # saved with nothing that matters changed
         return
-    instance._account_was = instance.user_id
+    instance._account_was = _state(instance)
     from post_office import people as post_office, push as post_office_push
     for user_id in {instance.user_id, was_user} - {None}:
         user = User.objects.filter(pk=user_id).first()

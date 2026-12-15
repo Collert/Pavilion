@@ -250,7 +250,7 @@ def sync_user(user, lists=None):
     from push.models import PushSubscription
     # `pavilion_push`: their store devices while they want news and offers, for push campaigns through Pavilion's
     # messenger (push/listmonk.py)
-    devices = list(PushSubscription.objects.filter(user=user, app=PushSubscription.STORE).order_by("id").values_list("id", flat=True)) if wants else []
+    devices = list(PushSubscription.objects.filter(user=user, app=PushSubscription.STORE, news_updates=True).order_by("id").values_list("id", flat=True)) if wants else []
     attribs = {"pavilion_id": user.pk, "language": language_of(user), "staff": bool(user.is_staff), "pavilion_push": devices}
     name = user.get_full_name() or user.username
     found = _subscriber(user.email)

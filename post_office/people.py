@@ -115,10 +115,9 @@ def forget(user_pk):
     for slug in (CUSTOMERS, STAFF, news_list()):
         if slug:
             _call("DELETE", f"lists/{slug}/members/{ident}")
-    found = connections.connection()
-    if found is not None and found.push_secret:
-        from .push import AUDIENCE
-        _call("DELETE", f"push-apps/{AUDIENCE}/members/{ident}")
+    from .push import _secrets
+    for audience in _secrets():
+        _call("DELETE", f"push-apps/{audience}/members/{ident}")
 
 
 def leave_news(user):

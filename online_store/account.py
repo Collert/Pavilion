@@ -234,9 +234,14 @@ def store_name():
 @_required
 def notifications(request):
     """Notifications: each device this account turned them on for (push.PushSubscription), what it gets (order and
-    event updates; news and offers follow the account's one switch on the profile page), and removing it. "This device" and turning them on here are worked out in the browser
-    (online_store/static/online_store/push.js), which knows its own subscription."""
+    event updates, and news and offers while that's on in the profile), and removing it. What they unticked in Post
+    Office's preferences holds back every device (post_office/push.py: choices), and the page says so. "This device"
+    and turning them on here are worked out in the browser (online_store/static/online_store/push.js), which knows its
+    own subscription."""
     import hashlib
+
+    from misc_tools.email import service
+    from post_office import push as post_office_push
     from push import kinds
     from push.models import PushSubscription
     mine = PushSubscription.objects.filter(user=request.user, app=PushSubscription.STORE)
@@ -246,8 +251,8 @@ def notifications(request):
         if sub and op == "remove":
             sub.delete()
             messages.success(request, _("That device won’t get notifications any more."))
-        elif sub and op == "toggle" and rest.endswith((":orders", ":events")):
-            field = {"orders": "order_updates", "events": "event_updates"}[rest.rsplit(":", 1)[1]]
+        elif sub and op == "toggle" and rest.endswith((":orders", ":events", ":news")):
+            field = {"orders": "order_updates", "events": "event_updates", "news": "news_updates"}[rest.rsplit(":", 1)[1]]
             setattr(sub, field, not getattr(sub, field))
             sub.save(update_fields=[field])
         return redirect("account_notifications")
@@ -255,7 +260,8 @@ def notifications(request):
                 "name": s.device or _("A browser")} for s in mine.order_by("-seen_at")]
     return _page(request, "notifications.html", "notifications", {
         "devices": devices, "orders_on": kinds.enabled("order_updates"), "events_on": kinds.enabled("event_updates"),
-        "news_on": kinds.enabled("campaigns"), "news": _customer(request.user).newsletter})
+        "news_on": kinds.enabled("campaigns"), "news": _customer(request.user).newsletter,
+        "held": post_office_push.choices(request.user) if service() == "post_office" else {}})
 
 
 @_required

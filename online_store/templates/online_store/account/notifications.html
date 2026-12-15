@@ -2,7 +2,8 @@
 {% load i18n %}
 {% comment %}
 Notifications (no artboard; StoreAccount's look; online_store/account.py: notifications). One card per device that
-turned them on, with what it gets and Remove (POST buttons, saved straight away). The store's push.js marks this
+turned them on, with what it gets and Remove (POST buttons, saved straight away). `held` is what they unticked on
+Post Office's preferences page, which stops every device. The store's push.js marks this
 device's card ([data-push-device] whose hash matches its subscription) and shows "Turn them on here" when this device
 has none ([data-push-here]).
 {% endcomment %}
@@ -20,6 +21,8 @@ has none ([data-push-here]).
         <section class="acct-card" id="acct-devices" data-region>
             <div class="acct-card-head"><h2 class="disp acct-h2 grow">{% trans "Your devices" %}</h2></div>
             <div class="acct-meta top6">{% trans "Each phone or computer you turned notifications on for. They only ever get what’s switched on here." %}</div>
+            {% if held.updates is False %}<div class="acct-meta acct-blocked top10">{% trans "You turned off notifications about your orders and account in your preferences, so none of these devices gets order or event updates." %} <a class="acct-link" href="{% url 'account_email_preferences' %}">{% trans "Change it" %}</a></div>{% endif %}
+            {% if news_on and news and held.news is False %}<div class="acct-meta acct-blocked top10">{% trans "You turned off notifications for news and offers in your preferences, so none of these devices gets them." %} <a class="acct-link" href="{% url 'account_email_preferences' %}">{% trans "Change it" %}</a></div>{% endif %}
             <form method="post" class="acct-list top12">{% csrf_token %}
                 {% for d in devices %}
                 <div class="acct-device" data-push-device="{{ d.hash }}">
@@ -39,6 +42,11 @@ has none ([data-push-here]).
                         <span class="grow acct-two"><span class="strong">{% trans "Event updates" %}</span><span class="acct-meta">{% trans "Special hours, events and closures." %}</span></span>
                         <span class="acct-switch{% if d.sub.event_updates %} on{% endif %}"><span></span></span></button>
                     {% endif %}
+                    {% if news_on and news %}
+                    <button class="acct-toggle as-button" name="op" value="toggle:{{ d.sub.id }}:news" role="switch" aria-checked="{{ d.sub.news_updates|yesno:'true,false' }}">
+                        <span class="grow acct-two"><span class="strong">{% trans "News and offers" %}</span><span class="acct-meta">{% trans "New menus, event announcements and specials." %}</span></span>
+                        <span class="acct-switch{% if d.sub.news_updates %} on{% endif %}"><span></span></span></button>
+                    {% endif %}
                 </div>
                 {% empty %}
                 <div class="acct-meta">{% trans "No devices yet. Turn notifications on from an order’s page, or here on the device you’re using." %}</div>
@@ -50,7 +58,7 @@ has none ([data-push-here]).
         <section class="acct-card">
             <h2 class="disp acct-h2">{% trans "How they work" %}</h2>
             <div class="acct-meta top6">{% blocktrans with name=store.name %}{{ name }} only sends notifications to devices where you said yes. Removing a device here stops them straight away; turning notifications off in your browser does too.{% endblocktrans %}</div>
-            {% if news_on %}<div class="acct-meta top10">{% if news %}{% trans "News and offers come to these devices too, because they’re on in your profile." %}{% else %}{% trans "News and offers are off in your profile, so these devices only get what’s above." %}{% endif %} <a class="acct-link" href="{% url 'account_profile' %}">{% trans "Change it" %}</a></div>{% endif %}
+            {% if news_on and not news %}<div class="acct-meta top10">{% trans "News and offers are off in your profile, so these devices only get what’s above." %} <a class="acct-link" href="{% url 'account_profile' %}">{% trans "Change it" %}</a></div>{% endif %}
             <div class="acct-meta top10">{% trans "On iPhone and iPad, notifications only work from the store’s app on your Home Screen." %} <a class="acct-link" href="{% url 'store_install' %}">{% trans "Get the app" %}</a></div>
         </section>
     </div>

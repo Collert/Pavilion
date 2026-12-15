@@ -28,11 +28,14 @@ KIND = "order_updates"
 
 
 def recipients(order):
-    """The store subscriptions that hear about `order`."""
+    """The store subscriptions that hear about `order`: none of an account whose owner unticked push for orders and
+    account in Post Office (post_office/push.py). A guest's device follows its own orders."""
+    from post_office.push import UPDATES, holding_back
     mine = Q(orders=order)
     if order.customer_id:
         mine |= Q(user_id=order.customer_id, order_updates=True)
-    return PushSubscription.objects.filter(mine, app=PushSubscription.STORE).distinct()
+    subs = PushSubscription.objects.filter(mine, app=PushSubscription.STORE)
+    return subs.exclude(user_id__in=holding_back(UPDATES)).distinct()
 
 
 def stage(order) -> int:

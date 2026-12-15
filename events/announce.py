@@ -110,7 +110,9 @@ def notify_later(events) -> int:
         return 0
     today = timezone.localdate()
     fresh = [e for e in events if e.end_date >= today]
-    subs = list(PushSubscription.objects.filter(app=PushSubscription.STORE, event_updates=True))
+    from post_office.push import UPDATES, holding_back
+    subs = list(PushSubscription.objects.filter(app=PushSubscription.STORE, event_updates=True)
+                .exclude(user_id__in=holding_back(UPDATES)))
     if not fresh or not subs:
         return 0
     from online_store.app import _icon_url

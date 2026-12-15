@@ -380,12 +380,21 @@ class ListmonkMessengerTests(TestCase):
         with mock.patch("misc_tools.listmonk.sync_later") as sync:
             PushSubscription.objects.create(app="store", **subscriptions.parse(browser_subscription(2)))  # a guest's
             sync.assert_not_called()
-            mine.event_updates = False  # still hers: nothing for listmonk to know
+            mine.seen_at = mine.created_at  # nothing that decides what it gets
             mine.save()
             sync.assert_not_called()
-            mine.delete()
+            mine.news_updates = False  # this device stops news: her devices for campaigns changed
+            mine.save()
             sync.assert_called_once()
+            mine.delete()
+            self.assertEqual(sync.call_count, 2)
         mine = self.phone(1)
+        mine.news_updates = False  # this device said no to news
+        mine.save()
+        listmonk.sync_user(self.ana)
+        self.assertEqual(self.fake.by_email("ana@example.com")["attribs"]["pavilion_push"], [])
+        mine.news_updates = True
+        mine.save()
         self.news(self.ana, False)  # news and offers off: no devices for campaigns
         listmonk.sync_user(self.ana)
         self.assertEqual(self.fake.by_email("ana@example.com")["attribs"]["pavilion_push"], [])

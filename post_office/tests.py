@@ -132,9 +132,10 @@ class FakePostOffice:
     """Stands in for requests.request: records calls and answers like Post Office (an error for the first `fail`
     POSTs). `lists` is what GET /lists answers, `members` what GET .../members/<id> answers by list."""
 
-    def __init__(self, fail=None, lists=None, members=None, link="https://post.maplegrove.example/p/tok", news=None):
+    def __init__(self, fail=None, lists=None, members=None, link="https://post.maplegrove.example/p/tok", news=None, push=None):
         self.calls, self.fail = [], list(fail or [])
         self.lists, self.members, self.link, self.news = lists or [], members or {}, link, news or {}
+        self.push = push or {}  # {audience: "on"/"off"}: where a push member's box stands
 
     def __call__(self, method, url, json=None, timeout=None, headers=None):
         from unittest import mock
@@ -152,7 +153,11 @@ class FakePostOffice:
         elif method == "POST" and path == "campaigns":
             answer = {"id": "cmp_1", "state": "scheduled", "problems": []}
         elif method == "PUT" and path.startswith("push-apps/") and "/members/" not in path:
-            answer = {"audience": "news", "label": json["label"], "secret": "s" * 43, "list": json.get("list")}
+            audience = path.split("/")[1]
+            answer = {"audience": audience, "label": json["label"], "secret": ("s" if audience == "news" else "u") * 43,
+                      "list": json.get("list")}
+        elif method == "PUT" and path.startswith("push-apps/"):
+            answer = {"push": self.push.get(path.split("/")[1], "on")}
         elif method == "PUT":
             answer = {"created": 26, "updated": 0, "kept": 0}
         elif method == "DELETE":
@@ -222,7 +227,8 @@ class SendingTests(TestCase):
         fake = FakePostOffice()
         self.assertTrue(self.send(fake))
         self.assertEqual(fake.paths(), [("PUT", "templates"), ("PUT", "lists/pavilion-customers"),
-                                         ("PUT", "lists/pavilion-staff"), ("POST", "messages")])  # no marketing list: no push channel
+                                         ("PUT", "lists/pavilion-staff"), ("PUT", "push-apps/updates"),
+                                         ("POST", "messages")])  # no marketing list: only the updates channel
         post = fake.calls[-1]
         self.assertEqual(post["headers"]["Authorization"], "Bearer po_bld_secret")
         body = post["body"]
@@ -231,7 +237,7 @@ class SendingTests(TestCase):
         self.assertEqual(body["data"]["number"], "0142")
         self.assertTrue(body["idempotency_key"])
         self.send(fake)
-        self.assertEqual(len(fake.calls), 5)  # templates and lists sent once while unchanged
+        self.assertEqual(len(fake.calls), 6)  # templates, lists and channels sent once while unchanged
 
     def test_team_emails_go_to_the_staff_list_and_account_emails_are_essential(self):
         from post_office.emails import definitions, list_for
@@ -245,7 +251,7 @@ class SendingTests(TestCase):
     def test_a_missing_list_is_made_again_and_retried(self):
         fake = FakePostOffice(fail=[(404, "unknown_list")])
         self.assertTrue(self.send(fake))
-        self.assertEqual([p for p in fake.paths() if p[1] != "templates"],
+        self.assertEqual([p for p in fake.paths() if p[1] not in ("templates", "push-apps/updates")],
                          [("PUT", "lists/pavilion-customers"), ("PUT", "lists/pavilion-staff"), ("POST", "messages"),
                           ("PUT", "lists/pavilion-customers"), ("PUT", "lists/pavilion-staff"), ("POST", "messages")])
 
@@ -634,7 +640,7 @@ class PushTests(TestCase):
         return PushSubscription.objects.create(user=user, app=PushSubscription.STORE, endpoint=f"https://push.example/{n}",
                                                p256dh="k", auth="a")
 
-    def test_without_a_marketing_list_there_is_no_channel(self):
+    def test_without_a_marketing_list_there_is_only_the_updates_channel(self):
         from unittest import mock
 
         from admin_portal.models import StoreSettings
@@ -645,7 +651,9 @@ class PushTests(TestCase):
         with mock.patch("post_office.emails.requests.request", fake):
             push.register(force=True)
             push.sync_member(self.user)
-        self.assertEqual(fake.calls, [])
+        self.assertEqual([c["body"]["list"] for c in fake.calls if c["method"] == "PUT"], ["pavilion-customers"])
+        self.assertNotIn("news", push._secrets())
+        self.assertFalse(any("push-apps/news" in c["url"] for c in fake.calls))
 
     def test_a_device_with_news_on_registers_the_channel_and_makes_them_a_member(self):
         from unittest import mock
@@ -656,8 +664,19 @@ class PushTests(TestCase):
         register = next(c for c in fake.calls if c["url"].endswith("push-apps/news"))
         self.assertEqual((register["method"], register["body"]["endpoint"]), ("PUT", "/post-office/v1/push"))
         self.assertEqual(register["body"]["list"], "culinary-events")  # a channel of the marketing list, not a list
-        self.assertEqual(secrets.decrypt(connections.connection().push_secret), "s" * 43)
+        from post_office import push
+        self.assertEqual(push._secrets(), {"news": "s" * 43, "updates": "u" * 43})
         self.assertIn(("PUT", f"push-apps/news/members/{ident}"), fake.paths("PUT"))
+        self.assertIn(("PUT", f"push-apps/updates/members/{ident}"), fake.paths("PUT"))
+
+        fake = FakePostOffice()
+        with mock.patch("post_office.emails.requests.request", fake), inline(), self.captureOnCommitCallbacks(execute=True):
+            sub.news_updates = False  # this device stops news: with none left, they're not a member any more
+            sub.save()
+        self.assertIn(("DELETE", f"push-apps/news/members/{ident}"), fake.paths("DELETE"))
+        self.assertIn(("PUT", f"push-apps/updates/members/{ident}"), fake.paths("PUT"))
+        sub.news_updates = True
+        sub.save()
 
         fake = FakePostOffice()
         with mock.patch("post_office.emails.requests.request", fake), inline(), self.captureOnCommitCallbacks(execute=True):
@@ -700,6 +719,48 @@ class PushTests(TestCase):
             self.assertEqual(len(sent), 1)
 
         self.assertEqual(self.post(body, secret="wrong").status_code, 401)
+
+    def test_their_push_box_in_post_office_holds_back_every_device(self):
+        """Unticked on Post Office's preferences page: told by a signed post (or a member PUT's answer), it stops their
+        order notifications and news on every device; a guest's device still follows its own order."""
+        import json as _json
+        from unittest import mock
+
+        from online_store.order_push import recipients
+        from pos_server.models import Order
+        from post_office import push
+        from post_office.models import PushChoice
+        from push.models import PushSubscription
+        PostOfficeConnection.objects.update(push_secret=secrets.encrypt(_json.dumps({"news": "s" * 43, "updates": "u" * 43})))
+        mine = self.device(self.user)
+        guest = self.device(None, n=2)
+        order = Order.objects.create(customer=self.user, channel="web")
+        guest.orders.add(order)
+        self.assertEqual(set(recipients(order)), {mine, guest})
+
+        ident = f"user_{self.user.pk}"
+        answer = self.post({"type": "preferences", "audience": "updates", "idempotency_key": "pref_1",
+                            "people": [{"external_id": ident, "push": "off"}]}, secret="u" * 43)
+        self.assertEqual(answer.status_code, 200)
+        self.assertEqual(set(recipients(order)), {guest})
+        # Signed with the news secret, a post about updates isn't believed.
+        self.assertEqual(self.post({"type": "preferences", "audience": "updates", "people": []}).status_code, 400)
+        # Ticked again there: their devices get them again.
+        self.post({"type": "preferences", "audience": "updates", "people": [{"external_id": ident, "push": "on"}]},
+                  secret="u" * 43)
+        self.assertEqual(set(recipients(order)), {mine, guest})
+
+        # The answer to a member PUT says where their box stands, and the account's Notifications page says so.
+        fake = FakePostOffice(push={"news": "off"})
+        with mock.patch("post_office.emails.requests.request", fake):
+            push.sync_member(self.user)
+        self.assertFalse(PushChoice.objects.get(user=self.user, audience="news").on)
+        self.client.force_login(self.user)
+        with mock.patch("misc_tools.email.service", return_value="post_office"):
+            page = self.client.get(reverse("account_notifications")).content.decode()
+        self.assertIn("You turned off notifications for news and offers in your preferences", page)
+        self.assertNotIn("about your orders and account in your preferences", page)
+        self.assertEqual(PushSubscription.objects.get(pk=mine.pk).news_updates, True)  # the device's own switch is untouched
 
     def test_nothing_is_taken_before_the_channel_is_set_up(self):
         self.assertEqual(self.post({"audience": "news", "messages": []}).status_code, 403)

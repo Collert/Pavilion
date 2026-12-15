@@ -4,6 +4,8 @@ The Post Office this Pavilion is connected to (Post Office's INTEGRATION.md §0)
 - PostOfficeConnection: at most one. Post Office's address, its API address and the building key it gave Pavilion,
   encrypted (payments/secrets.py) because Pavilion sends it on every call. A new connection replaces the old one.
 - ConnectCode: the one-time code the consent page hands back to Post Office, traded once for the key (10 minutes).
+- PushChoice: what a person ticked for one of Pavilion's push channels on Post Office's preferences page (push.py):
+  off holds those notifications back on every device, the ones Pavilion sends itself too.
 """
 import hashlib
 from datetime import timedelta
@@ -50,3 +52,16 @@ class ConnectCode(models.Model):
         if not self.expires_at:
             self.expires_at = (self.created_at or timezone.now()) + timedelta(minutes=CODE_MINUTES)
         super().save(*args, **kwargs)
+
+
+class PushChoice(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="post_office_push")
+    audience = models.CharField(max_length=20, help_text="Pavilion's push channel: news, or updates (orders and events)")
+    on = models.BooleanField(default=True, help_text="Their push box for it on Post Office's preferences page")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        unique_together = [("user", "audience")]
+
+    def __str__(self):
+        return f"{self.user} · {self.audience}: {'on' if self.on else 'off'}"

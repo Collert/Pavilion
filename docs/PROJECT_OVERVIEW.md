@@ -1240,8 +1240,9 @@ with their attributes, campaign) to `/push/listmonk` with Basic auth (user `pavi
 keeps encrypted, `StoreSettings.push_messenger_password`); only HTTP 200 counts as delivered, so a recipient without
 devices still gets a 200. The subject is the title, the body the text (HTML turned into text), the first link where a
 tap goes (with `@TrackLink`, listmonk counts the click). Recipients are matched by their attributes: `pavilion_id` and
-`pavilion_push` (named for Pavilion: other apps on the same listmonk can't reach these devices with an attribute of their own), the ids of that account's store devices while News and offers is on in it (`misc_tools/listmonk.py: sync_user` writes them;
-a signal syncs whenever a store device joins, moves between or leaves accounts, and the account's switch syncs too), and the messenger re-checks both. The Notifications
+`pavilion_push` (named for Pavilion: other apps on the same listmonk can't reach these devices with an attribute of their own), the ids of that account's store devices with their News switch on, while News and offers is on in the account
+(`misc_tools/listmonk.py: sync_user` writes them; a signal syncs whenever a store device joins, moves between or leaves
+accounts or changes a switch, and the account's switch syncs too), and the messenger re-checks both. The Notifications
 page's Push campaigns card sets it up in listmonk (its settings API: the messenger entry, passwords it shows as dots sent
 back empty so they're kept; and a "Pavilion push" campaign template), shows the sign-in and makes a new password; the
 "News from listmonk" switch turns it off. The messenger's address skips the per-address rate limit (`pavilion/throttle.py`)
@@ -1538,21 +1539,41 @@ place and link as they are, and the date, month, hours, channels (also one a lin
 counts. The transactional emails go to Post
 Office as HTML (`emails/listmonk/<key>.html`), which it turns into visual blocks on its side.
 
-**Push campaigns** (`post_office/push.py`, Post Office's INTEGRATION.md §4): Pavilion offers Post Office one push
-channel, "News and offers" (audience `news`). `register` sets it up with the building key (`PUT push-apps/news`,
-endpoint `/post-office/v1/push`, `list`: the marketing list) from `ensure_lists` and again whenever another list is
-picked (Post Office moves its members there and takes push off the old list), and keeps the secret Post Office
-answers, encrypted on `PostOfficeConnection.push_secret`. Push is a channel of the marketing list, not a list of its
-own; without a marketing list there is no channel. A signed-in customer is a member while News and offers is on in
-their account and they have a store device: `sync_member` puts or deletes `push-apps/news/members/user_<pk>`, from
-`people.sync_user` and from the `PushSubscription` signals in `push/models.py` (a store device added to an account,
-moved or removed; guests' devices aren't anyone's, so they get no campaigns). A campaign with notifications to the
-marketing list posts signed batches to `receive` (`/post-office/v1/push`: HMAC of the raw body with that secret,
-`idempotency_key` remembered two days in the cache so a retry notifies nobody twice): each message goes to that
-person's store devices while News and offers is on, in the background, and the answer lists who was taken and who
-wasn't. The admin's "News campaigns" switch (`push/kinds.py` `campaigns`) turns both this and listmonk's messenger
-off. Order and event notifications never go through Post Office; the account's Notifications page keeps a switch
-for each per device.
+**Push** (`post_office/push.py`, Post Office's INTEGRATION.md §4). Post Office never talks to phones: Pavilion
+offers it two push channels, each a channel of a list rather than a list of its own:
+
+- "News and offers" (audience `news`) on the marketing list, so a campaign there reaches people's devices next to
+  email. Without a marketing list there is no such channel.
+- "Order and event updates" (`updates`) on the orders-and-account list. Pavilion sends these notifications itself
+  (`online_store/order_push.py`, `events/announce.py`); the channel is there so the person's push box on that list in
+  Post Office is a real switch for them.
+
+`register` sets both up with the building key (`PUT push-apps/<audience>`, endpoint `/post-office/v1/push`, `list`)
+from `ensure_lists` and again whenever another marketing list is picked, and keeps the secrets Post Office answers,
+encrypted on `PostOfficeConnection.push_secret` as JSON by audience (a connection from before there were two kept
+one secret, read as News and offers').
+
+**Two switches decide whether a notification rings, and a "no" in either wins:**
+
+1. *Which devices*: each store device's own switches on the account's Notifications page (`order_updates`,
+   `event_updates`, `news_updates`; news only while News and offers is on in the account). `sync_member` tells Post
+   Office whether the person has at least one device for each channel (`PUT`/`DELETE
+   push-apps/<audience>/members/user_<pk>`), from `people.sync_user` and the `PushSubscription` signals in
+   `push/models.py` (a store device added, moved, switched or removed). Guests' devices aren't anyone's: they get no
+   campaigns, and their order notifications don't depend on Post Office.
+2. *Whether at all*: the person's push box for that list on Post Office's preferences page, theirs alone. Their first
+   device ticks it (with consent); after that Pavilion never ticks it again, so switching a device on doesn't undo a
+   "no" given in Post Office. Post Office posts a signed `{"type": "preferences", "people": [{external_id, push}]}` to
+   `/post-office/v1/push` whenever it changes, and each member PUT answers where it stands; `keep_choice` saves it as a
+   `post_office.PushChoice` (user, audience, on). `holding_back(audience)` lists who said no: their devices are left
+   out of campaign deliveries, order notifications (`order_push.recipients`) and event notifications. The account's
+   Notifications page says when either is off in their preferences and links there.
+
+A campaign with notifications posts signed batches to `receive` (the same address: HMAC of the raw body with that
+channel's secret, which also says which channel it is; `idempotency_key` remembered two days in the cache so a retry
+notifies nobody twice): each message goes to that person's devices switched on for the channel, in the background,
+and the answer lists who was taken and who wasn't. The admin's "News campaigns" switch (`push/kinds.py` `campaigns`)
+turns both this and listmonk's messenger off.
 
 ## 7. Real-time: history and current design
 
