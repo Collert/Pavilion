@@ -132,9 +132,9 @@ class FakePostOffice:
     """Stands in for requests.request: records calls and answers like Post Office (an error for the first `fail`
     POSTs). `lists` is what GET /lists answers, `members` what GET .../members/<id> answers by list."""
 
-    def __init__(self, fail=None, lists=None, members=None, link="https://post.maplegrove.example/p/tok"):
+    def __init__(self, fail=None, lists=None, members=None, link="https://post.maplegrove.example/p/tok", news=None):
         self.calls, self.fail = [], list(fail or [])
-        self.lists, self.members, self.link = lists or [], members or {}, link
+        self.lists, self.members, self.link, self.news = lists or [], members or {}, link, news or {}
 
     def __call__(self, method, url, json=None, timeout=None, headers=None):
         from unittest import mock
@@ -146,13 +146,13 @@ class FakePostOffice:
         if method == "GET" and path == "lists":
             answer = {"lists": self.lists}
         elif method == "GET" and "/members/" in path:
-            answer = {"channels": self.members.get(path.split("/")[1], {})}
+            answer = {"channels": self.members.get(path.split("/")[1], {}), "news": self.news.get(path.split("/")[1], {})}
         elif method == "GET" and path.endswith("preferences-link"):
             answer = {"url": self.link}
         elif method == "POST" and path == "campaigns":
             answer = {"id": "cmp_1", "state": "scheduled", "problems": []}
         elif method == "PUT" and path.startswith("push-apps/") and "/members/" not in path:
-            answer = {"audience": "news", "label": json["label"], "secret": "s" * 43, "list": "corner-kitchen-news"}
+            answer = {"audience": "news", "label": json["label"], "secret": "s" * 43, "list": json.get("list")}
         elif method == "PUT":
             answer = {"created": 26, "updated": 0, "kept": 0}
         elif method == "DELETE":
@@ -195,6 +195,10 @@ class SendingTests(TestCase):
             self.assertTrue(all(b.get("color", "#000000").startswith("#") for b in blocks))
             self.assertTrue(all(b["type"] != "html" for b in blocks))
             self.assertIn("{title}", d["content"]["en"]["email"]["subject"])
+            for lang in ("en", "uk"):  # a short form for News and offers on phones
+                note = d["content"][lang]["notification"]
+                self.assertIn("{title}", note["text"])
+                self.assertEqual(note["button_url"], "{link}")
         for d in (d for d in defs if d.get("kind") != "campaign"):
             self.assertTrue(d["key"].startswith("pavilion."))
             self.assertEqual(set(d["content"]), {"en", "uk"})
@@ -241,7 +245,8 @@ class SendingTests(TestCase):
         self.assertEqual([p for p in fake.paths() if p[1] != "templates"],
                          [("PUT", "lists/pavilion-customers"), ("PUT", "lists/pavilion-staff"), ("PUT", "push-apps/news"),
                           ("POST", "messages"),
-                          ("PUT", "lists/pavilion-customers"), ("PUT", "lists/pavilion-staff"), ("POST", "messages")])
+                          ("PUT", "lists/pavilion-customers"), ("PUT", "lists/pavilion-staff"), ("PUT", "push-apps/news"),
+                          ("POST", "messages")])
 
     def test_a_known_person_is_sent_with_their_id(self):
         User.objects.create_user("olena", "olena@example.org", "x", first_name="Olena")
@@ -373,8 +378,11 @@ class ListTests(TestCase):
         self.assertEqual(news["channels"], ["email"])
         self.assertTrue(news["consent"]["wording"])
         self.assertEqual(news["consent"]["given_at"], user.customer_profile.newsletter_at.isoformat())
-        member = next(c["body"] for c in fake.calls if c["url"].endswith(f"pavilion-customers/members/{ident}"))
+        member = [c["body"] for c in fake.calls if c["url"].endswith(f"pavilion-customers/members/{ident}")][-1]
         self.assertEqual((member["email"], member["first_name"], member["language"]), ("olena@example.org", "Olena", "en"))
+        # The tick is a yes to news on the customers list too, with when they ticked it.
+        self.assertIs(member["news"], True)
+        self.assertEqual(member["consent"]["given_at"], user.customer_profile.newsletter_at.isoformat())
 
     def test_unticking_the_menu_email_unsubscribes_and_staff_join_the_staff_list(self):
         user = User.objects.create_user("dana", "dana@example.org", "x")
@@ -396,6 +404,10 @@ class ListTests(TestCase):
         self.assertIn(("DELETE", f"lists/menu-and-events/members/{ident}"), fake.paths("DELETE"))
         self.assertIn(("PUT", f"lists/pavilion-staff/members/{ident}"), fake.paths("PUT"))
         self.assertNotIn(("PUT", f"lists/menu-and-events/members/{ident}"), fake.paths("PUT"))
+        # News stops on the customers list (the store's own emails don't), and only the untick sends the no.
+        bodies = [c["body"] for c in fake.calls if c["url"].endswith(f"pavilion-customers/members/{ident}")]
+        self.assertIn(False, [b.get("news") for b in bodies])
+        self.assertNotIn(True, [b.get("news") for b in bodies])
 
     def test_a_switched_off_or_deleted_account_leaves_every_list(self):
         user = User.objects.create_user("dana", "dana@example.org", "x")
@@ -447,7 +459,9 @@ class ListTests(TestCase):
             jobs = announce_later([event], RequestFactory().get("/"))
         self.assertEqual(len(jobs), 1)
         body = next(c["body"] for c in fake.calls if c["url"] == API + "campaigns")
-        self.assertEqual((body["template"], body["lists"], body["send"]), ("pavilion.event_open", ["menu-and-events"], "now"))
+        self.assertEqual((body["template"], body["lists"], body["send"]),
+                         ("pavilion.event_open", ["pavilion-customers", "menu-and-events"], "now"))
+        self.assertEqual(body["channels"], ["email", "push"])
         self.assertNotIn("content", body)  # the template registered in Post Office writes it, as staff styled it
         data = body["data"]
         self.assertEqual((data["title"], data["description"]), ("Choir { { night } }", "Bring {% friends %}"))
@@ -473,7 +487,7 @@ class ListTests(TestCase):
         self.assertIn("*Friday, January 8*", en["note"])
         self.assertEqual(data["where"], "")
 
-    def test_no_event_email_without_a_newsletter_list(self):
+    def test_without_an_extra_list_event_emails_go_to_the_customers_list(self):
         from django.test import RequestFactory
 
         from admin_portal.models import StoreSettings
@@ -486,7 +500,13 @@ class ListTests(TestCase):
         from events.models import Event
         event = Event.objects.create(kind=Event.CLOSED, title="Holiday", start_date=datetime.date.today(),
                                      end_date=datetime.date.today(), all_day=True, dine_in=True)
-        self.assertEqual(announce_later([event], RequestFactory().get("/")), [])
+        fake = FakePostOffice()
+        from unittest import mock
+        with mock.patch("post_office.emails.requests.request", fake), mock.patch("misc_tools.listmonk._background", lambda job: job()), \
+                self.captureOnCommitCallbacks(execute=True):
+            self.assertEqual(len(announce_later([event], RequestFactory().get("/"))), 1)
+        body = next(c["body"] for c in fake.calls if c["url"] == API + "campaigns")
+        self.assertEqual(body["lists"], ["pavilion-customers"])
 
 
 class EmailPageListTests(TestCase):
@@ -510,14 +530,18 @@ class EmailPageListTests(TestCase):
         with mock.patch("post_office.emails.requests.request", self.fake):
             page = self.client.get(reverse("admin_email")).content.decode()
         self.assertIn("Cultural events", page)
-        self.assertNotIn("post_office_news:pavilion-customers", page)  # app lists aren’t newsletters
-        self.assertIn("Pick a list", page)
+        self.assertNotIn("post_office_news:pavilion-customers", page)  # the customers list is always there, not a pick
+        from admin_portal.models import StoreSettings
+        self.assertIn(f"{StoreSettings.load().name} customers", page)
+        self.assertNotIn("Pick a list", page)  # news goes out without one
 
     def test_picking_a_list_or_making_one(self):
         from admin_portal.models import StoreSettings
         page = self.post({"op": "post_office_news:cultural-events"})
         self.assertEqual(StoreSettings.load().post_office_news_list, "cultural-events")
-        self.assertContains(page, "go to this list now")
+        self.assertContains(page, "go to this list too now")
+        self.post({"op": "post_office_news:cultural-events"})  # pressed again: the customers list only
+        self.assertEqual(StoreSettings.load().post_office_news_list, "")
         self.post({"op": "post_office_news_new", "po_news_name": "Menu & events"})
         self.assertEqual(StoreSettings.load().post_office_news_list, "menu-events")
         made = next(c for c in self.fake.calls if c["method"] == "PUT" and c["url"] == API + "lists/menu-events")
@@ -550,12 +574,20 @@ class ProfileTests(TestCase):
 
     def test_the_switch_shows_an_unsubscribe_made_in_post_office(self):
         from unittest import mock
-        fake = FakePostOffice(members={"menu-and-events": {"email": "off"}})
+        fake = FakePostOffice(members={"menu-and-events": {"email": "off"}}, news={"pavilion-customers": {"email": False}})
         with mock.patch("post_office.emails.requests.request", fake):
             page = self.client.get(reverse("account_profile"))
         self.assertContains(page, "All email preferences")
         self.user.customer_profile.refresh_from_db()
         self.assertFalse(self.user.customer_profile.newsletter)
+
+    def test_the_switch_stays_on_while_they_take_news_on_the_customers_list(self):
+        from unittest import mock
+        fake = FakePostOffice(members={"menu-and-events": {"email": "off"}}, news={"pavilion-customers": {"email": True}})
+        with mock.patch("post_office.emails.requests.request", fake):
+            self.client.get(reverse("account_profile"))
+        self.user.customer_profile.refresh_from_db()
+        self.assertTrue(self.user.customer_profile.newsletter)
 
     def test_the_preferences_link_opens_post_office(self):
         from unittest import mock
@@ -590,6 +622,7 @@ class PushTests(TestCase):
         ident = f"user_{self.user.pk}"
         register = next(c for c in fake.calls if c["url"].endswith("push-apps/news"))
         self.assertEqual((register["method"], register["body"]["endpoint"]), ("PUT", "/post-office/v1/push"))
+        self.assertEqual(register["body"]["list"], "pavilion-customers")  # a channel of the customers list, not a list
         self.assertEqual(secrets.decrypt(connections.connection().push_secret), "s" * 43)
         self.assertIn(("PUT", f"push-apps/news/members/{ident}"), fake.paths("PUT"))
 

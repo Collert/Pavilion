@@ -3,7 +3,8 @@ Marketing emails through Post Office (its INTEGRATION.md §2b). Pavilion registe
 campaign templates, pavilion.event_open and pavilion.event_closed (definitions(): blocks in every language that's on,
 registered with the transactional emails by emails.register), so staff restyle them in Post Office's visual editor.
 Saving a new event on the admin's Events page starts a campaign from the right one (announce), to the newsletter list
-picked on the Email page (people.py), sent straight away. The event goes as the campaign's data: its title, description,
+to the customers list and any extra list picked on the Email page (people.py), sent straight away by email and as a
+notification (the template has a short notification too). The event goes as the campaign's data: its title, description,
 place and link as they are, and its dates and words in each language under "by_language", so each reader gets theirs.
 """
 import datetime
@@ -79,6 +80,15 @@ def _blocks(kind, store) -> list:
     return blocks
 
 
+def _notification(kind) -> dict:
+    """The short form, for News and offers on people's phones (and Telegram), in the active language."""
+    if kind == "event_open":
+        return {"text": gettext("*{title}*: we’re open {date}, {times}."), "button_label": gettext("See the menu"),
+                "button_url": "{link}"}
+    return {"text": gettext("*{title}*: we’re closed {date}, {times}."), "button_label": gettext("See our hours"),
+            "button_url": "{link}"}
+
+
 def definitions() -> list:
     """The two event emails as Post Office campaign templates."""
     from .emails import _store, languages
@@ -89,7 +99,8 @@ def definitions() -> list:
         for lang in languages():
             with translation.override(lang):
                 subject = str(email.subject) % {"title": "{title}", "store": _store()}
-                content[lang] = {"email": {"subject": subject, "blocks": _blocks(kind, _store())}}
+                content[lang] = {"email": {"subject": subject, "blocks": _blocks(kind, _store())},
+                                 "notification": _notification(kind)}
         with translation.override(settings.LANGUAGE_CODE):
             out.append({"key": PREFIX + kind, "kind": "campaign", "name": str(email.label), "fires": str(email.when),
                         "variables": _variables(kind), "content": content})
@@ -146,13 +157,12 @@ def data(event, base) -> dict:
 
 
 def announce(event, base, name):
-    """Start the campaign for `event`. Returns Post Office's answer, or None when there's no newsletter list to send
-    it to. Raises PostOfficeError."""
+    """Start the campaign for `event`: to the customers list (those who said yes to news get it by email, those with
+    News and offers on as a notification) and the extra list picked on the Email page, if any. Returns Post Office's
+    answer. Raises PostOfficeError."""
     from events.announce import kind_of
-    news = people.news_list()
-    if not news:
-        logger.info("Event email not sent: no Post Office newsletter list is picked on the Email page (%s)", name)
-        return None
-    return call("POST", "campaigns", {"template": PREFIX + kind_of(event), "name": name[:200], "lists": [news],
+    lists = [people.CUSTOMERS] + [slug for slug in [people.news_list()] if slug]
+    return call("POST", "campaigns", {"template": PREFIX + kind_of(event), "name": name[:200], "lists": lists,
+                                      "channels": ["email", "push"],
                                       "data": data(event, base), "send": "now",
                                       "idempotency_key": f"pavilion-event-{event.pk}-{event.start_date.isoformat()}"})

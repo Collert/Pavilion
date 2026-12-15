@@ -1501,20 +1501,25 @@ since a made-up one would point at a Post Office that isn't there.
 **People and lists** (`post_office/people.py`, what listmonk's users and customers lists were for): Pavilion keeps
 two app lists in Post Office, `pavilion-customers` (everyone with an account) and `pavilion-staff` (staff), named
 after the store and made once per connection (`ensure_lists`). Each person is `user_<pk>` with their email, name and
-language. The menu email's list is a Post Office **campaign** list picked on the Email page's Post Office card
-(`StoreSettings.post_office_news_list`; ops `post_office_news:<slug>` for one Post Office offers, `GET lists`, cached
-ten seconds, or `post_office_news_new` to make one, `PUT lists/<slug>` kind campaign). Customers who ticked "Monthly
-menu email" go on it with their consent: the wording and `Customer.newsletter_at` (set when they tick it; migration
-`users/0015` filled it with `date_joined` for those who ticked it before). Post Office keeps an unsubscribe made there
-over an older tick, so syncing never brings anyone back; unticking in Pavilion unsubscribes (`leave_news`), ticking
-again re-subscribes. Signals in `users/models.py` sync one person after commit in the background (a new account, a
+language. **News lives on the customers list too**: one list, each person's channels. Customers who ticked "Monthly
+menu email" said yes to news there (`PUT lists/pavilion-customers/members/user_<pk>` with `"news": true` and their
+consent: the wording and `Customer.newsletter_at`, set when they tick it; migration `users/0015` filled it with
+`date_joined` for those who ticked it before), and the News and offers push channel rides on it (below), so a
+campaign to it reaches each customer by email, on their phone, or both. Only the tick sends the yes; unticking sends
+`"news": false` (`leave_news`), so a sync never undoes an unsubscribe made in Post Office after the tick. An
+unsubscribe there stops news, never the store's own emails. An **extra list** can be picked on the Email page's Post
+Office card (`StoreSettings.post_office_news_list`, optional; ops `post_office_news:<slug>` for one Post Office
+offers, `GET lists`, cached ten seconds, pressed again to unpick, or `post_office_news_new` to make one, `PUT
+lists/<slug>` kind campaign), such as a "Culinary events" list non-customers join in Post Office: menu-email tickers
+go on it too with the same consent, and event emails go to it as well. Signals in `users/models.py` sync one person after commit in the background (a new account, a
 changed name, email, staff status, language or menu-email choice; a switched-off or deleted account leaves every
 list: `forget`); everyone is synced after connecting (`connections.redeem`), after picking the list and from the
 card's people button (op `post_office_people`; progress in the cache, `SYNC`). Nothing is sent while Post Office
 isn't connected, and a failure is only logged.
 
-The store's profile page shows Post Office's answer on the menu-email switch (`GET lists/<slug>/members/user_<pk>`:
-someone who unsubscribed in Post Office sees it off; the local flag is updated without a signal) and links to "All
+The store's profile page shows Post Office's answer on the menu-email switch (`news.email` from `GET
+lists/pavilion-customers/members/user_<pk>`, or the extra list's email: someone who unsubscribed in Post Office sees
+it off; the local flag is updated without a signal) and links to "All
 email preferences" (`account_email_preferences`: `GET people/user_<pk>/preferences-link`, syncing them first if Post
 Office doesn't know them, then a redirect), Post Office's one page for every list.
 
@@ -1523,21 +1528,23 @@ templates** with the rest (`pavilion.event_open`, `pavilion.event_closed`, `kind
 language that's on, so staff restyle them in Post Office's visual editor: a banner, the title, a date tile, the
 channels as chips, the place and a button, in the colours of listmonk's event emails, `email_templates.LOOKS`). While Post Office sends, saving a new event
 (`events/announce.py: announce_later`) starts a campaign from the right one (`POST campaigns`, `template`, `send:
-"now"`, idempotency key per event and start date) to the newsletter list, with the event as `data`: title, description,
+"now"`, idempotency key per event and start date) to the customers list and the extra list, by email and push
+(`channels`; each template has a short notification too), with the event as `data`: title, description,
 place and link as they are, and the date, month, hours, channels (also one a line for the chips) and closing note in each language under
 `by_language`
 (the same sentences as listmonk's `event_content.html`). Post Office adds its layout, the unsubscribe footer and click
-counts. With no list picked, no event email is sent and the Email page says so. The transactional emails go to Post
+counts. The transactional emails go to Post
 Office as HTML (`emails/listmonk/<key>.html`), which it turns into visual blocks on its side.
 
 **Push campaigns** (`post_office/push.py`, Post Office's INTEGRATION.md §4): Pavilion offers Post Office one push
 channel, "News and offers" (audience `news`). `register` sets it up with the building key (`PUT push-apps/news`,
-endpoint `/post-office/v1/push`) once per connection, from `ensure_lists`, and keeps the secret Post Office answers,
-encrypted on `PostOfficeConnection.push_secret`; Post Office makes a campaign list for it ("<store>: News and offers").
+endpoint `/post-office/v1/push`, `list: pavilion-customers`) once per connection, from `ensure_lists`, and keeps the
+secret Post Office answers, encrypted on `PostOfficeConnection.push_secret`. Push is a channel of the customers list,
+not a list of its own (a channel set up earlier with its own list moves onto it).
 A signed-in customer is a member while any of their store devices has News and offers on (`news_updates`):
 `sync_member` puts or deletes `push-apps/news/members/user_<pk>`, from `people.sync_user` and from the
-`PushSubscription` signals in `push/models.py` (guests' devices aren't anyone's, so they get no campaigns). A push
-campaign to that list posts signed batches to `receive` (`/post-office/v1/push`: HMAC of the raw body with that
+`PushSubscription` signals in `push/models.py` (guests' devices aren't anyone's, so they get no campaigns). A
+campaign with notifications to the customers list posts signed batches to `receive` (`/post-office/v1/push`: HMAC of the raw body with that
 secret, `idempotency_key` remembered two days in the cache so a retry notifies nobody twice): each message goes to
 that person's devices with News and offers on, in the background, and the answer lists who was taken and who
 wasn't. The admin's "News campaigns" switch (`push/kinds.py` `campaigns`) turns both this and listmonk's messenger

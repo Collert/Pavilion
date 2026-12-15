@@ -30065,3 +30065,37 @@ msgstr "День місяця"
 #: post_office/campaigns.py
 msgid "Dine-in, pickup or delivery, one a line"
 msgstr "У закладі, самовивіз чи доставка, по одному в рядку"
+
+msgid "Where news goes"
+msgstr "Куди йдуть новини"
+
+#, python-format
+msgid "%(store)s customers"
+msgstr "Клієнти %(store)s"
+
+msgid "Customers who ticked “Monthly menu email” get it by email, and those with News and offers on get it on their phone"
+msgstr "Клієнти, які позначили «Щомісячний лист із меню», отримають його поштою, а ті, в кого увімкнено «Новини та пропозиції», — на телефон"
+
+msgid "Also send it to"
+msgstr "Також надсилати до"
+
+msgid "No other lists in Post Office yet. Make one here, or in Post Office under Lists."
+msgstr "У Post Office ще немає інших списків. Створіть список тут або в Post Office у розділі «Списки»."
+
+msgid "Everyone with an account is on the store’s customers list, and staff on its staff list, for receipts, orders and schedules. News sent to the customers list reaches only those who said yes to it. People choose what they get on Post Office’s preferences page; password resets always come."
+msgstr "Усі, хто має обліковий запис, є в списку клієнтів закладу, а працівники — у списку працівників: для чеків, замовлень і розкладів. Новини для списку клієнтів отримують лише ті, хто на них погодився. Люди самі обирають, що отримувати, на сторінці налаштувань Post Office; листи для скидання пароля надходять завжди."
+
+msgid "News goes to the customers list only now."
+msgstr "Тепер новини йдуть лише до списку клієнтів."
+
+msgid "Event emails go to this list too now. Adding the customers who ticked the monthly menu email."
+msgstr "Тепер листи про події йдуть і до цього списку. Додаємо клієнтів, які позначили щомісячний лист із меню."
+
+msgid "Post Office is connected. Pavilion’s emails, the menu email and event news go out through it now."
+msgstr "Post Office підключено. Листи Pavilion, лист із меню та новини про події тепер надсилаються через нього."
+
+msgid "*{title}*: we’re open {date}, {times}."
+msgstr "*{title}*: ми відчинені {date}, {times}."
+
+msgid "*{title}*: we’re closed {date}, {times}."
+msgstr "*{title}*: ми зачинені {date}, {times}."

@@ -1,9 +1,11 @@
 """
 Push notifications from Post Office campaigns (Post Office's INTEGRATION.md §4). Post Office never talks to phones:
 Pavilion offers it one push channel, "News and offers" (`AUDIENCE`), and delivers what Post Office sends to it.
+Push is a channel, not a list: it rides on the customers list (people.CUSTOMERS), next to email, so a campaign to
+that list reaches people's devices too.
 
-- `register()` sets the channel up with the building key (`PUT push-apps/news`, once per connection, with
-  `ensure_lists`) and keeps the secret Post Office answers, encrypted on the connection.
+- `register()` sets the channel up with the building key (`PUT push-apps/news` naming the customers list, once per
+  connection, with `ensure_lists`) and keeps the secret Post Office answers, encrypted on the connection.
 - A signed-in customer is a member while any of their store devices has News and offers on (`push.PushSubscription`
   `news_updates`); `sync_member` tells Post Office (`PUT`/`DELETE push-apps/news/members/user_<pk>`), from
   `people.sync_user` and when a device changes (push/models.py signals). Guests' devices aren't anyone's, so they
@@ -43,7 +45,8 @@ def register(force=False):
     found = connections.connection()
     if found is None or (found.push_secret and not force):
         return
-    answer = call("PUT", f"push-apps/{AUDIENCE}", {"label": LABEL, "endpoint": ENDPOINT})
+    from .people import CUSTOMERS
+    answer = call("PUT", f"push-apps/{AUDIENCE}", {"label": LABEL, "endpoint": ENDPOINT, "list": CUSTOMERS})
     secret = str(answer.get("secret") or "")
     if secret:
         type(found).objects.filter(pk=found.pk).update(push_secret=secrets.encrypt(secret))

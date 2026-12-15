@@ -1,14 +1,17 @@
 """
 Pavilion's people in Post Office's lists (Post Office's INTEGRATION.md §3), what listmonk's lists were for:
 
-- "<store> customers" (`CUSTOMERS`, an app list): everyone with an account. Transactional only, so nobody leaves it
-  for good; people turn its emails off on Post Office's preferences page, and essential ones (password resets,
-  confirming an email) still come.
+- "<store> customers" (`CUSTOMERS`, an app list): everyone with an account, for receipts and the store's other
+  emails (people turn those off on Post Office's preferences page; essential ones, like password resets, still
+  come). It is also where news goes: customers who ticked "Monthly menu email" said yes to news there (when they
+  ticked it is the consent), and the "News and offers" push channel rides on it (push.py), so a campaign staff send
+  to it reaches each customer by email, as a notification, or both, as they chose. Event announcements go to it
+  (post_office/campaigns.py). An unsubscribe in Post Office stops news but never the store's own emails, and wins
+  over an older tick, so a sync never brings news back to someone who left; ticking it again in Pavilion does.
 - "<store> staff" (`STAFF`, an app list): staff, for the Team emails and staff invites.
-- The newsletter list (`StoreSettings.post_office_news_list`, a campaign list picked or made on the Email page's
-  Post Office card): customers who ticked "Monthly menu email", with when they ticked it as their consent. Event
-  announcements go to it (post_office/campaigns.py). Post Office keeps an unsubscribe made there over an older tick,
-  so a sync never brings back someone who left; ticking it again in Pavilion does.
+- An extra list (`StoreSettings.post_office_news_list`, optional, a campaign list picked or made on the Email page's
+  Post Office card, such as one non-customers join in Post Office): customers who ticked the menu email are put on
+  it too, and event announcements go to it as well.
 
 Everyone is synced in the background after Post Office connects and from the Email page; one person after commit when
 their account, staff status, language or menu-email choice changes (users/models.py signals). Nothing here ever
@@ -51,7 +54,7 @@ def ensure_lists(force=False):
     found = connections.connection()
     if found is None:
         return
-    key = f"post_office:app_lists:{found.pk}"
+    key = f"post_office:app_lists:{found.pk}:2"  # 2: the push channel moved onto the customers list
     store = StoreSettings.load().name or "Pavilion"
     if not force and cache.get(key) == store:
         return
@@ -59,7 +62,7 @@ def ensure_lists(force=False):
                                        "description": "Everyone with an account in the online store"})
     _call("PUT", f"lists/{STAFF}", {"kind": "app", "name": f"{store} staff", "description": "The team"})
     from . import push
-    push.register()  # the News and offers push channel (push.py), once per connection
+    push.register(force=True)  # the News and offers push channel (push.py), on the customers list
     cache.set(key, store, None)
 
 
@@ -87,14 +90,17 @@ def sync_user(user):
         return
     ensure_lists()
     member = _member(user)
-    _call("PUT", f"lists/{CUSTOMERS}/members/{ident}", member)
+    profile = getattr(user, "customer_profile", None)
+    ticked = profile is not None and profile.newsletter
+    # News on the customers list: only a yes is sent here (leave_news sends the no), so a sync never undoes an
+    # unsubscribe made in Post Office after the tick.
+    _call("PUT", f"lists/{CUSTOMERS}/members/{ident}", {**member, "news": True, "consent": _consent(user)} if ticked else member)
     if user.is_staff:
         _call("PUT", f"lists/{STAFF}/members/{ident}", member)
     else:
         _call("DELETE", f"lists/{STAFF}/members/{ident}")
-    profile = getattr(user, "customer_profile", None)
     news = news_list()
-    if news and profile is not None and profile.newsletter:
+    if news and ticked:
         _call("PUT", f"lists/{news}/members/{ident}", {**member, "channels": ["email"], "consent": _consent(user)})
     from . import push
     push.sync_member(user)
@@ -113,24 +119,30 @@ def forget(user_pk):
 
 
 def leave_news(user):
-    """They unticked the menu email in Pavilion: unsubscribed in Post Office too."""
+    """They unticked the menu email in Pavilion: no more news in Post Office either (the store's own emails stay)."""
+    ident = external_id(user)
+    if user.is_active and user.email:
+        _call("PUT", f"lists/{CUSTOMERS}/members/{ident}", {**_member(user), "news": False})
     news = news_list()
     if news:
-        _call("DELETE", f"lists/{news}/members/{external_id(user)}")
+        _call("DELETE", f"lists/{news}/members/{ident}")
 
 
 def news_state(user) -> str | None:
-    """"on" or "off" for the menu email as Post Office has it (they may have unsubscribed there), or None when it
-    can't say (not connected, no list picked, not reachable)."""
-    news = news_list()
-    if not news or connections.connection() is None:
+    """"on" or "off" for the menu email as Post Office has it (they may have unsubscribed, or said yes, there), or
+    None when it can't say (not connected, not reachable)."""
+    if connections.connection() is None:
         return None
+    ident = external_id(user)
     try:
-        channels = _call("GET", f"lists/{news}/members/{external_id(user)}").get("channels") or {}
+        on = bool((_call("GET", f"lists/{CUSTOMERS}/members/{ident}").get("news") or {}).get("email"))
+        news = news_list()
+        if not on and news:
+            on = (_call("GET", f"lists/{news}/members/{ident}").get("channels") or {}).get("email") == "on"
     except Exception:  # never let Post Office break the page
         logger.warning("Couldn't ask Post Office about %s's menu email", user.pk, exc_info=True)
         return None
-    return "on" if channels.get("email") == "on" else "off"
+    return "on" if on else "off"
 
 
 def offered(force=False) -> list:

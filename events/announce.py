@@ -78,9 +78,6 @@ def announce_later(events, request):
     base = request.build_absolute_uri("/").rstrip("/")
     fresh = [e for e in events if e.end_date >= today and email.enabled(kind_of(e))]
     if via == "post_office":
-        from post_office.people import news_list
-        if not news_list():
-            return []  # no newsletter list picked on the Email page yet
         jobs = [{"event": e, "name": name_of(e), "title": plain(e.title)} for e in fresh]
     else:
         jobs = [campaign(e, base) for e in fresh]

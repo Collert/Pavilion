@@ -1281,8 +1281,8 @@ def email(request):
     from post_office import connections as post_office
     back = request.GET.get("post_office")  # Post Office sends people back here after connecting from this page
     if back == "connected" and post_office.connection():
-        messages.success(request, _("Post Office is connected. Pavilion’s emails go out through it now. Pick where the "
-                                    "monthly menu email goes."))
+        messages.success(request, _("Post Office is connected. Pavilion’s emails, the menu email and event news go out "
+                                    "through it now."))
     elif back == "failed":
         messages.error(request, _("Post Office couldn’t connect. Try again, or start from Post Office’s Settings."))
     return page(request, "admin_portal/email.html", "email", {"x": email_data.page(st, store),
@@ -1303,7 +1303,7 @@ def post_office_card(store):
     except PostOfficeError as e:
         lists, err = [], str(e)
     news = store.post_office_news_list
-    return {"c": found, "lists": lists, "lists_err": err, "news": news,
+    return {"c": found, "lists": lists, "lists_err": err, "news": news, "store": store.name or "Pavilion",
             "news_name": next((row["name"] for row in lists if row["slug"] == news), news),
             "news_gone": bool(news) and not err and news not in {row["slug"] for row in lists}, "sync": cache.get(people.SYNC)}
 
@@ -1335,13 +1335,16 @@ def email_post_office(request, op, store):
     elif op.startswith("post_office_news:"):
         from post_office import people
         slug = op.split(":", 1)[1]
-        if slug == store.post_office_news_list:
+        if slug == store.post_office_news_list:  # pressed again: no extra list
+            store.post_office_news_list = ""
+            store.save()
+            messages.success(request, _("News goes to the customers list only now."))
             return redirect("admin_email")
         store.post_office_news_list = slug[:80]
         store.save()
         people.sync_all_later()  # everyone who ticked the menu email onto that list
-        messages.success(request, _("The monthly menu email and event emails go to this list now. Adding the customers "
-                                    "who ticked it."))
+        messages.success(request, _("Event emails go to this list too now. Adding the customers who ticked the monthly "
+                                    "menu email."))
     elif op == "post_office_news_new":
         from post_office import people
         name = request.POST.get("po_news_name", "").strip()[:120]
