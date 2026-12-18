@@ -10,7 +10,10 @@
     --r-sm: calc(var(--radius) * .6);
 }
 * { box-sizing: border-box; }
-body.nb { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body-font); -webkit-font-smoothing: antialiased; }
+body.nb { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body-font); -webkit-font-smoothing: antialiased;
+    min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }  /* short pages keep the footer at the bottom */
+body.nb > main { flex: 1 0 auto; }
+
 :where(.nb) a { color: inherit; }
 .nb :focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; border-radius: 8px; }
 .nb-serif { font-family: var(--heading-font); letter-spacing: -.02em; }
