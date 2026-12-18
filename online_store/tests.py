@@ -417,6 +417,38 @@ class StoreOrderingTests(MenuFixture, TestCase):
         self.assertEqual((when["later"]["date"], when["calendar"]), (later, None))  # the Later tile shows it; closed
         self.assertFalse(any(d["on"] for d in when["quick"]))
 
+    def test_checkout_says_when_only_the_dining_room_is_open(self):
+        self.add_burger()
+        url = reverse("store_cart")
+        with at_noon():
+            event = open_hours()
+            Event.objects.filter(pk=event.pk).update(pickup=False, delivery=False)  # extra hours, dine-in only
+            response = self.client.get(url)
+        ctx = response.context
+        self.assertEqual((ctx["pickup_open"], ctx["delivery_open"]), (False, False))
+        self.assertEqual(ctx["online_off"]["title"], "No pickup or delivery for now")
+        self.assertIn("the dining room is open today", ctx["online_off"]["text"])
+        self.assertContains(response, 'class="nb-off"')
+        self.assertNotContains(response, "nb-schedule")
+        self.assertFalse(ctx["ready"])
+        with at_noon():
+            Event.objects.filter(pk=event.pk).update(delivery=True)  # delivery only: checkout switches to it
+            response = self.client.get(url)
+        self.assertEqual((response.context["state"]["method"], response.context["online_off"]), ("delivery", None))
+        with at_noon():
+            response = self.client.post(url, {"op": "method:pickup"})  # can't: still delivery
+        self.assertTrue(response.context["delivery"])
+        self.assertEqual(response.context["when"]["asap_note"], "")
+
+    def test_asap_says_pickup_is_off_while_the_store_is_open(self):
+        from online_store.pages import _schedule
+        with at_noon():
+            event = open_hours()
+            Event.objects.filter(pk=event.pk).update(pickup=False)
+            when = _schedule({"when": "asap", "date": timezone.localdate().isoformat(), "time": ""}, [], False)
+        self.assertEqual(when["asap_note"], "No pickup right now")
+        self.assertEqual(when["message"], "We’re not taking pickup orders that day.")  # ordering ahead: it moved to later
+
     def test_scheduling_follows_events_and_menus(self):
         self.add_burger()
         url = reverse("store_cart")

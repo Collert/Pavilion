@@ -90,15 +90,18 @@ order, or first opens Square's card form for what gift cards don't cover (checko
             <h2 class="nb-serif">{% trans "How you’ll get it" %}</h2>
             <input type="hidden" name="method" value="{{ state.method }}">
             <div class="nb-options two" role="radiogroup" aria-label="{% trans 'Pickup or delivery' %}">
-                <button class="nb-option big{% if not delivery %} on{% endif %}" role="radio" aria-checked="{% if delivery %}false{% else %}true{% endif %}" name="op" value="method:pickup">
+                <button class="nb-option big{% if not delivery %} on{% endif %}" role="radio" aria-checked="{% if delivery %}false{% else %}true{% endif %}" name="op" value="method:pickup" {% if not pickup_open %}disabled{% endif %}>
                     <span class="nb-option-top"><span class="nb-radio"></span><span class="nb-serif">{% trans "Pickup" %}</span></span>
-                    <span class="nb-option-sub">{% if store_line %}{{ store_line }} · {% endif %}{% blocktrans with n=pickup_minutes %}ready in about {{ n }} min{% endblocktrans %}</span>
+                    <span class="nb-option-sub">{% if not pickup_open %}{% trans "No pickup right now" %}{% else %}{% if store_line %}{{ store_line }} · {% endif %}{% blocktrans with n=pickup_minutes %}ready in about {{ n }} min{% endblocktrans %}{% endif %}</span>
                 </button>
                 <button class="nb-option big{% if delivery %} on{% endif %}" role="radio" aria-checked="{% if delivery %}true{% else %}false{% endif %}" name="op" value="method:delivery" {% if not delivery_open %}disabled{% endif %}>
                     <span class="nb-option-top"><span class="nb-radio"></span><span class="nb-serif">{% trans "Delivery" %}</span></span>
                     <span class="nb-option-sub">{% if delivery_open %}{% blocktrans with a=delivery_minutes b=delivery_minutes|add:10 %}{{ a }}–{{ b }} min{% endblocktrans %}{% else %}{% trans "Not delivering right now" %}{% endif %}</span>
                 </button>
             </div>
+            {% if online_off %}
+            <div class="nb-off" role="status"><div class="strong">{{ online_off.title }}</div><div>{{ online_off.text }}</div></div>
+            {% else %}
             {% if not delivery %}
             <input type="hidden" name="eat" value="{{ state.eat }}">
             <div class="nb-options two" role="radiogroup" aria-label="{% trans 'Eat here or take out' %}">
@@ -138,7 +141,7 @@ order, or first opens Square's card form for what gift cards don't cover (checko
             <input type="hidden" name="when" value="{{ state.when }}">
             <div class="nb-options{% if when.ahead %} two{% endif %}" role="radiogroup" aria-label="{% trans 'When' %}">
                 <button class="nb-option{% if state.when == 'asap' %} on{% endif %}" role="radio" aria-checked="{% if state.when == 'asap' %}true{% else %}false{% endif %}" name="op" value="when:asap" {% if not when.open_now %}disabled{% endif %}>
-                    <span class="nb-radio"></span><span class="nb-grow"><span class="strong">{% trans "As soon as possible" %}</span><span class="nb-option-sub">{% if when.open_now %}{% if state.when == 'asap' %}{{ when.message }}{% else %}{% trans "Straight to the kitchen" %}{% endif %}{% elif when.paused %}{% blocktrans with t=when.paused %}Paused until {{ t }}{% endblocktrans %}{% else %}{% trans "We’re closed right now" %}{% endif %}</span></span>
+                    <span class="nb-radio"></span><span class="nb-grow"><span class="strong">{% trans "As soon as possible" %}</span><span class="nb-option-sub">{% if when.open_now %}{% if state.when == 'asap' %}{{ when.message }}{% else %}{% trans "Straight to the kitchen" %}{% endif %}{% elif when.paused %}{% blocktrans with t=when.paused %}Paused until {{ t }}{% endblocktrans %}{% else %}{{ when.asap_note }}{% endif %}</span></span>
                 </button>
                 {% if when.ahead %}
                 <button class="nb-option{% if state.when == 'later' %} on{% endif %}" role="radio" aria-checked="{% if state.when == 'later' %}true{% else %}false{% endif %}" name="op" value="when:later">
@@ -180,6 +183,7 @@ order, or first opens Square's card form for what gift cards don't cover (checko
             </div>
             {% elif not when.ok %}<div class="nb-warn">{{ when.message }}</div>{% endif %}
             <label class="nb-block"><span class="nb-lbl">{% trans "Note for the kitchen" %}</span><input class="nb-input" name="note" value="{{ state.note }}" maxlength="200" placeholder="{% trans 'Anything we should know' %}"></label>
+            {% endif %}{# online_off #}
         </section>
 
         <section class="nb-card" id="co-pay" data-region>
@@ -223,7 +227,7 @@ order, or first opens Square's card form for what gift cards don't cover (checko
         </div>
         {% else %}
         <button class="nb-btn nb-btn-accent nb-place" name="op" value="place" {% if not ready %}disabled{% endif %}>{% blocktrans with t=total|floatformat:2 %}Place order · ${{ t }}{% endblocktrans %}</button>
-        <div class="nb-sum-note">{% if not when.ok %}{% trans "Pick a time we’re open to place this order." %}{% elif contact_problem %}{{ contact_problem }}{% elif to_pay > 0 %}{% blocktrans with a=to_pay|floatformat:2 %}${{ a }} goes on your card. It’s only charged once the kitchen accepts the order.{% endblocktrans %}{% else %}{% trans "Your cards cover it all." %}{% endif %}</div>
+        <div class="nb-sum-note">{% if online_off %}{{ online_off.title }}{% elif not when.ok %}{% trans "Pick a time we’re open to place this order." %}{% elif contact_problem %}{{ contact_problem }}{% elif to_pay > 0 %}{% blocktrans with a=to_pay|floatformat:2 %}${{ a }} goes on your card. It’s only charged once the kitchen accepts the order.{% endblocktrans %}{% else %}{% trans "Your cards cover it all." %}{% endif %}</div>
         {% endif %}
     </aside>
 </div>

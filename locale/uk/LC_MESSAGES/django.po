@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pavilion\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 11:21-0700\n"
+"POT-Creation-Date: 2026-12-18 11:09-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Pavilion\n"
 "Language-Team: Ukrainian\n"
@@ -392,7 +392,7 @@ msgstr "Найкраще квадратний, щонайменше 256 px"
 #: admin_portal/templates/admin_portal/customers.html:136
 #: admin_portal/templates/admin_portal/store_info.html:43
 #: online_store/templates/online_store/account/_address_form.html:8
-#: online_store/templates/themes/neighbourhood/cart.html:124
+#: online_store/templates/themes/neighbourhood/cart.html:127
 #: users/templates/users/setup.html:53
 msgid "Street address"
 msgstr "Вулиця й номер будинку"
@@ -436,7 +436,7 @@ msgstr "Тут порожньо, тому в онлайн-магазині це 
 #: admin_portal/templates/admin_portal/component.html:176
 #: admin_portal/templates/admin_portal/condiment.html:146
 #: admin_portal/templates/admin_portal/ingredients.html:50
-#: online_store/templates/themes/neighbourhood/cart.html:214
+#: online_store/templates/themes/neighbourhood/cart.html:218
 msgid "None"
 msgstr "Немає"
 
@@ -594,7 +594,8 @@ msgstr "Учора"
 
 #: admin_portal/catering.py:62 admin_portal/catering.py:395
 #: admin_portal/events.py:298 admin_portal/requests.py:82
-#: online_store/pages.py:411 online_store/storefront.py:127
+#: online_store/pages.py:417 online_store/pages.py:594
+#: online_store/storefront.py:127
 #: online_store/templates/themes/neighbourhood/home.html:152
 #: online_store/work.py:181 pos_server/history.py:84
 #: pos_server/menu_schedule.py:112
@@ -738,7 +739,7 @@ msgstr "Виберіть: %(what)s…"
 #: admin_portal/templates/admin_portal/staff_card_print.html:45
 #: admin_portal/templates/admin_portal/staffcards.html:162
 #: admin_portal/views.py:89 app_switcher/templates/app_switcher/index.html:32
-#: catering/models.py:187 catering/models.py:213 online_store/pages.py:926
+#: catering/models.py:187 catering/models.py:213 online_store/pages.py:965
 #: pos_server/templates/pos_server/register.html:154
 #: team/templates/team/clock.html:73
 msgid "Staff"
@@ -870,8 +871,8 @@ msgstr "стягнуто"
 #: admin_portal/catering.py:394
 #: admin_portal/templates/admin_portal/events.html:111
 #: admin_portal/templates/admin_portal/menu.html:146 catering/views.py:206
-#: online_store/templates/themes/neighbourhood/cart.html:137
-#: online_store/templates/themes/neighbourhood/cart.html:139
+#: online_store/templates/themes/neighbourhood/cart.html:140
+#: online_store/templates/themes/neighbourhood/cart.html:142
 msgid "When"
 msgstr "Коли"
 
@@ -1390,12 +1391,12 @@ msgstr " за гостя"
 msgid " each"
 msgstr " за шт."
 
-#: admin_portal/catering.py:631 online_store/pages.py:906
+#: admin_portal/catering.py:631 online_store/pages.py:945
 #, python-format
 msgid "%(d)s deposit per booking"
 msgstr "Депозит %(d)s за бронювання"
 
-#: admin_portal/catering.py:631 online_store/pages.py:906
+#: admin_portal/catering.py:631 online_store/pages.py:945
 #, python-format
 msgid "%(d)s deposit each"
 msgstr "Депозит %(d)s за шт."
@@ -2597,7 +2598,7 @@ msgstr "Не діє: у цьому кошику немає відповідни�
 #: admin_portal/coupons.py:404 admin_portal/discounts.py:466
 #: admin_portal/orders.py:179 admin_portal/orders.py:319
 #: admin_portal/templates/admin_portal/staffcards.html:171
-#: online_store/pages.py:528 online_store/storefront.py:403
+#: online_store/pages.py:543 online_store/storefront.py:403
 #: online_store/templates/themes/neighbourhood/catering.html:135
 #: online_store/templates/themes/neighbourhood/catering_order.html:83
 #: online_store/templates/themes/neighbourhood/menu.html:80
@@ -2622,7 +2623,7 @@ msgstr "безкоштовна доставка"
 #: admin_portal/templates/admin_portal/service.html:67
 #: admin_portal/templates/admin_portal/store_info.html:53
 #: admin_portal/templates/admin_portal/store_info.html:54
-#: online_store/pages.py:533 online_store/storefront.py:408
+#: online_store/pages.py:548 online_store/storefront.py:408
 #: online_store/templates/themes/neighbourhood/catering.html:136
 #: online_store/templates/themes/neighbourhood/catering_order.html:84
 #: pos_server/templates/pos_server/register.html:119 screens/popups.py:128
@@ -2638,7 +2639,7 @@ msgstr "Податок"
 #: admin_portal/templates/admin_portal/restock.html:118
 #: admin_portal/templates/admin_portal/restocks.html:62
 #: online_store/templates/online_store/account/orders.html:38
-#: online_store/templates/themes/neighbourhood/cart.html:216
+#: online_store/templates/themes/neighbourhood/cart.html:220
 #: online_store/templates/themes/neighbourhood/catering_order.html:85
 #: online_store/templates/themes/neighbourhood/order.html:109
 #: pos_server/templates/pos_server/history.html:37 screens/popups.py:129
@@ -2973,7 +2974,7 @@ msgstr "поки що"
 #: admin_portal/dashboard.py:147 admin_portal/events.py:249
 #: admin_portal/hours.py:213 admin_portal/templates/admin_portal/events.html:60
 #: admin_portal/templates/admin_portal/events.html:144
-#: admin_portal/templates/admin_portal/hours.html:86 online_store/pages.py:425
+#: admin_portal/templates/admin_portal/hours.html:86 online_store/pages.py:431
 #: online_store/storefront.py:71 online_store/storefront.py:79
 #: online_store/storefront.py:134 online_store/storefront.py:136
 msgid "Closed"
@@ -3480,8 +3481,9 @@ msgid "today at %(time)s"
 msgstr "сьогодні о %(time)s"
 
 #: admin_portal/discounts.py:295 admin_portal/events.py:298
-#: online_store/pages.py:411 online_store/storefront.py:127
-#: online_store/work.py:181 pos_server/menu_schedule.py:112
+#: online_store/pages.py:417 online_store/pages.py:594
+#: online_store/storefront.py:127 online_store/work.py:181
+#: pos_server/menu_schedule.py:112
 msgid "tomorrow"
 msgstr "завтра"
 
@@ -3893,7 +3895,7 @@ msgid "%(n)d per guest"
 msgstr "%(n)d на гостя"
 
 #: admin_portal/disposables.py:91 admin_portal/disposables.py:260
-#: online_store/pages.py:933 online_store/pages.py:946
+#: online_store/pages.py:972 online_store/pages.py:985
 msgid "On request"
 msgstr "На прохання"
 
@@ -6632,13 +6634,13 @@ msgid "%(label)s · approved by %(name)s"
 msgstr "%(label)s · схвалив(-ла) %(name)s"
 
 #: admin_portal/orders.py:188 admin_portal/orders.py:327
-#: online_store/pages.py:534 online_store/storefront.py:410
-#: online_store/templates/themes/neighbourhood/cart.html:213
+#: online_store/pages.py:549 online_store/storefront.py:410
+#: online_store/templates/themes/neighbourhood/cart.html:217
 msgid "Tip"
 msgstr "Чайові"
 
 #: admin_portal/orders.py:190 admin_portal/orders.py:329
-#: online_store/pages.py:536 online_store/storefront.py:411
+#: online_store/pages.py:551 online_store/storefront.py:411
 #: online_store/templates/online_store/account/profile.html:103
 #, python-format
 msgid "Gift card •• %(last4)s"
@@ -9853,8 +9855,8 @@ msgstr "Завантажити"
 #: online_store/templates/online_store/account/profile.html:20
 #: online_store/templates/online_store/account/profile.html:76
 #: online_store/templates/themes/neighbourhood/cart.html:48
-#: online_store/templates/themes/neighbourhood/cart.html:203
-#: online_store/templates/themes/neighbourhood/cart.html:204
+#: online_store/templates/themes/neighbourhood/cart.html:207
+#: online_store/templates/themes/neighbourhood/cart.html:208
 msgid "Remove"
 msgstr "Прибрати"
 
@@ -10873,7 +10875,7 @@ msgstr "Прибрати вибір"
 #: admin_portal/templates/admin_portal/customers.html:132
 #: admin_portal/templates/admin_portal/languages.html:46
 #: online_store/templates/online_store/account/profile.html:75
-#: online_store/templates/themes/neighbourhood/cart.html:191
+#: online_store/templates/themes/neighbourhood/cart.html:195
 msgid "Default"
 msgstr "Типово"
 
@@ -14603,7 +14605,7 @@ msgstr "Вибрати все"
 #: admin_portal/templates/admin_portal/report_day.html:116
 #: admin_portal/templates/admin_portal/report_day.html:128
 #: inventory/cookery_views.py:323
-#: online_store/templates/themes/neighbourhood/cart.html:170
+#: online_store/templates/themes/neighbourhood/cart.html:173
 #: online_store/templates/themes/neighbourhood/catering.html:47
 #: online_store/templates/themes/neighbourhood/catering.html:49
 msgid "Time"
@@ -15234,7 +15236,7 @@ msgstr ""
 #: admin_portal/templates/admin_portal/order.html:94
 #: admin_portal/templates/admin_portal/order.html:95
 #: admin_portal/templates/admin_portal/orders.html:48
-#: online_store/templates/themes/neighbourhood/cart.html:186
+#: online_store/templates/themes/neighbourhood/cart.html:190
 #: online_store/templates/themes/neighbourhood/catering_order.html:114
 #: pos_server/templates/pos_server/history.html:37
 msgid "Payment"
@@ -15405,7 +15407,7 @@ msgstr "№ замовлення, клієнт, картка або касир"
 #: admin_portal/templates/admin_portal/orders.html:33
 #: admin_portal/templates/admin_portal/orders.html:47
 #: admin_portal/templates/admin_portal/reports.html:44
-#: online_store/templates/themes/neighbourhood/cart.html:152
+#: online_store/templates/themes/neighbourhood/cart.html:155
 #: online_store/templates/themes/neighbourhood/catering.html:36
 #: pos_server/templates/pos_server/history.html:26 post_office/campaigns.py:31
 msgid "Date"
@@ -23545,7 +23547,7 @@ msgstr "%(code)s застосовано."
 msgid "Online orders are paused until %(time)s."
 msgstr "Онлайн-замовлення призупинено до %(time)s."
 
-#: online_store/pages.py:385
+#: online_store/pages.py:385 online_store/pages.py:392
 msgid "Schedule it for later."
 msgstr "Заплануйте на пізніше."
 
@@ -23555,47 +23557,77 @@ msgid "Arrives around %(time)s"
 msgstr "Прибуде приблизно о %(time)s"
 
 #: online_store/pages.py:390
+msgid "We’re not delivering right now."
+msgstr "Зараз ми не доставляємо."
+
+#: online_store/pages.py:390
+msgid "We’re not taking pickup orders right now."
+msgstr "Зараз ми не приймаємо замовлення на самовивіз."
+
+#: online_store/pages.py:394
 msgid "We’re closed right now. Schedule it for later."
 msgstr "Зараз ми зачинені. Заплануйте на пізніше."
 
-#: online_store/pages.py:390
+#: online_store/pages.py:394
 msgid "We’re closed right now."
 msgstr "Зараз ми зачинені."
 
-#: online_store/pages.py:403
+#: online_store/pages.py:407
+msgid "We’re not delivering that day."
+msgstr "Цього дня ми не доставляємо."
+
+#: online_store/pages.py:407
+msgid "We’re not taking pickup orders that day."
+msgstr "Цього дня ми не приймаємо замовлення на самовивіз."
+
+#: online_store/pages.py:409
 msgid "We’re closed that day."
 msgstr "Цього дня ми зачинені."
 
-#: online_store/pages.py:405
+#: online_store/pages.py:411
 #, python-format
 msgid "The earliest is %(time)s."
 msgstr "Найраніше — о %(time)s."
 
-#: online_store/pages.py:408
+#: online_store/pages.py:414
 #, python-format
 msgid "We take orders for %(from)s to %(to)s that day."
 msgstr "Цього дня ми приймаємо замовлення з %(from)s до %(to)s."
 
-#: online_store/pages.py:412
+#: online_store/pages.py:418
 #, python-format
 msgid "Arrives %(when)s at %(time)s, give or take 10 min"
 msgstr "Прибуде %(when)s о %(time)s, плюс-мінус 10 хв"
 
-#: online_store/pages.py:412
+#: online_store/pages.py:418
 #, python-format
 msgid "Ready for pickup %(when)s at %(time)s"
 msgstr "Можна забрати %(when)s о %(time)s"
 
-#: online_store/pages.py:422
+#: online_store/pages.py:428
 #, python-format
 msgid "%(items)s isn’t on the menu then."
 msgstr "%(items)s у цей час немає в меню."
 
-#: online_store/pages.py:451
+#: online_store/pages.py:435
+#: online_store/templates/themes/neighbourhood/cart.html:99
+msgid "Not delivering right now"
+msgstr "Зараз не доставляємо"
+
+#: online_store/pages.py:435
+#: online_store/templates/themes/neighbourhood/cart.html:95
+msgid "No pickup right now"
+msgstr "Зараз без самовивозу"
+
+#: online_store/pages.py:437
+msgid "We’re closed right now"
+msgstr "Зараз ми зачинені"
+
+#: online_store/pages.py:463
 msgid "Schedule for later today."
 msgstr "Можна запланувати на пізніше сьогодні."
 
-#: online_store/pages.py:454
+#: online_store/pages.py:466
 #, python-format
 msgid "Order up to %(count)s week ahead."
 msgid_plural "Order up to %(count)s weeks ahead."
@@ -23604,7 +23636,7 @@ msgstr[1] "Замовляйте щонайбільше на %(count)s тижні
 msgstr[2] "Замовляйте щонайбільше на %(count)s тижнів уперед."
 msgstr[3] "Замовляйте щонайбільше на %(count)s тижня вперед."
 
-#: online_store/pages.py:455
+#: online_store/pages.py:467
 #, python-format
 msgid "Order up to %(count)s day ahead."
 msgid_plural "Order up to %(count)s days ahead."
@@ -23613,97 +23645,110 @@ msgstr[1] "Замовляйте щонайбільше на %(count)s дні в�
 msgstr[2] "Замовляйте щонайбільше на %(count)s днів уперед."
 msgstr[3] "Замовляйте щонайбільше на %(count)s дня вперед."
 
-#: online_store/pages.py:579
+#: online_store/pages.py:597 online_store/pages.py:599
+msgid "No pickup or delivery for now"
+msgstr "Поки що без самовивозу й доставки"
+
+#: online_store/pages.py:598
+#, python-format
+msgid "Come eat with us instead: the dining room is open %(when)s, %(times)s."
+msgstr "Натомість завітайте поїсти до нас: зала працює — %(when)s, %(times)s."
+
+#: online_store/pages.py:599
+msgid "We’re not taking online orders at the moment. Check back soon."
+msgstr "Зараз ми не приймаємо онлайн-замовлення. Загляньте трохи згодом."
+
+#: online_store/pages.py:618
 msgid "Add your name so we know whose order it is."
 msgstr "Додайте своє ім'я, щоб ми знали, чиє це замовлення."
 
-#: online_store/pages.py:581
+#: online_store/pages.py:620
 msgid "Add your email for the receipt."
 msgstr "Додайте ел. пошту для квитанції."
 
-#: online_store/pages.py:584
+#: online_store/pages.py:623
 msgid "Add the address to deliver to."
 msgstr "Додайте адресу доставки."
 
-#: online_store/pages.py:586
+#: online_store/pages.py:625
 msgid "Add a phone number for the driver."
 msgstr "Додайте номер телефону для водія."
 
-#: online_store/pages.py:614
+#: online_store/pages.py:653
 msgid "Your cart is empty."
 msgstr "Ваш кошик порожній."
 
-#: online_store/pages.py:638
+#: online_store/pages.py:677
 msgid "Pick a card."
 msgstr "Виберіть картку."
 
-#: online_store/pages.py:643 online_store/pages.py:802
+#: online_store/pages.py:682 online_store/pages.py:841
 msgid "That card was declined. Try another one."
 msgstr "Картку відхилено. Спробуйте іншу."
 
-#: online_store/pages.py:894
+#: online_store/pages.py:933
 msgid "Small groups · add food for after"
 msgstr "Невеликі групи · можна додати їжу після"
 
-#: online_store/pages.py:894
+#: online_store/pages.py:933
 msgid "Serving, cooking and pouring at your event"
 msgstr "Обслуговування, готування й напої на вашій події"
 
-#: online_store/pages.py:895
+#: online_store/pages.py:934
 msgid "Delivered with your food, picked up after"
 msgstr "Привеземо разом з їжею, заберемо після"
 
-#: online_store/pages.py:895
+#: online_store/pages.py:934
 msgid "Small things that make it feel planned"
 msgstr "Дрібниці, завдяки яким усе виглядає продумано"
 
-#: online_store/pages.py:909
+#: online_store/pages.py:948
 msgid "No deposit"
 msgstr "Без депозиту"
 
-#: online_store/pages.py:911 online_store/pages.py:942
+#: online_store/pages.py:950 online_store/pages.py:981
 msgid "minimum"
 msgstr "мінімум"
 
-#: online_store/pages.py:913
+#: online_store/pages.py:952
 #, python-format
 msgid "%(n)d minutes"
 msgstr "%(n)d хв"
 
-#: online_store/pages.py:915
+#: online_store/pages.py:954
 msgid "We confirm availability"
 msgstr "Ми підтверджуємо наявність"
 
-#: online_store/pages.py:926 services/models.py:24
+#: online_store/pages.py:965 services/models.py:24
 msgid "Experiences"
 msgstr "Враження"
 
-#: online_store/pages.py:926
+#: online_store/pages.py:965
 msgid "Equipment"
 msgstr "Обладнання"
 
-#: online_store/pages.py:926 services/models.py:25
+#: online_store/pages.py:965 services/models.py:25
 msgid "Extras"
 msgstr "Додатково"
 
-#: online_store/pages.py:933
+#: online_store/pages.py:972
 msgid "Popular"
 msgstr "Популярне"
 
-#: online_store/pages.py:939
+#: online_store/pages.py:978
 #, python-format
 msgid "Seats %(s)d, or %(t)d standing"
 msgstr "%(s)d сидячих місць або %(t)d стоячих"
 
-#: online_store/pages.py:944
+#: online_store/pages.py:983
 msgid "We confirm availability first"
 msgstr "Спершу ми підтверджуємо наявність"
 
-#: online_store/pages.py:946
+#: online_store/pages.py:985
 msgid "Most booked"
 msgstr "Найчастіше бронюють"
 
-#: online_store/pages.py:947
+#: online_store/pages.py:986
 #: online_store/templates/themes/neighbourhood/services.html:25
 msgid "The space"
 msgstr "Приміщення"
@@ -23840,27 +23885,27 @@ msgstr ""
 "інтернет."
 
 #: online_store/templates/online_store/account/_address_form.html:5
-#: online_store/templates/themes/neighbourhood/cart.html:131
+#: online_store/templates/themes/neighbourhood/cart.html:134
 msgid "Home, Work…"
 msgstr "Дім, робота…"
 
 #: online_store/templates/online_store/account/_address_form.html:10
-#: online_store/templates/themes/neighbourhood/cart.html:126
+#: online_store/templates/themes/neighbourhood/cart.html:129
 msgid "City"
 msgstr "Місто"
 
 #: online_store/templates/online_store/account/_address_form.html:11
-#: online_store/templates/themes/neighbourhood/cart.html:127
+#: online_store/templates/themes/neighbourhood/cart.html:130
 msgid "Postal code"
 msgstr "Поштовий код"
 
 #: online_store/templates/online_store/account/_address_form.html:13
-#: online_store/templates/themes/neighbourhood/cart.html:134
+#: online_store/templates/themes/neighbourhood/cart.html:137
 msgid "Note for the driver"
 msgstr "Примітка для водія"
 
 #: online_store/templates/online_store/account/_address_form.html:13
-#: online_store/templates/themes/neighbourhood/cart.html:134
+#: online_store/templates/themes/neighbourhood/cart.html:137
 msgid "Buzzer, floor, where to leave it"
 msgstr "Домофон, поверх, де залишити"
 
@@ -24563,231 +24608,223 @@ msgstr "буде готово приблизно за %(n)s хв"
 msgid "%(a)s–%(b)s min"
 msgstr "%(a)s–%(b)s хв"
 
-#: online_store/templates/themes/neighbourhood/cart.html:99
-msgid "Not delivering right now"
-msgstr "Зараз не доставляємо"
-
-#: online_store/templates/themes/neighbourhood/cart.html:104
+#: online_store/templates/themes/neighbourhood/cart.html:107
 msgid "Eat here or take out"
 msgstr "Тут чи з собою"
 
-#: online_store/templates/themes/neighbourhood/cart.html:106
+#: online_store/templates/themes/neighbourhood/cart.html:109
 msgid "Take out"
 msgstr "З собою"
 
-#: online_store/templates/themes/neighbourhood/cart.html:106
+#: online_store/templates/themes/neighbourhood/cart.html:109
 msgid "Packed to go"
 msgstr "Упакуємо з собою"
 
-#: online_store/templates/themes/neighbourhood/cart.html:109
+#: online_store/templates/themes/neighbourhood/cart.html:112
 msgid "Eat here"
 msgstr "Тут"
 
-#: online_store/templates/themes/neighbourhood/cart.html:109
+#: online_store/templates/themes/neighbourhood/cart.html:112
 msgid "Served on a plate"
 msgstr "Подамо на тарілці"
 
-#: online_store/templates/themes/neighbourhood/cart.html:109
+#: online_store/templates/themes/neighbourhood/cart.html:112
 msgid "The dining room is closed then"
 msgstr "У цей час зала зачинена"
 
-#: online_store/templates/themes/neighbourhood/cart.html:115
+#: online_store/templates/themes/neighbourhood/cart.html:118
 msgid "Deliver to"
 msgstr "Куди доставити"
 
-#: online_store/templates/themes/neighbourhood/cart.html:119
+#: online_store/templates/themes/neighbourhood/cart.html:122
 msgid "A new address"
 msgstr "Нова адреса"
 
-#: online_store/templates/themes/neighbourhood/cart.html:124
+#: online_store/templates/themes/neighbourhood/cart.html:127
 msgid "355 Railway St"
 msgstr "355 Railway St"
 
-#: online_store/templates/themes/neighbourhood/cart.html:125
+#: online_store/templates/themes/neighbourhood/cart.html:128
 msgid "Unit or floor"
 msgstr "Квартира чи поверх"
 
-#: online_store/templates/themes/neighbourhood/cart.html:130
+#: online_store/templates/themes/neighbourhood/cart.html:133
 msgid "Save to my addresses"
 msgstr "Зберегти в мої адреси"
 
-#: online_store/templates/themes/neighbourhood/cart.html:131
+#: online_store/templates/themes/neighbourhood/cart.html:134
 msgid "Call it"
 msgstr "Назва"
 
-#: online_store/templates/themes/neighbourhood/cart.html:141
+#: online_store/templates/themes/neighbourhood/cart.html:144
 msgid "As soon as possible"
 msgstr "Якнайшвидше"
 
-#: online_store/templates/themes/neighbourhood/cart.html:141
+#: online_store/templates/themes/neighbourhood/cart.html:144
 msgid "Straight to the kitchen"
 msgstr "Одразу на кухню"
 
-#: online_store/templates/themes/neighbourhood/cart.html:141
+#: online_store/templates/themes/neighbourhood/cart.html:144
 #, python-format
 msgid "Paused until %(t)s"
 msgstr "Призупинено до %(t)s"
 
-#: online_store/templates/themes/neighbourhood/cart.html:141
-msgid "We’re closed right now"
-msgstr "Зараз ми зачинені"
-
-#: online_store/templates/themes/neighbourhood/cart.html:145
+#: online_store/templates/themes/neighbourhood/cart.html:148
 msgid "Schedule for later"
 msgstr "Запланувати на пізніше"
 
-#: online_store/templates/themes/neighbourhood/cart.html:145
+#: online_store/templates/themes/neighbourhood/cart.html:148
 #: online_store/templates/themes/neighbourhood/catering.html:125
 msgid "Pick a date and time"
 msgstr "Виберіть дату й час"
 
-#: online_store/templates/themes/neighbourhood/cart.html:153
+#: online_store/templates/themes/neighbourhood/cart.html:156
 #: online_store/templates/themes/neighbourhood/catering.html:41
 msgid "Pick a date"
 msgstr "Виберіть дату"
 
-#: online_store/templates/themes/neighbourhood/cart.html:156
+#: online_store/templates/themes/neighbourhood/cart.html:159
 msgctxt "a later date"
 msgid "Later"
 msgstr "Пізніше"
 
-#: online_store/templates/themes/neighbourhood/cart.html:160
+#: online_store/templates/themes/neighbourhood/cart.html:163
 msgid "All dates"
 msgstr "Усі дати"
 
-#: online_store/templates/themes/neighbourhood/cart.html:168
+#: online_store/templates/themes/neighbourhood/cart.html:171
 msgid "Delivery time"
 msgstr "Час доставки"
 
-#: online_store/templates/themes/neighbourhood/cart.html:168
+#: online_store/templates/themes/neighbourhood/cart.html:171
 msgid "Pickup time"
 msgstr "Час самовивозу"
 
-#: online_store/templates/themes/neighbourhood/cart.html:171
+#: online_store/templates/themes/neighbourhood/cart.html:174
 #: online_store/templates/themes/neighbourhood/catering.html:50
 msgid "Hour up"
 msgstr "Година вгору"
 
-#: online_store/templates/themes/neighbourhood/cart.html:171
+#: online_store/templates/themes/neighbourhood/cart.html:174
 #: online_store/templates/themes/neighbourhood/catering.html:50
 msgid "Hour"
 msgstr "Година"
 
-#: online_store/templates/themes/neighbourhood/cart.html:171
+#: online_store/templates/themes/neighbourhood/cart.html:174
 #: online_store/templates/themes/neighbourhood/catering.html:50
 msgid "Hour down"
 msgstr "Година вниз"
 
-#: online_store/templates/themes/neighbourhood/cart.html:173
+#: online_store/templates/themes/neighbourhood/cart.html:176
 #: online_store/templates/themes/neighbourhood/catering.html:52
 msgid "Minute up"
 msgstr "Хвилина вгору"
 
-#: online_store/templates/themes/neighbourhood/cart.html:173
+#: online_store/templates/themes/neighbourhood/cart.html:176
 #: online_store/templates/themes/neighbourhood/catering.html:52
 msgid "Minutes"
 msgstr "Хвилини"
 
-#: online_store/templates/themes/neighbourhood/cart.html:173
+#: online_store/templates/themes/neighbourhood/cart.html:176
 #: online_store/templates/themes/neighbourhood/catering.html:52
 msgid "Minute down"
 msgstr "Хвилина вниз"
 
-#: online_store/templates/themes/neighbourhood/cart.html:175
+#: online_store/templates/themes/neighbourhood/cart.html:178
 #: online_store/templates/themes/neighbourhood/catering.html:54
 msgid "AM or PM"
 msgstr "AM чи PM"
 
-#: online_store/templates/themes/neighbourhood/cart.html:182
+#: online_store/templates/themes/neighbourhood/cart.html:185
 msgid "Note for the kitchen"
 msgstr "Примітка для кухні"
 
-#: online_store/templates/themes/neighbourhood/cart.html:182
+#: online_store/templates/themes/neighbourhood/cart.html:185
 msgid "Anything we should know"
 msgstr "Усе, що нам варто знати"
 
-#: online_store/templates/themes/neighbourhood/cart.html:188
+#: online_store/templates/themes/neighbourhood/cart.html:192
 #: pos_server/templates/pos_server/register.html:150
 msgid "Payment method"
 msgstr "Спосіб оплати"
 
-#: online_store/templates/themes/neighbourhood/cart.html:194
+#: online_store/templates/themes/neighbourhood/cart.html:198
 msgid "CARD"
 msgstr "КАРТКА"
 
-#: online_store/templates/themes/neighbourhood/cart.html:194
+#: online_store/templates/themes/neighbourhood/cart.html:198
 msgid "Add a new card"
 msgstr "Додати нову картку"
 
-#: online_store/templates/themes/neighbourhood/cart.html:194
-#: online_store/templates/themes/neighbourhood/cart.html:218
-#: online_store/templates/themes/neighbourhood/cart.html:219
+#: online_store/templates/themes/neighbourhood/cart.html:198
+#: online_store/templates/themes/neighbourhood/cart.html:222
+#: online_store/templates/themes/neighbourhood/cart.html:223
 #: online_store/templates/themes/neighbourhood/gift_cards.html:67
 #: online_store/templates/themes/neighbourhood/gift_cards.html:68
 #: payments/templates/payments/square-checkout.html:14
 msgid "Pay by card"
 msgstr "Оплатити карткою"
 
-#: online_store/templates/themes/neighbourhood/cart.html:194
+#: online_store/templates/themes/neighbourhood/cart.html:198
 msgid "You’ll enter it on the next step"
 msgstr "Ви введете її на наступному кроці"
 
-#: online_store/templates/themes/neighbourhood/cart.html:197
+#: online_store/templates/themes/neighbourhood/cart.html:201
 msgid "Save this card for next time"
 msgstr "Зберегти картку на наступний раз"
 
-#: online_store/templates/themes/neighbourhood/cart.html:200
+#: online_store/templates/themes/neighbourhood/cart.html:204
 msgid "Promo or gift card code"
 msgstr "Промокод або код подарункової картки"
 
-#: online_store/templates/themes/neighbourhood/cart.html:201
+#: online_store/templates/themes/neighbourhood/cart.html:205
 #: pos_server/templates/pos_server/register.html:399
 msgid "Apply"
 msgstr "Застосувати"
 
-#: online_store/templates/themes/neighbourhood/cart.html:203
+#: online_store/templates/themes/neighbourhood/cart.html:207
 #, python-format
 msgid "%(coupon)s applied"
 msgstr "%(coupon)s застосовано"
 
-#: online_store/templates/themes/neighbourhood/cart.html:204
+#: online_store/templates/themes/neighbourhood/cart.html:208
 #, python-format
 msgid "Gift card •• %(last4)s pays $%(a)s"
 msgstr "Подарункова картка •• %(last4)s оплачує $%(a)s"
 
-#: online_store/templates/themes/neighbourhood/cart.html:208
-#: online_store/templates/themes/neighbourhood/cart.html:209
+#: online_store/templates/themes/neighbourhood/cart.html:212
+#: online_store/templates/themes/neighbourhood/cart.html:213
 msgid "Summary"
 msgstr "Підсумок"
 
-#: online_store/templates/themes/neighbourhood/cart.html:211
+#: online_store/templates/themes/neighbourhood/cart.html:215
 msgid "Tip the team"
 msgstr "Чайові команді"
 
-#: online_store/templates/themes/neighbourhood/cart.html:219
+#: online_store/templates/themes/neighbourhood/cart.html:223
 msgid "Back to the order"
 msgstr "Назад до замовлення"
 
-#: online_store/templates/themes/neighbourhood/cart.html:220
+#: online_store/templates/themes/neighbourhood/cart.html:224
 #, python-format
 msgid "$%(a)s, held on your card until the kitchen accepts the order."
 msgstr "$%(a)s заблоковано на вашій картці, доки кухня не прийме замовлення."
 
-#: online_store/templates/themes/neighbourhood/cart.html:221
+#: online_store/templates/themes/neighbourhood/cart.html:225
 #: online_store/templates/themes/neighbourhood/gift_cards.html:70
 msgid "Card payment"
 msgstr "Оплата карткою"
 
-#: online_store/templates/themes/neighbourhood/cart.html:225
+#: online_store/templates/themes/neighbourhood/cart.html:229
 #, python-format
 msgid "Place order · $%(t)s"
 msgstr "Оформити замовлення · $%(t)s"
 
-#: online_store/templates/themes/neighbourhood/cart.html:226
+#: online_store/templates/themes/neighbourhood/cart.html:230
 msgid "Pick a time we’re open to place this order."
 msgstr "Щоб оформити замовлення, виберіть час, коли ми працюємо."
 
-#: online_store/templates/themes/neighbourhood/cart.html:226
+#: online_store/templates/themes/neighbourhood/cart.html:230
 #, python-format
 msgid ""
 "$%(a)s goes on your card. It’s only charged once the kitchen accepts the "
@@ -24796,7 +24833,7 @@ msgstr ""
 "$%(a)s буде заблоковано на вашій картці. Кошти спишуться, лише коли кухня "
 "прийме замовлення."
 
-#: online_store/templates/themes/neighbourhood/cart.html:226
+#: online_store/templates/themes/neighbourhood/cart.html:230
 msgid "Your cards cover it all."
 msgstr "Ваші картки покривають усю суму."
 

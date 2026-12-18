@@ -547,7 +547,10 @@ Every page of the Neighbourhood theme is built; the old store layout, its Indexe
 
 Checkout's When (`pages._schedule`): today and the next three days are tiles (`QUICK_DAYS`); past them, a "Later"
 tile opens a calendar of every day up to `ahead_days` (`op=dates`, `_calendar`, weeks starting on the language's first
-day), and the line under them says how far ahead (`_reach`).
+day), and the line under them says how far ahead (`_reach`). Pickup and delivery are each offered only while some day
+in that range takes them (`_takes`); with one off, checkout switches to the other, and with both off (say an event
+opens only the dining room) it shows a notice instead of the schedule, with the dining room's next hours
+(`_online_off`). "Closed" messages say "no pickup"/"not delivering" while the store is open for something else.
 
 Placing an order (`pages._place`, checkout's `op=place`): the schedule is checked again (ASAP only inside the pickup or
 delivery window and not while paused; scheduled only when ordering ahead is on, up to `ahead_days`), gift cards are used first, then a saved card (`_authorize_saved`) or the card

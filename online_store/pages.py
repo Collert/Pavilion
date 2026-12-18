@@ -20,7 +20,7 @@ from django.http import Http404
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.formats import get_format
+from django.utils.formats import date_format, get_format
 from django.utils.translation import gettext as _, gettext_lazy, ngettext
 
 from deliveries.models import Delivery
@@ -386,6 +386,10 @@ def _schedule(state, cart_items, delivery):
         elif open_now:
             start, ok = now, True
             message = (_("Arrives around %(time)s") if delivery else _("Ready around %(time)s")) % {"time": storefront.clock((now + datetime.timedelta(minutes=lead)).time())}
+        elif hours.current(now) is not None:  # open, but not for this
+            message = _("We’re not delivering right now.") if delivery else _("We’re not taking pickup orders right now.")
+            if cfg.ahead:
+                message += " " + _("Schedule it for later.")
         else:
             message = _("We’re closed right now. Schedule it for later.") if cfg.ahead else _("We’re closed right now.")
     else:
@@ -399,7 +403,9 @@ def _schedule(state, cart_items, delivery):
         at = timezone.make_aware(datetime.datetime.combine(day, datetime.time(h % 24, m)), timezone.get_current_timezone())
         earliest = max(now + datetime.timedelta(minutes=cfg.lead + (storefront.drive_minutes() if delivery else 0)), paused or now)
         inside = next(((a, b) for a, b in windows if a <= at <= b - datetime.timedelta(minutes=15)), None)
-        if not windows:
+        if not windows and hours.on_day(day):  # open that day, but not for this
+            message = _("We’re not delivering that day.") if delivery else _("We’re not taking pickup orders that day.")
+        elif not windows:
             message = _("We’re closed that day.")
         elif at < earliest:
             message = _("The earliest is %(time)s.") % {"time": storefront.clock(timezone.localtime(max(earliest, windows[0][0])).time())}
@@ -423,11 +429,17 @@ def _schedule(state, cart_items, delivery):
     h, m = (int(x) for x in (state["time"] or "12:00").split(":"))
     picker = {"hour": (h % 12) or 12, "minute": f"{m:02d}", "ampm": "PM" if h >= 12 else "AM"}
     hint = " · ".join(f"{storefront.clock(timezone.localtime(a).time())} – {storefront.clock(timezone.localtime(b).time())}" for a, b in windows) or _("Closed")
+    if open_now or paused:
+        asap_note = ""
+    elif hours.current(now) is not None:
+        asap_note = _("Not delivering right now") if delivery else _("No pickup right now")
+    else:
+        asap_note = _("We’re closed right now")
     quick, later = days[:QUICK_DAYS], days[QUICK_DAYS:]
     return {"ok": ok, "message": message, "start": start, "open_now": open_now, "days": days, "picker": picker, "ahead": cfg.ahead,
             "quick": quick, "later": next((d for d in later if d["on"]), None) if later else None, "has_later": bool(later),
             "calendar": _calendar(days) if later and state["more_dates"] else None,
-            "reach": _reach(cfg.ahead_days if cfg.ahead else 0),
+            "reach": _reach(cfg.ahead_days if cfg.ahead else 0), "asap_note": asap_note,
             "paused": storefront.clock(timezone.localtime(paused).time()) if paused else "",
             "hint": hint, "lead": lead}
 
@@ -503,6 +515,9 @@ def checkout(request):
             pay = result  # card still to pay: the payment sheet
         elif op in ("inc", "dec", "remove") or op.startswith(("inc:", "dec:", "remove:", "upsell:", "code", "drop_")):
             return redirect("store_cart")
+    takes = _takes(state)
+    if not takes[state["method"]] and any(takes.values()):  # only the other one is on: switch to it
+        state["method"] = "delivery" if state["method"] == "pickup" else "pickup"
     delivery = state["method"] == "delivery"
     user = request.user
     saved_addresses = list(user.saved_addresses.all()) if user.is_authenticated else []
@@ -538,7 +553,6 @@ def checkout(request):
         lines.append((f"{staff_card.type.name} •• {staff_card.number[-4:]}", -staff_amount, "deal"))
     lines = [(label, ("−" if value < 0 else "") + store_cart.money(abs(value)), kind) for label, value, kind in lines]
     upsell = _upsell(cart_dishes, pictures)
-    delivery_open = any(d["open"] for d in _schedule({**state, "when": "later"}, [], True)["days"])
     to_pay = total - gift_total - staff_amount
     saved_cards = list(user.saved_cards.all()) if user.is_authenticated else []
     for card in saved_cards:
@@ -550,7 +564,8 @@ def checkout(request):
         "saved_cards": saved_cards, "saved_addresses": saved_addresses,
         "empty": False, "rows": rows, "count": sum(r["qty"] for r in rows), "state": state, "when": when,
         "priced": priced, "tip": tip, "tips": [{"pct": p, "amount": (base * p / 100).quantize(CENT, rounding=ROUND_HALF_UP), "on": state["tip"] == p} for p in TIPS],
-        "total": total, "to_pay": to_pay, "lines": lines, "upsell": upsell, "delivery": delivery, "delivery_open": delivery_open,
+        "total": total, "to_pay": to_pay, "lines": lines, "upsell": upsell, "delivery": delivery,
+        "pickup_open": takes["pickup"], "delivery_open": takes["delivery"], "online_off": None if any(takes.values()) else _online_off(),
         "coupon": store_cart.load(request)["coupon"], "gifts": gifts, "pay": pay, "ready": when["ok"] and _contact_ok(request, state)[0],
         "contact_problem": _contact_ok(request, state)[1], "pickup_minutes": storefront.pickup_minutes(),
         "delivery_minutes": storefront.delivery_minutes(),
@@ -558,6 +573,30 @@ def checkout(request):
         "dine_open": _dine_ok(when["start"]), "has_account": not user.is_authenticated and account_for(state["email"]),
         "signin_url": reverse("store_signin") + "?" + urlencode({"next": reverse("store_cart"), "email": state["email"]}),
     }, active="")
+
+
+def _takes(state):
+    """{"pickup": bool, "delivery": bool}: whether that kind of order can be placed for any day the checkout offers."""
+    return {method: any(d["open"] for d in _schedule({**state, "when": "later"}, [], method == "delivery")["days"])
+            for method in ("pickup", "delivery")}
+
+
+def _online_off():
+    """While neither pickup nor delivery can be ordered: what to tell the customer, and when they can eat in instead
+    (the next week): {"title", "text"}."""
+    hours = Hours()
+    now = timezone.localtime()
+    today = now.date()
+    for n in range(8):
+        day = today + datetime.timedelta(days=n)
+        spans = [(a, b) for a, b in hours.on_day(day, DINE) if b > now]
+        if spans:
+            when = _("today") if n == 0 else _("tomorrow") if n == 1 else date_format(day, "l") if n < 7 else date_format(day, "D, M j")
+            times = ", ".join(f"{storefront.clock(timezone.localtime(a).time())} – {storefront.clock(timezone.localtime(b).time())}"
+                              for a, b in spans)
+            return {"title": _("No pickup or delivery for now"),
+                    "text": _("Come eat with us instead: the dining room is open %(when)s, %(times)s.") % {"when": when, "times": times}}
+    return {"title": _("No pickup or delivery for now"), "text": _("We’re not taking online orders at the moment. Check back soon.")}
 
 
 def _priced(request, state):
