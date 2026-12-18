@@ -51,7 +51,7 @@ button:disabled { cursor: not-allowed; }
 .grow { flex: 1; }
 
 .admin-app {
-    height: 100dvh;
+    height: 100vh; height: 100dvh;
     padding: 16px;
     display: flex;
     gap: 16px;
@@ -283,7 +283,7 @@ button:disabled { cursor: not-allowed; }
 .scrim { position: absolute; inset: 0; background: rgba(20, 38, 31, .5); backdrop-filter: blur(6px); }
 .overlay[data-appeared] .sheet { animation: none; }  /* already open: a background answer swapped it in again (live-page.js) */
 .sheet {
-    position: relative; width: 640px; max-width: 100%; max-height: calc(100dvh - 48px); border-radius: 32px; background: var(--surface);
+    position: relative; width: 640px; max-width: 100%; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); border-radius: 32px; background: var(--surface);
     box-shadow: 0 24px 64px rgba(20, 38, 31, .28); padding: 28px; display: flex; flex-direction: column; gap: 18px; animation: fadeUp .3s cubic-bezier(.2, .8, .2, 1) both;
 }
 .sheet.wide { width: 760px; gap: 16px; }
@@ -392,7 +392,7 @@ button.back-link { border: none; background: none; font-family: inherit; cursor:
     .rail { width: 236px; }
 }
 @media (max-width: 860px) {
-    .admin-app { flex-direction: column; height: auto; min-height: 100dvh; overflow: visible; padding: 12px; }
+    .admin-app { flex-direction: column; height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; padding: 12px; }
     .admin-main { overflow: visible; }
     .rail { width: auto; padding: 16px; }
     /* A grid of section buttons; the open section's pages take a whole row under it (dense: the button beside it
@@ -453,7 +453,7 @@ button.back-link { border: none; background: none; font-family: inherit; cursor:
     .leave-ask { flex-wrap: wrap; padding: 12px; }
 
     .overlay { padding: 8px; align-items: flex-end; }
-    .sheet, .sheet.wide { max-height: calc(100dvh - 16px); padding: 18px 16px; border-radius: 24px; gap: 14px; }
+    .sheet, .sheet.wide { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); padding: 18px 16px; border-radius: 24px; gap: 14px; }
     .sheet-title { font-size: 22px; line-height: 28px; }
     .sheet-foot { flex-wrap: wrap; }
     .sheet-head:has(> .seg) { flex-wrap: wrap; }

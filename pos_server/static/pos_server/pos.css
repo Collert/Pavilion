@@ -13,7 +13,7 @@ main#pos {
 
 @media (orientation: landscape) {
     #items-wrapper {
-        height: 90.75dvh;
+        height: 90.75vh; height: 90.75dvh;
         overflow-y: auto;
         overflow-x: hidden;
     }

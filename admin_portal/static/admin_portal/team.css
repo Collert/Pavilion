@@ -94,7 +94,7 @@
 .tm-box input:focus-visible + span { outline: 3px solid var(--brand); outline-offset: 2px; }
 
 /* add staff */
-.tm-add { width: 600px; height: min(640px, calc(100dvh - 48px)); padding: 22px 26px 0; gap: 14px; }
+.tm-add { width: 600px; height: min(640px, calc(100vh - 48px)); height: min(640px, calc(100dvh - 48px)); padding: 22px 26px 0; gap: 14px; }
 .tm-add .close-btn { width: 36px; height: 36px; border: none; }
 .tm-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: var(--soft); flex: none; }
 .tm-tabs button { flex: 1; height: 38px; border: none; border-radius: 12px; font-size: 13px; font-weight: 800; background: transparent; color: var(--muted); }

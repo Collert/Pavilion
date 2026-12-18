@@ -24,7 +24,7 @@ a { color: inherit; }
 .acct-meta.block { display: block; font-size: 12px; }
 .acct-faint { font-weight: 600; color: #8A9891; }
 
-.acct-app { height: 100dvh; padding: 16px; display: flex; gap: 16px; }
+.acct-app { height: 100vh; height: 100dvh; padding: 16px; display: flex; gap: 16px; }
 .acct-side { position: relative; width: 272px; flex: none; border-radius: 28px; background: var(--ink); color: #FFFFFF; padding: 22px 16px; display: flex; flex-direction: column; overflow: hidden; }
 .acct-blob { position: absolute; left: -60px; bottom: -80px; width: 260px; height: 260px; border-radius: 50%; background: rgba(31, 74, 58, .6); pointer-events: none; }
 .acct-brand { display: flex; align-items: center; gap: 12px; padding: 0 6px; text-decoration: none; color: #FFFFFF; position: relative; }
@@ -147,7 +147,7 @@ a { color: inherit; }
     .acct-detail { width: 320px; }
 }
 @media (max-width: 860px) {
-    .acct-app { flex-direction: column; height: auto; min-height: 100dvh; padding: 12px; }
+    .acct-app { flex-direction: column; height: auto; min-height: 100vh; min-height: 100dvh; padding: 12px; }
     .acct-side { width: auto; padding: 16px; }
     .acct-blob { display: none; }
     .acct-nav { flex-direction: row; flex-wrap: wrap; }
@@ -224,7 +224,7 @@ a { color: inherit; }
 .acct-hist-row { display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-top: 1px solid var(--soft); font-size: 14px; }
 .acct-hist-end { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
 .acct-scrim { position: fixed; inset: 0; z-index: 40; background: rgba(20, 38, 31, .45); display: flex; align-items: center; justify-content: center; padding: 16px; }
-.acct-modal { width: 540px; max-width: 100%; max-height: calc(100dvh - 32px); overflow-y: auto; border-radius: 28px; background: #FFFFFF; padding: 24px; box-shadow: 0 24px 60px rgba(20, 38, 31, .3); animation: acctPop .22s cubic-bezier(.2, .8, .2, 1) both; }
+.acct-modal { width: 540px; max-width: 100%; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; border-radius: 28px; background: #FFFFFF; padding: 24px; box-shadow: 0 24px 60px rgba(20, 38, 31, .3); animation: acctPop .22s cubic-bezier(.2, .8, .2, 1) both; }
 .acct-modal h2 { margin: 0; font-size: 24px; }
 @keyframes acctPop { from { opacity: 0; transform: translateY(10px) scale(.98); } }
 .acct-md-shift { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: var(--softer); font-size: 15px; }

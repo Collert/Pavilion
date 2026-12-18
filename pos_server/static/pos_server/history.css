@@ -123,7 +123,7 @@
 .hist-overlay { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 16px; }
 .hist-scrim { position: absolute; inset: 0; background: rgba(20, 38, 31, .5); backdrop-filter: blur(6px); animation: fadeIn .2s ease-out both; cursor: default; }
 .hist-sheet {
-    position: relative; width: min(760px, 100%); max-height: min(752px, calc(100dvh - 32px)); border-radius: 32px; background: var(--surface);
+    position: relative; width: min(760px, 100%); max-height: min(752px, calc(100vh - 32px)); max-height: min(752px, calc(100dvh - 32px)); border-radius: 32px; background: var(--surface);
     box-shadow: var(--shadow-sheet); padding: 28px; display: flex; flex-direction: column; gap: 16px; margin: 0;
     animation: sheetIn .26s cubic-bezier(.2, .9, .25, 1.1) both;
 }
@@ -174,8 +174,8 @@
 /* Portrait (staff screens must work on vertical tablets and TVs): the receipt goes under the list */
 @media (orientation: portrait) {
     .hist { flex-direction: column; overflow-y: auto; }
-    .hist-list { flex: none; min-height: 60dvh; }
-    .hist-detail { width: auto; flex: none; min-height: 50dvh; }
+    .hist-list { flex: none; min-height: 60vh; min-height: 60dvh; }
+    .hist-detail { width: auto; flex: none; min-height: 50vh; min-height: 50dvh; }
     .hist-search { width: 200px; }
     .hist-targets { flex-direction: column; }
 }
@@ -185,7 +185,7 @@
     .hist-head { flex-wrap: wrap; gap: 8px 12px; }
     .hist-search { width: 100%; flex: none; }
     .hist-seg > a, .hist-seg > button, .hist-seg > span { padding: 0 14px; font-size: 14px; }
-    .hist-list { min-height: 70dvh; }
+    .hist-list { min-height: 70vh; min-height: 70dvh; }
     .hist-table, .hist-detail { border-radius: 24px; }
     .hist-row-head { padding: 12px 20px 8px 24px; gap: 8px; }
     .hist-row-head > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -203,7 +203,7 @@
     .hist-d-row .btn { flex: 1 1 40%; }
 
     .hist-overlay { padding: 0; align-items: flex-end; }
-    .hist-sheet, .hist-sheet.narrow { width: 100%; max-height: 92dvh; border-radius: 28px 28px 0 0; padding: 20px 16px calc(16px + env(safe-area-inset-bottom)); gap: 14px; }
+    .hist-sheet, .hist-sheet.narrow { width: 100%; max-height: 92vh; max-height: 92dvh; border-radius: 28px 28px 0 0; padding: 20px 16px calc(16px + env(safe-area-inset-bottom)); gap: 14px; }
     .hist-sheet-title { font-size: 24px; line-height: 30px; }
     .hist-sheet .sheet-head { flex-wrap: wrap; gap: 10px; }
     .hist-sheet .sheet-head > .hist-seg { width: 100%; }

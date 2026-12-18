@@ -7,7 +7,7 @@
 body.pc-body { margin: 0; font-family: var(--pc-body-font); color: var(--pc-ink); -webkit-font-smoothing: antialiased; }
 body.pc-body.sheet { background: transparent; padding: 2px 1px 4px; color-scheme: normal; }
 body.pc-body.sheet .pc-fine { text-align: left; }
-body.pc-body.page { background: var(--pc-paper); min-height: 100dvh; }
+body.pc-body.page { background: var(--pc-paper); min-height: 100vh; min-height: 100dvh; }
 
 .pc-form { display: flex; flex-direction: column; gap: 12px; }
 .pc-card { min-height: 92px; }

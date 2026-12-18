@@ -47,7 +47,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visib
 
 .app {
     position: relative;
-    height: 100dvh;
+    height: 100vh; height: 100dvh;
     padding: 16px;
     display: flex;
     gap: 16px;
@@ -220,7 +220,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visib
 dialog.sheet {
     border: none; padding: 28px; border-radius: 32px; background: var(--surface); color: var(--ink);
     box-shadow: var(--shadow-sheet);
-    width: min(780px, calc(100vw - 32px)); max-height: min(736px, calc(100dvh - 32px));
+    width: min(780px, calc(100vw - 32px)); max-height: min(736px, calc(100vh - 32px)); max-height: min(736px, calc(100dvh - 32px));
     flex-direction: column; gap: 22px; overflow: hidden;
 }
 dialog.sheet[open] { display: flex; animation: sheetIn .26s cubic-bezier(.2, .9, .25, 1.1) both; }
@@ -309,7 +309,7 @@ dialog.sheet.w-lg { width: min(820px, calc(100vw - 32px)); }
     .key { height: 56px; }
 
     dialog.sheet, dialog.sheet.w-sm, dialog.sheet.w-md, dialog.sheet.w-lg {
-        width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0; gap: 16px;
+        width: 100%; max-width: 100%; max-height: 92vh; max-height: 92dvh; margin: auto 0 0; gap: 16px;
         padding: 20px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0;
     }
     .sheet-foot { flex-wrap: wrap; gap: 8px; }
@@ -325,6 +325,6 @@ dialog.sheet.w-lg { width: min(820px, calc(100vw - 32px)); }
     .rail-logo, .rail-rule, .rail-clock { display: none; }
     .rail-item { width: 50px; height: 46px; flex: none; border-radius: 14px; font-size: 10px; gap: 2px; }
     .rail-item svg { width: 20px; height: 20px; }
-    dialog.sheet { max-height: calc(100dvh - 16px); padding: 18px 20px; gap: 14px; border-radius: 24px; }
+    dialog.sheet { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); padding: 18px 20px; gap: 14px; border-radius: 24px; }
     .h2 { font-size: 26px; }
 }

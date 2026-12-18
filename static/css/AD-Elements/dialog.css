@@ -24,7 +24,7 @@ dialog:not(.no-style):not(.glass)::backdrop {
 
 dialog.full:not(.no-style) {
     width: calc(90vw - 4rem);
-    height: calc(90dvh - 4rem);
+    height: calc(90vh - 4rem); height: calc(90dvh - 4rem);
 }
 
 @keyframes drop-dialog {

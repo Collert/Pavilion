@@ -1,7 +1,7 @@
 /* Downloads (app_switcher/templates/app_switcher/downloads.html): Pavilion's apps and how to install them.
    Builds on pos_server/staff.css; a page that scrolls, unlike the other staff screens. */
 
-.app:has(> .dl-main) { height: auto; min-height: 100dvh; }
+.app:has(> .dl-main) { height: auto; min-height: 100vh; min-height: 100dvh; }
 .dl-main { flex: 1; min-width: 0; max-width: 1080px; margin-inline: auto; display: flex; flex-direction: column; gap: 14px; }
 .grow { flex: 1; min-width: 0; }
 

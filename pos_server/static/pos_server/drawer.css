@@ -104,7 +104,7 @@
     .opened-panel { width: 320px; }
 }
 @media (max-width: 860px) {
-    .app { flex-direction: column; height: auto; min-height: 100dvh; overflow: visible; }
+    .app { flex-direction: column; height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
     .rail { width: 100%; flex-direction: row; padding: 8px 12px; border-radius: 24px; }
     .rail-logo { margin: 0 8px 0 0; }
     .rail-spacer { display: none; }
