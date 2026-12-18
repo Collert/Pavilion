@@ -109,7 +109,7 @@ LOGIN_URL = reverse_lazy('login_view')
 # EXTRA_HOSTS: comma-separated extra hostnames, e.g. a temporary ngrok domain (start.bat sets it)
 EXTRA_HOSTS = [host.strip().removeprefix("https://").removeprefix("http://").strip("/")
                for host in os.getenv('EXTRA_HOSTS', '').split(',') if host.strip()]
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost'] + ([APP_DOMAIN] if APP_DOMAIN else []) + EXTRA_HOSTS
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '0.0.0.0'] + ([APP_DOMAIN] if APP_DOMAIN else []) + EXTRA_HOSTS
 if SCREENSHOT_URL:  # the screenshot server opens the store at this address
     ALLOWED_HOSTS.append(urlsplit(SCREENSHOT_SITE).hostname or "web")
 
