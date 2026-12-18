@@ -85,7 +85,7 @@
 .welcome-text { font-size: 15px; font-weight: 600; color: var(--muted); max-width: 280px; }
 
 @media (max-width: 960px) {
-    .app { flex-direction: column; height: auto; min-height: 100dvh; overflow: visible; }
+    .app { flex-direction: column; height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
     .lock-status { padding: 28px; min-height: 280px; }
     .lock-panel { width: 100%; padding: 28px; }
 }

@@ -3,13 +3,13 @@
 body {
     display: grid;
     place-items: center;
-    height: 100dvh;
+    height: 100vh; height: 100dvh;
 }
 
 main {
     display: flex;
     flex-wrap: wrap;
-    height: 80dvh;
+    height: 80vh; height: 80dvh;
     width: 80dvw;
     justify-content: center;
     align-content: center;

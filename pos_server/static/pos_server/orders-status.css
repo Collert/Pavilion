@@ -32,12 +32,12 @@ body {
 #order-status {
     grid-template-rows: 9fr 1fr;
     width: 100dvw;
-    height: 100dvh;
+    height: 100vh; height: 100dvh;
 }
 
 #top {
     width: 100%;
-    height: 90dvh;
+    height: 90vh; height: 90dvh;
     /* grid-template-columns: 1.6fr 1.6fr .8fr; */
     grid-template-columns: 1fr 1fr 1fr;
 }

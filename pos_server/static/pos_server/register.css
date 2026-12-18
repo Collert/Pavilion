@@ -411,10 +411,10 @@
 
 /* Portrait (last, so it wins over the width rules above): the menu on top, the order underneath */
 @media (orientation: portrait) {
-    .app { height: 100dvh; min-height: 0; overflow: hidden; }  /* the menu scrolls, the order and rail stay put */
+    .app { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }  /* the menu scrolls, the order and rail stay put */
     .reg-main { min-height: 0; }
     .grid { overflow-y: auto; }
-    .order-panel { width: auto; height: clamp(560px, 52dvh, 780px); }
+    .order-panel { width: auto; height: clamp(560px, 52vh, 780px); height: clamp(560px, 52dvh, 780px); }
     .lines { max-height: none; }
 }
 
@@ -530,7 +530,7 @@
 .talk-dot[hidden], .talk-voice[hidden], .talk-text[hidden], #talk-none[hidden] { display: none; }
 /* the Talk sheet grows to its content (taller than other sheets' cap); only a screen too short for it scrolls
    (the padding keeps focus rings in view) */
-dialog.sheet#talk-sheet { max-height: calc(100dvh - 32px); }
+dialog.sheet#talk-sheet { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); }
 #talk-sheet .sheet-body { margin-block: -4px; padding-block: 4px; }
 .talk-voice { display: grid; gap: 10px; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .talk-channels { display: flex; flex-wrap: wrap; gap: 8px; }

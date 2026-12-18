@@ -70,6 +70,6 @@
     .clock-app { flex-direction: column; min-height: 0; }
     .tc-board { flex: none; padding: 28px 36px; }
     .tc-now .clock #clock-time { font-size: 88px; }
-    .tc-lists { max-height: 24dvh; }
+    .tc-lists { max-height: 24vh; max-height: 24dvh; }
     .tc-panel { flex: 1; width: auto; }
 }

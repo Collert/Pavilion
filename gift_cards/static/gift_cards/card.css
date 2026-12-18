@@ -8,7 +8,7 @@
     :root { --bg: #0F1A16; --ink: #EEF3F0; --ink-2: #C9D6CF; --muted: #A9BBB2; --surface: #18261F; --soft: #22332B; --line: #2A3A32; }
 }
 * { box-sizing: border-box; }
-body.gc { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--ink); font-family: 'Manrope', system-ui, sans-serif;
+body.gc { margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--ink); font-family: 'Manrope', system-ui, sans-serif;
           -webkit-font-smoothing: antialiased; position: relative; overflow-x: hidden; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
