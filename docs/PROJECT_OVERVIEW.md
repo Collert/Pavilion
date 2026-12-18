@@ -545,6 +545,10 @@ The store is being moved onto **themes** (CLAUDE.md "Store themes"; design: the 
 Every page of the Neighbourhood theme is built; the old store layout, its IndexedDB cart, `cart-quote`,
 `submit-order`, `order-history` and the service worker are gone.
 
+Checkout's When (`pages._schedule`): today and the next three days are tiles (`QUICK_DAYS`); past them, a "Later"
+tile opens a calendar of every day up to `ahead_days` (`op=dates`, `_calendar`, weeks starting on the language's first
+day), and the line under them says how far ahead (`_reach`).
+
 Placing an order (`pages._place`, checkout's `op=place`): the schedule is checked again (ASAP only inside the pickup or
 delivery window and not while paused; scheduled only when ordering ahead is on, up to `ahead_days`), gift cards are used first, then a saved card (`_authorize_saved`) or the card
 sheet: `payments/web-payment-window?amount=` in an iframe creates a `Transaction`, `process-web-payment` charges

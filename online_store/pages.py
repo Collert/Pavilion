@@ -20,6 +20,7 @@ from django.http import Http404
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.formats import get_format
 from django.utils.translation import gettext as _, gettext_lazy, ngettext
 
 from deliveries.models import Delivery
@@ -42,6 +43,7 @@ from .views import menu_sections, theme_page
 CENT = Decimal("0.01")
 TIPS = [0, 10, 15, 18]
 SCHEDULE_DAYS = 15  # the most the store can take orders ahead (StoreHours.ahead_days ≤ 14)
+QUICK_DAYS = 4  # days shown as tiles; the rest are behind "Later", a calendar
 STEP_MINUTES = 5
 
 
@@ -208,7 +210,7 @@ def _state(request) -> dict:
                 "tip": 15, "name": (user.get_full_name() if user.is_authenticated else ""), "phone": "",
                 "email": user.email if user.is_authenticated else "", "address": "", "unit": "", "city": "",
                 "postal": "", "driver_note": "", "note": "", "pay": "", "address_id": "", "save_card": True, "save_address": True, "address_label": "",
-                "who": who}
+                "more_dates": False, "who": who}
     state = {**defaults, **{k: v for k, v in state.items() if k in defaults}}
     if state["who"] != who:
         state.update(who=who, pay="", address_id="")
@@ -277,8 +279,11 @@ def _apply_op(request, state, op, post):
             day = datetime.date.fromisoformat(arg)
             if 0 <= (day - timezone.localdate()).days < SCHEDULE_DAYS:
                 state["date"] = arg
+                state["more_dates"] = False
         except ValueError:
             pass
+    elif name == "dates":  # "Later": open or close the calendar of the days past the tiles
+        state["more_dates"] = not state["more_dates"]
     elif name == "pay" and (arg == "new" or arg.startswith("card")):
         state["pay"] = arg
     elif name == "address" and arg == "new":
@@ -418,9 +423,36 @@ def _schedule(state, cart_items, delivery):
     h, m = (int(x) for x in (state["time"] or "12:00").split(":"))
     picker = {"hour": (h % 12) or 12, "minute": f"{m:02d}", "ampm": "PM" if h >= 12 else "AM"}
     hint = " · ".join(f"{storefront.clock(timezone.localtime(a).time())} – {storefront.clock(timezone.localtime(b).time())}" for a, b in windows) or _("Closed")
+    quick, later = days[:QUICK_DAYS], days[QUICK_DAYS:]
     return {"ok": ok, "message": message, "start": start, "open_now": open_now, "days": days, "picker": picker, "ahead": cfg.ahead,
+            "quick": quick, "later": next((d for d in later if d["on"]), None) if later else None, "has_later": bool(later),
+            "calendar": _calendar(days) if later and state["more_dates"] else None,
+            "reach": _reach(cfg.ahead_days if cfg.ahead else 0),
             "paused": storefront.clock(timezone.localtime(paused).time()) if paused else "",
             "hint": hint, "lead": lead}
+
+
+def _calendar(days):
+    """The days customers can order for as a month-style grid: {"weekdays": [date, ...] (for the headings),
+    "weeks": [[day or None] * 7]}, weeks starting on the language's first day of the week."""
+    first_weekday = (int(get_format("FIRST_DAY_OF_WEEK")) - 1) % 7  # Django: 0 = Sunday; Python: 0 = Monday
+    start = days[0]["date"] - datetime.timedelta(days=(days[0]["date"].weekday() - first_weekday) % 7)
+    by_date = {d["date"]: d for d in days}
+    cells = (days[-1]["date"] - start).days + 1
+    cells += -cells % 7
+    grid = [by_date.get(start + datetime.timedelta(days=n)) for n in range(cells)]
+    return {"weekdays": [start + datetime.timedelta(days=n) for n in range(7)],
+            "weeks": [grid[i:i + 7] for i in range(0, cells, 7)]}
+
+
+def _reach(ahead_days):
+    """How far ahead the store takes orders, said under the dates."""
+    if ahead_days == 0:
+        return _("Schedule for later today.")
+    if ahead_days % 7 == 0:
+        weeks = ahead_days // 7
+        return ngettext("Order up to %(count)s week ahead.", "Order up to %(count)s weeks ahead.", weeks) % {"count": weeks}
+    return ngettext("Order up to %(count)s day ahead.", "Order up to %(count)s days ahead.", ahead_days) % {"count": ahead_days}
 
 
 def _gift_cover(request, total):

@@ -151,9 +151,18 @@ order, or first opens Square's card form for what gift cards don't cover (checko
                 <div>
                     <div class="strong small-title">{% trans "Date" %}</div>
                     <div class="nb-days" role="group" aria-label="{% trans 'Pick a date' %}">
-                        {% for d in when.days %}<button class="nb-day{% if d.on %} on{% endif %}{% if d.today %} today{% endif %}" name="op" value="date:{{ d.iso }}" {% if not d.open %}disabled{% endif %} aria-pressed="{% if d.on %}true{% else %}false{% endif %}"><span>{{ d.date|date:"D" }}</span><b>{{ d.date.day }}</b><span>{{ d.date|date:"M" }}</span></button>{% endfor %}
+                        {% for d in when.quick %}<button class="nb-day{% if d.on %} on{% endif %}{% if d.today %} today{% endif %}" name="op" value="date:{{ d.iso }}" {% if not d.open %}disabled{% endif %} aria-pressed="{% if d.on %}true{% else %}false{% endif %}"><span>{{ d.date|date:"D" }}</span><b>{{ d.date.day }}</b><span>{{ d.date|date:"M" }}</span></button>{% endfor %}
+                        {% if when.has_later %}{# the days past the tiles: a calendar; shows the day picked there #}
+                        <button class="nb-day nb-day-later{% if when.later %} on{% endif %}{% if when.calendar %} open{% endif %}" name="op" value="dates" aria-expanded="{% if when.calendar %}true{% else %}false{% endif %}">{% if when.later %}<span>{{ when.later.date|date:"D" }}</span><b>{{ when.later.date.day }}</b><span>{{ when.later.date|date:"M" }}</span>{% else %}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>{% trans "Later" context "a later date" %}</span>{% endif %}</button>
+                        {% endif %}
                     </div>
-                    <div class="muted small top8">{% trans "Order up to two weeks ahead." %}</div>
+                    {% if when.calendar %}
+                    <div class="nb-cal" role="group" aria-label="{% trans 'All dates' %}">
+                        {% for w in when.calendar.weekdays %}<span class="nb-cal-wd">{{ w|date:"D" }}</span>{% endfor %}
+                        {% for week in when.calendar.weeks %}{% for d in week %}{% if d %}<button class="nb-cal-day{% if d.on %} on{% endif %}{% if d.today %} today{% endif %}" name="op" value="date:{{ d.iso }}" {% if not d.open %}disabled{% endif %} aria-pressed="{% if d.on %}true{% else %}false{% endif %}" aria-label="{{ d.date|date:'l, F j' }}">{% if d.date.day == 1 or forloop.parentloop.first and forloop.first or d.today %}<span>{{ d.date|date:"M" }}</span>{% endif %}<b>{{ d.date.day }}</b></button>{% else %}<span class="nb-cal-gap"></span>{% endif %}{% endfor %}{% endfor %}
+                    </div>
+                    {% endif %}
+                    <div class="muted small top8">{{ when.reach }}</div>
                 </div>
                 <div>
                     <div class="strong small-title">{% if delivery %}{% trans "Delivery time" %}{% else %}{% trans "Pickup time" %}{% endif %}</div>

@@ -167,6 +167,16 @@
 .nb-day.today { box-shadow: inset 0 0 0 1.5px var(--accent); }
 .nb-day.on { background: var(--ink); color: var(--paper); box-shadow: none; }
 .nb-day:disabled { background: transparent; box-shadow: none; color: var(--dash); cursor: not-allowed; }
+.nb-day-later { gap: 3px; }
+.nb-day-later.open:not(.on) { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.nb-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; padding: 10px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--dash); }
+.nb-cal-wd { text-align: center; font-size: 10px; font-weight: 700; color: var(--soft-ink); padding-bottom: 2px; }
+.nb-cal-day { height: 40px; border-radius: 10px; border: none; background: transparent; color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; font: inherit; font-size: 9px; font-weight: 700; cursor: pointer; padding: 0; }
+.nb-cal-day b { font-size: 15px; line-height: 1.1; }
+.nb-cal-day:hover:not(:disabled) { background: var(--paper); }
+.nb-cal-day.today { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.nb-cal-day.on { background: var(--ink); color: var(--paper); box-shadow: none; }
+.nb-cal-day:disabled { color: var(--dash); cursor: not-allowed; }
 .nb-time-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .nb-time { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 22px; box-shadow: inset 0 0 0 var(--outline) var(--ink); background: var(--card); }
 .nb-time-col { display: flex; flex-direction: column; align-items: center; gap: 2px; }

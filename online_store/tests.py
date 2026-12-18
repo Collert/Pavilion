@@ -394,6 +394,29 @@ class StoreOrderingTests(MenuFixture, TestCase):
             when = _schedule({"when": "later", "date": timezone.localdate(at).isoformat(), "time": ""}, [], False)
         self.assertTrue(when["ok"], when["message"])
 
+    def test_later_opens_a_calendar_of_the_days_past_the_tiles(self):
+        from events.models import StoreHours
+        self.add_burger()
+        url = reverse("store_cart")
+        StoreHours.load()
+        StoreHours.objects.update(ahead=True, ahead_days=3)
+        when = self.client.post(url, {"op": "when:later"}).context["when"]
+        self.assertEqual((len(when["quick"]), when["has_later"], when["reach"]), (4, False, "Order up to 3 days ahead."))
+        StoreHours.objects.update(ahead_days=14)
+        when = self.client.post(url, {"op": "preview"}).context["when"]
+        self.assertEqual((len(when["quick"]), when["has_later"], when["calendar"]), (4, True, None))
+        self.assertEqual(when["reach"], "Order up to 2 weeks ahead.")
+        response = self.client.post(url, {"op": "dates"})
+        calendar = response.context["when"]["calendar"]
+        cells = [d for week in calendar["weeks"] for d in week if d]
+        self.assertEqual(len(cells), 15)  # today and 14 more, laid out in whole weeks
+        self.assertTrue(all(len(week) == 7 for week in calendar["weeks"]))
+        self.assertContains(response, 'class="nb-cal"')
+        later = timezone.localdate() + datetime.timedelta(days=10)
+        when = self.client.post(url, {"op": f"date:{later.isoformat()}"}).context["when"]
+        self.assertEqual((when["later"]["date"], when["calendar"]), (later, None))  # the Later tile shows it; closed
+        self.assertFalse(any(d["on"] for d in when["quick"]))
+
     def test_scheduling_follows_events_and_menus(self):
         self.add_burger()
         url = reverse("store_cart")
