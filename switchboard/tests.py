@@ -1265,6 +1265,17 @@ class MoreActionTests(Api, MenuFixture, TestCase):
         send.assert_not_called()
         self.assertEqual(GiftCard.objects.count(), 1)
 
+    def test_a_gift_card_is_emailed_through_post_office_without_listmonk(self):
+        from gift_cards.models import GiftCard
+        from post_office.models import PostOfficeConnection
+        PostOfficeConnection.objects.create(name="Post Office", base_url="https://post.example", api_url="https://post.example/api/v1", api_key="x")
+        body = {"name": "Maya", "email": "maya@example.org", "amount": 25}
+        with mock.patch("gift_cards.giftcards.send_email", return_value=True) as send, self.captureOnCommitCallbacks(execute=True):
+            response = self.call("gift_card.issue", body, idempotency="g-po")
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertEqual(send.call_args.args[:2], ("gift_card_issued", "maya@example.org"))
+        self.assertEqual(GiftCard.objects.count(), 1)
+
     def test_no_gift_card_is_made_when_it_cant_be_emailed(self):
         from gift_cards.models import GiftCard
         body = {"name": "Maya", "email": "maya@example.org", "amount": 25}

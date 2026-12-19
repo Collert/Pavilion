@@ -19,6 +19,7 @@ import logging
 
 from django.conf import settings
 from django.utils import translation
+from django.utils.translation import gettext as _
 
 from . import listmonk
 from .emails import BY_KEY
@@ -69,6 +70,19 @@ def service(store=None) -> str | None:
     if store.email_service in connected:
         return store.email_service
     return connected[0] if connected else None
+
+
+def not_sent() -> str:
+    """Why `send` answered False, for the person who asked for the email."""
+    if service() is None:
+        return _("Email isn’t set up yet (connect Post Office or listmonk on the Email page), so nothing was sent.")
+    return _("That email is turned off on the Email page, so nothing was sent.")
+
+
+def failed(error) -> str:
+    """`send` raised `error`: what to tell the person, naming the service that sends (not always listmonk)."""
+    return _("%(service)s couldn’t send the email: %(error)s") % {
+        "service": {"post_office": "Post Office", "listmonk": "listmonk"}.get(service(), _("Email")), "error": error}
 
 
 def send(kind, to, data, language=None, user=None, fallback=None):

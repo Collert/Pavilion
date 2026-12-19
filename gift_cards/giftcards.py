@@ -68,7 +68,7 @@ def email_issued(request, card, number) -> bool:
 
 
 def _send(kind, email, data, fallback=None) -> bool:
-    """Send one; True only when listmonk took it. `fallback`: the language when the recipient has no account
+    """Send one; True only when the email service (Post Office or listmonk) took it. `fallback`: the language when the recipient has no account
     (the store's default for what staff send; else the page's)."""
     try:
         return bool(send_email(kind, email, data, fallback=fallback))

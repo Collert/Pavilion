@@ -64,7 +64,14 @@ def ensure_lists(force=False):
                                        "description": "Receipts, order updates and account emails"})
     _call("PUT", f"lists/{STAFF}", {"kind": "app", "name": f"{store} staff", "description": "The team"})
     from . import push
-    push.register(force=True)  # the push channels (push.py): news on the marketing list, orders and account on CUSTOMERS
+    from .emails import PostOfficeError
+    try:
+        push.register(force=True)  # the push channels (push.py): news on the marketing list, orders and account on CUSTOMERS
+    except PostOfficeError:
+        # The lists are there, which is all an email needs: a push channel Post Office won't take mustn't stop email.
+        logger.warning("Couldn't set up the push channels in Post Office; trying again in ten minutes", exc_info=True)
+        cache.set(key, store, 600)
+        return
     cache.set(key, store, None)
 
 

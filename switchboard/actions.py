@@ -924,14 +924,13 @@ def gift_card_issue(call, p):
     card is made and goes into the email to its recipient: it is never answered, logged or stored. The email is sent
     before the card is kept, so a card nobody could ever read the number of isn't left behind."""
     from gift_cards import giftcards as gc
-    from misc_tools import listmonk
-    from misc_tools.email import enabled
+    from misc_tools.email import enabled, service
     if not EMAIL.match(p["email"]) or len(p["email"]) > 64:
         raise invalid("Their email doesn’t look like an email address.")
     amount = p["amount"]
     if amount != amount.to_integral_value() or amount <= 0 or amount > 1000:
         raise invalid("Amount must be whole dollars, from 1 to 1,000.")
-    if not listmonk.is_configured() or not enabled("gift_card_issued"):
+    if service() is None or not enabled("gift_card_issued"):
         raise conflict("Pavilion can’t email gift cards yet, and the email is the only way the card’s number reaches its owner. "
                        "Connect email and turn on “Gift card from the store” on the admin’s Email page.")
     card, number_ = gc.issue(design=gc.designs_on_sale().first(), amount=amount, recipient=p["name"], email=p["email"],
