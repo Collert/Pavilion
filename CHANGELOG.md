@@ -3,6 +3,18 @@
 Release Please adds each new release at the top of this file, from the `feat:` and `fix:` commits since the last one.
 The Pavilion POS Android app has its own changelog: `android/CHANGELOG.md`.
 
+## [2.3.1](https://github.com/Collert/Pavilion/compare/v2.3.0...v2.3.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **email:** Post Office errors are shown as Post Office's, and push set-up can't block email ([74818c8](https://github.com/Collert/Pavilion/commit/74818c8c222a9dcb786ae507be0b1072ab22dcb1))
+* **email:** Post Office errors are shown as Post Office's, and push set-up can't block email ([3ed4717](https://github.com/Collert/Pavilion/commit/3ed4717b609d01b15c9132d077c35f4c38f7fb45))
+* **staff:** screens keep to the screen's height on older browsers ([e7e6d0e](https://github.com/Collert/Pavilion/commit/e7e6d0efc1f3c3e92006302be4d92acc1893073f))
+* **store:** checkout says how far ahead you can order, and a Later tile opens a calendar of the other days ([0d3e7d9](https://github.com/Collert/Pavilion/commit/0d3e7d96595e9cb4240485e694ebafaa390e73cb))
+* **store:** checkout says when pickup or delivery is off, not just that you're closed ([d57ec4f](https://github.com/Collert/Pavilion/commit/d57ec4fe300003a15f231c10df424a53be58ab47))
+* **store:** the footer stays at the bottom of short pages ([5f96234](https://github.com/Collert/Pavilion/commit/5f96234608c125334f10c1d550c9a49dee6306ec))
+
 ## [2.3.0](https://github.com/Collert/Pavilion/compare/v2.2.0...v2.3.0) (2026-12-15)
 
 
