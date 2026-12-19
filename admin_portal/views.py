@@ -28,7 +28,7 @@ from catering import flow as catering_flow
 from catering.models import CateringMessage, CateringOrder
 from catering.payments import PaymentFailed
 from inventory.models import Recipe, Restock
-from misc_tools.email import EmailError, send as send_email
+from misc_tools.email import EmailError, failed as email_failed, not_sent as email_not_sent, send as send_email
 from pavilion.realtime import publish
 from pos_server.models import Combo, Component, Condiment, Dish, Disposable, Extra, Ingredient, Menu, Order, ReceiptLog, Refund, Station, Supplier
 from pos_server.refunds import RefundError, refund_order
@@ -217,7 +217,7 @@ def order_send(request, order_id):
         messages.error(request, _("The receipt wasn't sent: %(error)s") % {"error": e})
         return back
     if not sent:
-        messages.error(request, _("Email isn’t set up yet (connect listmonk on the Email page), so nothing was sent."))
+        messages.error(request, email_not_sent())
         return back
     ReceiptLog.objects.create(order=order, channel=ReceiptLog.EMAIL, to=to, by=request.user)
     if not order.email:
@@ -1724,10 +1724,12 @@ def staff(request):
                     messages.error(request, _("They have no email to send a link to. Set a password here instead."))
                 else:
                     try:
-                        send_password_reset(request, person)
-                        messages.success(request, _("A link to set a new password was sent to %(email)s.") % {"email": person.email})
-                    except EmailError:
-                        messages.error(request, _("The email couldn’t be sent. Check listmonk, or set a password here instead."))
+                        if send_password_reset(request, person):
+                            messages.success(request, _("A link to set a new password was sent to %(email)s.") % {"email": person.email})
+                        else:
+                            messages.error(request, email_not_sent())
+                    except EmailError as e:
+                        messages.error(request, email_failed(e))
         msg = st.pop("msg", "")
         if op == "save":
             current = staff_data.rows(st, users)
@@ -1765,10 +1767,12 @@ def staff(request):
                 sent = st["add"].get("invite", True)
                 if sent:
                     try:
-                        staff_data.invite(request, person)
-                    except EmailError:
+                        sent = bool(staff_data.invite(request, person))
+                        if not sent:
+                            messages.error(request, email_not_sent())
+                    except EmailError as e:
                         sent = False
-                        messages.error(request, _("The invite email couldn’t be sent. Check listmonk, then try again from their profile."))
+                        messages.error(request, email_failed(e))
                 st.update(add=None, sel=person.id, q="", role="all")
                 if sent:
                     messages.success(request, _("%(name)s added to staff, invite sent to %(email)s. Pick their roles and groups.")
@@ -2012,12 +2016,12 @@ def customers(request):
                 if accounts.send_password_reset(request, person):
                     toast = _("Password reset link sent to %(email)s.") % {"email": person.email}
                 else:
-                    messages.error(request, _("Email isn’t set up yet (connect listmonk on the Email page), so nothing was sent."))
+                    messages.error(request, email_not_sent())
             elif person and op == "verify":
                 if accounts.send_verification(request, person):
                     toast = _("Verification email sent to %(email)s.") % {"email": accounts.profile_of(person).pending_email or person.email}
                 else:
-                    messages.error(request, _("Email isn’t set up yet (connect listmonk on the Email page), so nothing was sent."))
+                    messages.error(request, email_not_sent())
             elif person and op == "refresh":
                 problem = customers_data.refresh_cards(st, person)
                 if problem:
@@ -2038,8 +2042,8 @@ def customers(request):
                     return redirect("admin_staff")
             elif op != "preview":
                 toast = customers_data.apply_op(st, op)
-        except EmailError:
-            messages.error(request, _("The email couldn’t be sent. Check listmonk, then try again."))
+        except EmailError as e:
+            messages.error(request, email_failed(e))
         if toast:
             messages.success(request, toast)
         customers_data.store(request.session, st)

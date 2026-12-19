@@ -129,7 +129,7 @@ def _post(request):
         except ValidationError:
             messages.error(request, _("Enter an email address."))
             return redirect(_url(state, sheet="send", to=to))
-        from misc_tools.email import EmailError, language_for, send as send_email
+        from misc_tools.email import EmailError, language_for, not_sent, send as send_email
         try:
             lang = language_for(to, user=order.customer, fallback=settings.LANGUAGE_CODE)
             with translation.override(lang):
@@ -139,7 +139,7 @@ def _post(request):
             messages.error(request, _("The receipt wasn't sent: %(error)s") % {"error": e})
             return redirect(_url(state, sheet="send", to=to))
         if not sent:
-            messages.error(request, _("Email isn’t set up yet, so nothing was sent."))
+            messages.error(request, not_sent())
             return redirect(_url(state, sheet="send", to=to))
         ReceiptLog.objects.create(order=order, channel=ReceiptLog.EMAIL, to=to, by=request.user)
         if not order.email:

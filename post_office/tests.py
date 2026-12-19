@@ -273,6 +273,42 @@ class SendingTests(TestCase):
         with self.assertRaises(EmailError):
             self.send(FakePostOffice(fail=[(422, "invalid")]))
 
+    def test_an_email_still_goes_out_when_the_push_channels_cant_be_set_up(self):
+        from unittest import mock
+
+        class NoPush(FakePostOffice):
+            def __call__(self, method, url, json=None, timeout=None, headers=None):
+                if "push-apps/" in url:
+                    self.calls.append({"method": method, "url": url, "body": json, "headers": headers})
+                    return mock.Mock(status_code=500, json=lambda: {"error": {"code": "server_error", "message": "Push is down"}})
+                return super().__call__(method, url, json, timeout, headers)
+
+        fake = NoPush()
+        with self.assertLogs("post_office.people", "WARNING"):
+            self.assertTrue(self.send(fake, kind="password_reset"))
+        self.assertEqual(fake.paths("POST"), [("POST", "messages")])
+        self.assertTrue(self.send(fake, kind="gift_card"))  # and the channels aren't tried again with every email
+        self.assertEqual(len([p for p in fake.paths("PUT") if p[1].startswith("push-apps/")]), 1)
+
+    def test_the_admin_says_what_post_office_said_not_listmonk(self):
+        from unittest import mock
+        self.client.force_login(self.owner)
+        jo = User.objects.create_user("jo", "jo@example.org", "x", first_name="Jo")
+        session = self.client.session
+        session["admin_customers"] = {}
+        session.save()
+        self.client.get(reverse("admin_customers"), {"sel": jo.pk})
+        with mock.patch("post_office.emails.requests.request", FakePostOffice(fail=[(422, "invalid")])):
+            page = self.client.post(reverse("admin_customers"), {"op": "reset", "sel": jo.pk}, follow=True)
+        said = [str(m) for m in page.context["messages"]]
+        self.assertEqual(said, ["Post Office couldn’t send the email: No such thing"])
+        fake = FakePostOffice()
+        with mock.patch("post_office.emails.requests.request", fake):
+            page = self.client.post(reverse("admin_customers"), {"op": "reset", "sel": jo.pk}, follow=True)
+        self.assertEqual([str(m) for m in page.context["messages"]], ["Password reset link sent to jo@example.org."])
+        sent = [c["body"] for c in fake.calls if c["url"].endswith("/messages")][0]
+        self.assertEqual((sent["template"], sent["to"]["email"]), ("pavilion.password_reset", "jo@example.org"))
+
     def test_which_service_sends(self):
         from admin_portal.models import StoreSettings
         from misc_tools import email

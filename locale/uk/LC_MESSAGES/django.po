@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pavilion\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 11:09-0700\n"
+"POT-Creation-Date: 2026-12-19 14:39-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Pavilion\n"
 "Language-Team: Ukrainian\n"
@@ -2934,6 +2934,7 @@ msgstr "Останній вхід"
 #: admin_portal/templates/admin_portal/staff.html:68
 #: admin_portal/templates/admin_portal/staff.html:181
 #: admin_portal/templates/admin_portal/store_info.html:38
+#: misc_tools/email.py:85
 #: online_store/templates/online_store/account/profile.html:26
 #: online_store/templates/themes/neighbourhood/catering.html:115
 #: online_store/templates/themes/neighbourhood/login.html:46
@@ -5694,7 +5695,7 @@ msgstr[2] "%(n)d збігів для «%(q)s»"
 msgstr[3] "%(n)d збігу для «%(q)s»"
 
 #: admin_portal/library.py:152 admin_portal/pars.py:218
-#: admin_portal/recipes.py:341 admin_portal/staffcards.py:277
+#: admin_portal/staffcards.py:277
 #: admin_portal/templates/admin_portal/audio.html:46
 #: admin_portal/templates/admin_portal/discounts.html:39
 #: admin_portal/templates/admin_portal/giftdesigns.html:38
@@ -6606,7 +6607,7 @@ msgstr "Онлайн-картка"
 
 #: admin_portal/orders.py:66 admin_portal/orders.py:238
 #: admin_portal/staffcards.py:126
-#: admin_portal/templates/admin_portal/giftcards.html:39 catering/models.py:133
+#: admin_portal/templates/admin_portal/giftcards.html:39
 #: pos_server/templates/pos_server/register.html:152
 msgid "Card"
 msgstr "Картка"
@@ -7805,10 +7806,6 @@ msgstr "Чернетки не змінюють запаси й ціни."
 msgid "%(pack)s a case"
 msgstr "%(pack)s за ящик"
 
-#: admin_portal/restocks.py:410
-msgid "No supplier"
-msgstr "Без постачальника"
-
 #: admin_portal/restocks.py:421
 #: online_store/templates/online_store/account/profile.html:18
 msgid "Photo"
@@ -7974,7 +7971,7 @@ msgstr "Папір"
 msgid "Empty slot"
 msgstr "Порожній слот"
 
-#: admin_portal/screens.py:229 admin_portal/views.py:2164
+#: admin_portal/screens.py:229 admin_portal/views.py:2168
 msgid "Use a PNG, JPEG, WebP, GIF or SVG image under 8 MB."
 msgstr "Використайте зображення PNG, JPEG, WebP, GIF або SVG до 8 МБ."
 
@@ -8555,7 +8552,7 @@ msgstr "Додавати до замовлень кейтерингу"
 msgid "Clocked in %(from)s – %(to)s"
 msgstr "На зміні %(from)s – %(to)s"
 
-#: admin_portal/shifts.py:124 admin_portal/shifts.py:332
+#: admin_portal/shifts.py:124
 #: admin_portal/templates/admin_portal/notifications.html:93
 #: team/clock_views.py:115
 msgid "now"
@@ -8760,7 +8757,7 @@ msgstr "Ніхто не почав цю зміну."
 msgid "Shifts over 5 hours usually need a 30 minute meal break."
 msgstr "Змінам понад 5 годин зазвичай потрібна 30-хвилинна перерва на їжу."
 
-#: admin_portal/shifts.py:365 admin_portal/views.py:1808
+#: admin_portal/shifts.py:365 admin_portal/views.py:1812
 msgid "The shift ends before it starts."
 msgstr "Зміна закінчується раніше, ніж починається."
 
@@ -9538,13 +9535,6 @@ msgstr "Кожна страва належить одній станції. Зм
 #: admin_portal/stations.py:248
 msgid "No dishes yet. Pick this station when you edit a dish."
 msgstr "Страв поки немає. Виберіть цю станцію, коли редагуватимете страву."
-
-#: admin_portal/stations.py:249
-#: admin_portal/templates/admin_portal/order.html:41
-#: admin_portal/templates/admin_portal/report_day.html:56
-#: admin_portal/templates/admin_portal/report_day.html:99
-msgid "Station"
-msgstr "Станція"
 
 #: admin_portal/stations.py:250
 msgid "Dish name"
@@ -15205,6 +15195,12 @@ msgid "Qty"
 msgstr "К-сть"
 
 #: admin_portal/templates/admin_portal/order.html:41
+#: admin_portal/templates/admin_portal/report_day.html:56
+#: admin_portal/templates/admin_portal/report_day.html:99
+msgid "Station"
+msgstr "Станція"
+
+#: admin_portal/templates/admin_portal/order.html:41
 msgid "Each"
 msgstr "За шт."
 
@@ -17864,15 +17860,6 @@ msgstr "Введіть адресу ел. пошти."
 msgid "The receipt wasn't sent: %(error)s"
 msgstr "Чек не надіслано: %(error)s"
 
-#: admin_portal/views.py:220 admin_portal/views.py:2015
-#: admin_portal/views.py:2020
-msgid ""
-"Email isn’t set up yet (connect listmonk on the Email page), so nothing was "
-"sent."
-msgstr ""
-"Ел. пошту ще не налаштовано (під'єднайте listmonk на сторінці «Ел. пошта»), "
-"тож нічого не надіслано."
-
 #: admin_portal/views.py:226
 #, python-format
 msgid "Receipt emailed to %(to)s."
@@ -18482,29 +18469,16 @@ msgstr "У них немає ел. пошти, щоб надіслати пос�
 msgid "A link to set a new password was sent to %(email)s."
 msgstr "Посилання для встановлення нового пароля надіслано на %(email)s."
 
-#: admin_portal/views.py:1730
-msgid ""
-"The email couldn’t be sent. Check listmonk, or set a password here instead."
-msgstr "Не вдалося надіслати лист. Перевірте listmonk або задайте пароль тут."
-
-#: admin_portal/views.py:1741
+#: admin_portal/views.py:1743
 msgid "Staff saved."
 msgstr "Персонал збережено."
 
-#: admin_portal/views.py:1759 admin_portal/views.py:2037
+#: admin_portal/views.py:1761 admin_portal/views.py:2041
 #, python-format
 msgid "%(name)s added to staff. Pick their roles and groups."
 msgstr "%(name)s додано до персоналу. Виберіть ролі та групи."
 
-#: admin_portal/views.py:1771
-msgid ""
-"The invite email couldn’t be sent. Check listmonk, then try again from their "
-"profile."
-msgstr ""
-"Не вдалося надіслати запрошення. Перевірте listmonk, а потім спробуйте ще "
-"раз із профілю."
-
-#: admin_portal/views.py:1774
+#: admin_portal/views.py:1778
 #, python-format
 msgid ""
 "%(name)s added to staff, invite sent to %(email)s. Pick their roles and "
@@ -18513,7 +18487,7 @@ msgstr ""
 "%(name)s додано до персоналу, запрошення надіслано на %(email)s. Виберіть "
 "ролі та групи."
 
-#: admin_portal/views.py:1818
+#: admin_portal/views.py:1822
 #, python-format
 msgid "Schedule published. %(n)d staff member told about their changes."
 msgid_plural "Schedule published. %(n)d staff told about their changes."
@@ -18522,20 +18496,20 @@ msgstr[1] "Розклад опубліковано. %(n)d працівників
 msgstr[2] "Розклад опубліковано. %(n)d працівників повідомлено про зміни."
 msgstr[3] "Розклад опубліковано. %(n)d працівника повідомлено про зміни."
 
-#: admin_portal/views.py:1841
+#: admin_portal/views.py:1845
 msgid "Pars saved. The coverage strip on Shifts uses them now."
 msgstr ""
 "Норми збережено. Смуга покриття на сторінці «Зміни» тепер їх використовує."
 
-#: admin_portal/views.py:1865
+#: admin_portal/views.py:1869
 msgid "Approved. The shifts moved and both of them get a notification."
 msgstr "Схвалено. Зміни переміщено, обоє отримають сповіщення."
 
-#: admin_portal/views.py:1866
+#: admin_portal/views.py:1870
 msgid "Declined. Both of them get a notification."
 msgstr "Відхилено. Обоє отримають сповіщення."
 
-#: admin_portal/views.py:1875
+#: admin_portal/views.py:1879
 #, python-format
 msgid ""
 "Approved. %(name)s gets a notification and %(n)d shift moved to open shifts."
@@ -18554,74 +18528,70 @@ msgstr[3] ""
 "Схвалено. %(name)s отримає сповіщення, а %(n)d зміни переміщено до відкритих "
 "змін."
 
-#: admin_portal/views.py:1877
+#: admin_portal/views.py:1881
 #, python-format
 msgid "Approved. %(name)s gets a notification."
 msgstr "Схвалено. %(name)s отримає сповіщення."
 
-#: admin_portal/views.py:1879
+#: admin_portal/views.py:1883
 #, python-format
 msgid "Declined. %(name)s gets a notification with your message."
 msgstr "Відхилено. %(name)s отримає сповіщення з вашим повідомленням."
 
-#: admin_portal/views.py:1880 online_store/work.py:350
+#: admin_portal/views.py:1884 online_store/work.py:350
 #, python-format
 msgid "Declined. %(name)s gets a notification."
 msgstr "Відхилено. %(name)s отримає сповіщення."
 
-#: admin_portal/views.py:1903
+#: admin_portal/views.py:1907
 msgid "Roles saved. Staff profiles show the changes."
 msgstr "Ролі збережено. Профілі персоналу показують зміни."
 
-#: admin_portal/views.py:1928
+#: admin_portal/views.py:1932
 msgid "Groups saved. Everyone in them has the new permissions straight away."
 msgstr "Групи збережено. Усі учасники одразу отримують нові дозволи."
 
-#: admin_portal/views.py:1954
+#: admin_portal/views.py:1958
 msgid "Staff cards saved. Registers use the new rules on the next scan."
 msgstr ""
 "Картки працівників збережено. Каси застосують нові правила під час "
 "наступного сканування."
 
-#: admin_portal/views.py:2009
+#: admin_portal/views.py:2013
 msgid "Customer changes saved."
 msgstr "Зміни клієнта збережено."
 
-#: admin_portal/views.py:2013
+#: admin_portal/views.py:2017
 #, python-format
 msgid "Password reset link sent to %(email)s."
 msgstr "Посилання для скидання пароля надіслано на %(email)s."
 
-#: admin_portal/views.py:2018
+#: admin_portal/views.py:2022
 #, python-format
 msgid "Verification email sent to %(email)s."
 msgstr "Лист для підтвердження надіслано на %(email)s."
 
-#: admin_portal/views.py:2031
+#: admin_portal/views.py:2035
 msgid "Your groups don’t let you change staff."
 msgstr "Ваші групи не дозволяють змінювати персонал."
 
-#: admin_portal/views.py:2042
-msgid "The email couldn’t be sent. Check listmonk, then try again."
-msgstr "Не вдалося надіслати лист. Перевірте listmonk і спробуйте ще раз."
-
-#: admin_portal/views.py:2065
+#: admin_portal/views.py:2069
 msgid "Coupons saved. Codes work at checkout right away."
 msgstr "Купони збережено. Коди одразу діють під час оформлення замовлення."
 
-#: admin_portal/views.py:2091
+#: admin_portal/views.py:2095
 msgid "Discounts saved. The register and online store pick them up right away."
 msgstr "Знижки збережено. Каса й онлайн-магазин одразу їх підхоплять."
 
-#: admin_portal/views.py:2138
+#: admin_portal/views.py:2142
 msgid "Designs saved. The online store and register show them right away."
 msgstr "Дизайни збережено. Онлайн-магазин і каса одразу їх покажуть."
 
-#: admin_portal/views.py:2173
+#: admin_portal/views.py:2177
 msgid "Give the store a name first."
 msgstr "Спершу дайте закладу назву."
 
-#: admin_portal/views.py:2178
+#: admin_portal/views.py:2182
 #, python-format
 msgid "%(name)s is live on your online store"
 msgstr "%(name)s тепер працює у вашому онлайн-магазині"
@@ -22160,6 +22130,24 @@ msgstr "%(h)s год %(m)s хв"
 #, python-format
 msgid "%(h)s h"
 msgstr "%(h)s год"
+
+#: misc_tools/email.py:78
+msgid ""
+"Email isn’t set up yet (connect Post Office or listmonk on the Email page), "
+"so nothing was sent."
+msgstr ""
+"Ел. пошту ще не налаштовано (під'єднайте Post Office або listmonk на "
+"сторінці «Ел. пошта»), тож нічого не надіслано."
+
+#: misc_tools/email.py:79
+msgid "That email is turned off on the Email page, so nothing was sent."
+msgstr ""
+"Цей лист вимкнено на сторінці «Ел. пошта», тож нічого не надіслано."
+
+#: misc_tools/email.py:84
+#, python-format
+msgid "%(service)s couldn’t send the email: %(error)s"
+msgstr "%(service)s не вдалося надіслати лист: %(error)s"
 
 #: misc_tools/email_templates.py:73
 msgid "Newsletter"
@@ -26597,10 +26585,6 @@ msgstr "Повернення коштів може робити лише той,
 msgid "to the card"
 msgstr "на картку"
 
-#: pos_server/history.py:142
-msgid "Email isn’t set up yet, so nothing was sent."
-msgstr "Ел. пошту ще не налаштовано, тож нічого не надіслано."
-
 #: pos_server/history.py:148
 #, python-format
 msgid "Receipt sent to %(to)s."
@@ -29670,6 +29654,28 @@ msgstr "Вкажіть, будь ласка, своє ім'я."
 msgid "Choose a password."
 msgstr "Виберіть пароль."
 
+#~ msgid "No supplier"
+#~ msgstr "Без постачальника"
+
+#~ msgid ""
+#~ "The email couldn’t be sent. Check listmonk, or set a password here "
+#~ "instead."
+#~ msgstr ""
+#~ "Не вдалося надіслати лист. Перевірте listmonk або задайте пароль тут."
+
+#~ msgid ""
+#~ "The invite email couldn’t be sent. Check listmonk, then try again from "
+#~ "their profile."
+#~ msgstr ""
+#~ "Не вдалося надіслати запрошення. Перевірте listmonk, а потім спробуйте ще "
+#~ "раз із профілю."
+
+#~ msgid "The email couldn’t be sent. Check listmonk, then try again."
+#~ msgstr "Не вдалося надіслати лист. Перевірте listmonk і спробуйте ще раз."
+
+#~ msgid "Email isn’t set up yet, so nothing was sent."
+#~ msgstr "Ел. пошту ще не налаштовано, тож нічого не надіслано."
+
 #~ msgid "Event updates on"
 #~ msgstr "Новини подій увімкнено"
 
@@ -30143,8 +30149,8 @@ msgstr "Виберіть пароль."
 
 #~ msgid ""
 #~ "\n"
-#~ "                    Currently in inventory: <span>%"
-#~ "(component.inventory)s</span> %(component.unit_of_measurement|title)s\n"
+#~ "                    Currently in inventory: <span>%(component."
+#~ "inventory)s</span> %(component.unit_of_measurement|title)s\n"
 #~ "                    "
 #~ msgstr ""
 #~ "\n"
@@ -30406,8 +30412,8 @@ msgstr "Виберіть пароль."
 #~ "        "
 #~ msgstr ""
 #~ "\n"
-#~ "        Ми не змогли приготувати ваше замовлення №%"
-#~ "(rejected_order.order_id)s\n"
+#~ "        Ми не змогли приготувати ваше замовлення №%(rejected_order."
+#~ "order_id)s\n"
 #~ "        "
 
 #~ msgid "Leave the package at the door. "

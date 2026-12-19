@@ -1571,7 +1571,8 @@ offers it two push channels, each a channel of a list rather than a list of its 
 `register` sets both up with the building key (`PUT push-apps/<audience>`, endpoint `/post-office/v1/push`, `list`)
 from `ensure_lists` and again whenever another marketing list is picked, and keeps the secrets Post Office answers,
 encrypted on `PostOfficeConnection.push_secret` as JSON by audience (a connection from before there were two kept
-one secret, read as News and offers').
+one secret, read as News and offers'). If Post Office refuses the channels, `ensure_lists` logs it and tries again ten
+minutes later: emails still go out.
 
 **Two switches decide whether a notification rings, and a "no" in either wins:**
 
