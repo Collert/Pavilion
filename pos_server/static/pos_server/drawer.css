@@ -111,10 +111,20 @@
     .drawer-view { flex-direction: column; }
     .entry-panel, .hero, .opened-panel { width: 100%; }
 }
+/* Printing a report: only the report, at its own height. The screen layout fills the window (the app is as tall as
+   the viewport, panels stretch and scroll inside), which on paper made a half-page report run onto a second page. */
+@page { margin: 14mm; }
 @media print {
-    .rail, .no-print, .hero { display: none !important; }
-    .app { height: auto; padding: 0; }
-    .panel { box-shadow: none; }
+    html, body { height: auto !important; }
+    body.staff { background: #fff; }
+    .rail, .no-print, .hero, #toasts { display: none !important; }
+    .app { display: block; height: auto !important; min-height: 0 !important; padding: 0; overflow: visible; }
+    .drawer-main, .drawer-view { display: block; min-height: 0; }
+    .panel { display: block; box-shadow: none; border-radius: 0; padding: 0; overflow: visible; background: none; }
+    .panel > * + * { margin-top: 16px; }
+    .result-diff { border: 2px solid var(--ink); background: none !important; }
+    .result-diff .money { color: var(--ink) !important; }
+    .rise, .row-in, .pop { animation: none !important; }
 }
 
 /* Portrait (last, so it wins over the width rules above): panels stack; keypads and amounts keep a comfortable width */
