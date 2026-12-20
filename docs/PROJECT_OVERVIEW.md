@@ -1702,7 +1702,7 @@ Committed. The DB was reset on 2026-10-13; every app starts at `0001_initial` (t
 - Put a TLS-terminating proxy in front (nginx, Caddy, Cloudflare). For nginx, don't buffer `/events/`. The streams
   send `Cache-Control: no-cache, no-transform` so Cloudflare doesn't compress (and so buffer) them.
 - No `container_name`s: Compose names containers after the project (the folder, or `-p`), so several Pavilions can
-  run on one machine. Reach one with `docker compose exec web …`.
+  run on one machine: give each its own `WEB_PORT` (the host port of `web`, 8000 unless set). Reach one with `docker compose exec web …`.
 - Errors go to Bugsink: the server's through `sentry_sdk` (`BUGSINK_DSN`), and outside DEBUG every page's JavaScript
   errors and `console.error`s too (the Sentry browser bundle in `static/vendor/sentry/`, started by
   `static/js/browser-errors.js` from `pos_server/_browser_errors.html`, which every page's `<head>` includes;
