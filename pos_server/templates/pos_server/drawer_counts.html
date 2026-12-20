@@ -15,6 +15,10 @@ one's report on the right, printed with the Print button (drawer.css prints only
             <h1 class="h1">{% trans "Previous counts" %}</h1>
             <div class="sub">{% trans "Every register’s closed drawers" %}</div>
         </div>
+        <a class="btn btn-md counts-link" href="{% url 'cash_deposits' %}" aria-label="{% trans 'Deposits' %}">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 8l9 6 9-6"></path></svg>
+            <span>{% trans "Deposits" %}</span>
+        </a>
         <a class="btn btn-md" href="{% url 'cash_drawer' %}">
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
             {% trans "Cash drawer" %}
@@ -56,6 +60,7 @@ one's report on the right, printed with the Print button (drawer.css prints only
                 <div class="grow">
                     <div class="overline">{% trans "Cash drawer report" %}</div>
                     <h2 class="h2 h2-30">{{ report.device }}</h2>
+                    {% if report.register %}<div class="sub">{{ report.register }}</div>{% endif %}
                 </div>
                 <button class="btn btn-md btn-primary no-print" id="print">
                     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"></path><rect x="7" y="14" width="10" height="6" rx="1"></rect></svg>
@@ -72,6 +77,14 @@ one's report on the right, printed with the Print button (drawer.css prints only
                 {% endfor %}
                 <div class="result-diff {{ report.kind }}"><span>{% trans "Difference" %} · {{ report.words }}</span><span class="money">{{ report.difference }}</span></div>
             </div>
+            {% if report.opening_note %}<div class="sub report-note">{{ report.opening_note }}</div>{% endif %}
+            {% if report.deposit %}<div class="sub no-print">{% trans "Deposited:" %} <a href="{% url 'cash_deposit' report.deposit.id %}">#{{ report.deposit.number }}</a></div>{% endif %}
+            {% if report.counted_rows %}
+            <div class="report-moves">
+                <div class="overline">{% trans "What was counted" %}</div>
+                {% for r in report.counted_rows %}<div class="report-move"><span>{{ r.quantity }} × {{ r.label }}</span><span>{{ r.amount }}</span></div>{% endfor %}
+            </div>
+            {% endif %}
             {% if report.moves %}
             <div class="report-moves">
                 <div class="overline">{% trans "Cash put in and taken out" %}</div>

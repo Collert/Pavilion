@@ -61,6 +61,7 @@ MENU = [
         ("notifications", _("Notifications"), "admin_notifications"),
         ("payments", _("Payments"), "admin_payments"),
         ("devices", _("Devices"), "admin_devices"),
+        ("cashdrawers", _("Cash drawers"), "admin_cash_drawers"),
         ("switchboard", _("Switchboard"), "admin_switchboard"),
     ]),
 ]

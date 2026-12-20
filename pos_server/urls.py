@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import history, register, views
+from . import deposits, history, register, views
 
 urlpatterns = [
     path("", views.index, name="index"),
@@ -16,6 +16,9 @@ urlpatterns = [
     path("lock", register.lock, name="register_lock"),
     path("drawer", register.cash_drawer, name="cash_drawer"),
     path("drawer/counts", register.drawer_counts, name="drawer_counts"),
+    path("drawer/deposits", deposits.cash_deposits, name="cash_deposits"),
+    path("drawer/deposits/new", deposits.cash_deposit_new, name="cash_deposit_new"),
+    path("drawer/deposits/<int:pk>", deposits.cash_deposit, name="cash_deposit"),
     path("pos-output", views.pos_out_display, name="pos_output"),
     path("order-marking", views.order_marking, name="order_marking"),
     path('menu_select', views.menu_select, name='menu_select'),

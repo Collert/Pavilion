@@ -1093,6 +1093,139 @@ class RegisterTests(MenuFixture, TestCase):
         self.assertEqual([c["current"] for c in page.context["counts"]], [False, True])
         self.assertEqual(len(self.client.get(reverse("drawer_counts")).context["counts"]), COUNTS_PER_PAGE)
 
+    def test_counting_coins_and_notes_opens_and_closes_a_drawer(self):
+        opened = self.post("cash_drawer", {"action": "open", "count": {"2000": 5, "25": 8, "5": 0}}).json()["drawer"]
+        self.assertEqual(opened["opening"], 10200)
+        closed = self.post("cash_drawer", {"action": "close", "count": {"2000": 5, "100": 3}}).json()["closed"]
+        self.assertEqual((closed["counted"], [r["label"] for r in closed["countRows"]]), (10300, ["$20", "$1"]))
+        drawer = CashDrawerSession.objects.get()
+        self.assertEqual((drawer.opening_count, drawer.closing_count, drawer.counted_amount),
+                         ({"2000": 5, "25": 8}, {"2000": 5, "100": 3}, Decimal("103.00")))
+        report = self.client.get(reverse("drawer_counts")).context["report"]
+        self.assertEqual(report["counted_rows"][0], {"label": "$20", "quantity": 5, "amount": "$100.00"})
+        for bad in ({"3": 1}, {"2000": -1}, {"2000": "many"}, [1]):  # not a coin, not a quantity
+            self.assertEqual(self.post("cash_drawer", {"action": "open", "count": bad}).status_code, 400 if bad != {"3": 1} else 200, bad)
+            CashDrawerSession.objects.filter(closed_at__isnull=True).delete()
+
+    def test_a_cash_drawer_is_picked_remembered_and_open_on_one_register(self):
+        from .models import CashBox
+        till = CashBox.objects.create(name="Front till", standard_amount=Decimal("200"))
+        boot = self.client.get(reverse("cash_drawer")).context["boot"]
+        self.assertEqual(boot["boxes"], [{"id": till.id, "name": "Front till", "amount": None, "standard": 20000, "openOn": None}])
+        self.assertEqual(self.post("cash_drawer", {"action": "open", "amount": "200.00", "box": 999}).status_code, 409)
+        self.assertEqual(self.post("cash_drawer", {"action": "open", "amount": "200.00", "box": till.id}).json()["drawer"]["box"], "Front till")
+        # It can't be opened a second time (on another register) while it's open
+        other = CashDrawerSession.objects.get()
+        CashDrawerSession.objects.filter(pk=other.pk).update(device=EligibleDevice.objects.create(name="Register 2"))
+        taken = self.post("cash_drawer", {"action": "open", "amount": "50.00", "box": till.id})
+        self.assertEqual((taken.status_code, taken.json()["boxes"][0]["openOn"]), (409, "Register 2"))
+        CashDrawerSession.objects.filter(pk=other.pk).update(device=None)
+        closed = self.post("cash_drawer", {"action": "close", "counted": "260.00"}).json()
+        self.assertEqual(closed["boxes"][0]["amount"], 26000)  # what the next person should find in it
+        till.refresh_from_db()
+        self.assertEqual(till.amount, Decimal("260.00"))
+        # Opened with less than was left in it: kept, and said on the report
+        self.post("cash_drawer", {"action": "open", "amount": "250.00", "box": till.id})
+        self.post("cash_drawer", {"action": "close", "counted": "250.00"})
+        latest = CashDrawerSession.objects.order_by("-id").first()
+        self.assertEqual(latest.opening_expected, Decimal("260.00"))
+        report = self.client.get(reverse("drawer_counts")).context["report"]
+        self.assertEqual(report["device"], "Front till")
+        self.assertIn("$260.00 was left in it (−$10.00)", report["opening_note"])
+        # An archived drawer isn't offered
+        CashBox.objects.update(archived=True)
+        self.assertEqual(self.client.get(reverse("cash_drawer")).context["boot"]["boxes"], [])
+
+    def test_deposits_take_counts_leave_the_float_and_get_banked(self):
+        from . import deposits
+        from .models import CashBox, CashDeposit
+        till = CashBox.objects.create(name="Front till", standard_amount=Decimal("200"))
+        self.assertContains(self.client.get(reverse("cash_deposits")), "No deposits yet")
+        self.assertContains(self.client.get(reverse("cash_deposit_new")), "Nothing to deposit")
+        self.post("cash_drawer", {"action": "open", "amount": "200.00", "box": till.id})
+        self.assertEqual(deposits.depositable(), [])  # an open drawer has no count
+        self.post("cash_drawer", {"action": "close", "counted": "686.35"})
+        self.post("cash_drawer", {"action": "open", "amount": "50.00"})  # a temporary drawer
+        self.post("cash_drawer", {"action": "close", "counted": "120.00"})
+        temp, boxed = deposits.depositable()
+        self.assertEqual((temp.box, boxed.box, deposits.suggested_left(boxed), deposits.suggested_left(temp)),
+                         (None, till, Decimal("200"), Decimal("0")))
+        form = self.client.get(reverse("cash_deposit_new"), {"count": boxed.id}).context["counts"]
+        self.assertEqual([(c["place"], c["on"], c["left"]) for c in form], [("Register", False, "0.00"), ("Front till", True, "200.00")])
+        url = reverse("cash_deposit_new")
+        # Nothing ticked, keeping more than was counted, keeping everything: no deposit
+        for data in ({}, {"counts": [boxed.id], f"left_{boxed.id}": "700"}, {"counts": [boxed.id], f"left_{boxed.id}": "686.35"},
+                     {"counts": [boxed.id], f"left_{boxed.id}": "lots"}):
+            self.assertEqual(self.client.post(url, data).status_code, 200, data)
+        self.assertFalse(CashDeposit.objects.exists())
+        # Both drawers in one envelope: the till keeps its float, the temporary drawer keeps nothing (whatever is posted)
+        response = self.client.post(url, {"counts": [boxed.id, temp.id], f"left_{boxed.id}": "200.00", f"left_{temp.id}": "20"})
+        deposit = CashDeposit.objects.get()
+        self.assertRedirects(response, reverse("cash_deposit", args=[deposit.id]))
+        self.assertEqual((deposit.amount, deposit.expected_amount, deposit.number, deposit.created_by, deposit.banked),
+                         (Decimal("606.35"), Decimal("606.35"), f"{deposit.id:04d}", self.staff, False))
+        self.assertEqual(sorted((line.session.place, line.left, line.amount) for line in deposit.lines.all()),
+                         [("Front till", Decimal("200.00"), Decimal("486.35")), ("Register", Decimal("0"), Decimal("120.00"))])
+        till.refresh_from_db()
+        self.assertEqual(till.amount, Decimal("200.00"))
+        self.assertEqual(deposits.depositable(), [])  # a count goes into one deposit only
+        self.assertEqual(self.client.post(url, {"counts": [boxed.id], f"left_{boxed.id}": "0"}).status_code, 200)
+        self.assertEqual(CashDeposit.objects.count(), 1)
+        self.assertEqual(self.client.get(reverse("cash_drawer")).context["boot"]["last"]["left"], 0)  # the temporary drawer is empty
+        # Its page: the slip, with a QR code back to it; then banked, and back
+        page = self.client.get(reverse("cash_deposit", args=[deposit.id]))
+        d = page.context["d"]
+        self.assertEqual((d["amount"], d["lines"][0]["text"], d["lines"][1]["text"], d["banked"]),
+                         ("$606.35", "$686.35 − $200.00 kept", "$120.00", False))
+        self.assertTrue(d["qr"].startswith("data:image/svg+xml"))
+        self.assertContains(page, "Checked by")
+        self.assertEqual(self.client.get(reverse("cash_deposits")).context["waiting"], {"count": 1, "total": "$606.35"})
+        self.client.post(reverse("cash_deposit", args=[deposit.id]), {"op": "bank"})
+        deposit.refresh_from_db()
+        self.assertEqual((deposit.banked, deposit.banked_by), (True, self.staff))
+        self.assertEqual(self.client.get(reverse("cash_deposits")).context["waiting"]["count"], 0)
+        self.client.post(reverse("cash_deposit", args=[deposit.id]), {"op": "unbank"})
+        deposit.refresh_from_db()
+        self.assertFalse(deposit.banked)
+        self.assertEqual(self.client.get(reverse("cash_deposit", args=[999])).status_code, 404)
+        self.assertEqual(self.client.get(reverse("drawer_counts"), {"sel": boxed.id}).context["report"]["deposit"], deposit)
+
+    def test_a_counted_envelope_keeps_its_count_and_a_reopened_drawer_cant_be_deposited(self):
+        from . import deposits
+        from .models import CashBox, CashDeposit
+        till = CashBox.objects.create(name="Front till")
+        self.post("cash_drawer", {"action": "open", "amount": "100.00", "box": till.id})
+        self.post("cash_drawer", {"action": "close", "counted": "300.00"})
+        first = CashDrawerSession.objects.get()
+        self.post("cash_drawer", {"action": "open", "amount": "300.00", "box": till.id})
+        self.assertEqual(deposits.depositable(), [])  # its cash is in the open drawer now
+        self.post("cash_drawer", {"action": "close", "counted": "340.00"})
+        second, = deposits.depositable()  # only the latest count of a cash drawer
+        self.assertNotEqual(second, first)
+        with self.assertRaises(deposits.DepositError):
+            deposits.make_deposit(self.staff, [(first.id, Decimal("0"))])
+        # The envelope was counted and came out $5 short: the deposit holds what was counted
+        self.client.post(reverse("cash_deposit_new"), {"counts": [second.id], f"left_{second.id}": "100", "n2000": "11", "n500": "3"})
+        deposit = CashDeposit.objects.get()
+        self.assertEqual((deposit.expected_amount, deposit.amount, deposit.difference, deposit.count),
+                         (Decimal("240.00"), Decimal("235.00"), Decimal("-5.00"), {"2000": 11, "500": 3}))
+        d = self.client.get(reverse("cash_deposit", args=[deposit.id])).context["d"]
+        self.assertEqual((d["notes"], d["coins"], d["difference"], d["kind"]), ("$235.00", "$0.00", "−$5.00", "short"))
+
+    def test_deposits_need_the_drawer_app_but_a_deposit_opens_without_a_registered_device(self):
+        from .models import CashDeposit
+        deposit = CashDeposit.objects.create(created_by=self.staff, expected_amount=Decimal("50"), amount=Decimal("50"))
+        with override_settings(ENFORCE_DEVICE_CHECK=True):  # the slip's QR code is scanned with any phone
+            self.assertEqual(self.client.get(reverse("cash_deposit", args=[deposit.id])).status_code, 200)
+            self.assertNotEqual(self.client.get(reverse("cash_deposits")).status_code, 200)
+        other = crew(User.objects.create_user("till", password="x", is_staff=True), "app.register")
+        self.client.force_login(other)
+        for name, args in (("cash_deposits", []), ("cash_deposit_new", []), ("cash_deposit", [deposit.id])):
+            self.assertEqual(self.client.get(reverse(name, args=args)).status_code, 403, name)
+        self.assertEqual(self.client.post(reverse("cash_deposit", args=[deposit.id]), {"op": "bank"}).status_code, 403)
+        self.client.logout()
+        self.assertEqual(self.client.get(reverse("cash_deposit", args=[deposit.id])).status_code, 302)
+
     def test_previous_counts_need_the_drawer_app(self):
         cashier = crew(User.objects.create_user("till", password="x", is_staff=True), "app.register")
         self.client.force_login(cashier)

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pavilion\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 19:08-0700\n"
+"POT-Creation-Date: 2026-12-20 15:48-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Pavilion\n"
 "Language-Team: Ukrainian\n"
@@ -91,8 +91,8 @@ msgstr ""
 msgid "Shown by announcement pop-ups that tick it."
 msgstr "Його показують спливні вікна оголошень, у яких його позначено."
 
-#: admin_portal/audio.py:94 admin_portal/roles.py:93
-#: admin_portal/stations.py:109
+#: admin_portal/audio.py:94 admin_portal/cashdrawers.py:104
+#: admin_portal/roles.py:93 admin_portal/stations.py:109
 #, python-format
 msgid "%(name)s archived. Save to keep it."
 msgstr "%(name)s архівовано. Збережіть, щоб залишити так."
@@ -139,18 +139,19 @@ msgstr "Віджет «Зараз грає»"
 msgid "Background audio"
 msgstr "Фонове аудіо"
 
-#: admin_portal/audio.py:210 admin_portal/combos.py:422
-#: admin_portal/components.py:547 admin_portal/condiments.py:418
-#: admin_portal/coupons.py:290 admin_portal/customers.py:273
-#: admin_portal/discounts.py:334 admin_portal/dishes.py:490
-#: admin_portal/disposables.py:359 admin_portal/events.py:266
-#: admin_portal/giftdesigns.py:240 admin_portal/groups.py:181
-#: admin_portal/hours.py:309 admin_portal/ingredients.py:331
-#: admin_portal/menus.py:596 admin_portal/pars.py:197
-#: admin_portal/recipes.py:327 admin_portal/restocks.py:425
-#: admin_portal/roles.py:151 admin_portal/screens.py:671
-#: admin_portal/services.py:338 admin_portal/staff.py:346
-#: admin_portal/staffcards.py:264 admin_portal/stations.py:221
+#: admin_portal/audio.py:210 admin_portal/cashdrawers.py:159
+#: admin_portal/combos.py:422 admin_portal/components.py:547
+#: admin_portal/condiments.py:418 admin_portal/coupons.py:290
+#: admin_portal/customers.py:273 admin_portal/discounts.py:334
+#: admin_portal/dishes.py:490 admin_portal/disposables.py:359
+#: admin_portal/events.py:266 admin_portal/giftdesigns.py:240
+#: admin_portal/groups.py:181 admin_portal/hours.py:309
+#: admin_portal/ingredients.py:331 admin_portal/menus.py:596
+#: admin_portal/pars.py:197 admin_portal/recipes.py:327
+#: admin_portal/restocks.py:425 admin_portal/roles.py:151
+#: admin_portal/screens.py:671 admin_portal/services.py:338
+#: admin_portal/staff.py:346 admin_portal/staffcards.py:264
+#: admin_portal/stations.py:221
 #: admin_portal/templates/admin_portal/combo.html:33
 #: admin_portal/templates/admin_portal/component.html:33
 #: admin_portal/templates/admin_portal/condiment.html:36
@@ -164,18 +165,19 @@ msgstr "Фонове аудіо"
 msgid "Unsaved changes"
 msgstr "Незбережені зміни"
 
-#: admin_portal/audio.py:212 admin_portal/combos.py:422
-#: admin_portal/components.py:547 admin_portal/condiments.py:418
-#: admin_portal/coupons.py:290 admin_portal/customers.py:273
-#: admin_portal/discounts.py:334 admin_portal/dishes.py:490
-#: admin_portal/disposables.py:359 admin_portal/events.py:268
-#: admin_portal/giftdesigns.py:240 admin_portal/groups.py:183
-#: admin_portal/hours.py:311 admin_portal/ingredients.py:331
-#: admin_portal/menus.py:596 admin_portal/pars.py:199
-#: admin_portal/recipes.py:327 admin_portal/restocks.py:425
-#: admin_portal/roles.py:153 admin_portal/screens.py:671
-#: admin_portal/services.py:338 admin_portal/staff.py:348
-#: admin_portal/staffcards.py:266 admin_portal/stations.py:223
+#: admin_portal/audio.py:212 admin_portal/cashdrawers.py:161
+#: admin_portal/combos.py:422 admin_portal/components.py:547
+#: admin_portal/condiments.py:418 admin_portal/coupons.py:290
+#: admin_portal/customers.py:273 admin_portal/discounts.py:334
+#: admin_portal/dishes.py:490 admin_portal/disposables.py:359
+#: admin_portal/events.py:268 admin_portal/giftdesigns.py:240
+#: admin_portal/groups.py:183 admin_portal/hours.py:311
+#: admin_portal/ingredients.py:331 admin_portal/menus.py:596
+#: admin_portal/pars.py:199 admin_portal/recipes.py:327
+#: admin_portal/restocks.py:425 admin_portal/roles.py:153
+#: admin_portal/screens.py:671 admin_portal/services.py:338
+#: admin_portal/staff.py:348 admin_portal/staffcards.py:266
+#: admin_portal/stations.py:223
 msgid "All changes saved"
 msgstr "Усі зміни збережено"
 
@@ -336,6 +338,7 @@ msgid "Remove from screens and archive"
 msgstr "Прибрати з екранів і архівувати"
 
 #: admin_portal/audio.py:251 admin_portal/stations.py:257
+#: admin_portal/templates/admin_portal/cashdrawers.html:59
 #: admin_portal/templates/admin_portal/roles.html:104
 #, python-format
 msgid "Archive %(name)s"
@@ -480,6 +483,100 @@ msgstr "Опублікувати %(name)s"
 msgid "Publish"
 msgstr "Опублікувати"
 
+#: admin_portal/cashdrawers.py:95
+#: admin_portal/templates/admin_portal/cashdrawers.html:21
+msgid "New cash drawer"
+msgstr "Нова касова шухляда"
+
+#: admin_portal/cashdrawers.py:99
+#, python-format
+msgid "%(name)s is open on a register. Close it there first."
+msgstr "«%(name)s» відкрито на касі. Спершу закрийте її там."
+
+#: admin_portal/cashdrawers.py:104 admin_portal/devices.py:24
+#: app_switcher/views.py:26 pos_server/templates/pos_server/deposits.html:24
+#: pos_server/templates/pos_server/drawer.html:4
+#: pos_server/templates/pos_server/drawer.html:11
+#: pos_server/templates/pos_server/drawer.html:119
+#: pos_server/templates/pos_server/drawer_counts.html:24
+#: pos_server/templates/pos_server/staff_layout.html:48 users/access.py:19
+msgid "Cash drawer"
+msgstr "Касова шухляда"
+
+#: admin_portal/cashdrawers.py:113
+msgid "Give the cash drawer a name."
+msgstr "Дайте касовій шухляді назву."
+
+#: admin_portal/cashdrawers.py:115
+msgid "Another cash drawer already has this name."
+msgstr "Інша касова шухляда вже має таку назву."
+
+#: admin_portal/cashdrawers.py:121
+msgid "Amounts are dollars and cents, like 200.00."
+msgstr "Суми вказують у доларах і центах, наприклад 200.00."
+
+#: admin_portal/cashdrawers.py:145
+#, python-format
+msgid "Open on %(register)s now"
+msgstr "Зараз відкрито на касі «%(register)s»"
+
+#: admin_portal/cashdrawers.py:148
+msgid "Never opened on a register yet"
+msgstr "Ще жодного разу не відкривали на касі"
+
+#: admin_portal/cashdrawers.py:149
+#, python-format
+msgid "Last counted %(when)s: %(amount)s"
+msgstr "Останній підрахунок %(when)s: %(amount)s"
+
+#: admin_portal/cashdrawers.py:162 admin_portal/devices.py:23
+#: admin_portal/giftcards.py:221 admin_portal/orders.py:267
+#: admin_portal/team.py:8 admin_portal/templates/admin_portal/discounts.html:40
+#: admin_portal/templates/admin_portal/giftdesigns.html:141
+#: admin_portal/templates/admin_portal/orders.html:47 app_switcher/views.py:17
+#: pos_server/deposits.py:118 pos_server/deposits.py:143
+#: pos_server/models.py:1015 pos_server/register.py:220
+#: pos_server/register.py:695 pos_server/register.py:739
+#: pos_server/register.py:747 pos_server/register.py:845
+#: pos_server/register.py:904 pos_server/templates/pos_server/pair_pos.html:22
+#: pos_server/templates/pos_server/register.html:4
+#: pos_server/templates/pos_server/register.html:11
+#: pos_server/templates/pos_server/register.html:540
+#: pos_server/templates/pos_server/staff_layout.html:26 users/access.py:17
+msgid "Register"
+msgstr "Каса"
+
+#: admin_portal/cashdrawers.py:168
+#, python-format
+msgid "Open on %(register)s"
+msgstr "Відкрито на касі «%(register)s»"
+
+#: admin_portal/cashdrawers.py:170
+#, python-format
+msgid "%(amount)s in it"
+msgstr "У ній %(amount)s"
+
+#: admin_portal/cashdrawers.py:172
+msgid "Not counted yet"
+msgstr "Ще не рахували"
+
+#: admin_portal/cashdrawers.py:173
+msgid "Untitled cash drawer"
+msgstr "Касова шухляда без назви"
+
+#: admin_portal/cashdrawers.py:177
+msgid "New: save it, then pick it when opening a drawer on a register."
+msgstr "Нова: збережіть її, а потім виберіть, відкриваючи шухляду на касі."
+
+#: admin_portal/cashdrawers.py:180
+#, python-format
+msgid "%(n)d cash drawer"
+msgid_plural "%(n)d cash drawers"
+msgstr[0] "%(n)d касова шухляда"
+msgstr[1] "%(n)d касові шухляди"
+msgstr[2] "%(n)d касових шухляд"
+msgstr[3] "%(n)d касові шухляди"
+
 #: admin_portal/catering.py:25 admin_portal/catering.py:300
 #: catering/models.py:73
 msgid "New"
@@ -580,8 +677,8 @@ msgstr "Одноразова упаковка"
 #: admin_portal/restocks.py:297
 #: admin_portal/templates/admin_portal/events.html:45
 #: admin_portal/templates/admin_portal/shifts.html:38 audio/pages.py:297
-#: catering/views.py:206 pos_server/history.py:33 pos_server/register.py:835
-#: team/templates/team/clock.html:95
+#: catering/views.py:206 pos_server/deposits.py:100 pos_server/history.py:33
+#: pos_server/register.py:894 team/templates/team/clock.html:95
 msgid "Today"
 msgstr "Сьогодні"
 
@@ -738,7 +835,7 @@ msgstr "Виберіть: %(what)s…"
 #: admin_portal/templates/admin_portal/staff.html:36
 #: admin_portal/templates/admin_portal/staff_card_print.html:45
 #: admin_portal/templates/admin_portal/staffcards.html:162
-#: admin_portal/views.py:89 app_switcher/templates/app_switcher/index.html:32
+#: admin_portal/views.py:90 app_switcher/templates/app_switcher/index.html:32
 #: catering/models.py:187 catering/models.py:213 online_store/pages.py:965
 #: pos_server/templates/pos_server/register.html:154
 #: team/templates/team/clock.html:73
@@ -2820,7 +2917,7 @@ msgstr "Чекаємо, поки %(email)s це підтвердить."
 #: online_store/templates/online_store/account/base.html:31
 #: online_store/templates/online_store/account/orders.html:5
 #: online_store/templates/online_store/account/orders.html:6
-#: pos_server/register.py:801
+#: pos_server/register.py:860
 #: pos_server/templates/pos_server/order-marking.html:4
 #: pos_server/templates/pos_server/staff_layout.html:32
 msgid "Orders"
@@ -3121,7 +3218,7 @@ msgid "%(left)s left, par is %(par)s"
 msgstr "Лишилося %(left)s, норма — %(par)s"
 
 #: admin_portal/dashboard.py:320 admin_portal/requests.py:165
-#: admin_portal/requests.py:219
+#: admin_portal/requests.py:219 pos_server/deposits.py:209
 msgid "someone"
 msgstr "хтось"
 
@@ -3175,22 +3272,6 @@ msgstr "Чисті продажі"
 msgid "Avg ticket time"
 msgstr "Сер. час чека"
 
-#: admin_portal/devices.py:23 admin_portal/giftcards.py:221
-#: admin_portal/orders.py:267 admin_portal/team.py:8
-#: admin_portal/templates/admin_portal/discounts.html:40
-#: admin_portal/templates/admin_portal/giftdesigns.html:141
-#: admin_portal/templates/admin_portal/orders.html:47 app_switcher/views.py:17
-#: pos_server/register.py:220 pos_server/register.py:706
-#: pos_server/register.py:712 pos_server/register.py:789
-#: pos_server/register.py:837 pos_server/register.py:845
-#: pos_server/templates/pos_server/pair_pos.html:22
-#: pos_server/templates/pos_server/register.html:4
-#: pos_server/templates/pos_server/register.html:11
-#: pos_server/templates/pos_server/register.html:540
-#: pos_server/templates/pos_server/staff_layout.html:26 users/access.py:17
-msgid "Register"
-msgstr "Каса"
-
 #: admin_portal/devices.py:23
 msgid "Kitchen display"
 msgstr "Кухонний екран"
@@ -3202,15 +3283,6 @@ msgstr "Кухонний екран"
 #: team/templates/team/clock.html:51 team/templates/team/clock.html:54
 msgid "Time clock"
 msgstr "Облік часу"
-
-#: admin_portal/devices.py:24 app_switcher/views.py:26
-#: pos_server/templates/pos_server/drawer.html:4
-#: pos_server/templates/pos_server/drawer.html:11
-#: pos_server/templates/pos_server/drawer.html:103
-#: pos_server/templates/pos_server/drawer_counts.html:20
-#: pos_server/templates/pos_server/staff_layout.html:48 users/access.py:19
-msgid "Cash drawer"
-msgstr "Касова шухляда"
 
 #: admin_portal/devices.py:25 app_switcher/views.py:21
 #: inventory/templates/inventory/cookery/base.html:11
@@ -3439,7 +3511,7 @@ msgstr "Мінімум — це сума, наприклад 40."
 #: inventory/templates/inventory/availability_panel.html:58
 #: online_store/templates/themes/neighbourhood/menu.html:90
 #: online_store/templates/themes/neighbourhood/menu.html:101
-#: pos_server/templates/pos_server/drawer.html:106
+#: pos_server/templates/pos_server/drawer.html:122
 #: pos_server/templates/pos_server/history.html:114
 #: pos_server/templates/pos_server/history.html:120
 #: pos_server/templates/pos_server/history.html:135
@@ -6445,6 +6517,7 @@ msgid "Gift card designs"
 msgstr "Дизайни подарункових карток"
 
 #: admin_portal/nav.py:57
+#: admin_portal/templates/admin_portal/cashdrawers.html:17
 #: admin_portal/templates/admin_portal/catering_head.html:10
 #: admin_portal/templates/admin_portal/devices.html:21
 #: admin_portal/templates/admin_portal/email.html:18
@@ -6488,6 +6561,15 @@ msgid "Devices"
 msgstr "Пристрої"
 
 #: admin_portal/nav.py:64
+#: admin_portal/templates/admin_portal/cashdrawers.html:7
+#: admin_portal/templates/admin_portal/cashdrawers.html:18
+#: admin_portal/templates/admin_portal/cashdrawers.html:26
+#: admin_portal/templates/admin_portal/cashdrawers.html:28
+#: pos_server/templates/pos_server/drawer.html:32
+msgid "Cash drawers"
+msgstr "Касові шухляди"
+
+#: admin_portal/nav.py:65
 #: admin_portal/templates/admin_portal/switchboard.html:8
 #: admin_portal/templates/admin_portal/switchboard.html:20
 #: admin_portal/templates/admin_portal/switchboard.html:29
@@ -7975,7 +8057,7 @@ msgstr "Папір"
 msgid "Empty slot"
 msgstr "Порожній слот"
 
-#: admin_portal/screens.py:229 admin_portal/views.py:2168
+#: admin_portal/screens.py:229 admin_portal/views.py:2193
 msgid "Use a PNG, JPEG, WebP, GIF or SVG image under 8 MB."
 msgstr "Використайте зображення PNG, JPEG, WebP, GIF або SVG до 8 МБ."
 
@@ -8761,7 +8843,7 @@ msgstr "Ніхто не почав цю зміну."
 msgid "Shifts over 5 hours usually need a 30 minute meal break."
 msgstr "Змінам понад 5 годин зазвичай потрібна 30-хвилинна перерва на їжу."
 
-#: admin_portal/shifts.py:365 admin_portal/views.py:1812
+#: admin_portal/shifts.py:365 admin_portal/views.py:1813
 msgid "The shift ends before it starts."
 msgstr "Зміна закінчується раніше, ніж починається."
 
@@ -9940,8 +10022,9 @@ msgstr ""
 #: audio/templates/audio/music.html:193
 #: online_store/templates/online_store/account/_address_form.html:17
 #: online_store/templates/online_store/account/shifts.html:93
-#: pos_server/templates/pos_server/drawer.html:35
-#: pos_server/templates/pos_server/drawer.html:119
+#: pos_server/templates/pos_server/deposit_new.html:76
+#: pos_server/templates/pos_server/drawer.html:49
+#: pos_server/templates/pos_server/drawer.html:135
 #: pos_server/templates/pos_server/history.html:128
 #: pos_server/templates/pos_server/history.html:191
 #: pos_server/templates/pos_server/order-marking.html:109
@@ -9965,6 +10048,7 @@ msgid "New channel"
 msgstr "Новий канал"
 
 #: admin_portal/templates/admin_portal/audio.html:24
+#: admin_portal/templates/admin_portal/cashdrawers.html:22
 #: admin_portal/templates/admin_portal/combo.html:28
 #: admin_portal/templates/admin_portal/component.html:28
 #: admin_portal/templates/admin_portal/condiment.html:31
@@ -9989,7 +10073,7 @@ msgstr "Новий канал"
 #: admin_portal/templates/admin_portal/staff.html:23
 #: admin_portal/templates/admin_portal/staffcards.html:22
 #: admin_portal/templates/admin_portal/stations.html:23
-#: pos_server/templates/pos_server/drawer.html:120
+#: pos_server/templates/pos_server/drawer.html:136
 #: pos_server/templates/pos_server/order-marking.html:110
 msgid "Save"
 msgstr "Зберегти"
@@ -10109,6 +10193,7 @@ msgid "Open Screens"
 msgstr "Відкрити Екрани"
 
 #: admin_portal/templates/admin_portal/audio.html:122
+#: admin_portal/templates/admin_portal/cashdrawers.html:57
 #: admin_portal/templates/admin_portal/roles.html:102
 #: admin_portal/templates/admin_portal/stations.html:128
 msgid "Archive"
@@ -10211,6 +10296,89 @@ msgstr "Перегляд для телефона"
 #: admin_portal/templates/admin_portal/branding.html:117
 msgid "Store preview"
 msgstr "Перегляд магазину"
+
+#: admin_portal/templates/admin_portal/cashdrawers.html:27
+msgid ""
+"The tills, cash boxes or envelopes that hold your cash between shifts. "
+"Whoever opens a drawer on a register picks one, or a temporary drawer."
+msgstr ""
+"Каси, скриньки чи конверти, де зберігається готівка між змінами. Хто "
+"відкриває шухляду на касі, вибирає одну з них або тимчасову шухляду."
+
+#: admin_portal/templates/admin_portal/cashdrawers.html:35
+msgid "No cash drawers yet. Registers open a temporary drawer each time."
+msgstr "Касових шухляд ще немає. Каси щоразу відкривають тимчасову шухляду."
+
+#: admin_portal/templates/admin_portal/cashdrawers.html:41
+msgid "Cash drawer settings"
+msgstr "Налаштування касової шухляди"
+
+#: admin_portal/templates/admin_portal/cashdrawers.html:46
+#: admin_portal/templates/admin_portal/devices.html:91
+#: admin_portal/templates/admin_portal/devices.html:130
+#: admin_portal/templates/admin_portal/dish.html:57
+#: admin_portal/templates/admin_portal/events.html:106
+#: admin_portal/templates/admin_portal/pars.html:40
+#: admin_portal/templates/admin_portal/screen.html:139
+#: admin_portal/templates/admin_portal/screens.html:56
+#: online_store/templates/online_store/account/profile.html:44
+#: pos_server/templates/pos_server/pair_pos.html:22
+#: users/templates/users/setup.html:43
+msgid "Name"
+msgstr "Ім'я"
+
+#: admin_portal/templates/admin_portal/cashdrawers.html:46
+msgid "e.g. Front till, Market cash box"
+msgstr "напр. Каса біля входу, Скринька для ярмарку"
+
+#: admin_portal/templates/admin_portal/cashdrawers.html:49
+msgid "Usually opens with"
+msgstr "Зазвичай відкривається з"
+
+#: admin_portal/templates/admin_portal/cashdrawers.html:49
+#: admin_portal/templates/admin_portal/cashdrawers.html:51
+#: admin_portal/templates/admin_portal/combo.html:90 online_store/cart.py:208
+#: online_store/cart.py:212 online_store/cart.py:217 online_store/cart.py:267
+#: online_store/templates/themes/neighbourhood/catering.html:90
+#: users/templates/users/profile.html:26 users/templates/users/profile.html:28
+msgid "Optional"
+msgstr "Необов'язково"
+
+#: admin_portal/templates/admin_portal/cashdrawers.html:50
+msgid ""
+"The float it should start a shift with. A deposit suggests leaving this much "
+"in it."
+msgstr ""
+"Розмінна готівка, з якою має починатися зміна. Під час внеску буде "
+"запропоновано лишити в ній стільки."
+
+#: admin_portal/templates/admin_portal/cashdrawers.html:51
+msgid "In it now"
+msgstr "Зараз у ній"
+
+#: admin_portal/templates/admin_portal/cashdrawers.html:52
+msgid ""
+"Pavilion updates this from the closing count and from deposits. People still "
+"count it when they open it."
+msgstr ""
+"Pavilion оновлює це після підрахунку під час закриття та після внесків. "
+"Відкриваючи шухляду, її все одно перераховують."
+
+#: admin_portal/templates/admin_portal/cashdrawers.html:58
+msgid "It comes off the register’s list. Its counts and deposits stay."
+msgstr "Вона зникне зі списку на касі. Її підрахунки та внески залишаться."
+
+#: admin_portal/templates/admin_portal/cashdrawers.html:59
+msgid "cash drawer"
+msgstr "касову шухляду"
+
+#: admin_portal/templates/admin_portal/cashdrawers.html:62
+msgid ""
+"No cash drawers yet. Add one with New cash drawer, or leave it: registers "
+"then open a temporary drawer each time."
+msgstr ""
+"Касових шухляд ще немає. Додайте кнопкою «Нова касова шухляда» або лишіть "
+"так: тоді каси щоразу відкривають тимчасову шухляду."
 
 #: admin_portal/templates/admin_portal/catering.html:18
 msgid "Catering orders"
@@ -10443,7 +10611,7 @@ msgstr "Прийняти й списати %(total)s"
 #: deliveries/templates/deliveries/declined.html:11
 #: online_store/templates/online_store/account/time.html:56
 #: online_store/templates/online_store/account/time.html:57
-#: pos_server/templates/pos_server/drawer.html:115
+#: pos_server/templates/pos_server/drawer.html:131
 #: pos_server/templates/pos_server/history.html:166
 msgid "Reason"
 msgstr "Причина"
@@ -10845,13 +11013,6 @@ msgstr "На одну позицію більше"
 msgid "Required"
 msgstr "Обов'язково"
 
-#: admin_portal/templates/admin_portal/combo.html:90 online_store/cart.py:208
-#: online_store/cart.py:212 online_store/cart.py:217 online_store/cart.py:267
-#: online_store/templates/themes/neighbourhood/catering.html:90
-#: users/templates/users/profile.html:26 users/templates/users/profile.html:28
-msgid "Optional"
-msgstr "Необов'язково"
-
 #: admin_portal/templates/admin_portal/combo.html:91
 msgid "Move choice up"
 msgstr "Перемістити вибір вище"
@@ -11104,7 +11265,7 @@ msgstr "Інгредієнт, одна одиниця"
 #: inventory/templates/inventory/cookery/yield.html:41
 #: online_store/templates/themes/neighbourhood/gift_cards.html:50
 #: online_store/templates/themes/neighbourhood/gift_cards.html:51
-#: pos_server/templates/pos_server/drawer.html:112
+#: pos_server/templates/pos_server/drawer.html:128
 #: pos_server/templates/pos_server/register.html:343
 #: pos_server/templates/pos_server/register.html:408
 msgid "Amount"
@@ -12106,19 +12267,6 @@ msgstr "Редагувати екран"
 msgid "What it shows"
 msgstr "Що показує"
 
-#: admin_portal/templates/admin_portal/devices.html:91
-#: admin_portal/templates/admin_portal/devices.html:130
-#: admin_portal/templates/admin_portal/dish.html:57
-#: admin_portal/templates/admin_portal/events.html:106
-#: admin_portal/templates/admin_portal/pars.html:40
-#: admin_portal/templates/admin_portal/screen.html:139
-#: admin_portal/templates/admin_portal/screens.html:56
-#: online_store/templates/online_store/account/profile.html:44
-#: pos_server/templates/pos_server/pair_pos.html:22
-#: users/templates/users/setup.html:43
-msgid "Name"
-msgstr "Ім'я"
-
 #: admin_portal/templates/admin_portal/devices.html:94
 msgid "No screen"
 msgstr "Без екрана"
@@ -12356,7 +12504,7 @@ msgstr "Поки без екрана"
 #: admin_portal/templates/admin_portal/staff.html:205
 #: online_store/storefront.py:398
 #: online_store/templates/themes/neighbourhood/catering.html:32
-#: pos_server/templates/pos_server/drawer.html:94
+#: pos_server/templates/pos_server/drawer.html:110
 #: pos_server/templates/pos_server/order-marking.html:74 team/models.py:72
 #: team/templates/team/clock.html:119 team/templates/team/clock.html:156
 msgid "Done"
@@ -12828,7 +12976,7 @@ msgstr "Без рецепта"
 msgid "No dishes match"
 msgstr "Немає відповідних страв"
 
-#: admin_portal/templates/admin_portal/dishes.html:67 admin_portal/views.py:367
+#: admin_portal/templates/admin_portal/dishes.html:67 admin_portal/views.py:368
 msgid "Add a station first: every dish is made at one."
 msgstr "Спершу додайте станцію: кожну страву готують на якійсь із них."
 
@@ -13656,7 +13804,7 @@ msgid "Adjust balance"
 msgstr "Змінити баланс"
 
 #: admin_portal/templates/admin_portal/giftcards.html:76
-#: pos_server/templates/pos_server/drawer.html:108
+#: pos_server/templates/pos_server/drawer.html:124
 msgid "Direction"
 msgstr "Напрямок"
 
@@ -15429,7 +15577,8 @@ msgid "Try another date or clear the search."
 msgstr "Спробуйте іншу дату або очистьте пошук."
 
 #: admin_portal/templates/admin_portal/orders.html:67
-#: pos_server/templates/pos_server/drawer_counts.html:46
+#: pos_server/templates/pos_server/deposits.html:45
+#: pos_server/templates/pos_server/drawer_counts.html:50
 #: pos_server/templates/pos_server/history.html:53
 msgid "Pages"
 msgstr "Сторінки"
@@ -17836,180 +17985,180 @@ msgstr ""
 "Switchboard. Те, що він уже додав (картки працівників, зміни, подарункові "
 "картки, купони), залишиться."
 
-#: admin_portal/views.py:89
+#: admin_portal/views.py:90
 msgid "Owner"
 msgstr "Власник"
 
-#: admin_portal/views.py:99
+#: admin_portal/views.py:100
 msgid "Good morning"
 msgstr "Доброго ранку"
 
-#: admin_portal/views.py:99
+#: admin_portal/views.py:100
 msgid "Good afternoon"
 msgstr "Добрий день"
 
-#: admin_portal/views.py:99
+#: admin_portal/views.py:100
 msgid "Good evening"
 msgstr "Добрий вечір"
 
-#: admin_portal/views.py:195
+#: admin_portal/views.py:196
 msgid "Note saved."
 msgstr "Примітку збережено."
 
-#: admin_portal/views.py:208 pos_server/history.py:130
+#: admin_portal/views.py:209 pos_server/history.py:130
 msgid "Enter an email address."
 msgstr "Введіть адресу ел. пошти."
 
-#: admin_portal/views.py:217 pos_server/history.py:139
+#: admin_portal/views.py:218 pos_server/history.py:139
 #, python-format
 msgid "The receipt wasn't sent: %(error)s"
 msgstr "Чек не надіслано: %(error)s"
 
-#: admin_portal/views.py:226
+#: admin_portal/views.py:227
 #, python-format
 msgid "Receipt emailed to %(to)s."
 msgstr "Чек надіслано на %(to)s."
 
-#: admin_portal/views.py:243 pos_server/history.py:122
+#: admin_portal/views.py:244 pos_server/history.py:122
 msgid "in cash"
 msgstr "готівкою"
 
-#: admin_portal/views.py:243
+#: admin_portal/views.py:244
 msgid "to the original payment"
 msgstr "на початковий спосіб оплати"
 
-#: admin_portal/views.py:244 pos_server/history.py:123
+#: admin_portal/views.py:245 pos_server/history.py:123
 #, python-format
 msgid "%(amount)s refunded %(where)s."
 msgstr "%(amount)s повернуто %(where)s."
 
-#: admin_portal/views.py:309
+#: admin_portal/views.py:310
 #, python-format
 msgid "%(menu)s deleted."
 msgstr "%(menu)s видалено."
 
-#: admin_portal/views.py:324
+#: admin_portal/views.py:325
 #, python-format
 msgid "%(menu)s saved and published"
 msgstr "%(menu)s збережено й опубліковано"
 
-#: admin_portal/views.py:324
+#: admin_portal/views.py:325
 #, python-format
 msgid "%(menu)s saved"
 msgstr "%(menu)s збережено"
 
-#: admin_portal/views.py:395
+#: admin_portal/views.py:396
 #, python-format
 msgid "%(dish)s archived"
 msgstr "%(dish)s архівовано"
 
-#: admin_portal/views.py:401
+#: admin_portal/views.py:402
 #, python-format
 msgid "%(dish)s is back. Add it to a menu to sell it."
 msgstr "%(dish)s повернуто. Додайте страву до меню, щоб продавати її."
 
-#: admin_portal/views.py:413 admin_portal/views.py:497
-#: admin_portal/views.py:602 admin_portal/views.py:664
-#: admin_portal/views.py:724 admin_portal/views.py:788
-#: admin_portal/views.py:843
+#: admin_portal/views.py:414 admin_portal/views.py:498
+#: admin_portal/views.py:603 admin_portal/views.py:665
+#: admin_portal/views.py:725 admin_portal/views.py:789
+#: admin_portal/views.py:844
 #, python-format
 msgid "%(name)s (copy)"
 msgstr "%(name)s (копія)"
 
-#: admin_portal/views.py:423 admin_portal/views.py:507
-#: admin_portal/views.py:608 admin_portal/views.py:672
-#: admin_portal/views.py:733 admin_portal/views.py:795
-#: admin_portal/views.py:849
+#: admin_portal/views.py:424 admin_portal/views.py:508
+#: admin_portal/views.py:609 admin_portal/views.py:673
+#: admin_portal/views.py:734 admin_portal/views.py:796
+#: admin_portal/views.py:850
 msgid "Duplicated. Editing the copy now"
 msgstr "Скопійовано. Тепер ви редагуєте копію"
 
-#: admin_portal/views.py:424
+#: admin_portal/views.py:425
 #, python-format
 msgid "%(dish)s saved"
 msgstr "%(dish)s збережено"
 
-#: admin_portal/views.py:463
+#: admin_portal/views.py:464
 msgid "That file isn't a picture we can use."
 msgstr "Цей файл не є зображенням, яке ми можемо використати."
 
-#: admin_portal/views.py:479
+#: admin_portal/views.py:480
 #, python-format
 msgid "%(combo)s archived"
 msgstr "%(combo)s архівовано"
 
-#: admin_portal/views.py:485
+#: admin_portal/views.py:486
 #, python-format
 msgid "%(combo)s is back. Add it to a menu to sell it."
 msgstr "%(combo)s повернуто. Додайте комбо до меню, щоб продавати його."
 
-#: admin_portal/views.py:494
+#: admin_portal/views.py:495
 msgid "Fix the marked choices first."
 msgstr "Спершу виправте позначені варіанти."
 
-#: admin_portal/views.py:508
+#: admin_portal/views.py:509
 #, python-format
 msgid "%(combo)s saved"
 msgstr "%(combo)s збережено"
 
-#: admin_portal/views.py:545
+#: admin_portal/views.py:546
 #, python-format
 msgid "%(recipe)s deleted"
 msgstr "%(recipe)s видалено"
 
-#: admin_portal/views.py:554
+#: admin_portal/views.py:555
 #, python-format
 msgid "%(recipe)s saved"
 msgstr "%(recipe)s збережено"
 
-#: admin_portal/views.py:588
+#: admin_portal/views.py:589
 #, python-format
 msgid "%(service)s archived"
 msgstr "%(service)s архівовано"
 
-#: admin_portal/views.py:590
+#: admin_portal/views.py:591
 #, python-format
 msgid "%(service)s is back"
 msgstr "%(service)s повернуто"
 
-#: admin_portal/views.py:609
+#: admin_portal/views.py:610
 #, python-format
 msgid "%(service)s saved"
 msgstr "%(service)s збережено"
 
-#: admin_portal/views.py:644
+#: admin_portal/views.py:645
 msgid "Take it out of its dishes first."
 msgstr "Спершу приберіть його зі страв."
 
-#: admin_portal/views.py:649
+#: admin_portal/views.py:650
 #, python-format
 msgid "%(component)s archived"
 msgstr "%(component)s архівовано"
 
-#: admin_portal/views.py:655
+#: admin_portal/views.py:656
 #, python-format
 msgid "%(component)s is back"
 msgstr "%(component)s повернуто"
 
-#: admin_portal/views.py:673
+#: admin_portal/views.py:674
 #, python-format
 msgid "%(component)s saved"
 msgstr "%(component)s збережено"
 
-#: admin_portal/views.py:706
+#: admin_portal/views.py:707
 msgid "Take it out of its recipes and components first."
 msgstr "Спершу приберіть його з рецептів і компонентів."
 
-#: admin_portal/views.py:710
+#: admin_portal/views.py:711
 #, python-format
 msgid "%(ingredient)s archived"
 msgstr "%(ingredient)s архівовано"
 
-#: admin_portal/views.py:715
+#: admin_portal/views.py:716
 #, python-format
 msgid "%(ingredient)s is back"
 msgstr "%(ingredient)s повернуто"
 
-#: admin_portal/views.py:735
+#: admin_portal/views.py:736
 #, python-format
 msgid "%(ingredient)s saved. %(n)d component updated"
 msgid_plural "%(ingredient)s saved. %(n)d components updated"
@@ -18018,69 +18167,69 @@ msgstr[1] "%(ingredient)s збережено. Оновлено %(n)d компо�
 msgstr[2] "%(ingredient)s збережено. Оновлено %(n)d компонентів"
 msgstr[3] "%(ingredient)s збережено. Оновлено %(n)d компонента"
 
-#: admin_portal/views.py:738
+#: admin_portal/views.py:739
 #, python-format
 msgid "%(ingredient)s saved"
 msgstr "%(ingredient)s збережено"
 
-#: admin_portal/views.py:776
+#: admin_portal/views.py:777
 #, python-format
 msgid "%(condiment)s archived"
 msgstr "%(condiment)s архівовано"
 
-#: admin_portal/views.py:778
+#: admin_portal/views.py:779
 #, python-format
 msgid "%(condiment)s is back. Pick the dishes to suggest it with."
 msgstr "%(condiment)s повернуто. Виберіть страви, до яких його пропонувати."
 
-#: admin_portal/views.py:796
+#: admin_portal/views.py:797
 #, python-format
 msgid "%(condiment)s saved"
 msgstr "%(condiment)s збережено"
 
-#: admin_portal/views.py:832
+#: admin_portal/views.py:833
 #, python-format
 msgid "%(item)s archived"
 msgstr "%(item)s архівовано"
 
-#: admin_portal/views.py:834
+#: admin_portal/views.py:835
 #, python-format
 msgid "%(item)s is back"
 msgstr "%(item)s повернуто"
 
-#: admin_portal/views.py:849
+#: admin_portal/views.py:850
 #, python-format
 msgid "%(item)s saved"
 msgstr "%(item)s збережено"
 
-#: admin_portal/views.py:861
+#: admin_portal/views.py:862
 #, python-format
 msgid "Drafted %(number)s from %(supplier)s"
 msgstr "Створено чернетку %(number)s від %(supplier)s"
 
-#: admin_portal/views.py:872
+#: admin_portal/views.py:873
 msgid "Add a supplier on an ingredient first."
 msgstr "Спершу додайте постачальника до інгредієнта."
 
-#: admin_portal/views.py:891
+#: admin_portal/views.py:892
 msgid "That file is too big (20 MB at most)."
 msgstr "Файл завеликий (щонайбільше 20 МБ)."
 
-#: admin_portal/views.py:899
+#: admin_portal/views.py:900
 msgid "Delivered orders stay on record."
 msgstr "Доставлені замовлення лишаються в записах."
 
-#: admin_portal/views.py:903
+#: admin_portal/views.py:904
 #, python-format
 msgid "%(number)s deleted"
 msgstr "%(number)s видалено"
 
-#: admin_portal/views.py:907
+#: admin_portal/views.py:908
 #, python-format
 msgid "Copied into a new draft, %(number)s"
 msgstr "Скопійовано в нову чернетку, %(number)s"
 
-#: admin_portal/views.py:921
+#: admin_portal/views.py:922
 #, python-format
 msgid "Stock added for %(n)d item"
 msgid_plural "Stock added for %(n)d items"
@@ -18089,72 +18238,72 @@ msgstr[1] "Запаси додано для %(n)d позицій"
 msgstr[2] "Запаси додано для %(n)d позицій"
 msgstr[3] "Запаси додано для %(n)d позиції"
 
-#: admin_portal/views.py:923
+#: admin_portal/views.py:924
 #, python-format
 msgid "%(number)s saved"
 msgstr "%(number)s збережено"
 
-#: admin_portal/views.py:965
+#: admin_portal/views.py:966
 #, python-format
 msgid "Sent to %(name)s."
 msgstr "Надіслано: %(name)s."
 
-#: admin_portal/views.py:968
+#: admin_portal/views.py:969
 #, python-format
 msgid "Accepted. %(total)s charged and %(name)s gets a confirmation."
 msgstr "Прийнято. Списано %(total)s, %(name)s отримає підтвердження."
 
-#: admin_portal/views.py:973
+#: admin_portal/views.py:974
 #, python-format
 msgid "Order rejected. %(name)s gets an email with your reason."
 msgstr "Замовлення відхилено. %(name)s отримає лист із вашою причиною."
 
-#: admin_portal/views.py:973
+#: admin_portal/views.py:974
 #, python-format
 msgid "Order cancelled. %(name)s gets an email with your reason."
 msgstr "Замовлення скасовано. %(name)s отримає лист із вашою причиною."
 
-#: admin_portal/views.py:977
+#: admin_portal/views.py:978
 #, python-format
 msgid "Reminder sent to %(name)s."
 msgstr "Нагадування надіслано: %(name)s."
 
-#: admin_portal/views.py:980
+#: admin_portal/views.py:981
 msgid "Deposit kept and the order is completed."
 msgstr "Депозит утримано, замовлення завершено."
 
-#: admin_portal/views.py:980 catering/flow.py:344 catering/flow.py:374
+#: admin_portal/views.py:981 catering/flow.py:344 catering/flow.py:374
 msgid "Order completed."
 msgstr "Замовлення завершено."
 
-#: admin_portal/views.py:985
+#: admin_portal/views.py:986
 #, python-format
 msgid "Changes sent to %(name)s. Nothing is charged until they accept."
 msgstr "Зміни надіслано: %(name)s. Нічого не списується, доки їх не приймуть."
 
-#: admin_portal/views.py:1009
+#: admin_portal/views.py:1010
 msgid "Catering settings saved."
 msgstr "Налаштування кейтерингу збережено."
 
-#: admin_portal/views.py:1009
+#: admin_portal/views.py:1010
 msgid "Saved. Catering is off for customers."
 msgstr "Збережено. Кейтеринг для клієнтів вимкнено."
 
-#: admin_portal/views.py:1035
+#: admin_portal/views.py:1036
 msgid "Languages saved. Restart Pavilion to use them."
 msgstr "Мови збережено. Перезапустіть Pavilion, щоб їх застосувати."
 
-#: admin_portal/views.py:1042 admin_portal/views.py:1425
+#: admin_portal/views.py:1043 admin_portal/views.py:1426
 msgid "Pavilion can’t restart itself here. Restart it the way you started it."
 msgstr ""
 "Pavilion не може перезапуститися тут сам. Перезапустіть його так само, як "
 "запускали."
 
-#: admin_portal/views.py:1078
+#: admin_portal/views.py:1079
 msgid "New computer"
 msgstr "Новий комп'ютер"
 
-#: admin_portal/views.py:1079
+#: admin_portal/views.py:1080
 #, python-format
 msgid ""
 "%(name)s added. Open its link on the device, or use its code on the setup "
@@ -18163,11 +18312,11 @@ msgstr ""
 "%(name)s додано. Відкрийте його посилання на пристрої або введіть його код "
 "на сторінці налаштування."
 
-#: admin_portal/views.py:1084
+#: admin_portal/views.py:1085
 msgid "Saved."
 msgstr "Збережено."
 
-#: admin_portal/views.py:1088
+#: admin_portal/views.py:1089
 #, python-format
 msgid ""
 "New code for %(name)s. Its old links and code stop working; set the device "
@@ -18176,7 +18325,7 @@ msgstr ""
 "Новий код для %(name)s. Старі посилання й код більше не діють — налаштуйте "
 "пристрій знову."
 
-#: admin_portal/views.py:1092
+#: admin_portal/views.py:1093
 #, python-format
 msgid ""
 "%(name)s removed. That device has to be set up again to open staff screens."
@@ -18184,7 +18333,7 @@ msgstr ""
 "%(name)s видалено. Щоб відкривати екрани персоналу, цей пристрій треба "
 "налаштувати знову."
 
-#: admin_portal/views.py:1105
+#: admin_portal/views.py:1106
 msgid ""
 "Type a web address that starts with https://, or a path on Pavilion such as /"
 "store/."
@@ -18192,50 +18341,50 @@ msgstr ""
 "Введіть вебадресу, що починається з https://, або шлях у Pavilion, як-от /"
 "store/."
 
-#: admin_portal/views.py:1129
+#: admin_portal/views.py:1130
 #, python-format
 msgid "%(name)s is disconnected. Its workflows no longer reach this Pavilion."
 msgstr "%(name)s від'єднано. Його сценарії більше не досягають цього Pavilion."
 
-#: admin_portal/views.py:1162
+#: admin_portal/views.py:1163
 #, python-format
 msgid "%(name)s is ready."
 msgstr "%(name)s готовий."
 
-#: admin_portal/views.py:1174
+#: admin_portal/views.py:1175
 msgid "Saved. The TV picks it up in a few seconds."
 msgstr "Збережено. Телевізор підхопить це за кілька секунд."
 
-#: admin_portal/views.py:1174
+#: admin_portal/views.py:1175
 msgid "Saved. The TV picks it up when it’s back online."
 msgstr "Збережено. Телевізор підхопить це, щойно знову буде в мережі."
 
-#: admin_portal/views.py:1179
+#: admin_portal/views.py:1180
 #, python-format
 msgid "%(name)s is offline, so it can’t hear that."
 msgstr "%(name)s не в мережі, тож не отримає цієї команди."
 
-#: admin_portal/views.py:1181
+#: admin_portal/views.py:1182
 #, python-format
 msgid "“%(name)s” is on the TV for 10 seconds."
 msgstr "«%(name)s» показується на телевізорі 10 секунд."
 
-#: admin_portal/views.py:1183
+#: admin_portal/views.py:1184
 #, python-format
 msgid "%(name)s is restarting. Back in about a minute."
 msgstr "%(name)s перезапускається. Повернеться приблизно за хвилину."
 
-#: admin_portal/views.py:1185
+#: admin_portal/views.py:1186
 #, python-format
 msgid "Setup Wi-Fi is on. Scan the code on %(name)s."
 msgstr "Wi-Fi для налаштування ввімкнено. Відскануйте код на %(name)s."
 
-#: admin_portal/views.py:1192
+#: admin_portal/views.py:1193
 #, python-format
 msgid "%(name)s is unpaired."
 msgstr "%(name)s від'єднано."
 
-#: admin_portal/views.py:1209
+#: admin_portal/views.py:1210
 msgid ""
 "Pavilion’s Square app isn’t set up yet (SQUARE_APPLICATION_ID and "
 "SQUARE_APPLICATION_SECRET)."
@@ -18243,22 +18392,22 @@ msgstr ""
 "Застосунок Square для Pavilion ще не налаштовано (SQUARE_APPLICATION_ID і "
 "SQUARE_APPLICATION_SECRET)."
 
-#: admin_portal/views.py:1216
+#: admin_portal/views.py:1217
 msgid "Square is disconnected. Card payments stop until it’s connected again."
 msgstr ""
 "Square від'єднано. Оплата карткою не працюватиме, доки його знову не "
 "під'єднають."
 
-#: admin_portal/views.py:1223
+#: admin_portal/views.py:1224
 #, python-format
 msgid "Payments go to %(name)s."
 msgstr "Платежі надходять на %(name)s."
 
-#: admin_portal/views.py:1227
+#: admin_portal/views.py:1228
 msgid "Square access renewed."
 msgstr "Доступ до Square поновлено."
 
-#: admin_portal/views.py:1237
+#: admin_portal/views.py:1238
 #, python-format
 msgid ""
 "Square couldn’t turn on Apple Pay for %(domain)s. Check that the store opens "
@@ -18267,38 +18416,38 @@ msgstr ""
 "Square не вдалося увімкнути Apple Pay для %(domain)s. Перевірте, що заклад "
 "відкривається за адресою https://%(domain)s, і спробуйте ще раз."
 
-#: admin_portal/views.py:1240
+#: admin_portal/views.py:1241
 #, python-format
 msgid "Apple Pay is on for %(domain)s."
 msgstr "Apple Pay увімкнено для %(domain)s."
 
-#: admin_portal/views.py:1242
+#: admin_portal/views.py:1243
 #, python-format
 msgid "Square is checking %(domain)s. Press Check again in a few minutes."
 msgstr ""
 "Square перевіряє %(domain)s. Натисніть «Перевірити ще раз» за кілька хвилин."
 
-#: admin_portal/views.py:1259 admin_portal/views.py:1267
+#: admin_portal/views.py:1260 admin_portal/views.py:1268
 #, python-format
 msgid "Square wasn’t connected: %(why)s"
 msgstr "Square не під'єднано: %(why)s"
 
-#: admin_portal/views.py:1261
+#: admin_portal/views.py:1262
 msgid "That Square sign-in link expired. Press Connect with Square again."
 msgstr ""
 "Термін дії посилання для входу в Square минув. Натисніть «Під'єднати Square» "
 "ще раз."
 
-#: admin_portal/views.py:1265
+#: admin_portal/views.py:1266
 #, python-format
 msgid "Connected to %(name)s on Square."
 msgstr "Під'єднано до %(name)s у Square."
 
-#: admin_portal/views.py:1288
+#: admin_portal/views.py:1289
 msgid "Email settings saved."
 msgstr "Налаштування ел. пошти збережено."
 
-#: admin_portal/views.py:1300
+#: admin_portal/views.py:1301
 msgid ""
 "Post Office is connected. Pavilion’s emails, news and offers, and event news "
 "go out through it now."
@@ -18306,7 +18455,7 @@ msgstr ""
 "Post Office підключено. Листи Pavilion, новини й пропозиції та новини про "
 "події тепер надсилаються через нього."
 
-#: admin_portal/views.py:1303
+#: admin_portal/views.py:1304
 msgid ""
 "Post Office couldn’t connect. Try again, or start from Post Office’s "
 "Settings."
@@ -18314,19 +18463,19 @@ msgstr ""
 "Не вдалося підключити Post Office. Спробуйте ще раз або почніть із "
 "налаштувань Post Office."
 
-#: admin_portal/views.py:1334
+#: admin_portal/views.py:1335
 msgid "Type Post Office’s address, like https://post.example.org."
 msgstr "Введіть адресу Post Office, наприклад https://post.example.org."
 
-#: admin_portal/views.py:1341
+#: admin_portal/views.py:1342
 msgid "Emails go out through Post Office now."
 msgstr "Тепер листи надсилаються через Post Office."
 
-#: admin_portal/views.py:1342
+#: admin_portal/views.py:1343
 msgid "Emails go out through listmonk now."
 msgstr "Тепер листи надсилаються через listmonk."
 
-#: admin_portal/views.py:1346
+#: admin_portal/views.py:1347
 #, python-format
 msgid ""
 "Pavilion’s emails are up to date in Post Office (%(made)s new, %(updated)s "
@@ -18335,18 +18484,18 @@ msgstr ""
 "Листи Pavilion у Post Office оновлено (нових: %(made)s, оновлених: "
 "%(updated)s, змінених там і залишених як є: %(kept)s)."
 
-#: admin_portal/views.py:1359
+#: admin_portal/views.py:1360
 msgid ""
 "News and offers go to this list now. Adding the customers who want them."
 msgstr ""
 "Тепер новини й пропозиції йдуть до цього списку. Додаємо клієнтів, які "
 "хочуть їх отримувати."
 
-#: admin_portal/views.py:1364
+#: admin_portal/views.py:1365
 msgid "Name the new list."
 msgstr "Назвіть новий список."
 
-#: admin_portal/views.py:1373
+#: admin_portal/views.py:1374
 #, python-format
 msgid ""
 "“%(name)s” is made in Post Office and gets news and offers now. Adding the "
@@ -18355,53 +18504,53 @@ msgstr ""
 "Список «%(name)s» створено в Post Office, і тепер до нього йдуть новини й "
 "пропозиції. Додаємо клієнтів, які хочуть їх отримувати."
 
-#: admin_portal/views.py:1378
+#: admin_portal/views.py:1379
 msgid "Updating everyone in Post Office. This page shows when it’s done."
 msgstr ""
 "Оновлюємо всіх у Post Office. На цій сторінці буде видно, коли закінчимо."
 
-#: admin_portal/views.py:1381
+#: admin_portal/views.py:1382
 msgid ""
 "Post Office is disconnected. Disconnect Pavilion in Post Office’s Settings "
 "too."
 msgstr ""
 "Post Office відключено. Відключіть Pavilion і в налаштуваннях Post Office."
 
-#: admin_portal/views.py:1401
+#: admin_portal/views.py:1402
 msgid "Notification settings saved."
 msgstr "Налаштування сповіщень збережено."
 
-#: admin_portal/views.py:1430
+#: admin_portal/views.py:1431
 msgid "Fix the fields marked in red first."
 msgstr "Спершу виправте поля, позначені червоним."
 
-#: admin_portal/views.py:1434
+#: admin_portal/views.py:1435
 msgid "Store info saved. Restart Pavilion to use the new time zone."
 msgstr ""
 "Інформацію про заклад збережено. Перезапустіть Pavilion, щоб застосувати "
 "новий часовий пояс."
 
-#: admin_portal/views.py:1436
+#: admin_portal/views.py:1437
 msgid "Store info saved."
 msgstr "Інформацію про заклад збережено."
 
-#: admin_portal/views.py:1465
+#: admin_portal/views.py:1466
 msgid "Fix the hours marked in red first."
 msgstr "Спершу виправте години, позначені червоним."
 
-#: admin_portal/views.py:1468
+#: admin_portal/views.py:1469
 msgid "Store hours saved. The online store and register are updated."
 msgstr "Години роботи збережено. Онлайн-магазин і касу оновлено."
 
-#: admin_portal/views.py:1472
+#: admin_portal/views.py:1473
 msgid "Online orders paused. The store shows “Back soon”."
 msgstr "Онлайн-замовлення призупинено. Магазин показує «Скоро повернемося»."
 
-#: admin_portal/views.py:1475
+#: admin_portal/views.py:1476
 msgid "Online orders are back on"
 msgstr "Онлайн-замовлення знову працюють"
 
-#: admin_portal/views.py:1502
+#: admin_portal/views.py:1503
 msgid ""
 "Stations saved. Order marking screens pick up the changes on their next "
 "refresh."
@@ -18409,81 +18558,81 @@ msgstr ""
 "Станції збережено. Екрани позначення замовлень підхоплять зміни під час "
 "наступного оновлення."
 
-#: admin_portal/views.py:1522
+#: admin_portal/views.py:1523
 msgid "Fix the events marked in red first."
 msgstr "Спершу виправте події, позначені червоним."
 
-#: admin_portal/views.py:1528
+#: admin_portal/views.py:1529
 msgid ""
 "Events saved. Store hours, the online store and the register are updated."
 msgstr "Події збережено. Години роботи, онлайн-магазин і касу оновлено."
 
-#: admin_portal/views.py:1530
+#: admin_portal/views.py:1531
 #, python-format
 msgid "Emailing customers about %(names)s."
 msgstr "Надсилаємо клієнтам лист про %(names)s."
 
-#: admin_portal/views.py:1573
+#: admin_portal/views.py:1574
 msgid "Left without saving. Changes were discarded."
 msgstr "Вийшли без збереження. Зміни скасовано."
 
-#: admin_portal/views.py:1582
+#: admin_portal/views.py:1583
 #, python-format
 msgid "%(name)s removed. Its display goes back to the session list."
 msgstr "%(name)s видалено. Його дисплей повертається до списку сеансів."
 
-#: admin_portal/views.py:1591
+#: admin_portal/views.py:1592
 msgid "Saved. Open screens update within a few seconds."
 msgstr "Збережено. Відкриті екрани оновляться за кілька секунд."
 
-#: admin_portal/views.py:1633
+#: admin_portal/views.py:1634
 msgid "Channels saved. Screens pick up the changes on their next refresh."
 msgstr ""
 "Канали збережено. Екрани підхоплять зміни під час наступного оновлення."
 
-#: admin_portal/views.py:1704
+#: admin_portal/views.py:1705
 msgid "Type the 4-digit PIN first."
 msgstr "Спершу введіть 4-значний PIN."
 
-#: admin_portal/views.py:1706
+#: admin_portal/views.py:1707
 #, python-format
 msgid "%(name)s’s register PIN is set."
 msgstr "PIN для каси (%(name)s) задано."
 
-#: admin_portal/views.py:1706
+#: admin_portal/views.py:1707
 #, python-format
 msgid "%(name)s’s register PIN is removed."
 msgstr "PIN для каси (%(name)s) видалено."
 
-#: admin_portal/views.py:1715
+#: admin_portal/views.py:1716
 #, python-format
 msgid "%(name)s’s password is changed."
 msgstr "Пароль (%(name)s) змінено."
 
-#: admin_portal/views.py:1718
+#: admin_portal/views.py:1719
 msgid "They already have a password. Email them a reset link instead."
 msgstr ""
 "У них уже є пароль. Натомість надішліть їм посилання для скидання на пошту."
 
-#: admin_portal/views.py:1724
+#: admin_portal/views.py:1725
 msgid "They have no email to send a link to. Set a password here instead."
 msgstr "У них немає ел. пошти, щоб надіслати посилання. Задайте пароль тут."
 
-#: admin_portal/views.py:1728
+#: admin_portal/views.py:1729
 #, python-format
 msgid "A link to set a new password was sent to %(email)s."
 msgstr "Посилання для встановлення нового пароля надіслано на %(email)s."
 
-#: admin_portal/views.py:1743
+#: admin_portal/views.py:1744
 msgid "Staff saved."
 msgstr "Персонал збережено."
 
-#: admin_portal/views.py:1761 admin_portal/views.py:2041
+#: admin_portal/views.py:1762 admin_portal/views.py:2066
 #, python-format
 msgid "%(name)s added to staff. Pick their roles and groups."
 msgstr "%(name)s додано до персоналу. Виберіть ролі та групи."
 
-#: admin_portal/views.py:1778
+#: admin_portal/views.py:1779
 #, python-format
 msgid ""
 "%(name)s added to staff, invite sent to %(email)s. Pick their roles and "
@@ -18492,7 +18641,7 @@ msgstr ""
 "%(name)s додано до персоналу, запрошення надіслано на %(email)s. Виберіть "
 "ролі та групи."
 
-#: admin_portal/views.py:1822
+#: admin_portal/views.py:1823
 #, python-format
 msgid "Schedule published. %(n)d staff member told about their changes."
 msgid_plural "Schedule published. %(n)d staff told about their changes."
@@ -18501,20 +18650,20 @@ msgstr[1] "Розклад опубліковано. %(n)d працівників
 msgstr[2] "Розклад опубліковано. %(n)d працівників повідомлено про зміни."
 msgstr[3] "Розклад опубліковано. %(n)d працівника повідомлено про зміни."
 
-#: admin_portal/views.py:1845
+#: admin_portal/views.py:1846
 msgid "Pars saved. The coverage strip on Shifts uses them now."
 msgstr ""
 "Норми збережено. Смуга покриття на сторінці «Зміни» тепер їх використовує."
 
-#: admin_portal/views.py:1869
+#: admin_portal/views.py:1870
 msgid "Approved. The shifts moved and both of them get a notification."
 msgstr "Схвалено. Зміни переміщено, обоє отримають сповіщення."
 
-#: admin_portal/views.py:1870
+#: admin_portal/views.py:1871
 msgid "Declined. Both of them get a notification."
 msgstr "Відхилено. Обоє отримають сповіщення."
 
-#: admin_portal/views.py:1879
+#: admin_portal/views.py:1880
 #, python-format
 msgid ""
 "Approved. %(name)s gets a notification and %(n)d shift moved to open shifts."
@@ -18533,70 +18682,75 @@ msgstr[3] ""
 "Схвалено. %(name)s отримає сповіщення, а %(n)d зміни переміщено до відкритих "
 "змін."
 
-#: admin_portal/views.py:1881
+#: admin_portal/views.py:1882
 #, python-format
 msgid "Approved. %(name)s gets a notification."
 msgstr "Схвалено. %(name)s отримає сповіщення."
 
-#: admin_portal/views.py:1883
+#: admin_portal/views.py:1884
 #, python-format
 msgid "Declined. %(name)s gets a notification with your message."
 msgstr "Відхилено. %(name)s отримає сповіщення з вашим повідомленням."
 
-#: admin_portal/views.py:1884 online_store/work.py:350
+#: admin_portal/views.py:1885 online_store/work.py:350
 #, python-format
 msgid "Declined. %(name)s gets a notification."
 msgstr "Відхилено. %(name)s отримає сповіщення."
 
-#: admin_portal/views.py:1907
+#: admin_portal/views.py:1908
 msgid "Roles saved. Staff profiles show the changes."
 msgstr "Ролі збережено. Профілі персоналу показують зміни."
 
 #: admin_portal/views.py:1932
+msgid "Cash drawers saved. Registers offer them when a drawer is opened."
+msgstr ""
+"Касові шухляди збережено. Каси пропонують їх, коли відкривають шухляду."
+
+#: admin_portal/views.py:1957
 msgid "Groups saved. Everyone in them has the new permissions straight away."
 msgstr "Групи збережено. Усі учасники одразу отримують нові дозволи."
 
-#: admin_portal/views.py:1958
+#: admin_portal/views.py:1983
 msgid "Staff cards saved. Registers use the new rules on the next scan."
 msgstr ""
 "Картки працівників збережено. Каси застосують нові правила під час "
 "наступного сканування."
 
-#: admin_portal/views.py:2013
+#: admin_portal/views.py:2038
 msgid "Customer changes saved."
 msgstr "Зміни клієнта збережено."
 
-#: admin_portal/views.py:2017
+#: admin_portal/views.py:2042
 #, python-format
 msgid "Password reset link sent to %(email)s."
 msgstr "Посилання для скидання пароля надіслано на %(email)s."
 
-#: admin_portal/views.py:2022
+#: admin_portal/views.py:2047
 #, python-format
 msgid "Verification email sent to %(email)s."
 msgstr "Лист для підтвердження надіслано на %(email)s."
 
-#: admin_portal/views.py:2035
+#: admin_portal/views.py:2060
 msgid "Your groups don’t let you change staff."
 msgstr "Ваші групи не дозволяють змінювати персонал."
 
-#: admin_portal/views.py:2069
+#: admin_portal/views.py:2094
 msgid "Coupons saved. Codes work at checkout right away."
 msgstr "Купони збережено. Коди одразу діють під час оформлення замовлення."
 
-#: admin_portal/views.py:2095
+#: admin_portal/views.py:2120
 msgid "Discounts saved. The register and online store pick them up right away."
 msgstr "Знижки збережено. Каса й онлайн-магазин одразу їх підхоплять."
 
-#: admin_portal/views.py:2142
+#: admin_portal/views.py:2167
 msgid "Designs saved. The online store and register show them right away."
 msgstr "Дизайни збережено. Онлайн-магазин і каса одразу їх покажуть."
 
-#: admin_portal/views.py:2177
+#: admin_portal/views.py:2202
 msgid "Give the store a name first."
 msgstr "Спершу дайте закладу назву."
 
-#: admin_portal/views.py:2182
+#: admin_portal/views.py:2207
 #, python-format
 msgid "%(name)s is live on your online store"
 msgstr "%(name)s тепер працює у вашому онлайн-магазині"
@@ -26547,6 +26701,74 @@ msgstr "Забагато спроб. Зачекайте хвилину й спр
 msgid "That PIN didn't match. Try again."
 msgstr "PIN не збігається. Спробуйте ще раз."
 
+#: pos_server/cash.py:77
+msgid "Coins"
+msgstr "Монети"
+
+#: pos_server/cash.py:77
+msgctxt "money"
+msgid "Notes"
+msgstr "Банкноти"
+
+#: pos_server/deposits.py:72
+msgid "Tick the counts that go into this deposit."
+msgstr "Позначте підрахунки, які йдуть у цей внесок."
+
+#: pos_server/deposits.py:78
+msgid ""
+"One of those counts can’t be deposited any more. Look at the list again."
+msgstr ""
+"Один із цих підрахунків уже не можна внести. Перегляньте список ще раз."
+
+#: pos_server/deposits.py:82
+#, python-format
+msgid "%(drawer)s can’t keep more than the %(counted)s counted in it."
+msgstr ""
+"У «%(drawer)s» не може лишитися більше, ніж нараховані в ній %(counted)s."
+
+#: pos_server/deposits.py:88
+msgid "There’s nothing to deposit: everything stays in the drawers."
+msgstr "Вносити нічого: усе лишається в шухлядах."
+
+#: pos_server/deposits.py:177
+msgid "Enter valid amounts."
+msgstr "Введіть правильні суми."
+
+#: pos_server/deposits.py:179
+#, python-format
+msgid "Deposit #%(number)s made. Print its slip and tape it on the envelope."
+msgstr ""
+"Внесок №%(number)s зроблено. Надрукуйте ярлик і приклейте його на конверт."
+
+#: pos_server/deposits.py:192
+#, python-format
+msgid "%(counted)s − %(left)s kept"
+msgstr "%(counted)s − %(left)s лишено"
+
+#: pos_server/deposits.py:208
+#, python-format
+msgid "Banked %(when)s by %(who)s"
+msgstr "Здано в банк %(when)s, %(who)s"
+
+#: pos_server/deposits.py:229
+#, python-format
+msgid "Deposit #%(number)s is banked."
+msgstr "Внесок №%(number)s здано в банк."
+
+#: pos_server/deposits.py:233
+#, python-format
+msgid "Deposit #%(number)s is back in the store."
+msgstr "Внесок №%(number)s знову в закладі."
+
+#: pos_server/deposits.py:239
+#, python-format
+msgid "%(n)d drawer"
+msgid_plural "%(n)d drawers"
+msgstr[0] "%(n)d шухляда"
+msgstr[1] "%(n)d шухляди"
+msgstr[2] "%(n)d шухляд"
+msgstr[3] "%(n)d шухляди"
+
 #: pos_server/devices.py:72
 msgid ""
 "This device isn't registered with Pavilion (or was removed). Set it up again."
@@ -27039,7 +27261,7 @@ msgstr "Виберіть: %(slot)s"
 msgid "Drawer opened with %(amount)s"
 msgstr "Шухляду відкрито з %(amount)s"
 
-#: pos_server/register.py:221 pos_server/templates/pos_server/drawer.html:85
+#: pos_server/register.py:221 pos_server/templates/pos_server/drawer.html:99
 #: pos_server/templates/pos_server/lock.html:29
 msgid "Drawer closed"
 msgstr "Шухляду закрито"
@@ -27107,78 +27329,96 @@ msgstr ""
 msgid "Your groups don’t include the register. Ask a manager."
 msgstr "Ваші групи не мають доступу до каси. Зверніться до менеджера."
 
-#: pos_server/register.py:721
+#: pos_server/register.py:756
 msgid "Malformed request"
 msgstr "Некоректний запит"
 
-#: pos_server/register.py:727
+#: pos_server/register.py:762
 msgid "The drawer is already open."
 msgstr "Шухляда вже відкрита."
 
-#: pos_server/register.py:734
+#: pos_server/register.py:768
+msgid "That cash drawer isn’t there any more. Pick another."
+msgstr "Цієї касової шухляди вже немає. Виберіть іншу."
+
+#: pos_server/register.py:771
+#, python-format
+msgid "%(name)s is already open on another register."
+msgstr "«%(name)s» уже відкрито на іншій касі."
+
+#: pos_server/register.py:780
 msgid "The drawer isn't open."
 msgstr "Шухляда не відкрита."
 
-#: pos_server/register.py:737
+#: pos_server/register.py:783
 msgid "Paying cash in or out isn’t in your groups. Ask a manager."
 msgstr ""
 "Ваші групи не дозволяють вносити чи видавати готівку. Зверніться до "
 "менеджера."
 
-#: pos_server/register.py:741
+#: pos_server/register.py:787
 msgid "Enter an amount."
 msgstr "Введіть суму."
 
-#: pos_server/register.py:757
+#: pos_server/register.py:807
 msgid "Enter a valid amount."
 msgstr "Введіть правильну суму."
 
-#: pos_server/register.py:758
+#: pos_server/register.py:808
 msgid "Unknown action"
 msgstr "Невідома дія"
 
-#: pos_server/register.py:780
+#: pos_server/register.py:830
 msgid "Opening balance"
 msgstr "Початковий баланс"
 
-#: pos_server/register.py:780
+#: pos_server/register.py:830
 msgid "Cash sales"
 msgstr "Продажі готівкою"
 
-#: pos_server/register.py:782
+#: pos_server/register.py:833
+#, python-format
+msgid ""
+"It was opened with %(counted)s, but %(expected)s was left in it "
+"(%(difference)s)."
+msgstr ""
+"Її відкрили з %(counted)s, а лишали в ній %(expected)s (%(difference)s)."
+
+#: pos_server/register.py:837
 msgid "Paid in"
 msgstr "Внесено"
 
-#: pos_server/register.py:784
+#: pos_server/register.py:839
 msgid "Paid out"
 msgstr "Видано"
 
-#: pos_server/register.py:785
+#: pos_server/register.py:840
 msgid "Expected in drawer"
 msgstr "Очікується в шухляді"
 
-#: pos_server/register.py:786
+#: pos_server/register.py:841
 msgctxt "drawer"
 msgid "Counted"
 msgstr "Нараховано"
 
-#: pos_server/register.py:796
+#: pos_server/register.py:855
+#: pos_server/templates/pos_server/deposit_new.html:46
 msgid "Balanced"
 msgstr "Збігається"
 
-#: pos_server/register.py:796
+#: pos_server/register.py:855
 msgid "Over"
 msgstr "Надлишок"
 
-#: pos_server/register.py:796
+#: pos_server/register.py:855
 msgid "Short"
 msgstr "Нестача"
 
-#: pos_server/register.py:800
+#: pos_server/register.py:859
 msgid "Cash payments"
 msgstr "Оплат готівкою"
 
-#: pos_server/register.py:800
+#: pos_server/register.py:859
 msgid "Card sales"
 msgstr "Продажі карткою"
 
@@ -27242,6 +27482,16 @@ msgstr "Боули"
 msgid "Specials"
 msgstr "Спецпропозиції"
 
+#: pos_server/templates/pos_server/_cash_count.html:12
+#, python-format
+msgid "One fewer %(label)s"
+msgstr "На одну менше: %(label)s"
+
+#: pos_server/templates/pos_server/_cash_count.html:14
+#, python-format
+msgid "One more %(label)s"
+msgstr "Ще одну: %(label)s"
+
 #: pos_server/templates/pos_server/create-menu.html:8
 msgid "Create a new menu:"
 msgstr "Створення нового меню:"
@@ -27266,60 +27516,261 @@ msgstr "Створити"
 msgid "Menu created!"
 msgstr "Меню створено!"
 
+#: pos_server/templates/pos_server/deposit.html:9
+#: pos_server/templates/pos_server/deposit.html:16
+#, python-format
+msgid "Deposit #%(number)s"
+msgstr "Внесок №%(number)s"
+
+#: pos_server/templates/pos_server/deposit.html:19
+#: pos_server/templates/pos_server/deposits.html:37
+msgid "Banked"
+msgstr "У банку"
+
+#: pos_server/templates/pos_server/deposit.html:19
+#: pos_server/templates/pos_server/deposits.html:37
+msgid "In the store"
+msgstr "У закладі"
+
+#: pos_server/templates/pos_server/deposit.html:22
+#: pos_server/templates/pos_server/deposit_new.html:20
+#: pos_server/templates/pos_server/deposits.html:8
+#: pos_server/templates/pos_server/deposits.html:15
+#: pos_server/templates/pos_server/deposits.html:31
+#: pos_server/templates/pos_server/drawer.html:14
 #: pos_server/templates/pos_server/drawer.html:16
+#: pos_server/templates/pos_server/drawer_counts.html:18
+#: pos_server/templates/pos_server/drawer_counts.html:20
+msgid "Deposits"
+msgstr "Внески"
+
+#: pos_server/templates/pos_server/deposit.html:28
+msgid "Envelope slip"
+msgstr "Ярлик на конверт"
+
+#: pos_server/templates/pos_server/deposit.html:32
+msgid "Cash deposit"
+msgstr "Внесок готівки"
+
+#: pos_server/templates/pos_server/deposit.html:36
+#, python-format
+msgid "Notes %(notes)s · Coins %(coins)s"
+msgstr "Банкноти %(notes)s · Монети %(coins)s"
+
+#: pos_server/templates/pos_server/deposit.html:37
+msgid "Prepared by"
+msgstr "Підготував(-ла)"
+
+#: pos_server/templates/pos_server/deposit.html:38
+msgid "Checked by"
+msgstr "Перевірив(-ла)"
+
+#: pos_server/templates/pos_server/deposit.html:40
+msgid "Scan when banked"
+msgstr "Скануйте, коли здасте в банк"
+
+#: pos_server/templates/pos_server/deposit.html:42
+msgid "Print it, cut it off and tape it across the envelope’s flap."
+msgstr "Надрукуйте, відріжте й приклейте скотчем упоперек клапана конверта."
+
+#: pos_server/templates/pos_server/deposit.html:55
+msgid "Should be in the envelope"
+msgstr "Має бути в конверті"
+
+#: pos_server/templates/pos_server/deposit.html:56
+msgid "Counted in the envelope"
+msgstr "Нараховано в конверті"
+
+#: pos_server/templates/pos_server/deposit.html:57
+#: pos_server/templates/pos_server/drawer_counts.html:78
+msgid "Difference"
+msgstr "Різниця"
+
+#: pos_server/templates/pos_server/deposit.html:62
+#: pos_server/templates/pos_server/drawer_counts.html:84
+msgid "What was counted"
+msgstr "Що нараховано"
+
+#: pos_server/templates/pos_server/deposit.html:71
+msgid "Print slip"
+msgstr "Друкувати ярлик"
+
+#: pos_server/templates/pos_server/deposit.html:74
+msgid "It isn’t banked after all"
+msgstr "Усе ж не здано в банк"
+
+#: pos_server/templates/pos_server/deposit.html:76
+msgid "Mark as banked"
+msgstr "Позначити зданим у банк"
+
+#: pos_server/templates/pos_server/deposit_new.html:8
+#: pos_server/templates/pos_server/deposit_new.html:15
+#: pos_server/templates/pos_server/deposits.html:67
+#: pos_server/templates/pos_server/drawer.html:109
+msgid "Make a deposit"
+msgstr "Зробити внесок"
+
+#: pos_server/templates/pos_server/deposit_new.html:27
+msgid "Nothing to deposit"
+msgstr "Нічого вносити"
+
+#: pos_server/templates/pos_server/deposit_new.html:28
+#: pos_server/templates/pos_server/deposits.html:69
+msgid "Every count has been deposited. Close a drawer to make another deposit."
+msgstr ""
+"Усі підрахунки вже внесено. Закрийте шухляду, щоб зробити ще один внесок."
+
+#: pos_server/templates/pos_server/deposit_new.html:35
+msgid "Counted drawers"
+msgstr "Пораховані шухляди"
+
+#: pos_server/templates/pos_server/deposit_new.html:36
+msgid "What goes into the envelope?"
+msgstr "Що йде в конверт?"
+
+#: pos_server/templates/pos_server/deposit_new.html:52
+msgid "Stays in the drawer"
+msgstr "Лишається в шухляді"
+
+#: pos_server/templates/pos_server/deposit_new.html:53
+#, python-format
+msgid "Stays in %(name)s"
+msgstr "Лишається в «%(name)s»"
+
+#: pos_server/templates/pos_server/deposit_new.html:56
+msgid "A temporary drawer: all of it goes in."
+msgstr "Тимчасова шухляда: іде вся сума."
+
+#: pos_server/templates/pos_server/deposit_new.html:65
+msgid "Going into the envelope"
+msgstr "Іде в конверт"
+
+#: pos_server/templates/pos_server/deposit_new.html:69
+msgid "Count the envelope to be sure"
+msgstr "Перерахувати конверт для певності"
+
+#: pos_server/templates/pos_server/deposit_new.html:70
+msgid ""
+"Count what you are putting in. If it comes out different, the deposit keeps "
+"what you counted and shows the difference."
+msgstr ""
+"Порахуйте те, що кладете. Якщо вийде інакше, у внеску лишиться нарахована "
+"сума й буде показано різницю."
+
+#: pos_server/templates/pos_server/deposit_new.html:77
+msgid "Make the deposit"
+msgstr "Зробити внесок"
+
+#: pos_server/templates/pos_server/deposits.html:16
+msgid "Cash sealed in an envelope for the bank"
+msgstr "Готівка, запечатана в конверт для банку"
+
+#: pos_server/templates/pos_server/deposits.html:18
+#: pos_server/templates/pos_server/deposits.html:20
+#: pos_server/templates/pos_server/drawer.html:18
+#: pos_server/templates/pos_server/drawer.html:20
 #: pos_server/templates/pos_server/drawer_counts.html:8
 #: pos_server/templates/pos_server/drawer_counts.html:15
-#: pos_server/templates/pos_server/drawer_counts.html:32
+#: pos_server/templates/pos_server/drawer_counts.html:36
 msgid "Previous counts"
 msgstr "Попередні підрахунки"
 
-#: pos_server/templates/pos_server/drawer.html:30
+#: pos_server/templates/pos_server/deposits.html:46
+#: pos_server/templates/pos_server/drawer_counts.html:51
+msgid "Newer"
+msgstr "Новіші"
+
+#: pos_server/templates/pos_server/deposits.html:47
+#: pos_server/templates/pos_server/drawer_counts.html:52
+#, python-format
+msgid "Page %(n)s of %(total)s"
+msgstr "Сторінка %(n)s з %(total)s"
+
+#: pos_server/templates/pos_server/deposits.html:48
+#: pos_server/templates/pos_server/drawer_counts.html:53
+msgid "Older"
+msgstr "Старіші"
+
+#: pos_server/templates/pos_server/deposits.html:53
+msgid "No deposits yet"
+msgstr "Внесків ще немає"
+
+#: pos_server/templates/pos_server/deposits.html:54
+msgid "Count and close a drawer, then make a deposit from what was counted."
+msgstr "Порахуйте й закрийте шухляду, а потім зробіть внесок із нарахованого."
+
+#: pos_server/templates/pos_server/deposits.html:63
+msgid "Waiting to be banked"
+msgstr "Чекає на здачу в банк"
+
+#: pos_server/templates/pos_server/deposits.html:65
+#, python-format
+msgid "%(n)s envelope in the store"
+msgid_plural "%(n)s envelopes in the store"
+msgstr[0] "%(n)s конверт у закладі"
+msgstr[1] "%(n)s конверти в закладі"
+msgstr[2] "%(n)s конвертів у закладі"
+msgstr[3] "%(n)s конверти в закладі"
+
+#: pos_server/templates/pos_server/drawer.html:35
+msgid "How to count"
+msgstr "Як рахувати"
+
+#: pos_server/templates/pos_server/drawer.html:36
+msgid "Count coins and notes"
+msgstr "Рахувати монети й банкноти"
+
+#: pos_server/templates/pos_server/drawer.html:37
+msgid "Type the total"
+msgstr "Ввести суму"
+
+#: pos_server/templates/pos_server/drawer.html:42
 msgid "Starting amount"
 msgstr "Початкова сума"
 
-#: pos_server/templates/pos_server/drawer.html:31
+#: pos_server/templates/pos_server/drawer.html:43
 msgid "Count every note and coin, then enter the total."
 msgstr "Перерахуйте всі купюри й монети, потім введіть суму."
 
-#: pos_server/templates/pos_server/drawer.html:55
+#: pos_server/templates/pos_server/drawer.html:69
 msgid "Today so far"
 msgstr "Сьогодні на цей час"
 
-#: pos_server/templates/pos_server/drawer.html:56
+#: pos_server/templates/pos_server/drawer.html:70
 msgid "The drawer is open"
 msgstr "Касову шухляду відкрито"
 
-#: pos_server/templates/pos_server/drawer.html:63
+#: pos_server/templates/pos_server/drawer.html:77
 msgid "Opened with"
 msgstr "Відкрито з сумою"
 
-#: pos_server/templates/pos_server/drawer.html:67
+#: pos_server/templates/pos_server/drawer.html:81
 msgid "Close the drawer"
 msgstr "Закрити касову шухляду"
 
-#: pos_server/templates/pos_server/drawer.html:68
-#: pos_server/templates/pos_server/drawer.html:104
+#: pos_server/templates/pos_server/drawer.html:82
+#: pos_server/templates/pos_server/drawer.html:120
 msgid "Add or remove cash"
 msgstr "Внести або вилучити готівку"
 
-#: pos_server/templates/pos_server/drawer.html:77
+#: pos_server/templates/pos_server/drawer.html:91
 msgid "Closing difference"
 msgstr "Різниця при закритті"
 
-#: pos_server/templates/pos_server/drawer.html:92
-#: pos_server/templates/pos_server/drawer_counts.html:62
+#: pos_server/templates/pos_server/drawer.html:107
+#: pos_server/templates/pos_server/drawer_counts.html:67
 msgid "Print report"
 msgstr "Надрукувати звіт"
 
-#: pos_server/templates/pos_server/drawer.html:109
+#: pos_server/templates/pos_server/drawer.html:125
 msgid "Put cash in"
 msgstr "Внести готівку"
 
-#: pos_server/templates/pos_server/drawer.html:110
+#: pos_server/templates/pos_server/drawer.html:126
 msgid "Take cash out"
 msgstr "Вилучити готівку"
 
-#: pos_server/templates/pos_server/drawer.html:116
+#: pos_server/templates/pos_server/drawer.html:132
 msgid "e.g. change from the bank, paid a supplier"
 msgstr "напр., розмін із банку, оплата постачальнику"
 
@@ -27327,46 +27778,33 @@ msgstr "напр., розмін із банку, оплата постачаль
 msgid "Every register’s closed drawers"
 msgstr "Закриті шухляди всіх кас"
 
-#: pos_server/templates/pos_server/drawer_counts.html:27
+#: pos_server/templates/pos_server/drawer_counts.html:31
 msgid "No counts yet"
 msgstr "Підрахунків ще немає"
 
-#: pos_server/templates/pos_server/drawer_counts.html:28
+#: pos_server/templates/pos_server/drawer_counts.html:32
 msgid "When a drawer is counted and closed, its report is kept here."
 msgstr "Коли шухляду перераховано й закрито, її звіт зберігається тут."
 
-#: pos_server/templates/pos_server/drawer_counts.html:47
-msgid "Newer"
-msgstr "Новіші"
-
-#: pos_server/templates/pos_server/drawer_counts.html:48
-#, python-format
-msgid "Page %(n)s of %(total)s"
-msgstr "Сторінка %(n)s з %(total)s"
-
-#: pos_server/templates/pos_server/drawer_counts.html:49
-msgid "Older"
-msgstr "Старіші"
-
-#: pos_server/templates/pos_server/drawer_counts.html:57
+#: pos_server/templates/pos_server/drawer_counts.html:61
 msgid "Cash drawer report"
 msgstr "Звіт касової шухляди"
 
-#: pos_server/templates/pos_server/drawer_counts.html:66
+#: pos_server/templates/pos_server/drawer_counts.html:71
 msgctxt "drawer"
 msgid "Opened"
 msgstr "Відкрито"
 
-#: pos_server/templates/pos_server/drawer_counts.html:67
+#: pos_server/templates/pos_server/drawer_counts.html:72
 msgctxt "drawer"
 msgid "Closed"
 msgstr "Закрито"
 
-#: pos_server/templates/pos_server/drawer_counts.html:73
-msgid "Difference"
-msgstr "Різниця"
+#: pos_server/templates/pos_server/drawer_counts.html:81
+msgid "Deposited:"
+msgstr "Внесено:"
 
-#: pos_server/templates/pos_server/drawer_counts.html:77
+#: pos_server/templates/pos_server/drawer_counts.html:90
 msgid "Cash put in and taken out"
 msgstr "Внесена й вилучена готівка"
 

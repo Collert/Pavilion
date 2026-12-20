@@ -37,10 +37,10 @@ from payments import square
 from payments.models import SquareTerminal, TerminalCheckout
 from users.access import can
 
-from . import approvals
+from . import approvals, cash
 
 from .devices import DEVICE_COOKIE, device_required, no_access, safe_next_url, token_is_registered
-from .models import (CashDrawerSession, CashMovement, EligibleDevice, Menu, Order, OrderPayment, OrderStation,
+from .models import (CashBox, CashDrawerSession, CashMovement, EligibleDevice, Menu, Order, OrderPayment, OrderStation,
                      RegisterSignIn, Station)
 from .orders import OrderError, create_order
 from .pricing import (ALLERGENS, DishKit, combo_queryset, dish_queryset, offers_for_register, price_cart, tax_rate,
@@ -685,7 +685,39 @@ def drawer_summary(drawer):
         "expected": to_cents(expected),
         "openedAt": timezone.localtime(drawer.opened_at).isoformat(),
         "openedBy": staff_name(drawer.opened_by) if drawer.opened_by else "",
+        "box": drawer.box.name if drawer.box_id else None,
     }
+
+
+def boxes_json() -> list:
+    """The store's cash drawers for the screen that opens one: what each should hold (cents; None = not known) and
+    the register it is open on, if any."""
+    open_on = {s.box_id: s.device.name if s.device else _("Register")
+               for s in CashDrawerSession.objects.filter(closed_at__isnull=True, box__isnull=False).select_related("device")}
+    return [{"id": box.id, "name": box.name,
+             "amount": None if box.amount is None else to_cents(box.amount),
+             "standard": None if box.standard_amount is None else to_cents(box.standard_amount),
+             "openOn": open_on.get(box.id)}
+            for box in CashBox.objects.filter(archived=False)]
+
+
+def last_close(device):
+    """This register's last closed temporary drawer: when, and what is still in it (nothing once it was deposited)."""
+    last = (CashDrawerSession.objects.filter(device=device, box__isnull=True, closed_at__isnull=False)
+            .select_related("deposit_line").order_by("-closed_at").first())
+    if last is None or last.counted_amount is None:
+        return None
+    line = getattr(last, "deposit_line", None)
+    return {"closedAt": timezone.localtime(last.closed_at).isoformat(), "left": to_cents(line.left if line else last.counted_amount)}
+
+
+def counted_in(body, key):
+    """What someone counted: (amount, count). {"count": {"2000": 4, ...}} when they counted coins and notes (the
+    amount is worked out here), else the total they typed under `key`."""
+    if body.get("count") is not None:
+        count = cash.clean_count(body["count"])
+        return cash.count_total(count), count
+    return to_money(body.get(key)), {}
 
 
 @register_staff_required(app="app.drawer")
@@ -693,20 +725,23 @@ def drawer_summary(drawer):
 def cash_drawer(request):
     """
     GET: the drawer screen.
-    POST {"action": "open", "amount": "200.00"} | {"action": "move", "amount": "-20.00", "reason": ...} |
-         {"action": "close", "counted": "512.40"}
+    POST {"action": "open", "amount": "200.00", "box": <CashBox id, or none for a temporary drawer>} |
+         {"action": "move", "amount": "-20.00", "reason": ...} | {"action": "close", "counted": "512.40"}
+    Opening and closing take {"count": {"2000": 4, "25": 12}} (coins and notes, pos_server/cash.py) instead of the
+    amount. A cash drawer (box) is open on one register at a time; closing it remembers what was counted in it.
     """
     device = current_device(request)
     if request.method == "GET":
         drawer = open_drawer(device)
-        last = CashDrawerSession.objects.filter(device=device, closed_at__isnull=False).order_by("-closed_at").first()
         record_sign_in(request, device, request.user)  # the drawer shares the register's lock screen
         return remember_browser(request, render(request, "pos_server/drawer.html", {
             "nav": "drawer",
             "device_name": device.name if device else _("Register"),
+            "count_groups": cash.count_fields(),
             "boot": {
                 "drawer": drawer_summary(drawer) if drawer else None,
-                "last": {"closedAt": timezone.localtime(last.closed_at).isoformat(), "left": to_cents(last.counted_amount)} if last else None,
+                "last": last_close(device),
+                "boxes": boxes_json(),
                 "next": safe_next_url(request, request.GET.get("next")),
                 "user": staff_name(request.user),
                 "device": device.name if device else _("Register"),
@@ -725,8 +760,19 @@ def cash_drawer(request):
             if action == "open":
                 if drawer:
                     return JsonResponse({"message": _("The drawer is already open.")}, status=409)
-                drawer = CashDrawerSession.objects.create(device=device, opened_by=request.user,
-                                                          opening_amount=to_money(body.get("amount")))
+                amount, count = counted_in(body, "amount")
+                box = None
+                if body.get("box"):
+                    box = CashBox.objects.select_for_update().filter(pk=int(body["box"]), archived=False).first()
+                    if box is None:
+                        return JsonResponse({"message": _("That cash drawer isn’t there any more. Pick another."),
+                                             "boxes": boxes_json()}, status=409)
+                    if box.sessions.filter(closed_at__isnull=True).exists():
+                        return JsonResponse({"message": _("%(name)s is already open on another register.") % {"name": box.name},
+                                             "boxes": boxes_json()}, status=409)
+                drawer = CashDrawerSession.objects.create(device=device, opened_by=request.user, opening_amount=amount,
+                                                          opening_count=count, box=box,
+                                                          opening_expected=box.amount if box else None)
                 from switchboard import events as switchboard  # "drawer.opened": after commit, never raises
                 switchboard.drawer_opened(drawer)
                 return JsonResponse({"drawer": drawer_summary(drawer)})
@@ -742,17 +788,21 @@ def cash_drawer(request):
                 CashMovement.objects.create(drawer=drawer, amount=amount, reason=str(body.get("reason") or "")[:140], user=request.user)
                 return JsonResponse({"drawer": drawer_summary(drawer)})
             if action == "close":
-                counted = to_money(body.get("counted"))
+                counted, count = counted_in(body, "counted")
                 summary = drawer_summary(drawer)
                 drawer.counted_amount = counted
+                drawer.closing_count = count
                 drawer.expected_amount = Decimal(summary["expected"]) / 100
                 drawer.closed_at = timezone.now()
                 drawer.closed_by = request.user
                 drawer.save()
+                if drawer.box_id:  # the cash stays in it for the next shift (or until a deposit takes some out)
+                    CashBox.objects.filter(pk=drawer.box_id).update(amount=counted)
                 from switchboard import events as switchboard  # "drawer.closed", with its variance
                 switchboard.drawer_closed(drawer, Decimal(summary["cashSales"]) / 100, summary["orders"])
-                summary.update(counted=to_cents(counted), closedAt=timezone.localtime(drawer.closed_at).isoformat())
-                return JsonResponse({"closed": summary})
+                summary.update(counted=to_cents(counted), closedAt=timezone.localtime(drawer.closed_at).isoformat(),
+                               id=drawer.id, countRows=cash.count_rows(count))
+                return JsonResponse({"closed": summary, "boxes": boxes_json(), "last": last_close(device)})
         except (OrderError, ArithmeticError, ValueError, TypeError):
             return JsonResponse({"message": _("Enter a valid amount.")}, status=400)
     return JsonResponse({"message": _("Unknown action")}, status=400)
@@ -778,6 +828,11 @@ def count_report(drawer) -> dict:
     cents = lambda key: money_text(Decimal(summary[key]) / 100)  # noqa: E731
     diff = drawer.difference
     rows = [(_("Opening balance"), cents("opening"), ""), (_("Cash sales"), "+" + cents("cashSales"), "")]
+    opening_note = ""
+    if drawer.opening_expected is not None and drawer.opening_expected != drawer.opening_amount:
+        opening_note = _("It was opened with %(counted)s, but %(expected)s was left in it (%(difference)s).") % {
+            "counted": money_text(drawer.opening_amount), "expected": money_text(drawer.opening_expected),
+            "difference": _difference_text(drawer.opening_amount - drawer.opening_expected)}
     if summary["paidIn"]:
         rows.append((_("Paid in"), "+" + cents("paidIn"), ""))
     if summary["paidOut"]:
@@ -786,7 +841,11 @@ def count_report(drawer) -> dict:
              (pgettext("drawer", "Counted"), money_text(drawer.counted_amount), "strong last")]
     return {
         "id": drawer.id,
-        "device": drawer.device.name if drawer.device else _("Register"),
+        "device": drawer.place,
+        "register": (drawer.device.name if drawer.device else _("Register")) if drawer.box_id else "",
+        "opening_note": opening_note,
+        "counted_rows": cash.count_rows(drawer.closing_count),
+        "deposit": getattr(drawer, "deposit_line", None) and drawer.deposit_line.deposit,
         "opened": date_format(timezone.localtime(drawer.opened_at), "DATETIME_FORMAT"),
         "opened_by": staff_name(drawer.opened_by) if drawer.opened_by else "",
         "closed": date_format(timezone.localtime(drawer.closed_at), "DATETIME_FORMAT"),
@@ -814,7 +873,7 @@ def drawer_counts(request):
         return HttpResponseNotAllowed(["GET"])
     closed = (CashDrawerSession.objects.filter(closed_at__isnull=False, counted_amount__isnull=False,
                                                expected_amount__isnull=False)
-              .select_related("device", "opened_by", "closed_by").order_by("-closed_at"))
+              .select_related("device", "box", "opened_by", "closed_by").order_by("-closed_at"))
     picked = None
     if request.GET.get("sel", "").isdigit():
         picked = closed.filter(pk=int(request.GET["sel"])).first()
@@ -834,7 +893,7 @@ def drawer_counts(request):
             "id": drawer.id,
             "day": _("Today") if when.date() == today else date_format(when, "D, M j" if when.year == today.year else "M j, Y"),
             "time": date_format(when, "TIME_FORMAT"),
-            "device": drawer.device.name if drawer.device else _("Register"),
+            "device": drawer.place,
             "closed_by": staff_name(drawer.closed_by) if drawer.closed_by else "",
             "difference": _difference_text(drawer.difference), "kind": _difference_kind(drawer.difference),
             "current": picked is not None and drawer.id == picked.id,

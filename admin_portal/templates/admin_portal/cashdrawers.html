@@ -1,0 +1,67 @@
+{% extends "admin_portal/layout.html" %}
+{% load static i18n admin_tags %}
+{% comment %}
+Cash drawers (Settings; admin_portal/cashdrawers.py). One form with Save, like Roles: picking a drawer posts the
+draft back (editor.js); Save writes it.
+{% endcomment %}
+{% block title %}{% trans "Cash drawers" %}{% endblock %}
+{% block main_class %}tm-main{% endblock %}
+{% block head %}<link href="{% static 'admin_portal/team.css' %}" rel="stylesheet">
+<script type="module" src="{% static 'admin_portal/editor.js' %}"></script>{% endblock %}
+
+{% block content %}
+<form method="post" class="editor-form" data-editor data-queue>{% csrf_token %}
+<button type="submit" name="op" value="preview" hidden data-preview tabindex="-1"></button>
+<header class="page-head editor-head" id="cd-head" data-region>
+    <div class="grow">
+        <div class="page-kicker">{% trans "Settings" %}</div>
+        <h1 class="disp page-title">{% trans "Cash drawers" %}</h1>
+    </div>
+    <span class="saved-text {{ x.status_kind }}">{{ x.status }}</span>
+    <button class="btn-light" name="op" value="new">{% icon "plus" 18 2.4 %}{% trans "New cash drawer" %}</button>
+    <button class="btn-amber" name="op" value="save"{% if not x.can_save %} disabled{% endif %}>{% icon "check" 18 2.4 %}{% trans "Save" %}</button>
+</header>
+
+<div class="tm-body">
+    <section class="card tm-list" id="cd-list" data-region aria-label="{% trans 'Cash drawers' %}" style="width: 400px">
+        <div class="rl-intro">{% trans "The tills, cash boxes or envelopes that hold your cash between shifts. Whoever opens a drawer on a register picks one, or a temporary drawer." %}</div>
+        <div class="tm-rows" role="listbox" aria-label="{% trans 'Cash drawers' %}">
+            {% for r in x.rows %}
+            <button class="tm-row{% if r.on %} on{% endif %}" role="option" aria-selected="{{ r.on|yesno:'true,false' }}" name="op" value="pick:{{ r.r.id }}">
+                <span class="grow two-line"><span class="strong ellipsis">{{ r.name }}</span><span class="small muted ellipsis">{{ r.sub }}</span></span>
+                {% if r.r.standard %}<span class="small muted strong num">${{ r.r.standard }}</span>{% endif %}
+            </button>
+            {% empty %}
+            <div class="tm-none">{% trans "No cash drawers yet. Registers open a temporary drawer each time." %}</div>
+            {% endfor %}
+        </div>
+        <div class="tm-foot"><span>{{ x.foot }}</span></div>
+    </section>
+
+    <section class="tm-edit" id="cd-edit" data-region aria-label="{% trans 'Cash drawer settings' %}">
+    {% with d=x.d %}{% if d %}
+        <input type="hidden" name="editing" value="{{ d.key }}">
+        <input type="hidden" name="amount_was" value="{{ d.e.amount }}">
+        <div class="card tm-card cd-card">
+            <label><span class="lbl">{% trans "Name" %}</span><input class="field{% if d.err %} bad{% endif %}" name="name" value="{{ d.e.name }}" maxlength="40" placeholder="{% trans 'e.g. Front till, Market cash box' %}" autocomplete="off"></label>
+            {% if d.err %}<div class="tm-err tight">{{ d.err }}</div>{% endif %}
+            <div class="cd-amounts">
+                <label><span class="lbl">{% trans "Usually opens with" %}</span><input class="field" name="standard" value="{{ d.e.standard }}" inputmode="decimal" placeholder="{% trans 'Optional' %}" autocomplete="off">
+                    <span class="small muted strong rl-note">{% trans "The float it should start a shift with. A deposit suggests leaving this much in it." %}</span></label>
+                <label><span class="lbl">{% trans "In it now" %}</span><input class="field" name="amount" value="{{ d.e.amount }}" inputmode="decimal" placeholder="{% trans 'Optional' %}" autocomplete="off">
+                    <span class="small muted strong rl-note">{% trans "Pavilion updates this from the closing count and from deposits. People still count it when they open it." %}</span></label>
+            </div>
+            <div class="small muted strong">{{ d.about }}</div>
+        </div>
+        <div class="card tm-card">
+            <div class="ov muted">{% trans "Archive" %}</div>
+            <div class="small muted strong rl-note">{% trans "It comes off the register’s list. Its counts and deposits stay." %}</div>
+            <button class="rl-archive" name="op" value="archive"{% if d.open %} disabled{% endif %}>{% blocktrans with name=d.e.name|default:_("cash drawer") %}Archive {{ name }}{% endblocktrans %}</button>
+        </div>
+    {% else %}
+        <div class="card tm-card tm-none">{% trans "No cash drawers yet. Add one with New cash drawer, or leave it: registers then open a temporary drawer each time." %}</div>
+    {% endif %}{% endwith %}
+    </section>
+</div>
+</form>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "pos_server/staff_layout.html" %}
+{% load static i18n %}
+{% comment %}
+Cash deposits (pos_server/deposits.py: cash_deposits): the envelopes on the left, the ones still in the store first;
+what is waiting to be banked and Make a deposit on the right.
+{% endcomment %}
+
+{% block title %}{% trans "Deposits" %} · Pavilion{% endblock %}
+{% block head %}<link href="{% static 'pos_server/drawer.css' %}" rel="stylesheet"><link href="{% static 'pos_server/deposits.css' %}" rel="stylesheet">{% endblock %}
+
+{% block body %}
+<main class="drawer-main">
+    <header class="reg-header">
+        <div class="grow">
+            <h1 class="h1">{% trans "Deposits" %}</h1>
+            <div class="sub">{% trans "Cash sealed in an envelope for the bank" %}</div>
+        </div>
+        <a class="btn btn-md counts-link" href="{% url 'drawer_counts' %}" aria-label="{% trans 'Previous counts' %}">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"></path><path d="M3 4v4h4"></path><path d="M12 7.5V12l3 2"></path></svg>
+            <span>{% trans "Previous counts" %}</span>
+        </a>
+        <a class="btn btn-md" href="{% url 'cash_drawer' %}">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
+            {% trans "Cash drawer" %}
+        </a>
+    </header>
+
+    <div class="drawer-view rise">
+        <section class="panel counts-panel dep-list">
+            {% if deposits %}
+            <ul class="counts" aria-label="{% trans 'Deposits' %}">
+                {% for d in deposits %}
+                <li>
+                    <a class="count" href="{% url 'cash_deposit' d.id %}">
+                        <span class="count-when">
+                            <span class="count-day">#{{ d.number }} · {{ d.when }}</span>
+                            <span class="sub">{% if d.by %}{{ d.by }} · {% endif %}{% if d.banked %}{% trans "Banked" %}{% else %}<span class="dep-here">{% trans "In the store" %}</span>{% endif %}</span>
+                        </span>
+                        <span class="count-diff money">{{ d.amount }}</span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+            {% if page.has_other_pages %}
+            <nav class="count-pages" aria-label="{% trans 'Pages' %}">
+                {% if page.has_previous %}<a class="btn btn-sm" href="?page={{ page.previous_page_number }}">{% trans "Newer" %}</a>{% else %}<span class="btn btn-sm off" aria-hidden="true">{% trans "Newer" %}</span>{% endif %}
+                <span class="sub">{% blocktrans with n=page.number total=page.paginator.num_pages %}Page {{ n }} of {{ total }}{% endblocktrans %}</span>
+                {% if page.has_next %}<a class="btn btn-sm" href="?page={{ page.next_page_number }}">{% trans "Older" %}</a>{% else %}<span class="btn btn-sm off" aria-hidden="true">{% trans "Older" %}</span>{% endif %}
+            </nav>
+            {% endif %}
+            {% else %}
+            <div class="dep-none">
+                <h2 class="h2 h2-30">{% trans "No deposits yet" %}</h2>
+                <div class="sub">{% trans "Count and close a drawer, then make a deposit from what was counted." %}</div>
+            </div>
+            {% endif %}
+        </section>
+
+        <section class="panel dark side-panel">
+            <div class="blob big" aria-hidden="true"></div>
+            <div class="blob amber" aria-hidden="true"></div>
+            <div class="side-content">
+                <div class="overline on-dark">{% trans "Waiting to be banked" %}</div>
+                <div class="big-amount money">{{ waiting.total }}</div>
+                <div class="side-body">{% blocktrans count n=waiting.count %}{{ n }} envelope in the store{% plural %}{{ n }} envelopes in the store{% endblocktrans %}</div>
+                {% if can_make %}
+                <a class="btn btn-primary dep-make" href="{% url 'cash_deposit_new' %}">{% trans "Make a deposit" %}</a>
+                {% else %}
+                <div class="side-body">{% trans "Every count has been deposited. Close a drawer to make another deposit." %}</div>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+</main>
+{% include "pos_server/_drawer_toasts.html" %}
+{% endblock %}

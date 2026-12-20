@@ -1,0 +1,86 @@
+/* Cash deposits (deposits.html, deposit_new.html, deposit.html); loaded after drawer.css, which has the panels. */
+
+.dep-list { width: 480px; }
+.dep-here { color: var(--brand); font-weight: 700; }
+.dep-none { margin: auto; text-align: center; display: flex; flex-direction: column; gap: 8px; }
+.dep-make { margin-top: 10px; align-self: flex-start; text-decoration: none; }
+
+/* Make a deposit: the counts to tick, and the total */
+.dep-counts { flex: 1; min-width: 0; }
+.dep-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.dep-row { border-radius: 20px; border: 2px solid var(--line); padding: 4px 16px 12px; }
+.dep-row.on { border-color: var(--brand); background: var(--mint); }
+.dep-pick { display: flex; align-items: center; gap: 14px; min-height: 64px; cursor: pointer; }
+.dep-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.dep-box {
+    width: 28px; height: 28px; flex: none; border-radius: 9px; border: 2px solid var(--dash); background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+}
+.dep-pick input:checked + .dep-box { background: var(--brand); border-color: var(--brand); }
+.dep-pick input:checked + .dep-box::after {
+    content: ""; width: 12px; height: 6px; border-left: 3px solid #fff; border-bottom: 3px solid #fff; transform: translateY(-2px) rotate(-45deg);
+}
+.dep-pick input:focus-visible + .dep-box { outline: 3px solid var(--amber); outline-offset: 2px; }
+.dep-pick .count-when { flex: 1; }
+.dep-pick .short { color: var(--danger); }
+.dep-left { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-left: 42px; font-size: 14px; font-weight: 700; }
+.dep-left .input { width: 130px; height: 44px; text-align: right; }
+.dep-row:not(.on) .dep-left { opacity: .5; }
+
+.dep-total { width: 500px; flex: none; }
+.dep-recount { border-radius: 20px; background: var(--soft); padding: 0 18px; }
+.dep-recount summary { height: 52px; display: flex; align-items: center; font-size: 15px; font-weight: 700; cursor: pointer; }
+.dep-recount[open] { padding-bottom: 16px; }
+.dep-recount > * + * { margin-top: 12px; }
+.dep-recount .cc-step { background: var(--surface); }
+.dep-check {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 6px 16px;
+    border-radius: 16px; background: var(--mint); font-size: 14px; font-weight: 700;
+}
+.dep-check.off { background: var(--amber); }
+.dep-check .money { font-size: 20px; }
+
+/* One deposit: the slip as it prints. Sizes in mm and pt, black on white: it is paper. A receipt printer's roll is
+   80 mm wide (72 mm printable); on an ordinary printer it prints in the corner of the page, to cut out. */
+.slip-panel { width: 440px; flex: none; align-items: flex-start; }
+.slip {
+    width: 72mm; max-width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 3mm; padding: 3mm;
+    background: #fff; color: #000; border: 1px dashed var(--dash); font-family: Arial, Helvetica, sans-serif; line-height: 1.25;
+}
+.slip-text { flex: 1; min-width: 0; }
+.slip-store { font-size: 9pt; font-weight: 700; }
+.slip-kind { font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.slip-amount { font-size: 20pt; font-weight: 700; line-height: 1.15; margin: .5mm 0; }
+.slip-line { font-size: 7pt; overflow-wrap: anywhere; }
+.slip-sign { display: flex; align-items: flex-end; gap: 1.5mm; margin-top: 3mm; }
+.slip-sign span { flex: 1; border-bottom: .3mm solid #000; }
+.slip-qr { width: 20mm; flex: none; display: flex; flex-direction: column; align-items: center; gap: 1mm; font-size: 6pt; text-align: center; }
+.slip-qr img { width: 20mm; height: 20mm; display: block; image-rendering: pixelated; }
+.result-row small { font-size: 13px; font-weight: 600; color: var(--muted); }
+.result-row a { color: inherit; }
+.result-row:has(small) { height: auto; min-height: 54px; padding: 8px 0; }
+
+@media (max-width: 1100px) {
+    .dep-list, .slip-panel { width: 360px; }
+    .dep-total { width: 420px; }
+}
+
+/* Printing: only the slip, in the paper's top left corner, with small margins (drawer.css asks for report margins) */
+@page { margin: 3mm; }
+@media print {
+    .slip-panel { width: auto; }
+    .slip { border: 0; padding: 0; }
+}
+
+@media (orientation: portrait) {
+    .dep-list, .dep-total, .slip-panel { width: auto; }
+    .dep-list { flex: 1; max-height: none; }
+    .slip-panel { align-items: center; }
+    .dep-total { max-height: 55%; }
+    .slip-panel { flex: none; }
+}
+@media (max-width: 520px) {
+    .dep-left { padding-left: 0; }
+    .dep-total { padding: 24px; }
+}
+.report a { color: inherit; }

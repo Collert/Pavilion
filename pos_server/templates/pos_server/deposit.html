@@ -1,0 +1,87 @@
+{% extends "pos_server/staff_layout.html" %}
+{% load static i18n %}
+{% comment %}
+One cash deposit (pos_server/deposits.py: cash_deposit): its slip on the left, printed alone on a receipt printer
+(deposits.css) to tape on the envelope; what it is made of and Mark as banked on the right. The slip's QR code
+opens this page.
+{% endcomment %}
+
+{% block title %}{% blocktrans with number=d.number %}Deposit #{{ number }}{% endblocktrans %} · Pavilion{% endblock %}
+{% block head %}<link href="{% static 'pos_server/drawer.css' %}" rel="stylesheet"><link href="{% static 'pos_server/deposits.css' %}" rel="stylesheet">{% endblock %}
+
+{% block body %}
+<main class="drawer-main">
+    <header class="reg-header no-print">
+        <div class="grow">
+            <h1 class="h1">{% blocktrans with number=d.number %}Deposit #{{ number }}{% endblocktrans %}</h1>
+            <div class="sub">{{ d.date }}{% if d.by %} · {{ d.by }}{% endif %}</div>
+        </div>
+        <div role="status" class="status-pill{% if not d.banked %} counting{% endif %}"><span class="status-dot"></span><span>{% if d.banked %}{% trans "Banked" %}{% else %}{% trans "In the store" %}{% endif %}</span></div>
+        <a class="btn btn-md" href="{% url 'cash_deposits' %}">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
+            {% trans "Deposits" %}
+        </a>
+    </header>
+
+    <div class="drawer-view rise">
+        <section class="panel slip-panel">
+            <div class="overline no-print">{% trans "Envelope slip" %}</div>
+            <div class="slip" id="slip">
+                <div class="slip-text">
+                    <div class="slip-store">{{ d.store }}</div>
+                    <div class="slip-kind">{% trans "Cash deposit" %} #{{ d.number }}</div>
+                    <div class="slip-amount">{{ d.amount }}</div>
+                    <div class="slip-line">{{ d.date }}</div>
+                    {% for l in d.lines %}<div class="slip-line">{{ l.place }}: {{ l.text }}</div>{% endfor %}
+                    {% if d.notes %}<div class="slip-line">{% blocktrans with notes=d.notes coins=d.coins %}Notes {{ notes }} · Coins {{ coins }}{% endblocktrans %}</div>{% endif %}
+                    <div class="slip-line">{% trans "Prepared by" %} {{ d.by|default:"________" }}</div>
+                    <div class="slip-line slip-sign">{% trans "Checked by" %} <span></span></div>
+                </div>
+                <div class="slip-qr"><img src="{{ d.qr }}" alt=""><span>{% trans "Scan when banked" %}</span></div>
+            </div>
+            <div class="sub no-print">{% trans "Print it, cut it off and tape it across the envelope’s flap." %}</div>
+        </section>
+
+        <section class="panel result-panel no-print">
+            <div>
+                <div class="overline">{{ drawers }}</div>
+                <h2 class="h2 h2-30">{{ d.amount }}</h2>
+            </div>
+            <div class="rows">
+                {% for l in d.lines %}
+                <div class="result-row"><span><a href="{% url 'drawer_counts' %}?sel={{ l.session }}">{{ l.place }}</a> · {{ l.when }}<br><small>{{ l.text }}</small></span><span>{{ l.amount }}</span></div>
+                {% endfor %}
+                {% if d.difference %}
+                <div class="result-row strong"><span>{% trans "Should be in the envelope" %}</span><span>{{ d.expected }}</span></div>
+                <div class="result-row strong last"><span>{% trans "Counted in the envelope" %}</span><span>{{ d.amount }}</span></div>
+                <div class="result-diff {{ d.kind }}"><span>{% trans "Difference" %}</span><span class="money">{{ d.difference }}</span></div>
+                {% endif %}
+            </div>
+            {% if d.counted_rows %}
+            <div class="report-moves">
+                <div class="overline">{% trans "What was counted" %}</div>
+                {% for r in d.counted_rows %}<div class="report-move"><span>{{ r.quantity }} × {{ r.label }}</span><span>{{ r.amount }}</span></div>{% endfor %}
+            </div>
+            {% endif %}
+            {% if d.banked %}<div class="sub">{{ d.banked_text }}</div>{% endif %}
+            <div class="grow"></div>
+            <form method="post" class="entry-foot">{% csrf_token %}
+                <button type="button" class="btn" id="print">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"></path><rect x="7" y="14" width="10" height="6" rx="1"></rect></svg>
+                    {% trans "Print slip" %}
+                </button>
+                {% if d.banked %}
+                <button class="btn grow" name="op" value="unbank">{% trans "It isn’t banked after all" %}</button>
+                {% else %}
+                <button class="btn btn-primary grow" name="op" value="bank">{% trans "Mark as banked" %}</button>
+                {% endif %}
+            </form>
+        </section>
+    </div>
+</main>
+{% include "pos_server/_drawer_toasts.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'pos_server/drawer-counts.js' %}"></script>
+{% endblock %}
