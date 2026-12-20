@@ -8,8 +8,8 @@ services:
   web:
     build: .
     restart: unless-stopped
-    ports:
-      - "8000:8000"
+    ports:   # WEB_PORT is the port on this machine; give each Pavilion on it its own (the container's stays 8000)
+      - "${WEB_PORT:-8000}:8000"
     env_file:   # the deployment's variables (Dokploy's Environment tab writes .env), else pavilion/.env
       - path: .env
         required: false

@@ -119,7 +119,8 @@ docker compose exec web python manage.py setup_code   # the code the setup scree
 The compose file runs the web app, Postgres, Redis, a scheduler for the daily jobs (catering deposits, gift-card
 cleanup, Square token refresh), Valhalla, Nominatim and the screenshot service. The database password is generated
 for you. Put a TLS proxy (Caddy, nginx, Cloudflare) in front, and don't buffer `/events/`, because it's the live
-stream.
+stream. The app answers on port 8000 of the machine; set `WEB_PORT` (in a `.env` beside `docker-compose.yml`, or
+Dokploy's Environment tab) to use another, which a second Pavilion on the same machine needs.
 
 Most settings live in the app, not in environment variables. The store's name, address, tax, time zone, languages,
 theme, payment account and email server are all set from the admin.
