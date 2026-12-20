@@ -345,6 +345,12 @@ that opens the order in the menu's place; paying keeps it open, and a finished o
 4. **Cash drawer** (`/restaurant/drawer`): open with a starting amount (keypad), see cash/card sales and paid in/out
    for the session, record paid in/out, close by counting (the expected amount stays hidden until then) and see the
    difference. One open `CashDrawerSession` per registered device (one shared session when the device check is off).
+   **Previous counts** (`/restaurant/drawer/counts`, `register.drawer_counts`, `drawer_counts.html`; linked from the
+   drawer's header): every closed drawer of every register, newest first, and one's report (`?sel=<id>`: the rows,
+   the cash put in and taken out, card sales and orders) with a Print button, so a count closed on a device without
+   a printer is printed from another. The report is built from the saved session (`count_report`), nothing new is
+   stored. Printing (`drawer.css`, `@media print`) lays the report out at its own height: the screen layout fills
+   the window, which on paper was exactly one page tall and ran onto a blank second page.
 5. **The store's Square account** (October 2026): connected with OAuth on the admin's Payments page (Settings). Pavilion
    is one Square app (`SQUARE_APPLICATION_ID`/`SECRET`); "Connect with Square" sends the manager to Square's authorize page
    with a `state` kept in the session; Square returns to `/square/oauth/callback` (no language prefix), which swaps the code

@@ -11,6 +11,10 @@
             <h1 class="h1">{% trans "Cash drawer" %}</h1>
             <div class="sub">{{ device_name }} · {{ boot.user }}</div>
         </div>
+        <a class="btn btn-md no-print counts-link" href="{% url 'drawer_counts' %}" aria-label="{% trans 'Previous counts' %}">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"></path><path d="M3 4v4h4"></path><path d="M12 7.5V12l3 2"></path></svg>
+            <span>{% trans "Previous counts" %}</span>
+        </a>
         <div role="status" class="status-pill" id="status"><span class="status-dot"></span><span id="status-text"></span></div>
     </header>
 
