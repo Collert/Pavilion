@@ -1,0 +1,94 @@
+{% extends "pos_server/staff_layout.html" %}
+{% load static i18n %}
+{% comment %}
+Previous drawer counts (pos_server/register.py: drawer_counts): the closed drawers of every register on the left,
+one's report on the right, printed with the Print button (drawer.css prints only the report, on one page).
+{% endcomment %}
+
+{% block title %}{% trans "Previous counts" %} · Pavilion{% endblock %}
+{% block head %}<link href="{% static 'pos_server/drawer.css' %}" rel="stylesheet">{% endblock %}
+
+{% block body %}
+<main class="drawer-main">
+    <header class="reg-header no-print">
+        <div class="grow">
+            <h1 class="h1">{% trans "Previous counts" %}</h1>
+            <div class="sub">{% trans "Every register’s closed drawers" %}</div>
+        </div>
+        <a class="btn btn-md" href="{% url 'cash_drawer' %}">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
+            {% trans "Cash drawer" %}
+        </a>
+    </header>
+
+    <div class="drawer-view rise">
+        {% if not counts %}
+        <section class="panel counts-empty">
+            <h2 class="h2 h2-30">{% trans "No counts yet" %}</h2>
+            <div class="sub">{% trans "When a drawer is counted and closed, its report is kept here." %}</div>
+        </section>
+        {% else %}
+        <section class="panel counts-panel no-print">
+            <ul class="counts" aria-label="{% trans 'Previous counts' %}">
+                {% for c in counts %}
+                <li>
+                    <a class="count" href="?page={{ page.number }}&amp;sel={{ c.id }}#report"{% if c.current %} aria-current="true"{% endif %}>
+                        <span class="count-when">
+                            <span class="count-day">{{ c.day }} · {{ c.time }}</span>
+                            <span class="sub">{{ c.device }}{% if c.closed_by %} · {{ c.closed_by }}{% endif %}</span>
+                        </span>
+                        <span class="count-diff money {{ c.kind }}">{{ c.difference }}</span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+            {% if page.has_other_pages %}
+            <nav class="count-pages" aria-label="{% trans 'Pages' %}">
+                {% if page.has_previous %}<a class="btn btn-sm" href="?page={{ page.previous_page_number }}">{% trans "Newer" %}</a>{% else %}<span class="btn btn-sm off" aria-hidden="true">{% trans "Newer" %}</span>{% endif %}
+                <span class="sub">{% blocktrans with n=page.number total=page.paginator.num_pages %}Page {{ n }} of {{ total }}{% endblocktrans %}</span>
+                {% if page.has_next %}<a class="btn btn-sm" href="?page={{ page.next_page_number }}">{% trans "Older" %}</a>{% else %}<span class="btn btn-sm off" aria-hidden="true">{% trans "Older" %}</span>{% endif %}
+            </nav>
+            {% endif %}
+        </section>
+
+        <section class="panel result-panel report" id="report">
+            <div class="report-head">
+                <div class="grow">
+                    <div class="overline">{% trans "Cash drawer report" %}</div>
+                    <h2 class="h2 h2-30">{{ report.device }}</h2>
+                </div>
+                <button class="btn btn-md btn-primary no-print" id="print">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"></path><rect x="7" y="14" width="10" height="6" rx="1"></rect></svg>
+                    {% trans "Print report" %}
+                </button>
+            </div>
+            <dl class="report-facts">
+                <div><dt>{% trans "Opened" context "drawer" %}</dt><dd>{{ report.opened }}{% if report.opened_by %} · {{ report.opened_by }}{% endif %}</dd></div>
+                <div><dt>{% trans "Closed" context "drawer" %}</dt><dd>{{ report.closed }}{% if report.closed_by %} · {{ report.closed_by }}{% endif %}</dd></div>
+            </dl>
+            <div class="rows">
+                {% for label, value, extra in report.rows %}
+                <div class="result-row {{ extra }}"><span>{{ label }}</span><span>{{ value }}</span></div>
+                {% endfor %}
+                <div class="result-diff {{ report.kind }}"><span>{% trans "Difference" %} · {{ report.words }}</span><span class="money">{{ report.difference }}</span></div>
+            </div>
+            {% if report.moves %}
+            <div class="report-moves">
+                <div class="overline">{% trans "Cash put in and taken out" %}</div>
+                {% for m in report.moves %}
+                <div class="report-move"><span>{{ m.time }}{% if m.who %} · {{ m.who }}{% endif %}{% if m.reason %} · {{ m.reason }}{% endif %}</span><span>{{ m.amount }}</span></div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <dl class="report-facts three">
+                {% for label, value in report.facts %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+            </dl>
+        </section>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'pos_server/drawer-counts.js' %}"></script>
+{% endblock %}

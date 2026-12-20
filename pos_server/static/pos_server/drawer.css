@@ -109,24 +109,70 @@
     .rail-logo { margin: 0 8px 0 0; }
     .rail-spacer { display: none; }
     .drawer-view { flex-direction: column; }
-    .entry-panel, .hero, .opened-panel { width: 100%; }
+    .entry-panel, .hero, .opened-panel, .counts-panel { width: 100%; }
 }
+/* Previous counts (drawer_counts.html): the closed drawers on the left, one's report on the right */
+a.btn { text-decoration: none; }
+.btn.off { opacity: .4; }
+.counts-panel { width: 440px; flex: none; padding: 20px; gap: 12px; }
+.counts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.count {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 68px; padding: 10px 16px;
+    border-radius: 20px; border: 2px solid transparent; color: var(--ink); text-decoration: none;
+}
+.count:hover { background: var(--soft); }
+.count[aria-current] { border-color: var(--brand); background: var(--mint); }
+.count-when { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.count-day { font-size: 16px; font-weight: 700; }
+.count-diff { font-size: 20px; white-space: nowrap; }
+.count-diff.short { color: var(--danger); }
+.count-pages { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+.counts-empty { flex: 1; align-items: center; justify-content: center; text-align: center; }
+.report { scroll-margin-top: 16px; }
+.report-head { display: flex; align-items: center; gap: 16px; }
+.report .result-row { height: 48px; }
+.report-facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
+.report-facts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.report-facts dt { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.report-facts dd { margin: 3px 0 0; font-size: 15px; font-weight: 700; }
+.report-moves { display: flex; flex-direction: column; gap: 6px; }
+.report-move { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; font-weight: 600; }
+.report-move span:last-child { font-weight: 700; white-space: nowrap; }
+
+@media (max-width: 1100px) {
+    .counts-panel { width: 360px; }
+}
+
+/* Printing a report: only the report, at its own height. The screen layout fills the window (the app is as tall as
+   the viewport, panels stretch and scroll inside), which on paper made a half-page report run onto a second page. */
+@page { margin: 14mm; }
 @media print {
-    .rail, .no-print, .hero { display: none !important; }
-    .app { height: auto; padding: 0; }
-    .panel { box-shadow: none; }
+    html, body { height: auto !important; }
+    body.staff { background: #fff; }
+    .rail, .no-print, .hero, #toasts { display: none !important; }
+    .app { display: block; height: auto !important; min-height: 0 !important; padding: 0; overflow: visible; }
+    .drawer-main, .drawer-view { display: block; min-height: 0; }
+    .panel { display: block; box-shadow: none; border-radius: 0; padding: 0; overflow: visible; background: none; }
+    .panel > * + * { margin-top: 16px; }
+    .report-head { display: block; }
+    .result-diff { border: 2px solid var(--ink); background: none !important; }
+    .result-diff .money { color: var(--ink) !important; }
+    .rise, .row-in, .pop { animation: none !important; }
 }
 
 /* Portrait (last, so it wins over the width rules above): panels stack; keypads and amounts keep a comfortable width */
 @media (orientation: portrait) {
     .drawer-view { flex-direction: column; }
-    .entry-panel, .opened-panel, .hero { width: auto; }
+    .entry-panel, .opened-panel, .hero, .counts-panel { width: auto; }
+    .counts-panel { flex: none; max-height: 42%; }
     .entry-panel > * { width: 100%; max-width: 640px; margin-inline: auto; }
     .side-panel { min-height: 220px; }
 }
 
 /* Phones: tighter panels, and the amber dot up in the corner instead of under the text */
 @media (max-width: 520px) {
+    .counts-link { padding: 0 14px; }
+    .counts-link span { display: none; }  /* the icon alone: the header also holds the drawer's status */
     .side-panel { padding: 24px; min-height: 0; }
     .blob.amber { right: -24px; top: -24px; bottom: auto; width: 84px; height: 84px; }
     .side-title { font-size: 26px; }

@@ -15,6 +15,7 @@ urlpatterns = [
     path("register/approve", register.approve_discount, name="register_approve"),
     path("lock", register.lock, name="register_lock"),
     path("drawer", register.cash_drawer, name="cash_drawer"),
+    path("drawer/counts", register.drawer_counts, name="drawer_counts"),
     path("pos-output", views.pos_out_display, name="pos_output"),
     path("order-marking", views.order_marking, name="order_marking"),
     path('menu_select', views.menu_select, name='menu_select'),

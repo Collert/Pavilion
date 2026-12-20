@@ -1054,6 +1054,50 @@ class RegisterTests(MenuFixture, TestCase):
         self.assertEqual(drawer.difference, Decimal("-4.50"))
         self.assertFalse(drawer.is_open)
 
+    def test_previous_counts_keep_every_closed_drawer_and_its_report(self):
+        self.assertContains(self.client.get(reverse("drawer_counts")), "No counts yet")
+        self.post("cash_drawer", {"action": "open", "amount": "200.00"})
+        self.post("pos", {"lines": [self.dish(self.burger)], "total": "14.50", "payments": [{"method": "cash", "amount": "14.50"}]})
+        self.post("cash_drawer", {"action": "move", "amount": "-10.00", "reason": "Ice"})
+        self.assertContains(self.client.get(reverse("drawer_counts")), "No counts yet")  # an open drawer isn't a count
+        self.post("cash_drawer", {"action": "close", "counted": "200.00"})
+        first = CashDrawerSession.objects.get()
+        page = self.client.get(reverse("drawer_counts"))
+        report = page.context["report"]
+        self.assertEqual(report["id"], first.id)
+        self.assertEqual([(str(label), value) for label, value, extra in report["rows"]], [
+            ("Opening balance", "$200.00"), ("Cash sales", "+$14.50"), ("Paid out", "−$10.00"),
+            ("Expected in drawer", "$204.50"), ("Counted", "$200.00")])
+        self.assertEqual((report["difference"], report["kind"], report["closed_by"]), ("−$4.50", "short", "Dana"))
+        self.assertEqual([(m["amount"], m["reason"]) for m in report["moves"]], [("−$10.00", "Ice")])
+        self.assertContains(page, "Print report")
+        # A later drawer is listed first; the older one still opens with ?sel=, from any device
+        self.post("cash_drawer", {"action": "open", "amount": "100.00"})
+        self.post("cash_drawer", {"action": "close", "counted": "101.00"})
+        page = self.client.get(reverse("drawer_counts"))
+        self.assertEqual([c["difference"] for c in page.context["counts"]], ["+$1.00", "−$4.50"])
+        self.assertEqual(page.context["report"]["kind"], "over")
+        picked = self.client.get(reverse("drawer_counts"), {"sel": first.id})
+        self.assertEqual(picked.context["report"]["id"], first.id)
+        self.assertEqual([c["current"] for c in picked.context["counts"]], [False, True])
+        self.assertEqual(self.client.get(reverse("drawer_counts"), {"sel": "999"}).context["report"]["kind"], "over")
+
+    def test_a_link_to_a_report_opens_the_page_of_the_list_it_is_on(self):
+        from .register import COUNTS_PER_PAGE
+        now = timezone.now()
+        drawers = [CashDrawerSession.objects.create(opening_amount=Decimal("100"), counted_amount=Decimal("100"),
+                                                    expected_amount=Decimal("100"), opened_at=now - datetime.timedelta(days=n, hours=1),
+                                                    closed_at=now - datetime.timedelta(days=n)) for n in range(COUNTS_PER_PAGE + 2)]
+        page = self.client.get(reverse("drawer_counts"), {"sel": drawers[-1].id})
+        self.assertEqual(page.context["page"].number, 2)
+        self.assertEqual([c["current"] for c in page.context["counts"]], [False, True])
+        self.assertEqual(len(self.client.get(reverse("drawer_counts")).context["counts"]), COUNTS_PER_PAGE)
+
+    def test_previous_counts_need_the_drawer_app(self):
+        cashier = crew(User.objects.create_user("till", password="x", is_staff=True), "app.register")
+        self.client.force_login(cashier)
+        self.assertEqual(self.client.get(reverse("drawer_counts")).status_code, 403)
+
     def test_the_drawer_and_paying_cash_out_come_from_groups(self):
         cashier = crew(User.objects.create_user("lee", password="x", is_staff=True), "app.register")
         self.client.force_login(cashier)
@@ -1244,7 +1288,7 @@ class AccessTests(MenuFixture, TestCase):
 
     def test_customer_cannot_reach_staff_pages(self):
         self.client.force_login(self.customer)
-        for name, kwargs in [("pos", {}), ("cash_drawer", {}), ("order_marking", {}), ("pos_output", {}), ("create_menu", {}),
+        for name, kwargs in [("pos", {}), ("cash_drawer", {}), ("drawer_counts", {}), ("order_marking", {}), ("pos_output", {}), ("create_menu", {}),
                              ("component_availability", {}), ("crafting", {}), ("utils_get_image_colors", {}),
                              ("admin_home", {})]:
             response = self.client.get(reverse(name, kwargs=kwargs))

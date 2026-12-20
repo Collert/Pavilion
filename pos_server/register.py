@@ -6,6 +6,7 @@ The register (POS), its lock screen and its cash drawer.
   discounts or tax itself.
 - register_lock: staff pick their name and type a 4-digit PIN to sign in on a registered device.
 - cash_drawer: open the drawer with a starting amount, pay cash in/out, count it and close it.
+- drawer_counts: every closed drawer of every register, with its report to print again.
 
 A device's drawer is the open CashDrawerSession for its EligibleDevice (or for "no device" when the device
 check is off, as in dev). Cash payments need an open drawer.
@@ -19,14 +20,16 @@ from functools import wraps
 from django.conf import settings
 from django.contrib.auth import login, logout
 from django.core.cache import cache
+from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import Count, Max, Q, Sum
 from django.http import HttpResponseNotAllowed, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.formats import date_format
 from django.utils.http import urlencode
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext as _, pgettext
 
 from gift_cards.models import GiftCard
 from pavilion import throttle
@@ -753,3 +756,93 @@ def cash_drawer(request):
         except (OrderError, ArithmeticError, ValueError, TypeError):
             return JsonResponse({"message": _("Enter a valid amount.")}, status=400)
     return JsonResponse({"message": _("Unknown action")}, status=400)
+
+
+COUNTS_PER_PAGE = 8
+
+
+def _difference_text(diff) -> str:
+    if not diff:
+        return money_text(Decimal("0"))
+    return ("+" if diff > 0 else "−") + money_text(abs(diff))
+
+
+def _difference_kind(diff) -> str:
+    return "balanced" if not diff else "over" if diff > 0 else "short"
+
+
+def count_report(drawer) -> dict:
+    """A closed drawer's report, as text for the page and the printout. Expected and counted are what was saved
+    when it was closed; the rest is worked out from its payments and cash movements (a closed drawer gets no more)."""
+    summary = drawer_summary(drawer)
+    cents = lambda key: money_text(Decimal(summary[key]) / 100)  # noqa: E731
+    diff = drawer.difference
+    rows = [(_("Opening balance"), cents("opening"), ""), (_("Cash sales"), "+" + cents("cashSales"), "")]
+    if summary["paidIn"]:
+        rows.append((_("Paid in"), "+" + cents("paidIn"), ""))
+    if summary["paidOut"]:
+        rows.append((_("Paid out"), "−" + cents("paidOut"), ""))
+    rows += [(_("Expected in drawer"), money_text(drawer.expected_amount), "strong"),
+             (pgettext("drawer", "Counted"), money_text(drawer.counted_amount), "strong last")]
+    return {
+        "id": drawer.id,
+        "device": drawer.device.name if drawer.device else _("Register"),
+        "opened": date_format(timezone.localtime(drawer.opened_at), "DATETIME_FORMAT"),
+        "opened_by": staff_name(drawer.opened_by) if drawer.opened_by else "",
+        "closed": date_format(timezone.localtime(drawer.closed_at), "DATETIME_FORMAT"),
+        "closed_by": staff_name(drawer.closed_by) if drawer.closed_by else "",
+        "rows": rows,
+        "difference": _difference_text(diff), "kind": _difference_kind(diff),
+        "words": {"balanced": _("Balanced"), "over": _("Over"), "short": _("Short")}[_difference_kind(diff)],
+        "moves": [{"amount": _difference_text(m.amount), "reason": m.reason, "who": staff_name(m.user) if m.user else "",
+                   "time": date_format(timezone.localtime(m.timestamp), "TIME_FORMAT")}
+                  for m in drawer.movements.select_related("user").order_by("timestamp")],
+        "facts": [(_("Cash payments"), summary["cashCount"]), (_("Card sales"), cents("cardSales")),
+                  (_("Orders"), summary["orders"])],
+    }
+
+
+@register_staff_required(app="app.drawer")
+@device_required
+def drawer_counts(request):
+    """
+    GET ?page=&sel=<drawer id>: the closed drawers of every register, newest first, and one of them's report
+    (the page's first unless `sel` picks one). Any device with the drawer app can open and print it, so a report
+    that couldn't be printed where the drawer was counted is printed somewhere else.
+    """
+    if request.method != "GET":
+        return HttpResponseNotAllowed(["GET"])
+    closed = (CashDrawerSession.objects.filter(closed_at__isnull=False, counted_amount__isnull=False,
+                                               expected_amount__isnull=False)
+              .select_related("device", "opened_by", "closed_by").order_by("-closed_at"))
+    picked = None
+    if request.GET.get("sel", "").isdigit():
+        picked = closed.filter(pk=int(request.GET["sel"])).first()
+    paginator = Paginator(closed, COUNTS_PER_PAGE)
+    if picked and "page" not in request.GET:  # a link straight to a report opens the page of the list it's on
+        number = closed.filter(closed_at__gt=picked.closed_at).count() // COUNTS_PER_PAGE + 1
+    else:
+        number = request.GET.get("page")
+    page = paginator.get_page(number)
+    if picked is None and page.object_list:
+        picked = page.object_list[0]
+    today = timezone.localdate()
+    counts = []
+    for drawer in page.object_list:
+        when = timezone.localtime(drawer.closed_at)
+        counts.append({
+            "id": drawer.id,
+            "day": _("Today") if when.date() == today else date_format(when, "D, M j" if when.year == today.year else "M j, Y"),
+            "time": date_format(when, "TIME_FORMAT"),
+            "device": drawer.device.name if drawer.device else _("Register"),
+            "closed_by": staff_name(drawer.closed_by) if drawer.closed_by else "",
+            "difference": _difference_text(drawer.difference), "kind": _difference_kind(drawer.difference),
+            "current": picked is not None and drawer.id == picked.id,
+        })
+    device = current_device(request)
+    return render(request, "pos_server/drawer_counts.html", {
+        "nav": "drawer",
+        "device_name": device.name if device else _("Register"),
+        "counts": counts, "page": page,
+        "report": count_report(picked) if picked else None,
+    })

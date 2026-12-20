@@ -321,7 +321,7 @@ def alerts(now):
         title = (_("Drawer counted %(amount)s over") if diff > 0 else _("Drawer counted %(amount)s short")) % {"amount": f"${abs(diff):.2f}"}
         out.append({"level": "warning", "title": title,
                     "sub": _("Closed by %(who)s at %(time)s") % {"who": who, "time": date_format(timezone.localtime(drawer.closed_at), "D g:i A")},
-                    "url": reverse("cash_drawer")})
+                    "url": reverse("drawer_counts") + f"?sel={drawer.id}"})
     waiting = Order.objects.filter(station_statuses__status=OrderStation.STATUS_PENDING,
                                    timestamp__lt=now - datetime.timedelta(minutes=5), picked_up=False).distinct().count()
     if waiting:

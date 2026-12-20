@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pavilion\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 14:39-0700\n"
+"POT-Creation-Date: 2026-12-19 19:08-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Pavilion\n"
 "Language-Team: Ukrainian\n"
@@ -580,7 +580,7 @@ msgstr "Одноразова упаковка"
 #: admin_portal/restocks.py:297
 #: admin_portal/templates/admin_portal/events.html:45
 #: admin_portal/templates/admin_portal/shifts.html:38 audio/pages.py:297
-#: catering/views.py:206 pos_server/history.py:33
+#: catering/views.py:206 pos_server/history.py:33 pos_server/register.py:835
 #: team/templates/team/clock.html:95
 msgid "Today"
 msgstr "Сьогодні"
@@ -2820,6 +2820,7 @@ msgstr "Чекаємо, поки %(email)s це підтвердить."
 #: online_store/templates/online_store/account/base.html:31
 #: online_store/templates/online_store/account/orders.html:5
 #: online_store/templates/online_store/account/orders.html:6
+#: pos_server/register.py:801
 #: pos_server/templates/pos_server/order-marking.html:4
 #: pos_server/templates/pos_server/staff_layout.html:32
 msgid "Orders"
@@ -3179,8 +3180,10 @@ msgstr "Сер. час чека"
 #: admin_portal/templates/admin_portal/discounts.html:40
 #: admin_portal/templates/admin_portal/giftdesigns.html:141
 #: admin_portal/templates/admin_portal/orders.html:47 app_switcher/views.py:17
-#: pos_server/register.py:217 pos_server/register.py:703
-#: pos_server/register.py:709 pos_server/templates/pos_server/pair_pos.html:22
+#: pos_server/register.py:220 pos_server/register.py:706
+#: pos_server/register.py:712 pos_server/register.py:789
+#: pos_server/register.py:837 pos_server/register.py:845
+#: pos_server/templates/pos_server/pair_pos.html:22
 #: pos_server/templates/pos_server/register.html:4
 #: pos_server/templates/pos_server/register.html:11
 #: pos_server/templates/pos_server/register.html:540
@@ -3203,7 +3206,8 @@ msgstr "Облік часу"
 #: admin_portal/devices.py:24 app_switcher/views.py:26
 #: pos_server/templates/pos_server/drawer.html:4
 #: pos_server/templates/pos_server/drawer.html:11
-#: pos_server/templates/pos_server/drawer.html:99
+#: pos_server/templates/pos_server/drawer.html:103
+#: pos_server/templates/pos_server/drawer_counts.html:20
 #: pos_server/templates/pos_server/staff_layout.html:48 users/access.py:19
 msgid "Cash drawer"
 msgstr "Касова шухляда"
@@ -3435,7 +3439,7 @@ msgstr "Мінімум — це сума, наприклад 40."
 #: inventory/templates/inventory/availability_panel.html:58
 #: online_store/templates/themes/neighbourhood/menu.html:90
 #: online_store/templates/themes/neighbourhood/menu.html:101
-#: pos_server/templates/pos_server/drawer.html:102
+#: pos_server/templates/pos_server/drawer.html:106
 #: pos_server/templates/pos_server/history.html:114
 #: pos_server/templates/pos_server/history.html:120
 #: pos_server/templates/pos_server/history.html:135
@@ -4208,7 +4212,7 @@ msgstr "Новини кейтерингу"
 #: online_store/templates/themes/neighbourhood/gift_cards.html:9
 #: online_store/templates/themes/neighbourhood/gift_cards.html:13
 #: online_store/templates/themes/neighbourhood/home.html:79
-#: online_store/views.py:29 pos_server/register.py:204
+#: online_store/views.py:29 pos_server/register.py:207
 #: pos_server/templates/pos_server/register.html:121
 msgid "Gift cards"
 msgstr "Подарункові картки"
@@ -9936,8 +9940,8 @@ msgstr ""
 #: audio/templates/audio/music.html:193
 #: online_store/templates/online_store/account/_address_form.html:17
 #: online_store/templates/online_store/account/shifts.html:93
-#: pos_server/templates/pos_server/drawer.html:31
-#: pos_server/templates/pos_server/drawer.html:115
+#: pos_server/templates/pos_server/drawer.html:35
+#: pos_server/templates/pos_server/drawer.html:119
 #: pos_server/templates/pos_server/history.html:128
 #: pos_server/templates/pos_server/history.html:191
 #: pos_server/templates/pos_server/order-marking.html:109
@@ -9985,7 +9989,7 @@ msgstr "Новий канал"
 #: admin_portal/templates/admin_portal/staff.html:23
 #: admin_portal/templates/admin_portal/staffcards.html:22
 #: admin_portal/templates/admin_portal/stations.html:23
-#: pos_server/templates/pos_server/drawer.html:116
+#: pos_server/templates/pos_server/drawer.html:120
 #: pos_server/templates/pos_server/order-marking.html:110
 msgid "Save"
 msgstr "Зберегти"
@@ -10439,7 +10443,7 @@ msgstr "Прийняти й списати %(total)s"
 #: deliveries/templates/deliveries/declined.html:11
 #: online_store/templates/online_store/account/time.html:56
 #: online_store/templates/online_store/account/time.html:57
-#: pos_server/templates/pos_server/drawer.html:111
+#: pos_server/templates/pos_server/drawer.html:115
 #: pos_server/templates/pos_server/history.html:166
 msgid "Reason"
 msgstr "Причина"
@@ -11100,7 +11104,7 @@ msgstr "Інгредієнт, одна одиниця"
 #: inventory/templates/inventory/cookery/yield.html:41
 #: online_store/templates/themes/neighbourhood/gift_cards.html:50
 #: online_store/templates/themes/neighbourhood/gift_cards.html:51
-#: pos_server/templates/pos_server/drawer.html:108
+#: pos_server/templates/pos_server/drawer.html:112
 #: pos_server/templates/pos_server/register.html:343
 #: pos_server/templates/pos_server/register.html:408
 msgid "Amount"
@@ -12352,7 +12356,7 @@ msgstr "Поки без екрана"
 #: admin_portal/templates/admin_portal/staff.html:205
 #: online_store/storefront.py:398
 #: online_store/templates/themes/neighbourhood/catering.html:32
-#: pos_server/templates/pos_server/drawer.html:90
+#: pos_server/templates/pos_server/drawer.html:94
 #: pos_server/templates/pos_server/order-marking.html:74 team/models.py:72
 #: team/templates/team/clock.html:119 team/templates/team/clock.html:156
 msgid "Done"
@@ -13652,7 +13656,7 @@ msgid "Adjust balance"
 msgstr "Змінити баланс"
 
 #: admin_portal/templates/admin_portal/giftcards.html:76
-#: pos_server/templates/pos_server/drawer.html:104
+#: pos_server/templates/pos_server/drawer.html:108
 msgid "Direction"
 msgstr "Напрямок"
 
@@ -15425,6 +15429,7 @@ msgid "Try another date or clear the search."
 msgstr "Спробуйте іншу дату або очистьте пошук."
 
 #: admin_portal/templates/admin_portal/orders.html:67
+#: pos_server/templates/pos_server/drawer_counts.html:46
 #: pos_server/templates/pos_server/history.html:53
 msgid "Pages"
 msgstr "Сторінки"
@@ -22141,8 +22146,7 @@ msgstr ""
 
 #: misc_tools/email.py:79
 msgid "That email is turned off on the Email page, so nothing was sent."
-msgstr ""
-"Цей лист вимкнено на сторінці «Ел. пошта», тож нічого не надіслано."
+msgstr "Цей лист вимкнено на сторінці «Ел. пошта», тож нічого не надіслано."
 
 #: misc_tools/email.py:84
 #, python-format
@@ -26534,12 +26538,12 @@ msgstr "Платіж не пройшов. Спробуйте ще раз."
 msgid "Type the discount first."
 msgstr "Спершу введіть знижку."
 
-#: pos_server/approvals.py:51 pos_server/register.py:641
+#: pos_server/approvals.py:51 pos_server/register.py:644
 #: team/clock_views.py:143 team/clock_views.py:191
 msgid "Too many tries. Wait a minute, then try again."
 msgstr "Забагато спроб. Зачекайте хвилину й спробуйте ще раз."
 
-#: pos_server/approvals.py:55 pos_server/register.py:645
+#: pos_server/approvals.py:55 pos_server/register.py:648
 msgid "That PIN didn't match. Try again."
 msgstr "PIN не збігається. Спробуйте ще раз."
 
@@ -26658,7 +26662,7 @@ msgstr "%(name)s вичерпано."
 msgid "The cart is empty."
 msgstr "Кошик порожній."
 
-#: pos_server/orders.py:106 pos_server/register.py:484
+#: pos_server/orders.py:106 pos_server/register.py:487
 #, python-format
 msgid "The total changed to $%(total)s. Please check the order and try again."
 msgstr "Сума змінилася на $%(total)s. Перевірте замовлення й спробуйте ще раз."
@@ -26725,8 +26729,8 @@ msgstr "Недійсна сума: %(value)s"
 #: pos_server/pricing.py:484 pos_server/pricing.py:492
 #: pos_server/pricing.py:613 pos_server/pricing.py:622
 #: pos_server/pricing.py:643 pos_server/pricing.py:692
-#: pos_server/pricing.py:843 pos_server/register.py:351
-#: pos_server/register.py:356 pos_server/register.py:415
+#: pos_server/pricing.py:843 pos_server/register.py:354
+#: pos_server/register.py:359 pos_server/register.py:418
 msgid "The cart is malformed."
 msgstr "Кошик пошкоджено."
 
@@ -27021,117 +27025,162 @@ msgstr "%(amount)s із цього сплачено готівкою. Повер
 msgid "Square refused the refund: %(error)s"
 msgstr "Square відхилив повернення коштів: %(error)s"
 
-#: pos_server/register.py:104
+#: pos_server/register.py:107
 msgid "Sign in on the register first."
 msgstr "Спершу увійдіть на касі."
 
-#: pos_server/register.py:168
+#: pos_server/register.py:171
 #, python-format
 msgid "Choose a %(slot)s"
 msgstr "Виберіть: %(slot)s"
 
-#: pos_server/register.py:218
+#: pos_server/register.py:221
 #, python-format
 msgid "Drawer opened with %(amount)s"
 msgstr "Шухляду відкрито з %(amount)s"
 
-#: pos_server/register.py:218 pos_server/templates/pos_server/drawer.html:81
+#: pos_server/register.py:221 pos_server/templates/pos_server/drawer.html:85
 #: pos_server/templates/pos_server/lock.html:29
 msgid "Drawer closed"
 msgstr "Шухляду закрито"
 
-#: pos_server/register.py:371
+#: pos_server/register.py:374
 #, python-format
 msgid "Card %(number)s isn’t a staff card, or it was revoked."
 msgstr "Картка %(number)s не є карткою працівника або її відкликано."
 
-#: pos_server/register.py:389
+#: pos_server/register.py:392
 msgid "Pick who's approving and type their PIN."
 msgstr "Виберіть, хто схвалює, і введіть його PIN."
 
-#: pos_server/register.py:417
+#: pos_server/register.py:420
 msgid "Card payments are taken on the Terminal."
 msgstr "Оплата карткою приймається на терміналі."
 
-#: pos_server/register.py:419
+#: pos_server/register.py:422
 msgid "A staff card on this order isn’t valid any more."
 msgstr "Картка працівника в цьому замовленні вже недійсна."
 
-#: pos_server/register.py:476 pos_server/register.py:486
+#: pos_server/register.py:479 pos_server/register.py:489
 msgid "The amount is invalid."
 msgstr "Недійсна сума."
 
-#: pos_server/register.py:490
+#: pos_server/register.py:493
 #, python-format
 msgid "Card x%(last4)s no longer has enough balance for $%(amount)s."
 msgstr "На картці x%(last4)s уже недостатньо коштів для $%(amount)s."
 
-#: pos_server/register.py:497
+#: pos_server/register.py:500
 msgid "Pavilion register"
 msgstr "Каса Pavilion"
 
-#: pos_server/register.py:509 pos_server/register.py:512
+#: pos_server/register.py:512 pos_server/register.py:515
 msgid "The terminal didn't start the payment."
 msgstr "Термінал не почав платіж."
 
-#: pos_server/register.py:532
+#: pos_server/register.py:535
 msgid "That card payment wasn't started on this register."
 msgstr "Цей платіж карткою було розпочато не на цій касі."
 
-#: pos_server/register.py:546 pos_server/register.py:585
+#: pos_server/register.py:549 pos_server/register.py:588
 msgid "Square didn't answer. Try again."
 msgstr "Square не відповів. Спробуйте ще раз."
 
-#: pos_server/register.py:570
+#: pos_server/register.py:573
 msgid "Register this device first: Terminals belong to a register."
 msgstr "Спершу зареєструйте цей пристрій: термінали належать касі."
 
-#: pos_server/register.py:621
+#: pos_server/register.py:624
 msgid "The register"
 msgstr "Каса"
 
-#: pos_server/register.py:638
+#: pos_server/register.py:641
 msgid "Pick your name and type your PIN."
 msgstr "Виберіть своє ім'я і введіть PIN."
 
-#: pos_server/register.py:650
+#: pos_server/register.py:653
 msgid "Your groups don’t include the cash drawer. Ask a manager."
 msgstr ""
 "Ваші групи не мають доступу до касової шухляди. Зверніться до менеджера."
 
-#: pos_server/register.py:651
+#: pos_server/register.py:654
 msgid "Your groups don’t include the register. Ask a manager."
 msgstr "Ваші групи не мають доступу до каси. Зверніться до менеджера."
 
-#: pos_server/register.py:718
+#: pos_server/register.py:721
 msgid "Malformed request"
 msgstr "Некоректний запит"
 
-#: pos_server/register.py:724
+#: pos_server/register.py:727
 msgid "The drawer is already open."
 msgstr "Шухляда вже відкрита."
 
-#: pos_server/register.py:731
+#: pos_server/register.py:734
 msgid "The drawer isn't open."
 msgstr "Шухляда не відкрита."
 
-#: pos_server/register.py:734
+#: pos_server/register.py:737
 msgid "Paying cash in or out isn’t in your groups. Ask a manager."
 msgstr ""
 "Ваші групи не дозволяють вносити чи видавати готівку. Зверніться до "
 "менеджера."
 
-#: pos_server/register.py:738
+#: pos_server/register.py:741
 msgid "Enter an amount."
 msgstr "Введіть суму."
 
-#: pos_server/register.py:754
+#: pos_server/register.py:757
 msgid "Enter a valid amount."
 msgstr "Введіть правильну суму."
 
-#: pos_server/register.py:755
+#: pos_server/register.py:758
 msgid "Unknown action"
 msgstr "Невідома дія"
+
+#: pos_server/register.py:780
+msgid "Opening balance"
+msgstr "Початковий баланс"
+
+#: pos_server/register.py:780
+msgid "Cash sales"
+msgstr "Продажі готівкою"
+
+#: pos_server/register.py:782
+msgid "Paid in"
+msgstr "Внесено"
+
+#: pos_server/register.py:784
+msgid "Paid out"
+msgstr "Видано"
+
+#: pos_server/register.py:785
+msgid "Expected in drawer"
+msgstr "Очікується в шухляді"
+
+#: pos_server/register.py:786
+msgctxt "drawer"
+msgid "Counted"
+msgstr "Нараховано"
+
+#: pos_server/register.py:796
+msgid "Balanced"
+msgstr "Збігається"
+
+#: pos_server/register.py:796
+msgid "Over"
+msgstr "Надлишок"
+
+#: pos_server/register.py:796
+msgid "Short"
+msgstr "Нестача"
+
+#: pos_server/register.py:800
+msgid "Cash payments"
+msgstr "Оплат готівкою"
+
+#: pos_server/register.py:800
+msgid "Card sales"
+msgstr "Продажі карткою"
 
 #: pos_server/station_icons.py:6
 msgid "Grill"
@@ -27217,54 +27266,109 @@ msgstr "Створити"
 msgid "Menu created!"
 msgstr "Меню створено!"
 
-#: pos_server/templates/pos_server/drawer.html:26
+#: pos_server/templates/pos_server/drawer.html:16
+#: pos_server/templates/pos_server/drawer_counts.html:8
+#: pos_server/templates/pos_server/drawer_counts.html:15
+#: pos_server/templates/pos_server/drawer_counts.html:32
+msgid "Previous counts"
+msgstr "Попередні підрахунки"
+
+#: pos_server/templates/pos_server/drawer.html:30
 msgid "Starting amount"
 msgstr "Початкова сума"
 
-#: pos_server/templates/pos_server/drawer.html:27
+#: pos_server/templates/pos_server/drawer.html:31
 msgid "Count every note and coin, then enter the total."
 msgstr "Перерахуйте всі купюри й монети, потім введіть суму."
 
-#: pos_server/templates/pos_server/drawer.html:51
+#: pos_server/templates/pos_server/drawer.html:55
 msgid "Today so far"
 msgstr "Сьогодні на цей час"
 
-#: pos_server/templates/pos_server/drawer.html:52
+#: pos_server/templates/pos_server/drawer.html:56
 msgid "The drawer is open"
 msgstr "Касову шухляду відкрито"
 
-#: pos_server/templates/pos_server/drawer.html:59
+#: pos_server/templates/pos_server/drawer.html:63
 msgid "Opened with"
 msgstr "Відкрито з сумою"
 
-#: pos_server/templates/pos_server/drawer.html:63
+#: pos_server/templates/pos_server/drawer.html:67
 msgid "Close the drawer"
 msgstr "Закрити касову шухляду"
 
-#: pos_server/templates/pos_server/drawer.html:64
-#: pos_server/templates/pos_server/drawer.html:100
+#: pos_server/templates/pos_server/drawer.html:68
+#: pos_server/templates/pos_server/drawer.html:104
 msgid "Add or remove cash"
 msgstr "Внести або вилучити готівку"
 
-#: pos_server/templates/pos_server/drawer.html:73
+#: pos_server/templates/pos_server/drawer.html:77
 msgid "Closing difference"
 msgstr "Різниця при закритті"
 
-#: pos_server/templates/pos_server/drawer.html:88
+#: pos_server/templates/pos_server/drawer.html:92
+#: pos_server/templates/pos_server/drawer_counts.html:62
 msgid "Print report"
 msgstr "Надрукувати звіт"
 
-#: pos_server/templates/pos_server/drawer.html:105
+#: pos_server/templates/pos_server/drawer.html:109
 msgid "Put cash in"
 msgstr "Внести готівку"
 
-#: pos_server/templates/pos_server/drawer.html:106
+#: pos_server/templates/pos_server/drawer.html:110
 msgid "Take cash out"
 msgstr "Вилучити готівку"
 
-#: pos_server/templates/pos_server/drawer.html:112
+#: pos_server/templates/pos_server/drawer.html:116
 msgid "e.g. change from the bank, paid a supplier"
 msgstr "напр., розмін із банку, оплата постачальнику"
+
+#: pos_server/templates/pos_server/drawer_counts.html:16
+msgid "Every register’s closed drawers"
+msgstr "Закриті шухляди всіх кас"
+
+#: pos_server/templates/pos_server/drawer_counts.html:27
+msgid "No counts yet"
+msgstr "Підрахунків ще немає"
+
+#: pos_server/templates/pos_server/drawer_counts.html:28
+msgid "When a drawer is counted and closed, its report is kept here."
+msgstr "Коли шухляду перераховано й закрито, її звіт зберігається тут."
+
+#: pos_server/templates/pos_server/drawer_counts.html:47
+msgid "Newer"
+msgstr "Новіші"
+
+#: pos_server/templates/pos_server/drawer_counts.html:48
+#, python-format
+msgid "Page %(n)s of %(total)s"
+msgstr "Сторінка %(n)s з %(total)s"
+
+#: pos_server/templates/pos_server/drawer_counts.html:49
+msgid "Older"
+msgstr "Старіші"
+
+#: pos_server/templates/pos_server/drawer_counts.html:57
+msgid "Cash drawer report"
+msgstr "Звіт касової шухляди"
+
+#: pos_server/templates/pos_server/drawer_counts.html:66
+msgctxt "drawer"
+msgid "Opened"
+msgstr "Відкрито"
+
+#: pos_server/templates/pos_server/drawer_counts.html:67
+msgctxt "drawer"
+msgid "Closed"
+msgstr "Закрито"
+
+#: pos_server/templates/pos_server/drawer_counts.html:73
+msgid "Difference"
+msgstr "Різниця"
+
+#: pos_server/templates/pos_server/drawer_counts.html:77
+msgid "Cash put in and taken out"
+msgstr "Внесена й вилучена готівка"
 
 #: pos_server/templates/pos_server/history.html:12
 msgid "Past orders"
