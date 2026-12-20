@@ -2770,6 +2770,65 @@ class AvailabilityRequestsPageTests(AdminFixture, TestCase):
 
 
 
+class CashDrawersPageTests(AdminFixture, TestCase):
+    """Cash drawers (admin_portal/cashdrawers.py): a draft until Save; amounts are optional; archiving."""
+    @classmethod
+    def setUpTestData(cls):
+        cls.build_admin()
+
+    def setUp(self):
+        self.client.force_login(self.owner)
+        self.url = reverse("admin_cash_drawers")
+
+    def post(self, x, op="preview", **fields):
+        e = x["d"]["e"]
+        data = {"editing": x["d"]["key"], "name": e["name"], "standard": e["standard"], "amount": e["amount"], "amount_was": e["amount"], "op": op}
+        data.update(fields)
+        return self.client.post(self.url, data, follow=True).context["x"]
+
+    def test_new_drawer_amounts_and_archive(self):
+        from pos_server.models import CashBox, CashDrawerSession
+        x = self.client.get(self.url).context["x"]
+        self.assertEqual((x["rows"], x["d"]), ([], None))
+        x = self.client.post(self.url, {"op": "new"}).context["x"]
+        self.assertEqual((x["d"]["e"]["name"], x["status"]), ("New cash drawer", "Unsaved changes"))
+        x = self.post(x, name="Front till", standard="two hundred")
+        self.assertEqual((x["can_save"], x["d"]["err"]), (False, "Amounts are dollars and cents, like 200.00."))
+        self.assertFalse(CashBox.objects.exists())
+        x = self.post(x, "save", name="Front till", standard="$200")
+        till = CashBox.objects.get()
+        self.assertEqual((till.name, till.standard_amount, till.amount, x["status"]), ("Front till", Decimal("200.00"), None, "All changes saved"))
+        # A count sets what's in it; saving another field here leaves that alone
+        x = self.client.get(self.url).context["x"]
+        CashBox.objects.update(amount=Decimal("260.00"))
+        self.post(x, "save", standard="150")
+        till.refresh_from_db()
+        self.assertEqual((till.standard_amount, till.amount), (Decimal("150.00"), Decimal("260.00")))
+        x = self.post(self.client.get(self.url).context["x"], "save", amount="")
+        till.refresh_from_db()
+        self.assertIsNone(till.amount)
+        # Open on a register: it can't be archived; closed, it can, and its counts stay
+        session = CashDrawerSession.objects.create(box=till, opening_amount=Decimal("150"))
+        x = self.post(self.client.get(self.url).context["x"], "archive")
+        self.assertEqual((len(x["rows"]), x["d"]["open"]), (1, True))
+        session.closed_at, session.counted_amount, session.expected_amount = timezone.now(), Decimal("150"), Decimal("150")
+        session.save()
+        self.assertIn("Last counted", self.client.get(self.url).context["x"]["d"]["about"])
+        x = self.post(self.client.get(self.url).context["x"], "archive")
+        self.assertEqual(x["rows"], [])
+        self.client.post(self.url, {"op": "save"})
+        till.refresh_from_db()
+        self.assertTrue(till.archived)
+        self.assertEqual(CashDrawerSession.objects.get().box, till)
+
+    def test_two_drawers_cant_share_a_name(self):
+        from pos_server.models import CashBox
+        CashBox.objects.create(name="Front till")
+        x = self.client.post(self.url, {"op": "new"}).context["x"]
+        x = self.post(x, name="front till")
+        self.assertEqual(x["d"]["err"], "Another cash drawer already has this name.")
+
+
 class RolesPageTests(AdminFixture, TestCase):
     """Roles (admin_portal/roles.py): a draft until Save; people, starting groups, archiving."""
     @classmethod

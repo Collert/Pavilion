@@ -11,6 +11,10 @@
             <h1 class="h1">{% trans "Cash drawer" %}</h1>
             <div class="sub">{{ device_name }} · {{ boot.user }}</div>
         </div>
+        <a class="btn btn-md no-print counts-link" href="{% url 'cash_deposits' %}" aria-label="{% trans 'Deposits' %}">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 8l9 6 9-6"></path></svg>
+            <span>{% trans "Deposits" %}</span>
+        </a>
         <a class="btn btn-md no-print counts-link" href="{% url 'drawer_counts' %}" aria-label="{% trans 'Previous counts' %}">
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"></path><path d="M3 4v4h4"></path><path d="M12 7.5V12l3 2"></path></svg>
             <span>{% trans "Previous counts" %}</span>
@@ -25,12 +29,22 @@
                 <div class="overline" id="entry-over"></div>
                 <h2 class="h2 h2-30" id="entry-title"></h2>
             </div>
-            <div class="amount-box"><span class="amount money" id="entry-amount"></span></div>
-            <div class="entry-help">
-                <div role="group" aria-label="{% trans 'Starting amount' %}" class="amount-chips" id="entry-chips"></div>
-                <div class="sub entry-hint" id="entry-hint">{% trans "Count every note and coin, then enter the total." %}</div>
+            <div class="box-list" id="box-list" role="group" aria-label="{% trans 'Cash drawers' %}" hidden></div>
+            <div class="entry-amount" id="entry-block">
+                <div class="amount-box"><span class="amount money" id="entry-amount"></span></div>
+                <div role="group" aria-label="{% trans 'How to count' %}" class="seg" id="entry-mode">
+                    <button aria-pressed="true" data-mode="count">{% trans "Count coins and notes" %}</button>
+                    <button aria-pressed="false" data-mode="type">{% trans "Type the total" %}</button>
+                </div>
+                <div id="entry-count">{% include "pos_server/_cash_count.html" %}</div>
+                <div class="entry-typed" id="entry-typed">
+                    <div class="entry-help">
+                        <div role="group" aria-label="{% trans 'Starting amount' %}" class="amount-chips" id="entry-chips"></div>
+                        <div class="sub entry-hint" id="entry-hint">{% trans "Count every note and coin, then enter the total." %}</div>
+                    </div>
+                    <div class="keypad" id="entry-keys"></div>
+                </div>
             </div>
-            <div class="keypad" id="entry-keys"></div>
             <div class="entry-foot">
                 <button class="btn" id="count-cancel" hidden>{% trans "Cancel" %}</button>
                 <button class="btn btn-primary grow" id="entry-go" disabled></button>
@@ -53,7 +67,7 @@
         <section class="panel tiles-panel">
             <div>
                 <div class="overline">{% trans "Today so far" %}</div>
-                <h2 class="h2 h2-30">{% trans "The drawer is open" %}</h2>
+                <h2 class="h2 h2-30" id="open-title">{% trans "The drawer is open" %}</h2>
             </div>
             <div class="tiles" id="tiles"></div>
         </section>
@@ -85,12 +99,14 @@
                 <h2 class="h2 h2-30">{% trans "Drawer closed" %}</h2>
             </div>
             <div class="rows" id="rows"></div>
+            <div class="report-moves" id="count-rows" hidden></div>
             <div class="grow"></div>
             <div class="entry-foot no-print">
                 <button class="btn" id="print">
                     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"></path><rect x="7" y="14" width="10" height="6" rx="1"></rect></svg>
                     {% trans "Print report" %}
                 </button>
+                <a class="btn" id="deposit-link" href="{% url 'cash_deposit_new' %}">{% trans "Make a deposit" %}</a>
                 <button class="btn btn-primary grow" id="finish">{% trans "Done" %}</button>
             </div>
         </section>

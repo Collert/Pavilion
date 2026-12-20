@@ -45,6 +45,7 @@ from . import shifts as shifts_data
 from . import pars as pars_data
 from . import requests as requests_data
 from . import roles as roles_data
+from . import cashdrawers as cashdrawers_data
 from . import groups as groups_data
 from . import staffcards as staffcards_data
 from . import customers as customers_data
@@ -1912,6 +1913,30 @@ def roles(request):
             messages.success(request, toast)
         request.session[roles_data.KEY] = st
     return page(request, "admin_portal/roles.html", "roles", {"x": roles_data.page(st)})
+
+
+@admin_page("cashdrawers", edit={"save"}, delete={"archive"})
+def cash_drawers(request):
+    """Cash drawers: the physical drawers and boxes that hold the cash (admin_portal/cashdrawers.py), one form with Save."""
+    st = cashdrawers_data.state(request.session)
+    if request.method == "POST":
+        cashdrawers_data.take_post(st, request.POST)
+        op = request.POST.get("op", "preview")
+        if op == "save":
+            errs = cashdrawers_data.problems(st)
+            if errs:
+                messages.error(request, next(iter(errs.values())))
+            else:
+                cashdrawers_data.save(st)
+                request.session.pop(cashdrawers_data.KEY, None)
+                messages.success(request, _("Cash drawers saved. Registers offer them when a drawer is opened."))
+                return redirect("admin_cash_drawers")
+        elif op != "preview":
+            toast = cashdrawers_data.apply_op(st, op)
+            if toast:
+                messages.success(request, toast)
+        request.session[cashdrawers_data.KEY] = st
+    return page(request, "admin_portal/cashdrawers.html", "cashdrawers", {"x": cashdrawers_data.page(st)})
 
 
 @admin_page("groups", edit={"save"}, delete={"delete"})

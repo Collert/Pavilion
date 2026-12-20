@@ -8,7 +8,7 @@ Creates users (admin/admin, cashier/cashier, courier/courier, customer/customer;
 Dana 1234, Priya 2468, recently used on the register so its lock screen lists them), stations, ingredients,
 components with options, dishes with adjustable parts, add-ons and condiments, combos, menus (one switched on by
 hand, some on schedules, a draft), offers and coupons, today's business-day event, promo banners, services (staff,
-rentals, venue...) with bookings, gift card presets and cards, a registered device, past cash drawers, orders in
+rentals, venue...) with bookings, gift card presets and cards, a registered device, cash drawers with past counts and deposits, orders in
 every state across the last few days, and nine weeks of finished orders (closed Tuesdays) for the admin dashboard
 and reports.
 
@@ -36,7 +36,8 @@ from gift_cards.models import CardPreset, GiftCard, GiftCardDesign, GiftCardEven
 from inventory.models import (Restock, RestockLine, CookingSession, IngredientReservation, Packaging, Recipe, RecipeIngredient, RecipeStep,
                               Transformation, YieldEntry)
 from online_store.models import PromoContent, RejectedOrder
-from pos_server.models import (CashDrawerSession, CashMovement, Combo, ComboSlot, ComboSlotOption, Component,
+from pos_server import cash as cash_counts
+from pos_server.models import (CashBox, CashDeposit, CashDepositLine, CashDrawerSession, CashMovement, Combo, ComboSlot, ComboSlotOption, Component,
                                ComponentIngredient, CateringPrice, Condiment, Discount, Dish, Disposable, DishComponent, EligibleDevice, Extra, Ingredient, PartChoice, StorageLocation, Supplier,
                                Menu, MenuRule, Option, OptionGroup, Order, OrderPayment, OrderStation, ReceiptLog, Refund,
                                RefundItem, RegisterSignIn, Station)
@@ -1760,10 +1761,25 @@ class Command(BaseCommand):
                      dish("Crispy chicken sandwich", cust=on_side("Crispy chicken sandwich", {"Chipotle mayo": 2}))],
         ]
 
-        # Past days: finished and picked up, each with a closed cash drawer
-        for days_ago in (1, 2, 7):
+        # The store's cash drawers (admin: Settings > Cash drawers). The front till is used on the past days below.
+        till = CashBox.objects.create(name="Front till", standard_amount=Decimal("200.00"), amount=Decimal("200.00"), position=0)
+        CashBox.objects.create(name="Market cash box", standard_amount=Decimal("100.00"), position=1)
+
+        def coins_and_notes(amount):
+            """A count that adds up to the amount, biggest notes first ({} when it has odd cents)."""
+            cents, count = int(amount * 100), {}
+            for value, _kind in cash_counts.DENOMINATIONS:
+                if cents >= value:
+                    count[str(value)], cents = cents // value, cents % value
+            return {} if cents else count
+
+        # Past days: finished and picked up, each with the front till counted and closed. The two older counts were
+        # deposited (the oldest is banked); yesterday's is waiting for a deposit.
+        for days_ago in (7, 2, 1):
             opened = now - datetime.timedelta(days=days_ago, minutes=30)
-            drawer = CashDrawerSession.objects.create(opened_by=self.cashier, opened_at=opened, opening_amount=Decimal("200.00"))
+            drawer = CashDrawerSession.objects.create(opened_by=self.cashier, opened_at=opened, opening_amount=Decimal("200.00"),
+                                                      box=till, opening_expected=Decimal("200.00"),
+                                                      opening_count={"2000": 5, "1000": 5, "500": 6, "200": 5, "100": 6, "25": 16})
             for _ in range(random.randint(6, 12)):
                 minutes = days_ago * 24 * 60 - random.randint(10, 300)  # while the drawer was open
                 past = order(carts[random.randrange(len(carts))](), "store", OrderStation.STATUS_APPROVED, minutes,
@@ -1778,9 +1794,22 @@ class Command(BaseCommand):
             expected = drawer.opening_amount + cash - Decimal("12.50")
             drawer.expected_amount = expected
             drawer.counted_amount = expected if days_ago != 2 else expected - Decimal("4.25")
+            drawer.closing_count = coins_and_notes(drawer.counted_amount)
             drawer.closed_at = opened + datetime.timedelta(hours=6)
             drawer.closed_by = self.cashier
             drawer.save()
+            till.amount = drawer.counted_amount
+            if days_ago != 1:
+                kept = Decimal("200.00")
+                deposit = CashDeposit.objects.create(created_by=self.cashier, created_at=drawer.closed_at + datetime.timedelta(minutes=10),
+                                                     expected_amount=drawer.counted_amount - kept, amount=drawer.counted_amount - kept,
+                                                     count=coins_and_notes(drawer.counted_amount - kept))
+                CashDepositLine.objects.create(deposit=deposit, session=drawer, counted=drawer.counted_amount, left=kept)
+                till.amount = kept
+                if days_ago == 7:
+                    deposit.banked_at, deposit.banked_by = drawer.closed_at + datetime.timedelta(days=1), User.objects.get(username="admin")
+                    deposit.save()
+            till.save()
 
         self.seed_history(order, carts, skip_days=(1, 2, 7))
         self.seed_order_extras()

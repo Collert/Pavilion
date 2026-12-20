@@ -40,6 +40,36 @@
 }
 .amount-chips button[aria-pressed=true] { border-color: var(--brand); background: var(--mint); }
 .entry-hint { font-size: 14px; }
+.entry-amount, .entry-typed { display: flex; flex-direction: column; gap: 14px; }
+[hidden] { display: none !important; }
+
+/* Which cash drawer to open */
+.box-list { display: flex; flex-direction: column; gap: 8px; }
+.box-pick {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-height: 68px; padding: 12px 20px;
+    border-radius: 20px; border: 2px solid transparent; background: var(--soft); color: var(--ink); text-align: left;
+    justify-content: center;
+}
+.box-pick:hover:not(:disabled) { border-color: var(--brand); background: var(--mint); }
+.box-pick:disabled { opacity: .55; }
+.box-name { font-size: 18px; font-weight: 700; }
+
+/* Counting coins and notes (_cash_count.html): two columns, a row for each */
+.cash-count { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.cc-group { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.cc-group legend { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 0 0 6px; }
+.cc-sub { color: var(--ink); letter-spacing: 0; }
+.cc-row { display: flex; align-items: center; gap: 6px; }
+.cc-label { width: 52px; flex: none; font-size: 17px; font-weight: 700; }
+.cc-step {
+    width: 44px; height: 44px; flex: none; border-radius: 22px; border: 0; background: var(--soft); color: var(--ink);
+    font-size: 22px; font-weight: 700; line-height: 1;
+}
+.cc-qty {
+    flex: 1; min-width: 0; height: 44px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface);
+    color: var(--ink); font: inherit; font-size: 18px; font-weight: 700; text-align: center; padding: 0 4px;
+}
+.cc-qty:focus { outline: none; border-color: var(--brand); }
 .entry-foot { display: flex; gap: 10px; margin-top: auto; }
 
 .side-panel { flex: 1; min-width: 0; padding: 36px 40px; }

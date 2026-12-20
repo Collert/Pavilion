@@ -941,14 +941,48 @@ class Discount(models.Model):
         return bool(self.code)
 
 
+class CashBox(models.Model):
+    """
+    A physical thing that holds cash and stays in the store between shifts: a till, a cash box with a key, even an
+    envelope ("Cash drawers" in the admin's Settings). It belongs to no register: whoever opens a drawer on a
+    register picks one (CashDrawerSession.box) or a temporary drawer (no box).
+
+    - `standard_amount`: what it usually opens with (optional): suggested as what to leave in it when a deposit is made.
+    - `amount`: what Pavilion thinks is in it now: the last closing count, or what a deposit left in it. None = not
+      known yet. Shown when it is opened; people still count it.
+    """
+    name = models.CharField(max_length=40)
+    standard_amount = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
+    amount = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
+    position = models.PositiveIntegerField(default=0)
+    archived = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["position", "id"]
+
+    def __str__(self):
+        return self.name
+
+    def open_session(self):
+        return self.sessions.filter(closed_at__isnull=True).select_related("device").first()
+
+
 class CashDrawerSession(models.Model):
     """
     One register's cash drawer from opening to closing.
 
     Cash payments taken on the device while it is open link here, so closing compares what was counted
     with what should be there: opening + cash sales + paid in - paid out.
+
+    `box` is the physical cash drawer it used (None = a temporary drawer, gone once it's counted). The counts keep
+    the coins and notes when they were counted one by one (pos_server/cash.py; {} = the total was typed).
+    `opening_expected` is what the box was thought to hold when it was opened, to compare with what was counted.
     """
     device = models.ForeignKey("EligibleDevice", on_delete=models.SET_NULL, null=True, blank=True, related_name="drawers")
+    box = models.ForeignKey(CashBox, on_delete=models.SET_NULL, null=True, blank=True, related_name="sessions")
+    opening_expected = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
+    opening_count = models.JSONField(default=dict, blank=True)
+    closing_count = models.JSONField(default=dict, blank=True)
     opened_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+")
     opened_at = models.DateTimeField(default=timezone.now)
     opening_amount = models.DecimalField(max_digits=8, decimal_places=2)
@@ -972,6 +1006,62 @@ class CashDrawerSession(models.Model):
         if self.counted_amount is None or self.expected_amount is None:
             return None
         return self.counted_amount - self.expected_amount
+
+    @property
+    def place(self) -> str:
+        """Where the cash was: the cash drawer's name, else the register's."""
+        if self.box_id:
+            return self.box.name
+        return self.device.name if self.device_id else gettext("Register")
+
+
+class CashDeposit(models.Model):
+    """
+    Cash taken out of counted drawers and sealed in an envelope for the bank (pos_server/deposits.py). Its number is
+    its id. `expected_amount` is what its lines add up to (each count minus what stayed in that drawer); `amount` is
+    what is in the envelope: the same, unless the envelope was counted (`count`) and came out different.
+    """
+    created_at = models.DateTimeField(default=timezone.now)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+")
+    expected_amount = models.DecimalField(max_digits=9, decimal_places=2)
+    amount = models.DecimalField(max_digits=9, decimal_places=2)
+    count = models.JSONField(default=dict, blank=True)
+    banked_at = models.DateTimeField(null=True, blank=True)
+    banked_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+
+    def __str__(self):
+        return f"Deposit {self.number} ({self.amount})"
+
+    @property
+    def number(self) -> str:
+        return f"{self.pk:04d}"
+
+    @property
+    def banked(self) -> bool:
+        return self.banked_at is not None
+
+    @property
+    def difference(self):
+        return self.amount - self.expected_amount
+
+
+class CashDepositLine(models.Model):
+    """One counted drawer in a deposit: what was counted, and what was left in the drawer (0 for a temporary one).
+    A count goes into one deposit only."""
+    deposit = models.ForeignKey(CashDeposit, on_delete=models.CASCADE, related_name="lines")
+    session = models.OneToOneField(CashDrawerSession, on_delete=models.PROTECT, related_name="deposit_line")
+    counted = models.DecimalField(max_digits=8, decimal_places=2)
+    left = models.DecimalField(max_digits=8, decimal_places=2, default=0)
+
+    class Meta:
+        ordering = ["id"]
+
+    @property
+    def amount(self):
+        return self.counted - self.left
 
 
 class RegisterSignIn(models.Model):

@@ -1,0 +1,88 @@
+{% extends "pos_server/staff_layout.html" %}
+{% load static i18n %}
+{% comment %}
+Make a deposit (pos_server/deposits.py: cash_deposit_new): tick the counts, say what stays in each cash drawer,
+optionally count the envelope. deposit-new.js adds it up while they type; the server works it out again.
+{% endcomment %}
+
+{% block title %}{% trans "Make a deposit" %} · Pavilion{% endblock %}
+{% block head %}<link href="{% static 'pos_server/drawer.css' %}" rel="stylesheet"><link href="{% static 'pos_server/deposits.css' %}" rel="stylesheet">{% endblock %}
+
+{% block body %}
+<main class="drawer-main">
+    <header class="reg-header">
+        <div class="grow">
+            <h1 class="h1">{% trans "Make a deposit" %}</h1>
+            <div class="sub">{{ device_name }}</div>
+        </div>
+        <a class="btn btn-md" href="{% url 'cash_deposits' %}">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
+            {% trans "Deposits" %}
+        </a>
+    </header>
+
+    {% if not counts %}
+    <div class="drawer-view rise">
+        <section class="panel counts-empty">
+            <h2 class="h2 h2-30">{% trans "Nothing to deposit" %}</h2>
+            <div class="sub">{% trans "Every count has been deposited. Close a drawer to make another deposit." %}</div>
+        </section>
+    </div>
+    {% else %}
+    <form method="post" class="drawer-view rise" id="deposit-form">{% csrf_token %}
+        <section class="panel dep-counts">
+            <div>
+                <div class="overline">{% trans "Counted drawers" %}</div>
+                <h2 class="h2 h2-30">{% trans "What goes into the envelope?" %}</h2>
+            </div>
+            <ul class="dep-rows">
+                {% for c in counts %}
+                <li class="dep-row" data-counted="{{ c.counted_cents }}">
+                    <label class="dep-pick">
+                        <input type="checkbox" name="counts" value="{{ c.id }}"{% if c.on %} checked{% endif %}>
+                        <span class="dep-box" aria-hidden="true"></span>
+                        <span class="count-when">
+                            <span class="count-day">{{ c.place }} · {{ c.when }}</span>
+                            <span class="sub">{% if c.register %}{{ c.register }} · {% endif %}{% if c.by %}{{ c.by }} · {% endif %}{% if c.kind == "balanced" %}{% trans "Balanced" %}{% else %}<span class="{{ c.kind }}">{{ c.difference }}</span>{% endif %}</span>
+                        </span>
+                        <span class="count-diff money">{{ c.counted }}</span>
+                    </label>
+                    {% if c.box %}
+                    <label class="dep-left">
+                        <span>{% trans "Stays in the drawer" %}</span>
+                        <input class="input" name="left_{{ c.id }}" value="{{ c.left }}" inputmode="decimal" autocomplete="off" aria-label="{% blocktrans with name=c.place %}Stays in {{ name }}{% endblocktrans %}">
+                    </label>
+                    {% else %}
+                    <div class="dep-left sub">{% trans "A temporary drawer: all of it goes in." %}</div>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section class="panel dep-total">
+            <div>
+                <div class="overline">{% trans "Going into the envelope" %}</div>
+                <div class="big-amount money" id="dep-amount" role="status">$0.00</div>
+            </div>
+            <details class="dep-recount"{% if counting %} open{% endif %}>
+                <summary>{% trans "Count the envelope to be sure" %}</summary>
+                <div class="sub">{% trans "Count what you are putting in. If it comes out different, the deposit keeps what you counted and shows the difference." %}</div>
+                {% include "pos_server/_cash_count.html" %}
+                <div class="dep-check" id="dep-check" hidden><span id="dep-check-text"></span><span class="money" id="dep-check-amount"></span></div>
+            </details>
+            <div class="grow"></div>
+            <div class="entry-foot">
+                <a class="btn" href="{% url 'cash_deposits' %}">{% trans "Cancel" %}</a>
+                <button class="btn btn-primary grow" id="dep-go">{% trans "Make the deposit" %}</button>
+            </div>
+        </section>
+    </form>
+    {% endif %}
+</main>
+{% include "pos_server/_drawer_toasts.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'pos_server/deposit-new.js' %}"></script>
+{% endblock %}

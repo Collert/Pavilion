@@ -351,6 +351,27 @@ that opens the order in the menu's place; paying keeps it open, and a finished o
    a printer is printed from another. The report is built from the saved session (`count_report`), nothing new is
    stored. Printing (`drawer.css`, `@media print`) lays the report out at its own height: the screen layout fills
    the window, which on paper was exactly one page tall and ran onto a blank second page.
+   **Cash drawers** (December 2026; `CashBox`, edited on the admin's Cash drawers page under Settings,
+   `admin_portal/cashdrawers.py`): the physical tills, cash boxes or envelopes that hold cash between shifts. They
+   belong to no register. With at least one set up, opening a drawer first asks which one (or a **temporary drawer**,
+   the old behaviour: a session with no `box`); a cash drawer is open on one register at a time, shows what was left
+   in it (`CashBox.amount`: the last closing count, or what a deposit left) and is still counted; a different
+   opening amount is kept as `opening_expected` and said on the report. `standard_amount` (optional) is what it
+   usually opens with. **Counting coins and notes** (`pos_server/cash.py`, `_cash_count.html`, `cash-count.js`):
+   opening and closing take a quantity per Canadian denomination (5¢ to $100) instead of a typed total (the
+   register remembers which way); the count is kept on the session (`opening_count`/`closing_count`, `{"2000": 4}`)
+   and listed on the report. Only Canadian money for now: `cash.DENOMINATIONS`.
+   **Deposits** (`/restaurant/drawer/deposits`, `pos_server/deposits.py`; `CashDeposit`, `CashDepositLine`):
+   "Make a deposit" lists the counts whose cash can still be deposited (`depositable`: a temporary drawer's from the
+   last 14 days, a cash drawer's latest count while it isn't open again; a count goes into one deposit), ticks one
+   or several into one envelope, asks what stays in each cash drawer (suggested: its usual opening amount; a
+   temporary drawer keeps nothing) and optionally counts the envelope (a different total is what the deposit holds,
+   with the difference shown). Making it sets each cash drawer's `amount` to what stayed. A deposit's page
+   (`/restaurant/drawer/deposits/<id>`: the Cash drawer app, **no registered device**, so any phone can open it)
+   shows its **envelope slip**, printed alone at 72 mm for a receipt printer (`deposits.css`): store, number,
+   amount, date, each drawer's "counted − kept", notes and coins when counted, prepared by, a line for "Checked by",
+   and a QR code back to that page, where **Mark as banked** (and its undo) records who and when. The list shows
+   what is waiting to be banked. No Switchboard triggers for deposits yet.
 5. **The store's Square account** (October 2026): connected with OAuth on the admin's Payments page (Settings). Pavilion
    is one Square app (`SQUARE_APPLICATION_ID`/`SECRET`); "Connect with Square" sends the manager to Square's authorize page
    with a `state` kept in the session; Square returns to `/square/oauth/callback` (no language prefix), which swaps the code

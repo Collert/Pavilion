@@ -1,0 +1,19 @@
+{% load i18n %}{% comment %}
+Counting cash by coin and note (pos_server/cash.py: count_fields; static/pos_server/cash-count.js adds the − and +
+buttons' work and the totals). Inputs are named n<cents>, so a form posts the count as it is.
+{% endcomment %}
+<div class="cash-count" data-cash-count>
+    {% for g in count_groups %}
+    <fieldset class="cc-group">
+        <legend class="overline"><span>{{ g.title }}</span><span class="cc-sub" data-cc-sub="{{ g.kind }}"></span></legend>
+        {% for r in g.rows %}
+        <div class="cc-row">
+            <label class="cc-label" for="cc-{{ r.cents }}">{{ r.label }}</label>
+            <button type="button" class="cc-step" data-cc-step="-1" aria-label="{% blocktrans with label=r.label %}One fewer {{ label }}{% endblocktrans %}">−</button>
+            <input class="cc-qty" id="cc-{{ r.cents }}" name="n{{ r.cents }}" data-cents="{{ r.cents }}" data-kind="{{ g.kind }}" value="{{ r.quantity }}" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0" autocomplete="off">
+            <button type="button" class="cc-step" data-cc-step="1" aria-label="{% blocktrans with label=r.label %}One more {{ label }}{% endblocktrans %}">+</button>
+        </div>
+        {% endfor %}
+    </fieldset>
+    {% endfor %}
+</div>
