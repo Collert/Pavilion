@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pavilion\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 15:48-0700\n"
+"POT-Creation-Date: 2026-12-21 09:45-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Pavilion\n"
 "Language-Team: Ukrainian\n"
@@ -5771,7 +5771,7 @@ msgstr[2] "%(n)d збігів для «%(q)s»"
 msgstr[3] "%(n)d збігу для «%(q)s»"
 
 #: admin_portal/library.py:152 admin_portal/pars.py:218
-#: admin_portal/staffcards.py:277
+#: admin_portal/recipes.py:341 admin_portal/staffcards.py:277
 #: admin_portal/templates/admin_portal/audio.html:46
 #: admin_portal/templates/admin_portal/discounts.html:39
 #: admin_portal/templates/admin_portal/giftdesigns.html:38
@@ -6693,7 +6693,7 @@ msgstr "Онлайн-картка"
 
 #: admin_portal/orders.py:66 admin_portal/orders.py:238
 #: admin_portal/staffcards.py:126
-#: admin_portal/templates/admin_portal/giftcards.html:39
+#: admin_portal/templates/admin_portal/giftcards.html:39 catering/models.py:133
 #: pos_server/templates/pos_server/register.html:152
 msgid "Card"
 msgstr "Картка"
@@ -7892,6 +7892,10 @@ msgstr "Чернетки не змінюють запаси й ціни."
 msgid "%(pack)s a case"
 msgstr "%(pack)s за ящик"
 
+#: admin_portal/restocks.py:410
+msgid "No supplier"
+msgstr "Без постачальника"
+
 #: admin_portal/restocks.py:421
 #: online_store/templates/online_store/account/profile.html:18
 msgid "Photo"
@@ -8638,7 +8642,7 @@ msgstr "Додавати до замовлень кейтерингу"
 msgid "Clocked in %(from)s – %(to)s"
 msgstr "На зміні %(from)s – %(to)s"
 
-#: admin_portal/shifts.py:124
+#: admin_portal/shifts.py:124 admin_portal/shifts.py:332
 #: admin_portal/templates/admin_portal/notifications.html:93
 #: team/clock_views.py:115
 msgid "now"
@@ -9622,6 +9626,13 @@ msgstr "Кожна страва належить одній станції. Зм
 msgid "No dishes yet. Pick this station when you edit a dish."
 msgstr "Страв поки немає. Виберіть цю станцію, коли редагуватимете страву."
 
+#: admin_portal/stations.py:249
+#: admin_portal/templates/admin_portal/order.html:41
+#: admin_portal/templates/admin_portal/report_day.html:56
+#: admin_portal/templates/admin_portal/report_day.html:99
+msgid "Station"
+msgstr "Станція"
+
 #: admin_portal/stations.py:250
 msgid "Dish name"
 msgstr "Назва страви"
@@ -9712,11 +9723,12 @@ msgstr ""
 
 #: admin_portal/switchboard.py:22
 msgid ""
-"Add staff accounts and make their sign-in links, issue staff cards, add and "
-"cancel shifts, and ask for time off"
+"Add staff accounts, give or take away their roles and make their sign-in "
+"links, issue staff cards, add and cancel shifts, and ask for time off"
 msgstr ""
-"Додавати акаунти працівників і створювати посилання для входу, видавати "
-"картки працівників, додавати й скасовувати зміни та просити про відгули"
+"Додавати акаунти працівників, надавати й забирати їхні ролі та створювати "
+"посилання для входу, видавати картки працівників, додавати й скасовувати "
+"зміни та просити про відгули"
 
 #: admin_portal/switchboard.py:23
 msgid ""
@@ -15345,12 +15357,6 @@ msgstr "Надіслати чек"
 #: admin_portal/templates/admin_portal/order.html:41
 msgid "Qty"
 msgstr "К-сть"
-
-#: admin_portal/templates/admin_portal/order.html:41
-#: admin_portal/templates/admin_portal/report_day.html:56
-#: admin_portal/templates/admin_portal/report_day.html:99
-msgid "Station"
-msgstr "Станція"
 
 #: admin_portal/templates/admin_portal/order.html:41
 msgid "Each"
@@ -29297,7 +29303,7 @@ msgstr[3] "%(n)d гостя"
 msgid "At the counter"
 msgstr "На касі"
 
-#: switchboard/actions.py:305
+#: switchboard/actions.py:345
 msgid "Added through Switchboard"
 msgstr "Додано через Switchboard"
 
@@ -30196,9 +30202,6 @@ msgstr "Вкажіть, будь ласка, своє ім'я."
 msgid "Choose a password."
 msgstr "Виберіть пароль."
 
-#~ msgid "No supplier"
-#~ msgstr "Без постачальника"
-
 #~ msgid ""
 #~ "The email couldn’t be sent. Check listmonk, or set a password here "
 #~ "instead."
@@ -30691,8 +30694,8 @@ msgstr "Виберіть пароль."
 
 #~ msgid ""
 #~ "\n"
-#~ "                    Currently in inventory: <span>%(component."
-#~ "inventory)s</span> %(component.unit_of_measurement|title)s\n"
+#~ "                    Currently in inventory: <span>%"
+#~ "(component.inventory)s</span> %(component.unit_of_measurement|title)s\n"
 #~ "                    "
 #~ msgstr ""
 #~ "\n"
@@ -30954,8 +30957,8 @@ msgstr "Виберіть пароль."
 #~ "        "
 #~ msgstr ""
 #~ "\n"
-#~ "        Ми не змогли приготувати ваше замовлення №%(rejected_order."
-#~ "order_id)s\n"
+#~ "        Ми не змогли приготувати ваше замовлення №%"
+#~ "(rejected_order.order_id)s\n"
 #~ "        "
 
 #~ msgid "Leave the package at the door. "

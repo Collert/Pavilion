@@ -1361,7 +1361,7 @@ people's workflows: add to them, never rename or remove.** People are matched be
     makes it, so `name` is needed then; not for owners or deactivated accounts; 409 when email isn't connected, and the
     new account is rolled back), `staff.invite_link` (the same params → `created`, `link`, `expires_at`: the
     set-your-password link answered instead of emailed; only for accounts without a password, so it can never take
-    over someone's sign-in; a customer account with a password is refused before it's promoted), `team.on_now` (lookup: `count`, `names`, `on_break`, and `staff`: each person
+    over someone's sign-in; a customer account with a password is refused before it's promoted), `staff.add_role` (`staff_id`, `role` → `staff_id`, `name`, `email`, `roles`, `changed`: ticks the role as the Staff page does, with its starting groups, never Owners), `staff.remove_role` (the same, plus `remove_groups`, on unless turned off: also takes away the role's starting groups except those another of their roles starts with, never Owners; both refuse owners with a 409 and change nothing when there's nothing to change), `team.on_now` (lookup: `count`, `names`, `on_break`, and `staff`: each person
     with `role`, `clocked_in_at`, `on_break`, first in first), `staff.list` (lookup, optional `role`: the staff who can
     sign in, by name, with `roles`), `staff_card.list` (lookup, optional `include_retired`: the cards this connection
     issued, `IssuedCard`, newest first, with holder, `label`, `balance`, `active`), `staff_card.issue`

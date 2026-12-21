@@ -492,6 +492,32 @@ class ApiTests(Api, TestCase):
         found = self.call("staff.find", {"email": "maria@example.org"}).json()
         self.assertEqual((found["staff_id"], found["roles"]), (body["staff_id"], "Line cook"))
 
+    def test_a_role_is_given_and_taken_away_with_its_starting_groups(self):
+        crew, till, shared = (Group.objects.create(name=n) for n in ("Test crew", "Test till", "Test shared"))
+        info = GroupInfo.objects.filter(owners=True).first() or GroupInfo.objects.create(group=Group.objects.create(name="Test owners"), owners=True)
+        cook = Role.objects.get_or_create(name="Line cook")[0]
+        cook.groups.set([crew, shared, info.group])
+        self.barista.groups.set([till, shared])
+        self.dana.groups.add(till, shared)
+        who = str(self.dana.pk)
+        given = self.call("staff.add_role", {"staff_id": who, "role": "line cook"}, idempotency="r1")
+        self.assertEqual(given.status_code, 200, given.content)
+        self.assertEqual(set(given.json()["roles"].split(", ")), {"Barista", "Line cook"})
+        self.assertTrue(given.json()["changed"])
+        self.assertEqual(set(self.dana.groups.all()), {crew, till, shared})  # never Owners
+        again = self.call("staff.add_role", {"staff_id": who, "role": "Line cook"}, idempotency="r2").json()
+        self.assertFalse(again["changed"])
+        taken = self.call("staff.remove_role", {"staff_id": who, "role": "Line cook"}, idempotency="r3").json()
+        self.assertEqual((taken["roles"], taken["changed"]), ("Barista", True))
+        self.assertEqual(set(self.dana.groups.all()), {till, shared})  # Barista still starts with "shared"
+        self.assertFalse(self.call("staff.remove_role", {"staff_id": who, "role": "Line cook"}, idempotency="r4").json()["changed"])
+        kept = self.call("staff.remove_role", {"staff_id": who, "role": "Barista", "remove_groups": False}, idempotency="r5").json()
+        self.assertEqual(kept["roles"], "")
+        self.assertEqual(set(self.dana.groups.all()), {till, shared})
+        self.assertError(self.call("staff.add_role", {"staff_id": who, "role": "Juggler"}, idempotency="r6"), 422, "invalid_params")
+        owner = User.objects.create_user("olga", "olga@example.org", "x", is_staff=True, is_superuser=True)
+        self.assertError(self.call("staff.add_role", {"staff_id": str(owner.pk), "role": "Barista"}, idempotency="r7"), 409, "conflict")
+
     def test_ensure_can_email_the_invitation(self):
         with mock.patch("misc_tools.email.send") as send, self.captureOnCommitCallbacks(execute=True):
             self.call("staff.ensure", {"name": "Ivan P", "email": "ivan@example.org", "invite": True}, idempotency="e3")

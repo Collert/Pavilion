@@ -216,6 +216,46 @@ def _invite(request, user):
         logging.getLogger(__name__).warning("Couldn't email the staff invitation to user %s", user.pk, exc_info=True)
 
 
+
+def _role_change(p):
+    """The staff member and role a role step names, and their staff profile. Owners are never changed here."""
+    from admin_portal import staff as staff_page
+    user = staff_by_id(p["staff_id"])
+    if user.is_superuser:
+        raise conflict(f"{full_name(user)} is an owner, and Switchboard doesn’t change owners’ accounts. Change their roles on the Staff page.")
+    return user, _role_named(p["role"]), staff_page.profile(user)
+
+
+def _role_answer(user, changed):
+    return {**_person(user), "roles": ", ".join(r.name for r in _roles(user)), "changed": changed}
+
+
+def staff_add_role(call, p):
+    """Like ticking a role on the Staff page: the role, and its starting groups (never Owners)."""
+    from admin_portal import staff as staff_page
+    user, role, profile = _role_change(p)
+    if profile.roles.filter(pk=role.pk).exists():
+        return _role_answer(user, False)
+    profile.roles.add(role)
+    owners = staff_page.owners_group()
+    user.groups.add(*[g for g in role.groups.all() if owners is None or g.pk != owners.pk])
+    return _role_answer(user, True)
+
+
+def staff_remove_role(call, p):
+    """Takes the role off; with `remove_groups`, also the groups it starts people with, except those another of their
+    roles starts with (and never Owners, which only an owner changes)."""
+    from admin_portal import staff as staff_page
+    user, role, profile = _role_change(p)
+    if not profile.roles.filter(pk=role.pk).exists():
+        return _role_answer(user, False)
+    profile.roles.remove(role)
+    if p.get("remove_groups", True):
+        kept = set(profile.roles.values_list("groups", flat=True))
+        owners = staff_page.owners_group()
+        user.groups.remove(*[g for g in role.groups.all() if g.pk not in kept and (owners is None or g.pk != owners.pk)])
+    return _role_answer(user, True)
+
 # ---------- staff cards ----------
 
 def _card_type(label, amount):
@@ -1113,6 +1153,7 @@ def announcement_post(call, p):
 
 RUN = {
     "staff.find": staff_find, "staff.ensure": staff_ensure, "staff.invite": staff_invite, "staff.invite_link": staff_invite_link, "team.on_now": team_on_now,
+    "staff.add_role": staff_add_role, "staff.remove_role": staff_remove_role,
     "staff.list": staff_list, "staff_card.list": staff_card_list, "staff_card.issue": staff_card_issue,
     "shift.add": shift_add, "shift.cancel": shift_cancel, "shift.next": shift_next, "shift.on_day": shift_on_day,
     "shift.not_clocked_in": shift_not_clocked_in, "time_off.upcoming": time_off_upcoming, "time_off.request": time_off_request,
