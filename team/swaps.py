@@ -97,7 +97,7 @@ def give(shift, user, note="") -> ShiftOffer:
 @transaction.atomic
 def grab(user, shift) -> Shift:
     """Take an open shift or one given away. Raises SwapError when they can't."""
-    shift = Shift.objects.select_for_update().select_related("role").get(pk=shift.pk)
+    shift = Shift.objects.select_for_update(of=("self",)).select_related("role").get(pk=shift.pk)
     offer = shift.offers.filter(status=ShiftOffer.OPEN, kind=ShiftOffer.GIVE).first()
     if not shift.published or shift.deleted or (shift.user_id and not offer):
         raise SwapError(_("Someone else took that shift."))
@@ -164,7 +164,7 @@ def cancel(offer, user) -> ShiftOffer:
 @transaction.atomic
 def decide(offer, approve, by, message="") -> ShiftOffer:
     """A manager's yes or no to a hand-off or swap the coworker agreed to."""
-    offer = ShiftOffer.objects.select_for_update().select_related("shift", "theirs", "by", "to").get(pk=offer.pk)
+    offer = ShiftOffer.objects.select_for_update(of=("self",)).select_related("shift", "theirs", "by", "to").get(pk=offer.pk)
     if offer.status != ShiftOffer.ACCEPTED:
         raise SwapError(_("That request isn’t waiting for a manager."))
     if approve:
