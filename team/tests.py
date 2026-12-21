@@ -301,6 +301,25 @@ class SwapTests(TestCase):
         open_shift.refresh_from_db()
         self.assertEqual(open_shift.user, self.aisha)
 
+    def test_locks_only_their_own_row(self):
+        """Postgres refuses FOR UPDATE on the nullable side of an outer join (a shift's role, a hand-off's `theirs`),
+        and SQLite ignores row locks, so check what's asked for: only the row itself."""
+        from django.db.models import QuerySet
+        from . import swaps
+        asked, real = [], QuerySet.select_for_update
+
+        def spy(qs, *args, **kwargs):
+            asked.append((qs.model.__name__, tuple(kwargs.get("of", ()))))
+            return real(qs, *args, **kwargs)
+
+        mine = self.shift(self.aisha)
+        with mock.patch.object(QuerySet, "select_for_update", spy):
+            swaps.grab(self.aisha, self.shift(None, role=self.cashier, day=self.day + datetime.timedelta(days=1)))
+            offer = swaps.ask(mine, self.aisha, self.marco)
+            swaps.answer(offer, self.marco, True)
+            swaps.decide(offer, True, self.priya)
+        self.assertEqual(asked, [("Shift", ("self",)), ("ShiftOffer", ("self",))])
+
     def test_swap_needs_a_yes_then_a_manager(self):
         from . import swaps
         from .models import ShiftOffer
