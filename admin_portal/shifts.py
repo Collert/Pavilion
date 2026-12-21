@@ -27,6 +27,7 @@ from .team import face, full_name, initials
 
 STEP = 30  # minutes: shifts start and end on the half hour
 BREAKS = [0, 15, 30, 45, 60]
+MANY = 10  # open shifts the drawer makes in one go
 
 
 def _int(value, default=None):
@@ -218,6 +219,26 @@ def page(st, open_shift=None, new=None, draft=None) -> dict:
                 "left": pct(s.start), "width": pct(s.end - s.start), "open": not s.user_id, "warn": bool(problems), "pub": s.published,
                 "brk": brk, "title": title, "href": url(st, shift=s.id)}
 
+    def lay(shifts, stack=False):
+        """A lane's blocks, each on a track so shifts at the same time sit under each other, not on top:
+        (blocks, how many tracks). `stack` (open shifts) draws identical ones as one block with a count."""
+        blocks, seen = [], {}
+        for s in sorted(shifts, key=lambda s: (s.start, -s.end, s.id)):
+            key = (s.role_id, s.start, s.end, s.break_minutes, s.note, s.published)
+            if stack and key in seen:
+                seen[key]["count"] += 1
+                continue
+            b = seen[key] = {**block(s), "count": 1}
+            blocks.append(b)
+        ends = []  # when each track is free again
+        for b in blocks:
+            s = b["s"]
+            b["track"] = next((i for i, end in enumerate(ends) if end <= s.start), len(ends))
+            ends[b["track"]:b["track"] + 1] = [s.end]
+            if b["count"] > 1:
+                b["title"] = _("%(n)d open shifts like this. Drag one onto a person to fill it.") % {"n": b["count"]} + "\n" + b["title"]
+        return blocks, max(1, len(ends))
+
     def unavail_blocks(uid):
         off = ctx["time_off"].get(uid)
         if off:
@@ -232,18 +253,20 @@ def page(st, open_shift=None, new=None, draft=None) -> dict:
                  "title": _("Not available %(from)s–%(to)s") % {"from": schedule.clock(a), "to": schedule.clock(b)}} for a, b in gaps]
 
     def staff_row(u, shifts, only_role=None):
+        blocks, tracks = lay(shifts)
         paid = week_paid.get(u.id, 0)
         off = ctx["time_off"].get(u.id)
         return {"kind": "row", "uid": u.id, "role": only_role.id if only_role else "", "name": full_name(u.first_name, u.last_name, u.username),
                 "ini": initials(u.first_name, u.last_name, u.username), "face": face(u.id), "dim": bool(off and off.all_day),
                 "roles": person_roles(u), "hrs": "—" if off and off.all_day else hours_text(paid), "over": paid > 40 * 60,
                 "hrs_title": _("This week: %(h)s") % {"h": hours_text(paid)} + (", " + _("over 40 hours") if paid > 40 * 60 else ""),
-                "blocks": [block(s) for s in shifts], "unavail": unavail_blocks(u.id),
+                "blocks": blocks, "tracks": tracks, "unavail": unavail_blocks(u.id),
                 "actual": actual_bars(entries.get(u.id, []), day, now),
                 "new_role": (only_role.id if only_role else (person_roles(u)[0].id if person_roles(u) else ""))}
 
     def open_row(shifts, only_role=None):
-        return {"kind": "open", "uid": "", "role": only_role.id if only_role else "", "blocks": [block(s) for s in shifts],
+        blocks, tracks = lay(shifts, stack=True)
+        return {"kind": "open", "uid": "", "role": only_role.id if only_role else "", "blocks": blocks, "tracks": tracks,
                 "fill": ngettext("%(n)d to fill", "%(n)d to fill", len(shifts)) % {"n": len(shifts)} if shifts else _("All filled"),
                 "new_role": only_role.id if only_role else ""}
 
@@ -346,7 +369,7 @@ def drawer_context(st, day, shift, new, draft, people, roles, ctx, week_paid):
         d = draft
     elif shift is not None:
         d = {"id": shift.id, "user": shift.user_id, "role": shift.role_id, "start": shift.start, "end": shift.end,
-             "brk": shift.break_minutes, "note": shift.note, "also": []}
+             "brk": shift.break_minutes, "note": shift.note, "also": [], "count": 1}
     else:
         start = (_int(new.get("start"), 600) // STEP) * STEP
         start = min(max(start, 0), 1440 - 60)
@@ -355,7 +378,7 @@ def drawer_context(st, day, shift, new, draft, people, roles, ctx, week_paid):
         if role is None and uid in by_uid and person_roles(by_uid[uid]):
             role = person_roles(by_uid[uid])[0].id
         d = {"id": None, "user": uid if uid in by_uid else None, "role": role or (roles[0].id if roles else None),
-             "start": start, "end": min(1440, start + 240), "brk": 0, "note": "", "also": []}
+             "start": start, "end": min(1440, start + 240), "brk": 0, "note": "", "also": [], "count": 1}
     probe = Shift(pk=d["id"] or -1, user_id=d["user"], role_id=d["role"], date=day, start=d["start"], end=d["end"], break_minutes=d["brk"])
     others = [s for s in ctx["shifts"] if s.pk != d["id"]]
     problems = schedule.issues(probe, {**ctx, "shifts": others}, check_role=False)  # the role has its own warning
@@ -367,6 +390,8 @@ def drawer_context(st, day, shift, new, draft, people, roles, ctx, week_paid):
     role = next((r for r in roles if r.id == d["role"]), None)
     who = by_uid.get(d["user"])
     paid = max(0, d["end"] - d["start"] - d["brk"])
+    many = not d["id"] and not who  # several open shifts can be made at once
+    count = d.get("count", 1) if many else 1
     week_total = week_paid.get(d["user"], 0) - (shift.paid_minutes if shift is not None and shift.user_id == d["user"] else 0) + paid
     length = (_("%(h)s paid") % {"h": hours_text(paid)} + (" · " + _("%(h)s on site") % {"h": hours_text(d["end"] - d["start"])} if d["brk"] else "")
               + (" · " + _("%(h)s for %(name)s this week") % {"h": hours_text(week_total), "name": who.first_name or who.username} if who else ""))
@@ -384,13 +409,15 @@ def drawer_context(st, day, shift, new, draft, people, roles, ctx, week_paid):
             "breaks": [(b, _("%(n)d min") % {"n": b} if b else _("None"), b == d["brk"]) for b in BREAKS],
             "len": length, "issues": problems,
             "also": [{"i": i, "label": date_format(st["week"] + datetime.timedelta(days=i), "D"), "on": i in d["also"], "self": i == st["day"]} for i in range(7)],
-            "save": (_("Save shift") if d["id"] else (_("Add shifts") if d["also"] else _("Add shift"))), "save_off": d["end"] <= d["start"]}
+            "counts": [(n, n == count) for n in range(1, MANY + 1)] if many else [],
+            "save": (_("Save shift") if d["id"] else (_("Add shifts") if d["also"] or count > 1 else _("Add shift"))), "save_off": d["end"] <= d["start"]}
 
 
 def from_post(post) -> dict:
     start = _int(post.get("start"), 600)
     end = _int(post.get("end"), start + 240)
     return {"id": _int(post.get("id")), "user": _int(post.get("user")), "role": _int(post.get("role")),
+            "count": min(max(_int(post.get("count"), 1), 1), MANY),
             "start": min(max(start, 0), 1439), "end": min(max(end, 1), 1440),
             "brk": _int(post.get("brk"), 0) if _int(post.get("brk"), 0) in BREAKS else 0,
             "note": post.get("note", "").strip()[:80], "also": sorted({i for i in (_int(x) for x in post.getlist("also")) if i is not None and 0 <= i <= 6})}
@@ -405,13 +432,20 @@ def save(st, d) -> str:
     if d["id"]:
         Shift.objects.filter(pk=d["id"]).update(**fields)
         msg = _("Shift updated")
+        count = 1
     else:
-        Shift.objects.create(date=day, **fields)
+        count = d.get("count", 1) if not user else 1  # one person can't work the same shift twice
+        for _i in range(count):
+            Shift.objects.create(date=day, **fields)
         msg = _("Shift added")
-    for i in d["also"]:
-        if i != st["day"]:
+    others = [i for i in d["also"] if i != st["day"]]
+    for i in others:
+        for _i in range(count):
             Shift.objects.create(date=st["week"] + datetime.timedelta(days=i), **fields)
-    if d["also"]:
+    if count > 1:
+        total = count * (len(others) + 1)
+        msg = ngettext("%(n)d open shift added", "%(n)d open shifts added", total) % {"n": total}
+    elif d["also"]:
         msg += " " + _("on %(n)d days") % {"n": len([i for i in d["also"] if i != st["day"]]) + 1}
     return msg + ". " + _("Publish when you’re ready.")
 

@@ -927,7 +927,9 @@ shared styles in `admin_portal/static/admin_portal/admin.css`, one CSS file per 
 - **Shifts** (`admin_shifts`, `shifts.py`, 2026-10-22): a week strip (shifts, hours and conflicts or open shifts
   per day) and one day's timeline, by staff or by role: open shifts on top, each person's shifts as blocks (dashed:
   open; ringed amber: unpublished; striped red: a conflict), their unavailability and time off hatched, hours this
-  week (red over 40), the store's open hours and a now line. Coverage compares each hour with the pars (short hours
+  week (red over 40), the store's open hours and a now line. Shifts at the same time in a row sit on tracks under
+  each other and the row grows (`lay`); identical open shifts are one block with a count (×3: clicking or dragging
+  takes one), and a new open shift's drawer asks how many to make (up to 10). Coverage compares each hour with the pars (short hours
   link to a new shift). The drawer (`?shift=<id>` or `?new=1&u&role&start`) edits who, role, times, unpaid break,
   note and copies on other days, with the problems (time off, unavailable, overlaps, not their role, no meal break)
   worked out as you change it (op=preview). Shifts are saved as they're made, dragged (`shifts.js`: op=move) or

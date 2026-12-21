@@ -2677,6 +2677,26 @@ class ShiftPagesTests(AdminFixture, TestCase):
         self.assertEqual(self.client.post(self.url, {**self.week, "op": "save", "start": "600", "end": "540"}).status_code, 302)
         self.assertEqual(Shift.objects.count(), 2)  # an end before the start isn't saved
 
+    def test_open_shifts_at_the_same_time_stack_and_are_made_together(self):
+        from team.models import Shift
+        new = {**self.week, "user": "", "role": self.cook.id, "start": "480", "end": "720", "brk": "0"}
+        drawer = self.client.post(self.url, {**new, "op": "preview", "count": "3"}).context["h"]["drawer"]
+        self.assertEqual((drawer["save"], [n for n, on in drawer["counts"] if on]), ("Add shifts", [3]))
+        self.assertEqual(self.client.post(self.url, {**new, "op": "preview", "user": self.staff.id, "count": "3"}).context["h"]["drawer"]["counts"], [])
+        response = self.client.post(self.url, {**new, "op": "save", "count": "3"}, follow=True)
+        self.assertContains(response, "3 open shifts added.")
+        self.client.post(self.url, {**new, "op": "save", "user": self.staff.id, "count": "3"})  # a person only gets one
+        self.assertEqual((Shift.objects.filter(user=None).count(), Shift.objects.filter(user=self.staff).count()), (3, 1))
+        Shift.objects.create(role=self.cook, date="2026-10-20", start=600, end=840)
+        Shift.objects.create(role=self.cook, date="2026-10-20", start=720, end=900)
+        response = self.client.get(self.url, self.week)
+        row = next(r for r in response.context["h"]["rows"] if r["kind"] == "open")
+        self.assertEqual([(b["s"].start, b["count"], b["track"]) for b in row["blocks"]], [(480, 3, 0), (600, 1, 1), (720, 1, 0)])
+        self.assertEqual((row["tracks"], row["fill"]), (2, "5 to fill"))
+        self.assertContains(response, "×3")
+        mine = next(r for r in response.context["h"]["rows"] if r.get("uid") == self.staff.id)
+        self.assertEqual(mine["tracks"], 1)
+
     def test_drawer_preview_and_coverage(self):
         from team import schedule
         weekly = schedule.weekly()

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pavilion\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 09:45-0700\n"
+"POT-Creation-Date: 2026-12-21 10:28-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Pavilion\n"
 "Language-Team: Ukrainian\n"
@@ -434,7 +434,7 @@ msgid "This is empty, so it’s hidden on the store."
 msgstr "Тут порожньо, тому в онлайн-магазині це приховано."
 
 #: admin_portal/branding.py:142 admin_portal/groups.py:230
-#: admin_portal/screens.py:531 admin_portal/shifts.py:384
+#: admin_portal/screens.py:531 admin_portal/shifts.py:409
 #: admin_portal/templates/admin_portal/branding.html:77
 #: admin_portal/templates/admin_portal/component.html:176
 #: admin_portal/templates/admin_portal/condiment.html:146
@@ -3176,7 +3176,7 @@ msgid "Last %(unit)s"
 msgstr "Останні %(unit)s"
 
 #: admin_portal/dashboard.py:276 admin_portal/hours.py:186
-#: admin_portal/shifts.py:384 events/hours.py:176 team/clock_views.py:42
+#: admin_portal/shifts.py:409 events/hours.py:176 team/clock_views.py:42
 #, python-format
 msgid "%(n)d min"
 msgstr "%(n)d хв"
@@ -3277,7 +3277,7 @@ msgid "Kitchen display"
 msgstr "Кухонний екран"
 
 #: admin_portal/devices.py:24
-#: admin_portal/templates/admin_portal/shifts.html:145 app_switcher/views.py:34
+#: admin_portal/templates/admin_portal/shifts.html:149 app_switcher/views.py:34
 #: pos_server/templates/pos_server/lock.html:62
 #: team/templates/team/clock.html:9 team/templates/team/clock.html:21
 #: team/templates/team/clock.html:51 team/templates/team/clock.html:54
@@ -5771,7 +5771,7 @@ msgstr[2] "%(n)d збігів для «%(q)s»"
 msgstr[3] "%(n)d збігу для «%(q)s»"
 
 #: admin_portal/library.py:152 admin_portal/pars.py:218
-#: admin_portal/recipes.py:341 admin_portal/staffcards.py:277
+#: admin_portal/staffcards.py:277
 #: admin_portal/templates/admin_portal/audio.html:46
 #: admin_portal/templates/admin_portal/discounts.html:39
 #: admin_portal/templates/admin_portal/giftdesigns.html:38
@@ -6693,7 +6693,7 @@ msgstr "Онлайн-картка"
 
 #: admin_portal/orders.py:66 admin_portal/orders.py:238
 #: admin_portal/staffcards.py:126
-#: admin_portal/templates/admin_portal/giftcards.html:39 catering/models.py:133
+#: admin_portal/templates/admin_portal/giftcards.html:39
 #: pos_server/templates/pos_server/register.html:152
 msgid "Card"
 msgstr "Картка"
@@ -7892,10 +7892,6 @@ msgstr "Чернетки не змінюють запаси й ціни."
 msgid "%(pack)s a case"
 msgstr "%(pack)s за ящик"
 
-#: admin_portal/restocks.py:410
-msgid "No supplier"
-msgstr "Без постачальника"
-
 #: admin_portal/restocks.py:421
 #: online_store/templates/online_store/account/profile.html:18
 msgid "Photo"
@@ -7943,7 +7939,7 @@ msgid "New role"
 msgstr "Нова роль"
 
 #: admin_portal/roles.py:93 admin_portal/templates/admin_portal/roles.html:66
-#: admin_portal/templates/admin_portal/shifts.html:131
+#: admin_portal/templates/admin_portal/shifts.html:135
 msgid "Role"
 msgstr "Роль"
 
@@ -8637,42 +8633,42 @@ msgstr "Онлайн-бронювання"
 msgid "Add to catering orders"
 msgstr "Додавати до замовлень кейтерингу"
 
-#: admin_portal/shifts.py:124
+#: admin_portal/shifts.py:125
 #, python-format
 msgid "Clocked in %(from)s – %(to)s"
 msgstr "На зміні %(from)s – %(to)s"
 
-#: admin_portal/shifts.py:124 admin_portal/shifts.py:332
+#: admin_portal/shifts.py:125
 #: admin_portal/templates/admin_portal/notifications.html:93
 #: team/clock_views.py:115
 msgid "now"
 msgstr "зараз"
 
-#: admin_portal/shifts.py:125 admin_portal/shifts.py:296
+#: admin_portal/shifts.py:126 admin_portal/shifts.py:319
 #, python-format
 msgid "%(h)s worked"
 msgstr "відпрацьовано %(h)s"
 
-#: admin_portal/shifts.py:126
+#: admin_portal/shifts.py:127
 #, python-format
 msgid "approved by %(name)s"
 msgstr "схвалив(-ла) %(name)s"
 
-#: admin_portal/shifts.py:141
+#: admin_portal/shifts.py:142
 #, python-format
 msgid "Late %(n)dm"
 msgstr "Запізнення %(n)d хв"
 
-#: admin_portal/shifts.py:142
+#: admin_portal/shifts.py:143
 #, python-format
 msgid "In %(time)s"
 msgstr "Прийшов(-ла) о %(time)s"
 
-#: admin_portal/shifts.py:145
+#: admin_portal/shifts.py:146
 msgid "No-show"
 msgstr "Не з'явився(-лася)"
 
-#: admin_portal/shifts.py:176 admin_portal/shifts.py:299
+#: admin_portal/shifts.py:177 admin_portal/shifts.py:322
 #, python-format
 msgid "%(n)d conflict"
 msgid_plural "%(n)d conflicts"
@@ -8681,78 +8677,83 @@ msgstr[1] "%(n)d конфлікти"
 msgstr[2] "%(n)d конфліктів"
 msgstr[3] "%(n)d конфлікту"
 
-#: admin_portal/shifts.py:177 admin_portal/shifts.py:264
-#: admin_portal/shifts.py:298
+#: admin_portal/shifts.py:178 admin_portal/shifts.py:287
+#: admin_portal/shifts.py:321
 #, python-format
 msgid "%(n)d open"
 msgstr "Відкритих: %(n)d"
 
-#: admin_portal/shifts.py:177
+#: admin_portal/shifts.py:178
 msgid "Unpublished"
 msgstr "Не опубліковано"
 
-#: admin_portal/shifts.py:180 admin_portal/shifts.py:263
+#: admin_portal/shifts.py:181 admin_portal/shifts.py:286
 #, python-format
 msgid "%(n)d shifts · %(h)s"
 msgstr "Змін: %(n)d · %(h)s"
 
-#: admin_portal/shifts.py:192
+#: admin_portal/shifts.py:193
 #, python-format
 msgid "Open %(from)s – %(to)s"
 msgstr "Відкрита %(from)s – %(to)s"
 
-#: admin_portal/shifts.py:204
+#: admin_portal/shifts.py:205
 #, python-format
 msgid "Open · %(role)s"
 msgstr "Відкрита · %(role)s"
 
-#: admin_portal/shifts.py:204
+#: admin_portal/shifts.py:205
 msgid "shift"
 msgstr "зміна"
 
-#: admin_portal/shifts.py:204 team/clock_views.py:121
+#: admin_portal/shifts.py:205 team/clock_views.py:121
 msgid "Shift"
 msgstr "Зміна"
 
-#: admin_portal/shifts.py:210 online_store/work.py:182
+#: admin_portal/shifts.py:211 online_store/work.py:182
 #, python-format
 msgid "%(n)d min break"
 msgstr "Перерва %(n)d хв"
 
-#: admin_portal/shifts.py:212
+#: admin_portal/shifts.py:213
 msgid "Not published yet"
 msgstr "Ще не опубліковано"
 
-#: admin_portal/shifts.py:225
+#: admin_portal/shifts.py:239
+#, python-format
+msgid "%(n)d open shifts like this. Drag one onto a person to fill it."
+msgstr "Таких відкритих змін: %(n)d. Перетягніть одну на працівника, щоб заповнити її."
+
+#: admin_portal/shifts.py:246
 #, python-format
 msgid "Time off · %(what)s"
 msgstr "Відгул · %(what)s"
 
-#: admin_portal/shifts.py:225 team/requests.py:126 team/swaps.py:223
+#: admin_portal/shifts.py:246 team/requests.py:126 team/swaps.py:223
 msgid "approved"
 msgstr "схвалено"
 
-#: admin_portal/shifts.py:231
+#: admin_portal/shifts.py:252
 #: online_store/templates/online_store/account/time.html:80
 #: online_store/work.py:418
 msgid "Not available"
 msgstr "Недоступні"
 
-#: admin_portal/shifts.py:232
+#: admin_portal/shifts.py:253
 #, python-format
 msgid "Not available %(from)s–%(to)s"
 msgstr "Недоступні %(from)s–%(to)s"
 
-#: admin_portal/shifts.py:240
+#: admin_portal/shifts.py:262
 #, python-format
 msgid "This week: %(h)s"
 msgstr "Цього тижня: %(h)s"
 
-#: admin_portal/shifts.py:240
+#: admin_portal/shifts.py:262
 msgid "over 40 hours"
 msgstr "понад 40 годин"
 
-#: admin_portal/shifts.py:247
+#: admin_portal/shifts.py:270
 #, python-format
 msgid "%(n)d to fill"
 msgid_plural "%(n)d to fill"
@@ -8761,21 +8762,21 @@ msgstr[1] "Заповнити: %(n)d"
 msgstr[2] "Заповнити: %(n)d"
 msgstr[3] "Заповнити: %(n)d"
 
-#: admin_portal/shifts.py:247
+#: admin_portal/shifts.py:270
 msgid "All filled"
 msgstr "Усе заповнено"
 
-#: admin_portal/shifts.py:284
+#: admin_portal/shifts.py:307
 #, python-format
 msgid "%(role)s %(from)s–%(to)s: %(have)d scheduled, %(want)d needed"
 msgstr "%(role)s %(from)s–%(to)s: заплановано %(have)d, потрібно %(want)d"
 
-#: admin_portal/shifts.py:294
+#: admin_portal/shifts.py:317
 #, python-format
 msgid "%(n)d shifts · %(h)s scheduled"
 msgstr "Змін: %(n)d · заплановано %(h)s"
 
-#: admin_portal/shifts.py:300
+#: admin_portal/shifts.py:323
 #, python-format
 msgid "%(n)d role-hour short"
 msgid_plural "%(n)d role-hours short"
@@ -8784,11 +8785,11 @@ msgstr[1] "Бракує %(n)d рольо-годин"
 msgstr[2] "Бракує %(n)d рольо-годин"
 msgstr[3] "Бракує %(n)d рольо-години"
 
-#: admin_portal/shifts.py:300
+#: admin_portal/shifts.py:323
 msgid "Fully covered"
 msgstr "Повністю покрито"
 
-#: admin_portal/shifts.py:317
+#: admin_portal/shifts.py:340
 #, python-format
 msgid "Publish %(n)d change"
 msgid_plural "Publish %(n)d changes"
@@ -8797,98 +8798,98 @@ msgstr[1] "Опублікувати %(n)d зміни"
 msgstr[2] "Опублікувати %(n)d змін"
 msgstr[3] "Опублікувати %(n)d зміни"
 
-#: admin_portal/shifts.py:317
+#: admin_portal/shifts.py:340
 msgid "Published"
 msgstr "Опубліковано"
 
-#: admin_portal/shifts.py:319
+#: admin_portal/shifts.py:342
 msgid "By staff"
 msgstr "За працівниками"
 
-#: admin_portal/shifts.py:319
+#: admin_portal/shifts.py:342
 msgid "By role"
 msgstr "За ролями"
 
-#: admin_portal/shifts.py:330 team/clock.py:160
+#: admin_portal/shifts.py:353 team/clock.py:160
 msgid "Clocked in"
 msgstr "Почав(-ла) зміну"
 
-#: admin_portal/shifts.py:332
-#: admin_portal/templates/admin_portal/shifts.html:139
+#: admin_portal/shifts.py:355
+#: admin_portal/templates/admin_portal/shifts.html:143
 msgid "Unpaid break"
 msgstr "Неоплачувана перерва"
 
-#: admin_portal/shifts.py:333 team/clock.py:164
+#: admin_portal/shifts.py:356 team/clock.py:164
 msgid "Clocked out"
 msgstr "Завершив(-ла) зміну"
 
-#: admin_portal/shifts.py:333
+#: admin_portal/shifts.py:356
 msgid "Still on the clock"
 msgstr "Ще на зміні"
 
-#: admin_portal/shifts.py:335
+#: admin_portal/shifts.py:358
 msgid "Approved by"
 msgstr "Схвалив(-ла)"
 
-#: admin_portal/shifts.py:337 team/clock.py:94
+#: admin_portal/shifts.py:360 team/clock.py:94
 msgid "Added at the time clock"
 msgstr "Додано через облік часу"
 
-#: admin_portal/shifts.py:338
+#: admin_portal/shifts.py:361
 #, python-format
 msgid "%(h)s worked of %(p)s planned"
 msgstr "Відпрацьовано %(h)s із запланованих %(p)s"
 
-#: admin_portal/shifts.py:339
+#: admin_portal/shifts.py:362
 msgid "Nobody clocked in for this shift."
 msgstr "Ніхто не почав цю зміну."
 
-#: admin_portal/shifts.py:363
+#: admin_portal/shifts.py:386
 msgid "Shifts over 5 hours usually need a 30 minute meal break."
 msgstr "Змінам понад 5 годин зазвичай потрібна 30-хвилинна перерва на їжу."
 
-#: admin_portal/shifts.py:365 admin_portal/views.py:1813
+#: admin_portal/shifts.py:388 admin_portal/views.py:1813
 msgid "The shift ends before it starts."
 msgstr "Зміна закінчується раніше, ніж починається."
 
-#: admin_portal/shifts.py:371 online_store/work.py:71
+#: admin_portal/shifts.py:396 online_store/work.py:71
 #, python-format
 msgid "%(h)s paid"
 msgstr "%(h)s оплачуваних"
 
-#: admin_portal/shifts.py:371
+#: admin_portal/shifts.py:396
 #, python-format
 msgid "%(h)s on site"
 msgstr "%(h)s на місці"
 
-#: admin_portal/shifts.py:372
+#: admin_portal/shifts.py:397
 #, python-format
 msgid "%(h)s for %(name)s this week"
 msgstr "%(h)s для %(name)s цього тижня"
 
-#: admin_portal/shifts.py:374
+#: admin_portal/shifts.py:399
 #, python-format
 msgid "%(name)s’s shift"
 msgstr "Зміна: %(name)s"
 
-#: admin_portal/shifts.py:374 online_store/work.py:307
+#: admin_portal/shifts.py:399 online_store/work.py:307
 msgid "Open shift"
 msgstr "Відкрита зміна"
 
-#: admin_portal/shifts.py:374
+#: admin_portal/shifts.py:399
 #: admin_portal/templates/admin_portal/shifts.html:26
 msgid "New shift"
 msgstr "Нова зміна"
 
-#: admin_portal/shifts.py:377
+#: admin_portal/shifts.py:402
 msgid "no roles"
 msgstr "немає ролей"
 
-#: admin_portal/shifts.py:378
+#: admin_portal/shifts.py:403
 msgid "(time off)"
 msgstr "(відгул)"
 
-#: admin_portal/shifts.py:380
+#: admin_portal/shifts.py:405
 #, python-format
 msgid ""
 "%(name)s doesn’t have this role. You can still schedule it, or add the role "
@@ -8897,50 +8898,59 @@ msgstr ""
 "%(name)s не має цієї ролі. Ви все одно можете запланувати зміну або додати "
 "роль у профілі."
 
-#: admin_portal/shifts.py:387
+#: admin_portal/shifts.py:413
 msgid "Save shift"
 msgstr "Зберегти зміну"
 
-#: admin_portal/shifts.py:387
+#: admin_portal/shifts.py:413
 msgid "Add shifts"
 msgstr "Додати зміни"
 
-#: admin_portal/shifts.py:387
+#: admin_portal/shifts.py:413
 msgid "Add shift"
 msgstr "Додати зміну"
 
-#: admin_portal/shifts.py:407
+#: admin_portal/shifts.py:434
 msgid "Shift updated"
 msgstr "Зміну оновлено"
 
-#: admin_portal/shifts.py:410
+#: admin_portal/shifts.py:440
 msgid "Shift added"
 msgstr "Зміну додано"
 
-#: admin_portal/shifts.py:415
+#: admin_portal/shifts.py:447
+#, python-format
+msgid "%(n)d open shift added"
+msgid_plural "%(n)d open shifts added"
+msgstr[0] "Додано %(n)d відкриту зміну"
+msgstr[1] "Додано %(n)d відкриті зміни"
+msgstr[2] "Додано %(n)d відкритих змін"
+msgstr[3] "Додано %(n)d відкритої зміни"
+
+#: admin_portal/shifts.py:449
 #, python-format
 msgid "on %(n)d days"
 msgstr "на %(n)d дн."
 
-#: admin_portal/shifts.py:416
+#: admin_portal/shifts.py:450
 msgid "Publish when you’re ready."
 msgstr "Опублікуйте, коли будете готові."
 
-#: admin_portal/shifts.py:426
+#: admin_portal/shifts.py:460
 #, python-format
 msgid "Shift deleted. Publish to let %(who)s know."
 msgstr "Зміну видалено. Опублікуйте, щоб повідомити: %(who)s."
 
-#: admin_portal/shifts.py:426 catering/views.py:84
+#: admin_portal/shifts.py:460 catering/views.py:84
 msgid "staff"
 msgstr "персонал"
 
-#: admin_portal/shifts.py:441
+#: admin_portal/shifts.py:475
 #, python-format
 msgid "%(who)s · %(from)s–%(to)s. Publish to let them know."
 msgstr "%(who)s · %(from)s–%(to)s. Опублікуйте, щоб їм повідомити."
 
-#: admin_portal/shifts.py:442
+#: admin_portal/shifts.py:476
 #: admin_portal/templates/admin_portal/shifts.html:83 online_store/work.py:314
 msgid "Open shifts"
 msgstr "Відкриті зміни"
@@ -9626,13 +9636,6 @@ msgstr "Кожна страва належить одній станції. Зм
 msgid "No dishes yet. Pick this station when you edit a dish."
 msgstr "Страв поки немає. Виберіть цю станцію, коли редагуватимете страву."
 
-#: admin_portal/stations.py:249
-#: admin_portal/templates/admin_portal/order.html:41
-#: admin_portal/templates/admin_portal/report_day.html:56
-#: admin_portal/templates/admin_portal/report_day.html:99
-msgid "Station"
-msgstr "Станція"
-
 #: admin_portal/stations.py:250
 msgid "Dish name"
 msgstr "Назва страви"
@@ -10029,7 +10032,7 @@ msgstr ""
 #: admin_portal/templates/admin_portal/order.html:165
 #: admin_portal/templates/admin_portal/order.html:227
 #: admin_portal/templates/admin_portal/screens.html:58
-#: admin_portal/templates/admin_portal/shifts.html:161
+#: admin_portal/templates/admin_portal/shifts.html:165
 #: admin_portal/templates/admin_portal/staff.html:190
 #: audio/templates/audio/music.html:193
 #: online_store/templates/online_store/account/_address_form.html:17
@@ -11376,7 +11379,7 @@ msgid "Note for the cashier, e.g. Cooked to order"
 msgstr "Примітка для касира, напр. Готується на замовлення"
 
 #: admin_portal/templates/admin_portal/component.html:104
-#: admin_portal/templates/admin_portal/shifts.html:150
+#: admin_portal/templates/admin_portal/shifts.html:154
 #: online_store/templates/online_store/account/shifts.html:90
 #: pos_server/templates/pos_server/register.html:312
 #: post_office/campaigns.py:45
@@ -11925,7 +11928,7 @@ msgstr "Типи замовлень"
 #: admin_portal/templates/admin_portal/discounts.html:97
 #: admin_portal/templates/admin_portal/events.html:113
 #: admin_portal/templates/admin_portal/pars.html:41
-#: admin_portal/templates/admin_portal/shifts.html:137
+#: admin_portal/templates/admin_portal/shifts.html:141
 msgid "Starts"
 msgstr "Початок"
 
@@ -11933,7 +11936,7 @@ msgstr "Початок"
 #: admin_portal/templates/admin_portal/discounts.html:98
 #: admin_portal/templates/admin_portal/events.html:114
 #: admin_portal/templates/admin_portal/pars.html:42
-#: admin_portal/templates/admin_portal/shifts.html:138
+#: admin_portal/templates/admin_portal/shifts.html:142
 msgid "Ends"
 msgstr "Кінець"
 
@@ -12006,7 +12009,7 @@ msgstr "Ефективність"
 #: admin_portal/templates/admin_portal/discounts.html:205
 #: admin_portal/templates/admin_portal/giftdesigns.html:169
 #: admin_portal/templates/admin_portal/menu.html:32
-#: admin_portal/templates/admin_portal/shifts.html:159 users/access.py:35
+#: admin_portal/templates/admin_portal/shifts.html:163 users/access.py:35
 msgid "Delete"
 msgstr "Видалити"
 
@@ -12848,6 +12851,7 @@ msgid "Modifier group name"
 msgstr "Назва групи модифікаторів"
 
 #: admin_portal/templates/admin_portal/dish.html:202
+#: admin_portal/templates/admin_portal/shifts.html:131
 msgid "How many"
 msgstr "Скільки"
 
@@ -15359,6 +15363,12 @@ msgid "Qty"
 msgstr "К-сть"
 
 #: admin_portal/templates/admin_portal/order.html:41
+#: admin_portal/templates/admin_portal/report_day.html:56
+#: admin_portal/templates/admin_portal/report_day.html:99
+msgid "Station"
+msgstr "Станція"
+
+#: admin_portal/templates/admin_portal/order.html:41
 msgid "Each"
 msgstr "За шт."
 
@@ -17205,19 +17215,23 @@ msgstr "Хто"
 msgid "Nobody yet (open shift)"
 msgstr "Поки ніхто (відкрита зміна)"
 
-#: admin_portal/templates/admin_portal/shifts.html:130
+#: admin_portal/templates/admin_portal/shifts.html:131
+msgid "open shifts like this one"
+msgstr "таких відкритих змін"
+
+#: admin_portal/templates/admin_portal/shifts.html:134
 msgid "Role for this shift"
 msgstr "Роль для цієї зміни"
 
-#: admin_portal/templates/admin_portal/shifts.html:150
+#: admin_portal/templates/admin_portal/shifts.html:154
 msgid "shows on their schedule"
 msgstr "показується в їхньому розкладі"
 
-#: admin_portal/templates/admin_portal/shifts.html:151
+#: admin_portal/templates/admin_portal/shifts.html:155
 msgid "e.g. Prep for the Friday event"
 msgstr "напр., Заготовка до події в п'ятницю"
 
-#: admin_portal/templates/admin_portal/shifts.html:153
+#: admin_portal/templates/admin_portal/shifts.html:157
 msgid "Same shift on other days this week"
 msgstr "Така сама зміна в інші дні цього тижня"
 
@@ -30202,6 +30216,9 @@ msgstr "Вкажіть, будь ласка, своє ім'я."
 msgid "Choose a password."
 msgstr "Виберіть пароль."
 
+#~ msgid "No supplier"
+#~ msgstr "Без постачальника"
+
 #~ msgid ""
 #~ "The email couldn’t be sent. Check listmonk, or set a password here "
 #~ "instead."
@@ -30694,8 +30711,8 @@ msgstr "Виберіть пароль."
 
 #~ msgid ""
 #~ "\n"
-#~ "                    Currently in inventory: <span>%"
-#~ "(component.inventory)s</span> %(component.unit_of_measurement|title)s\n"
+#~ "                    Currently in inventory: <span>%(component."
+#~ "inventory)s</span> %(component.unit_of_measurement|title)s\n"
 #~ "                    "
 #~ msgstr ""
 #~ "\n"
@@ -30957,8 +30974,8 @@ msgstr "Виберіть пароль."
 #~ "        "
 #~ msgstr ""
 #~ "\n"
-#~ "        Ми не змогли приготувати ваше замовлення №%"
-#~ "(rejected_order.order_id)s\n"
+#~ "        Ми не змогли приготувати ваше замовлення №%(rejected_order."
+#~ "order_id)s\n"
 #~ "        "
 
 #~ msgid "Leave the package at the door. "

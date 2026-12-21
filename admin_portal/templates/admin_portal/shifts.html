@@ -76,7 +76,7 @@ Publish. Clicking an empty spot on a row starts a new shift there (shifts.js); a
         {% if r.kind == "head" %}
         <div class="sh-head-row"><span class="sh-dot big" style="background: {{ r.color }}"></span><span class="strong">{{ r.name }}</span><span class="num faint small strong">{{ r.sub }}</span></div>
         {% else %}
-        <div class="sh-row{% if r.kind == 'open' %} open{% endif %}">
+        <div class="sh-row{% if r.kind == 'open' %} open{% endif %}{% if r.tracks > 1 %} stacked{% endif %}" style="--tracks: {{ r.tracks }}">
             <div class="sh-label-col sh-who">
                 {% if r.kind == "open" %}
                 <span class="sh-face open">?</span>
@@ -93,9 +93,9 @@ Publish. Clicking an empty spot on a row starts a new shift there (shifts.js); a
                 {% for b in r.blocks %}
                 <a class="sh-block{% if b.narrow or b.tight %} narrow{% endif %}{% if b.open %} is-open{% endif %}{% if b.warn %} warn{% endif %}{% if not b.pub %} unpub{% endif %}" href="{{ b.href }}" data-live draggable="true"
                    data-shift="{{ b.s.id }}" data-start="{{ b.s.start }}" data-end="{{ b.s.end }}"
-                   style="--c: {{ b.color }}; left: {{ b.left }}; width: calc({{ b.width }} - 2px)" title="{{ b.title }}">
+                   style="--c: {{ b.color }}; --t: {{ b.track }}; left: {{ b.left }}; width: calc({{ b.width }} - 2px)" title="{{ b.title }}">
                     {% if b.brk %}<span class="sh-brk" style="left: {{ b.brk.left }}; width: {{ b.brk.width }}"></span>{% endif %}
-                    <span class="sh-block-name">{% if b.warn %}{% icon "M12 4 2.5 20h19z M12 10v4 M12 17h.01" 12 3 %}{% endif %}<span class="ellipsis">{{ b.label }}</span></span>
+                    <span class="sh-block-name">{% if b.warn %}{% icon "M12 4 2.5 20h19z M12 10v4 M12 17h.01" 12 3 %}{% endif %}<span class="ellipsis">{{ b.label }}</span>{% if b.count > 1 %}<span class="num sh-count">×{{ b.count }}</span>{% endif %}</span>
                     {% if not b.narrow and not b.tight %}<span class="num sh-block-time">{{ b.time }}</span>{% endif %}
                     {% if b.did %}<span class="sh-did {{ b.did_tone }}">{{ b.did }}</span>{% endif %}
                 </a>
@@ -127,6 +127,10 @@ Publish. Clicking an empty spot on a row starts a new shift there (shifts.js); a
             <label><span class="lbl">{% trans "Who" %}</span>
                 <select class="field" name="user"><option value="">{% trans "Nobody yet (open shift)" %}</option>
                     {% for p in x.people %}<option value="{{ p.u.id }}"{% if p.on %} selected{% endif %}>{{ p.label }}</option>{% endfor %}</select></label>
+            {% if x.counts %}
+            <label><span class="lbl">{% trans "How many" %} <span class="faint">· {% trans "open shifts like this one" %}</span></span>
+                <select class="field num" name="count">{% for n, on in x.counts %}<option value="{{ n }}"{% if on %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+            {% endif %}
             <div><span class="lbl">{% trans "Role for this shift" %}</span>
                 <div class="sh-roles" role="radiogroup" aria-label="{% trans 'Role' %}">
                     {% for g in x.roles %}<label class="sh-role{% if not g.theirs %} faint{% endif %}" style="--c: {{ g.r.color }}"><input type="radio" name="role" value="{{ g.r.id }}"{% if g.on %} checked{% endif %}><span class="sh-dot" style="background: {{ g.r.color }}"></span>{{ g.r.name }}</label>{% endfor %}

@@ -85,6 +85,11 @@
 .sh-block.warn:not(.is-open) { background: repeating-linear-gradient(135deg, var(--c) 0 8px, color-mix(in srgb, var(--c) 80%, #FFFFFF) 8px 14px); outline: 2px solid var(--red); outline-offset: -2px; }
 .sh-block.unpub { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--amber); }
 .sh-block.dragging { opacity: .4; }
+/* Shifts at the same time each get a track of their own (shifts.py: lay), and the row grows to hold them */
+.sh-row.stacked { min-height: calc(6px + var(--tracks) * 48px); }
+.sh-row.stacked .sh-block { top: calc(7px + var(--t) * 48px); bottom: auto; height: 40px; box-sizing: border-box; }
+.sh-row.stacked .sh-who { align-items: flex-start; padding-top: 11px; }
+.sh-count { flex: none; height: 17px; padding: 0 6px; border-radius: 9px; display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; background: var(--c); color: #FFFFFF; }
 .sh-brk { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .28) 0 3px, transparent 3px 6px); }
 .sh-block-name { position: relative; display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 12px; font-weight: 800; }
 .sh-block-name svg { flex: none; }
