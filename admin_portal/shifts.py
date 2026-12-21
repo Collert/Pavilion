@@ -202,12 +202,13 @@ def page(st, open_shift=None, new=None, draft=None) -> dict:
         role = role_by_id.get(s.role_id)
         color = role.color if role else "#5B6A62"
         problems = schedule.issues(s, ctx)
-        label = (_("Open · %(role)s") % {"role": role.name if role else _("shift")}) if not s.user_id else (role.name if role else _("Shift"))
+        label = role.name if role else _("Shift")  # the block's words; an open shift's row already says it's open
+        full = label if s.user_id else _("Open · %(role)s") % {"role": role.name if role else _("shift")}
         brk = None
         if s.break_minutes and s.end > s.start:
             length = s.end - s.start
             brk = {"left": f"{(length / 2 - s.break_minutes / 2) / length * 100:.2f}%", "width": f"{s.break_minutes / length * 100:.2f}%"}
-        title = (f"{label} {schedule.clock(s.start, False)} – {schedule.clock(s.end, False)}"
+        title = (f"{full} {schedule.clock(s.start, False)} – {schedule.clock(s.end, False)}"
                  + (", " + _("%(n)d min break") % {"n": s.break_minutes} if s.break_minutes else "")
                  + (f"\n{s.note}" if s.note else "") + ("\n⚠ " + " ".join(problems) if problems else "")
                  + ("" if s.published else "\n" + _("Not published yet")))
